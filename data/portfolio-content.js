@@ -1969,5 +1969,6 @@ window.PORTFOLIO_CONTENT = {
       "[\"radar-integration\"]",
       "[\"radar-result\"]"
     ]
-  }
+  },
+  "caseGroups": {}
 };
