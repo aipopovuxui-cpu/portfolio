@@ -13,8 +13,14 @@
   const inlineLink = '[data-portfolio-inline-link]';
   const copyRow = '[data-portfolio-copy-row]';
   const transparent = inlineLink + ', ' + copyRow;
-  const children = element => [...element.children].flatMap(child => child.matches(transparent) ? children(child) : [child])
-    .filter(child => !child.matches(skip + ', .portfolio-added'));
+  const children = element => {
+    const nodes = [...element.children].flatMap(child => child.matches(transparent) ? children(child) : [child])
+      .filter(child => !child.matches(skip + ', .portfolio-added'));
+    if (element.matches('.case-story') && nodes[0]?.hasAttribute('data-portfolio-case-index')) {
+      nodes.sort((a, b) => Number(a.dataset.portfolioCaseIndex) - Number(b.dataset.portfolioCaseIndex));
+    }
+    return nodes;
+  };
   const textSlots = element => [...(element.querySelector(':scope > ' + inlineLink) || element).childNodes]
     .filter(node => node.nodeType === 3 && node.data.trim());
   const canLink = node => node.matches('a, button[type="button"]') ||
@@ -366,6 +372,27 @@
     return [...sorted, ...byId.values()];
   }
 
+  function caseBlocks(story) {
+    if (!story) return [];
+    return [...story.children].flatMap(node => {
+      const target = node.matches(transparent) ? node.firstElementChild : node;
+      return target && !target.matches(skip) ? [{ node, key: address(target) }] : [];
+    });
+  }
+
+  function applyCaseOrder(doc, order) {
+    const story = doc.querySelector('.case-story');
+    if (!story || !order?.length) return;
+    const blocks = caseBlocks(story);
+    const byKey = new Map(blocks.map(block => [block.key, block.node]));
+    const ranked = order.filter(key => byKey.has(key));
+    const known = new Set(ranked);
+    // Keep source addresses stable when the physical DOM order changes.
+    children(story).forEach((node, index) => { node.dataset.portfolioCaseIndex = index; });
+    let next = 0;
+    story.append(...blocks.map(({ node, key }) => known.has(key) ? byKey.get(ranked[next++]) : node));
+  }
+
   function apply(doc, page, content, previewDevice) {
     for (const [property, value] of Object.entries(content.tokens || {})) style(doc.documentElement, property, value);
     const edits = Object.entries(content.edits?.[page] || {});
@@ -406,6 +433,7 @@
       if (element) applyEdit(element, edit);
     });
     bindVariants(doc, page, content.variants, previewDevice);
+    applyCaseOrder(doc, content.caseOrder?.[page]);
     if (page === 'index.html' && content.sectionOrder?.length) {
       const sections = mainSections(doc);
       const ordered = mainSections(doc, content.sectionOrder);
@@ -425,7 +453,7 @@
     }
   }
 
-  window.PortfolioEditor = { address, apply, canLink, children, mainSections, pages, readRecommendation, resolve, showRecommendation, textSlots, url };
+  window.PortfolioEditor = { address, apply, canLink, caseBlocks, children, mainSections, pages, readRecommendation, resolve, showRecommendation, textSlots, url };
   if (script?.hasAttribute('data-apply') && window.PORTFOLIO_CONTENT) {
     const name = location.pathname.split('/').at(-1);
     const page = pages.includes(name) || Object.hasOwn(window.PORTFOLIO_CONTENT.cases || {}, name) ? name : pages[0];

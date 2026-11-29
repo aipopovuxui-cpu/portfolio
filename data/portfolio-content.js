@@ -557,6 +557,14 @@ window.PORTFOLIO_CONTENT = {
           "0": "Объединить разрозненные дизайн- и код-решения команд в единую Design System. Создать общую библиотеку компонентов, синхронизировать дизайн через Storybook и заложить масштабируемую основу для дальнейшего развития."
         }
       },
+      "[\"\",3,0,1,2]": {
+        "attrs": {
+          "background": "assets/uploads/6de8ef07c5daef9b816dabef5676acfbeadcc2840d8d412ab63861b528a2e56b.png"
+        },
+        "style": {
+          "aspect-ratio": "1064 / 750"
+        }
+      },
       "[\"\",3,0,1,0]": {
         "removed": true
       }
@@ -719,6 +727,17 @@ window.PORTFOLIO_CONTENT = {
       "position": "end",
       "src": "assets/uploads/60a96eb38f8dcbf329ce7d09fb0d78203c6f3ab29cdb9cceb90464b2c66639aa.png",
       "alt": ""
+    },
+    {
+      "id": "portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812",
+      "page": "case-3.html",
+      "type": "img",
+      "anchor": "[\"\",3,0,1]",
+      "position": "start",
+      "src": "assets/uploads/eee2a597d4f7d5ae875dd1d090311072f099bd247cf2772ca379f5657f096be3.jpg",
+      "alt": "",
+      "video": false,
+      "metrics": []
     }
   ],
   "tokens": {},
@@ -1155,6 +1174,21 @@ window.PORTFOLIO_CONTENT = {
               "font-weight": "500"
             }
           }
+        },
+        "case-3.html": {
+          "[\"portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812\"]": {
+            "attrs": {
+              "src": "assets/uploads/e28b058d04ee5fb16968e41a0f6482ca993315b4e433169147b8138c4aaeeb40.jpg"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "auto",
+              "width": "100%",
+              "max-width": "100%",
+              "object-fit": "contain"
+            }
+          }
         }
       },
       "tokens": {}
@@ -1168,5 +1202,14 @@ window.PORTFOLIO_CONTENT = {
     },
     {},
     {}
-  ]
+  ],
+  "caseOrder": {
+    "case-3.html": [
+      "[\"portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812\"]",
+      "[\"\",3,0,1,0]",
+      "[\"\",3,0,1,1]",
+      "[\"\",3,0,1,2]",
+      "[\"\",3,0,1,3]"
+    ]
+  }
 };
