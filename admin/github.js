@@ -38,7 +38,7 @@
     const response = await fetch('https://api.github.com' + path, {
       method, cache: 'no-store', redirect: 'error',
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
-      ...(body ? { body: JSON.stringify(body) } : {}),
+      ...(body ? { body: new Blob([JSON.stringify(body)], { type: 'application/json' }) } : {}),
     });
     const data = await response.json();
     if (!response.ok) {
@@ -70,6 +70,7 @@
       database ||= await openDrafts();
       draft = await storage(false) || { base: current.sha, revision: current.sha, content: current.content, uploads: {} };
       for (const [path, file] of Object.entries(draft.uploads)) cacheMedia(path, file);
+      document.getElementById('login').elements.password.value = '';
       return { ok: true };
     } catch (failure) {
       token = undefined;
@@ -184,5 +185,11 @@
   const note = document.createElement('p');
   note.className = 'field-note';
   note.textContent = 'Нужен токен для репозитория portfolio с правом Contents: Read and write. Токен действует в этой вкладке до выхода.';
+  const createToken = document.createElement('a');
+  createToken.href = 'https://github.com/settings/personal-access-tokens/new';
+  createToken.target = '_blank';
+  createToken.rel = 'noopener noreferrer';
+  createToken.textContent = 'Создать токен на GitHub';
+  note.append(' ', createToken);
   input.closest('label').after(note);
 })();
