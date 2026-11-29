@@ -1805,7 +1805,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-components\"]": {
             "style": {
-              "translate": "0px 90px"
+              "translate": "0px 40px"
             }
           },
           "[\"radar-components\",2]": {
@@ -1830,7 +1830,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-integration\"]": {
             "style": {
-              "translate": "0px 190px"
+              "translate": "0px 60px"
             }
           },
           "[\"radar-integration\",2]": {
@@ -1845,7 +1845,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\"]": {
             "style": {
-              "translate": "0px 250px"
+              "translate": "0px 80px"
             }
           },
           "[\"radar-result\",2]": {
@@ -2255,6 +2255,47 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-audit\",1]",
           "[\"portfolio-5fc58002-e12b-45b5-b125-a2ac831fdd3e\"]",
           "[\"radar-audit\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-group-fab27644-6185-4dc0-b169-33ab156c9d11",
+        "members": [
+          "[\"radar-result-title\"]",
+          "[\"radar-result\",1]",
+          "[\"portfolio-436765c9-a93d-46a6-9c63-559f2a148733\"]",
+          "[\"portfolio-f7b1c3a9-e1c8-427f-acaf-033f305c7d0d\"]",
+          "[\"radar-result\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-group-a6773d69-2560-4ac4-8ac3-d08e019f84a2",
+        "members": [
+          "[\"radar-integration-title\"]",
+          "[\"radar-integration\",1]",
+          "[\"portfolio-5f100f8c-eebf-4e3e-9101-159c7d82b1ef\"]",
+          "[\"radar-integration\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-group-ea0fa877-ae95-4385-9de4-b617d7718787",
+        "members": [
+          "[\"radar-components-title\"]",
+          "[\"radar-components\",1]",
+          "[\"portfolio-a5299ab2-0514-4514-9121-d8fb434b7dfb\"]",
+          "[\"radar-components\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-group-9a34a325-f011-4eb0-9b4a-9c47fdc7f9cd",
+        "members": [
+          "[\"radar-architecture-title\"]",
+          "[\"radar-architecture\",1]",
+          "[\"portfolio-35398d5b-8dc3-4a44-970f-2a8c32546e67\"]",
+          "[\"radar-architecture\",2]"
         ],
         "gap": 40
       }
