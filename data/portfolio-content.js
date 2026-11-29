@@ -1109,15 +1109,25 @@ window.PORTFOLIO_CONTENT = {
         "case-5.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/2219c393ca2a9cde8db93e1a7b8c9d8319ddd80ba2e754b065bdab9b9f7a9989.png"
+              "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png"
             },
             "style": {
               "height": "auto",
               "max-height": "none",
-              "aspect-ratio": "1064 / 750",
+              "aspect-ratio": "2128 / 1500",
               "width": "795px",
               "max-width": "100%",
               "object-fit": "contain",
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-audit\",1]": {
+            "style": {
+              "translate": "0px 20px"
+            }
+          },
+          "[\"radar-audit-title\"]": {
+            "style": {
               "translate": "0px 10px"
             }
           }
