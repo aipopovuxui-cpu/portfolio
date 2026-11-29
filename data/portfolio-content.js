@@ -770,7 +770,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-integration-title\"]": {
         "text": {
-          "0": "Этап 4. Интеграция и синхронизация с разработкой (Integration)"
+          "0": "Этап 4. Интеграция и синхронизация с разработкой"
         }
       },
       "[\"portfolio-5f100f8c-eebf-4e3e-9101-159c7d82b1ef\"]": {
@@ -790,7 +790,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-result-title\"]": {
         "text": {
-          "0": "Этап 5. Завершение и масштабирование (Ecosystem & Results)"
+          "0": "Этап 5. Завершение и масштабирование"
         }
       },
       "[\"portfolio-436765c9-a93d-46a6-9c63-559f2a148733\"]": {
