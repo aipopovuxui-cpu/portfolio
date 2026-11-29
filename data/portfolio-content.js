@@ -1517,7 +1517,7 @@ window.PORTFOLIO_CONTENT = {
         "case-5.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/5428ebf33a354f93db9b5ed3dbbe63f01f26997675f3a00ce844a8f341a4d406.png",
+              "src": "assets/uploads/1e3f40b8873631412b26bcac6ecd07d38954124c7ce73af5bfbd57223c82fd0d.png",
               "width": "2128",
               "height": "1500"
             },
@@ -1545,7 +1545,7 @@ window.PORTFOLIO_CONTENT = {
               "translate": "0px 50px"
             },
             "attrs": {
-              "src": "assets/uploads/b2b2ae13b3acd9808ce97ae1bb7ad173c8c568fc60b63e216d3321bea04c4c34.jpg",
+              "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
               "width": "2128",
               "height": "1160"
             }
@@ -1567,7 +1567,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-components\",2]": {
             "attrs": {
-              "src": "assets/uploads/e2645f011b282580bee9fb7ef3992eb26d382b620968d7bdfb66a9082cc61d2d.jpg",
+              "src": "assets/uploads/2e99cb4c1db86cad0ade27e02765c8a1d24868d22a4a20096b7244bd0ab592fc.jpg",
               "width": "2128",
               "height": "1500"
             },
@@ -1592,7 +1592,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-integration\",2]": {
             "attrs": {
-              "src": "assets/uploads/454685b280fc49f2b06975e94efedc76a13f1b38f59f7f6d824553e915c18f37.jpg",
+              "src": "assets/uploads/3cb4b82958d2df639dd796d0e95949af162726c9d4eee68a2d88bb8734648e93.jpg",
               "width": "2128",
               "height": "1500"
             },
