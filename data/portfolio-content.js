@@ -1272,6 +1272,21 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "В течении года проектировал интерфейсы для CARGO PLUS. Переводил сложные операционные процессы в цифровую среду. Спроектировал сквозной цикл работы с грузом — от оформления заявки и расчета стоимости до трекинга груза на карте и ведения таможенных реестров. Создал масштабируемую архитектуру интерфейсов и заложил основу для быстрого добавления новых модулей платформы."
         }
+      },
+      "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\"]": {
+        "text": {
+          "0": "Спроектировал сложную Data-heavy карточку контейнера в формате Drawer-панели. Объединил разрозненные данные о грузе, документах, трекинге и логистическом плече в единый интерфейс. Внедрил визуальный таймлайн для быстрого считывания статуса и вынес критически важные действия (синхронизация с 1С, отмена заявки) на уровень быстрого доступа."
+        }
+      },
+      "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\",0]": {
+        "text": {
+          "0": "Экраны:"
+        }
+      },
+      "[\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\"]": {
+        "text": {
+          "0": "Спроектировал модуль интерактивного трекинга поездов (Geo-UI) в формате модального окна. Перевел табличные данные о перевозках в визуальный формат для быстрого считывания статуса. Спроектировал кастомные тултипы с ключевыми метриками (номер поезда, расстояние, время), что позволило логистам оперативно отслеживать местоположение грузов, не покидая основной реестр."
+        }
       }
     },
     "case-5.html": {
@@ -2125,6 +2140,50 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-d0843f36-c27e-4816-87a9-11d845b97f90",
+      "page": "case-4.html",
+      "anchor": "[\"radar-components\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/components.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Страницы библиотеки Radar с базовыми цветами, состояниями и вариантами компонентов\" src=\"assets/img/projects/radar/components.webp\" data-portfolio-address=\"[&quot;radar-components&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d",
+      "page": "case-4.html",
+      "anchor": "[\"portfolio-ddb74ecaad2258698d54b5789f13f086\"]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" id=\"portfolio-ddb74ecaad2258698d54b5789f13f086\" data-portfolio-copy-below=\"\" data-portfolio-address=\"[&quot;portfolio-ddb74ecaad2258698d54b5789f13f086&quot;]\" style=\"margin-block: 0px !important; translate: none !important;\">\u003cspan data-portfolio-inline-style=\"[&quot;portfolio-ddb74ecaad2258698d54b5789f13f086&quot;]\" style=\"font-weight: 600;\">Цель:\u003c/span> Объединить разрозненные логистические процессы в «единое окно». Упростить сложные многошаговые формы оформления заявок, сделав ежедневную рутину логистов быстрее и безопаснее.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab",
+      "page": "case-4.html",
+      "anchor": "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\"]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" data-portfolio-copy-below=\"\" style=\"translate: none !important; margin-block: 0px !important;\" id=\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\" data-portfolio-address=\"[&quot;portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d&quot;]\">\u003cspan style=\"font-weight: 600;\" data-portfolio-address=\"[&quot;portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d&quot;,0]\">Экраны:\u003c/span> Спроектировал сложную Data-heavy карточку контейнера в формате Drawer-панели. Объединил разрозненные данные о грузе, документах, трекинге и логистическом плече в единый интерфейс. Внедрил визуальный таймлайн для быстрого считывания статуса и вынес критически важные действия (синхронизация с 1С, отмена заявки) на уровень быстрого доступа».\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39",
+      "page": "case-4.html",
+      "anchor": "[\"portfolio-d0843f36-c27e-4816-87a9-11d845b97f90\"]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/components.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Страницы библиотеки Radar с базовыми цветами, состояниями и вариантами компонентов\" src=\"assets/img/projects/radar/components.webp\" style=\"translate: none !important; margin-block: 0px !important;\" class=\"portfolio-copy portfolio-added\" id=\"portfolio-d0843f36-c27e-4816-87a9-11d845b97f90\" data-portfolio-copy-below=\"\" data-portfolio-address=\"[&quot;portfolio-d0843f36-c27e-4816-87a9-11d845b97f90&quot;]\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -2793,7 +2852,7 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             },
             "attrs": {
-              "src": "assets/uploads/92a2381e790900c1edebe461c34b1609d17f9c3ba6cf84d0c4577fe19f0a2d03.jpg",
+              "src": "assets/uploads/b4d3c09154a5235026a4921e96b66611c2e79fc817d17a52091241ef21ae8be1.jpg",
               "width": "2128",
               "height": "1160"
             }
@@ -2838,6 +2897,26 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/e7843c27afc26eea7502ee777b4ed799b45162a56cc622802de0edd599d29bae.jpg",
               "width": "1160",
               "height": "860"
+            }
+          },
+          "[\"portfolio-d0843f36-c27e-4816-87a9-11d845b97f90\"]": {
+            "attrs": {
+              "src": "assets/uploads/e852b06f5610c0e8ca46550c49c707a866dd6bb1979d2fb4f25d8306963b487f.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\"]": {
+            "attrs": {
+              "src": "assets/uploads/85e1a5ee6692e5d42df5c5459c697829c35ac6388f99e98b5b6db2497c67eb62.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
             }
           }
         }
@@ -3152,7 +3231,11 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-components-title\"]",
           "[\"radar-components\",1]",
           "[\"portfolio-ddb74ecaad2258698d54b5789f13f086\"]",
-          "[\"radar-components\",2]"
+          "[\"radar-components\",2]",
+          "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\"]",
+          "[\"portfolio-d0843f36-c27e-4816-87a9-11d845b97f90\"]",
+          "[\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\"]",
+          "[\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\"]"
         ],
         "gap": 40
       },
