@@ -1411,6 +1411,16 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   border-radius: var(--showcase-radius);
   background: var(--case-panel-surface);
 }
+@media (min-width: 1001px) {
+  .case-sidebar {
+    position: fixed;
+    inset-inline-start: var(--case-inset);
+    inline-size: calc((100% - var(--case-inset) - var(--case-inset-end) - 2 * var(--case-rails-gap)) * var(--case-sidebar-share) - var(--case-side-gap));
+    margin-inline-end: 0;
+  }
+  .case-columns > .case-story { grid-area: 1 / 2; }
+  .case-columns > .case-rail { grid-area: 1 / 3; }
+}
 .case-back {
   display: flex;
   align-items: center;
