@@ -1875,6 +1875,7 @@
   element('close-case-form').addEventListener('click', () => element('case-form-dialog').close());
   element('search').addEventListener('input', renderItems);
   element('global').addEventListener('click', () => {
+    selection.clear();
     mode = 'global';
     moving = false;
     element('editor-message').textContent = '';
