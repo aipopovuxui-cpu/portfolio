@@ -465,6 +465,7 @@
   --case-caption-type: 400 16px/20px var(--font-hero-side);
   --case-photo-ratio: 1053 / 741.886;
   --radar-cover-ratio: 1064 / 750;
+  --radar-cover-crop: inset(0 0 12.383% 0);
   --radar-step-border: 1px;
   --radar-audit-crop: inset(16% 1.5% 16% 47%);
   --radar-audit-ratio: 1648 / 1224;

@@ -1527,12 +1527,28 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   border-radius: var(--case-metric-radius);
   background: var(--case-panel-surface);
 }
-.case-story { display: grid; gap: var(--case-column-gap); min-inline-size: 0; }
+.case-story { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--case-column-gap); min-inline-size: 0; }
 .case-story__intro { display: grid; gap: var(--space-24); }
 .case-story__intro:not(:has(> :not([hidden]))) { display: none; }
 .case-story__intro h2 { text-wrap: wrap; }
-.case-photo { aspect-ratio: var(--case-photo-ratio); border-radius: var(--showcase-radius); overflow: clip; }
-.case-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center top; }
+.case-photo { border-radius: var(--showcase-radius); overflow: clip; }
+.case-story :is(img, picture, figure:has(img), .case-story__placeholder[style*="background-image"]) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: 0;
+  max-block-size: none;
+  margin-inline: 0;
+}
+.case-story :is(img, picture, figure:has(img)) {
+  aspect-ratio: auto;
+}
+.case-story img {
+  display: block;
+  object-fit: contain;
+}
+.case-story [data-portfolio-copy-row]:has(img) { flex-direction: column; align-items: stretch; }
 .case-story__placeholder {
   min-block-size: var(--case-placeholder-height);
   border-radius: var(--showcase-radius);
@@ -1542,7 +1558,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   background-size: cover;
 }
 .case-story__placeholder[style*="background-image"] { min-block-size: 0; aspect-ratio: var(--case-photo-ratio); }
-#radar-cover { aspect-ratio: var(--radar-cover-ratio); }
 .radar-step {
   display: grid;
   gap: var(--space-12);
@@ -1561,6 +1576,10 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     aspect-ratio: var(--radar-art-ratio);
     object-fit: cover;
     object-view-box: var(--radar-art-crop);
+  }
+  #radar-cover img[src$="6de8ef07c5daef9b816dabef5676acfbeadcc2840d8d412ab63861b528a2e56b.png"] {
+    aspect-ratio: var(--radar-cover-ratio);
+    object-view-box: var(--radar-cover-crop);
   }
 }
 #radar-audit { --radar-art-crop: var(--radar-audit-crop); --radar-art-ratio: var(--radar-audit-ratio); }

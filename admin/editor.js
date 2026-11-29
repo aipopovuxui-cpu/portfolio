@@ -52,6 +52,7 @@
       ['max-height', 'Максимальная высота'], ['border-radius', 'Скругление'], ['aspect-ratio', 'Пропорции']]],
     ['Кадрирование', [['object-position', 'Положение в рамке']]],
   ];
+  const caseImage = node => Boolean(node?.matches('.case-story img'));
   const typeNames = { text: 'Текст', heading: 'Заголовок', card: 'Плашка', img: 'Картинка',
     video: 'Видео', link: 'Ссылка', project: 'Проект' };
   const tagNames = {
@@ -219,7 +220,7 @@
       hoveredItem = {
         key, width: target.offsetWidth, kind: isText ? 'text' : image ? 'src' : 'background',
         deleteKey: deleteWrapper ? address(wrapper) : key,
-        fullWidth: Boolean(image?.matches('img.portfolio-added') && image.closest('.case-story')),
+        fullWidth: caseImage(image),
         wrapper,
       };
       place(imageTrigger, targetBox.left + targetBox.width / 2, (top + bottom) / 2);
@@ -330,14 +331,18 @@
         const edits = variant.edits[targetPage] ||= {};
         const edit = edits[key] ||= {};
         (edit.attrs ||= {})[kind] = media.src;
-        const layout = { height: 'auto', 'max-height': 'none', 'aspect-ratio': fullWidth ? 'auto' : ratio };
-        if (kind === 'src') {
-          layout.width = wrapperKey || fullWidth ? '100%' : `${width}px`;
-          layout['max-width'] = '100%';
-          layout['object-fit'] = 'contain';
+        if (fullWidth) {
+          for (const property of ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'aspect-ratio', 'object-fit', 'object-position', 'translate']) {
+            delete edit.style?.[property];
+          }
+        } else {
+          const layout = { height: 'auto', 'max-height': 'none', 'aspect-ratio': ratio };
+          if (kind === 'src') Object.assign(layout, {
+            width: wrapperKey ? '100%' : `${width}px`, 'max-width': '100%', 'object-fit': 'contain',
+          });
+          Object.assign(edit.style ||= {}, layout);
+          if (wrapperKey) Object.assign((edits[wrapperKey] ||= {}).style ||= {}, { 'aspect-ratio': ratio });
         }
-        Object.assign(edit.style ||= {}, layout);
-        if (wrapperKey) Object.assign((edits[wrapperKey] ||= {}).style ||= {}, { 'aspect-ratio': ratio });
       };
       const snapshot = savedSnapshotForPage(targetPage);
       applyReplacement(snapshot);
@@ -1124,7 +1129,7 @@
 
   function designFields(node, edit) {
     fields.append(make('p', 'Выберите значение из списка или введите своё. Для межстрочного интервала можно указать 36px или коэффициент 1,4. Пустое поле возвращает исходный стиль.', 'field-note'));
-    styleFields(groups, edit);
+    styleFields(caseImage(node) ? groups.slice(0, -1) : groups, edit);
     linkField(fields, 'Фоновое изображение', 'background', '', edit.attrs?.background, chosen, 'image/*');
   }
 
@@ -1138,6 +1143,11 @@
       linkField(source, 'Обложка видео', 'poster', node.getAttribute('poster'), edit.attrs?.poster, chosen, 'image/*');
     }
     if (node.matches('source')) return;
+    if (caseImage(node)) {
+      source.append(make('p', 'Изображение занимает всю ширину центральной колонки. Высота зависит от пропорций файла.', 'field-note'));
+      styleFields([['Форма', [['border-radius', 'Скругление']]]], edit, fields, true);
+      return;
+    }
     source.append(button('На всю ширину блока', () => {
       record();
       updateEdit('style', 'width', '100%', page, chosen, device, false);
@@ -1373,6 +1383,7 @@
     const store = scoped ? profile(device)?.edits : content.edits;
     const edit = store?.[page]?.[chosen] || {};
     if (tab === 'style') designFields(node, edit);
+    else if (tab === 'layout' && caseImage(node)) fields.append(make('p', 'Изображение выровнено по краям центральной колонки.', 'field-note'));
     else if (tab === 'layout') layoutFields(edit);
     else if (tab === 'media') mediaFields(node, edit);
     else if (tab === 'add') addFields(node);

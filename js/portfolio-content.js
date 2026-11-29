@@ -69,8 +69,19 @@
       typeof value === 'string' && !/[;{}<>]|\burl\s*\(/i.test(value);
   }
 
+  const caseImageLayout = new Set([
+    'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height',
+    'margin-left', 'margin-right', 'translate', 'aspect-ratio', 'object-fit', 'object-position',
+  ]);
+  function editableStyle(element, property, value) {
+    if (!validStyle(property, value)) return false;
+    if (!caseImageLayout.has(property)) return true;
+    if (element.matches('.case-story :is(img, picture, figure:has(img))')) return false;
+    return property === 'aspect-ratio' || !element.matches('.case-story .case-story__placeholder');
+  }
+
   function style(element, property, value) {
-    if (validStyle(property, value)) element.style.setProperty(property, value.trim());
+    if (editableStyle(element, property, value)) element.style.setProperty(property, value.trim());
   }
 
   const background = source => `url("${source.replaceAll('"', '%22')}")`;
@@ -331,7 +342,7 @@
       const rules = {};
       const baseline = new Map();
       for (const [device, edit] of Object.entries(profiles)) {
-        const values = new Map(Object.entries(edit?.style || {}).filter(([key, value]) => validStyle(key, value)));
+        const values = new Map(Object.entries(edit?.style || {}).filter(([key, value]) => editableStyle(element, key, value)));
         const image = url(edit?.attrs?.background);
         if (image) values.set('background-image', background(image));
         rules[device] = values;
@@ -410,6 +421,14 @@
       if (block.type === 'copy') {
         const previous = afterTail.get(anchor) || anchor;
         attachCopy(doc, previous, element, block.layout);
+        if (element.closest('.case-story')) {
+          for (const node of [element, ...element.querySelectorAll('[style]')]) {
+            for (const property of caseImageLayout) {
+              const value = node.style?.getPropertyValue(property);
+              if (value && !editableStyle(node, property, value)) node.style.removeProperty(property);
+            }
+          }
+        }
         afterTail.set(anchor, element);
       } else if (block.position === 'before') {
         anchor.before(element);
