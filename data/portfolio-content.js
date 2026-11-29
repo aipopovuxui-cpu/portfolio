@@ -1242,7 +1242,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\"]": {
             "style": {
-              "translate": "0px 30px"
+              "translate": "0px 40px"
             }
           },
           "[\"radar-result\",2]": {
