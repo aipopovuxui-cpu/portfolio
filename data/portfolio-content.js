@@ -2888,7 +2888,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/64fa1f8d749ca8e54c66479dd1462c916334701839a2ab4934e49bafca35ad0a.jpg",
+              "src": "assets/uploads/f6a1909de3178a5ad10348a927e8aa44e90921a2162cd3c46cbef3deebb48d6e.jpg",
               "width": "2260",
               "height": "1720"
             }
