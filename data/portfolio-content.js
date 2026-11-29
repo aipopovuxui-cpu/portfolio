@@ -555,6 +555,11 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "Моей задачей было создать готовую к коду систему. Я провел токенизацию (семантические цвета и состояния), задокументировал анатомию, правила и ограничения компонентов. Собрав это в единую базу знаний, я защитил решения перед дизайнерами и разработчиками. Итог — полностью утвержденная библиотека, переданная в разработку для интеграции."
         }
+      },
+      "[\"radar-integration\",1]": {
+        "text": {
+          "0": "На этапе интеграции я нашел и структурировал в Figma 1500+ мест использования компонентов. Передал разработчикам карту замен и вместе с командой разобрал сложные кейсы , чтобы избежать поломки логики. В результате мы внедрили 1500+ компонентов и попутно устранили UX-несоответствия старых экранов."
+        }
       }
     }
   },
@@ -704,6 +709,16 @@ window.PORTFOLIO_CONTENT = {
       "position": "start",
       "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png",
       "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-8970269b-1808-43d2-8590-64ea126dc3bd",
+      "page": "case-5.html",
+      "type": "text",
+      "anchor": "[\"radar-result\"]",
+      "position": "end",
+      "text": "ыаываыаваы",
       "video": false,
       "metrics": []
     }
@@ -1192,7 +1207,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 10px"
+              "translate": "0px 20px"
             }
           },
           "[\"radar-components-title\"]": {
@@ -1207,7 +1222,48 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-integration\"]": {
             "style": {
+              "translate": "0px 40px"
+            }
+          },
+          "[\"radar-integration\",2]": {
+            "attrs": {
+              "src": "assets/uploads/54ad165210a8a0b5bdea5c382502d07e009dadee73bb127f286b675978e34636.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-result\"]": {
+            "style": {
               "translate": "0px 30px"
+            }
+          },
+          "[\"radar-result\",2]": {
+            "attrs": {
+              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 20px"
+            }
+          },
+          "[\"radar-result-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-result\",1]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"portfolio-8970269b-1808-43d2-8590-64ea126dc3bd\"]": {
+            "style": {
+              "translate": "0px 60px",
+              "color": "#ffffff"
             }
           }
         }
