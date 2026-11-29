@@ -990,6 +990,11 @@ window.PORTFOLIO_CONTENT = {
           "[\"\",3,0,1,1,1]",
           "[\"portfolio-889bc64c362855daf7ce7e4ce8e8b31a\"]"
         ]
+      },
+      "[\"case-story-title\"]": {
+        "text": {
+          "0": "FINANCE — финансовый модуль, часть системы Delivery Central"
+        }
       }
     },
     "case-4.html": {
@@ -1257,6 +1262,11 @@ window.PORTFOLIO_CONTENT = {
           "[\"\",3,0,1,1,1]",
           "[\"portfolio-6345d2096e4601245a54b388de9b97cc\"]"
         ]
+      },
+      "[\"case-story-title\"]": {
+        "text": {
+          "0": "CARGO PLUS — платформа для автоматизации международных контейнерных перевозок"
+        }
       }
     },
     "case-5.html": {
@@ -2815,7 +2825,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
+              "src": "assets/uploads/da43ed6e403cad453a2027dc4a1cf6f09633c934df3f2fee52b4fbc653d7e61d.jpg",
               "width": "2128",
               "height": "1500"
             }
