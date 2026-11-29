@@ -87,6 +87,14 @@ window.PORTFOLIO_CONTENT = {
           "0": "FINANCE —  финансовый модуль, часть системы Delivery Central"
         }
       },
+      "[\"case-card-3\",1]": {
+        "attrs": {
+          "background": "assets/uploads/64fa1f8d749ca8e54c66479dd1462c916334701839a2ab4934e49bafca35ad0a.jpg"
+        },
+        "style": {
+          "aspect-ratio": "2260 / 1720"
+        }
+      },
       "[\"case-card-3\",0,3,0,0]": {
         "text": {
           "0": "Сокращение времени на анализ PnL"
@@ -388,6 +396,12 @@ window.PORTFOLIO_CONTENT = {
         "removed": true
       },
       "[\"\",3,0,0,1,2,4,0]": {
+        "removed": true
+      },
+      "[\"\",3,0,1,0]": {
+        "removed": true
+      },
+      "[\"\",3,0,1,2]": {
         "removed": true
       }
     },

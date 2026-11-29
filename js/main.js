@@ -1,7 +1,7 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations } from './motion.js?v=20';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart } from './motion.js?v=21';
 import { initDotCursor } from './cursor.js';
 
 const params = new URLSearchParams(location.search);
@@ -10,7 +10,10 @@ if (isStatic) document.documentElement.classList.add('is-static');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof SplitText !== 'undefined';
 const motionOn = !isStatic && !reduce;
-if (motionOn) initDotCursor();
+if (motionOn) {
+  initDotCursor();
+  initFinanceChart();
+}
 const menu = document.querySelector('#site-menu');
 const menuToggle = document.querySelector('[aria-controls="site-menu"]');
 const siteHeader = document.querySelector('.site-header');
