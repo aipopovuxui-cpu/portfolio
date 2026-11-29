@@ -2365,7 +2365,12 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-4\",1]": {
             "attrs": {
-              "background": "assets/uploads/d3520315d44a7b971e2318c800e76e67a2538b7f144ded45eae7eee34c632dc0.png"
+              "background": "assets/uploads/da43ed6e403cad453a2027dc4a1cf6f09633c934df3f2fee52b4fbc653d7e61d.jpg"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2128 / 1500"
             }
           },
           "[\"hero-specialization\",1,0,0]": {
