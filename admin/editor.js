@@ -1,0 +1,1764 @@
+(() => {
+  const { address, apply, canLink, caseBlocks, children, mainSections, pages, readRecommendation, resolve, showRecommendation, textSlots, url } = window.PortfolioEditor;
+  const element = id => document.getElementById(id);
+  const frame = element('preview');
+  const stage = element('preview-stage');
+  const caseToolbar = element('case-add-toolbar');
+  const fields = element('fields');
+  const sources = new Map();
+  const sectionLists = {
+    'index.html': [
+      ['.site-header', 'Шапка'], ['#site-menu', 'Меню'], ['#hero', 'Первый экран'],
+      ['#hero-specialization', 'Моя специализация'], ['#work-focus', 'Фокус работы'],
+      ['#patent-popup', 'Окно авторского патента'],
+      ['#expertise', 'Экспертиза'], ['#professional-experience', 'Профессиональный опыт'],
+      ['#tools', 'Инструменты'], ['#section-4', 'Мои проекты'],
+      ['#client-recommendations', 'Клиенты и рекомендации'], ['#design-values', 'Что для меня важно'],
+      ['#section-2', 'Дополнительный опыт'], ['#section-3', 'Другие проекты'], ['#section-5', 'Контакты'],
+    ],
+    'eis-sob.html': [
+      ['.site-header', 'Шапка'], ['#site-menu', 'Меню'], ['.case-sidebar', 'Плашка кейса'],
+      ['.case-story', 'Содержимое кейса'], ['.case-results', 'Показатели после запуска'], ['.case-mark', 'Знак справа'],
+    ],
+  };
+  const sectionsFor = name => sectionLists[name] || sectionLists['eis-sob.html'];
+  const siteRoot = new URL('../', location.href);
+  const caseTemplate = () => import(new URL('js/case-template.mjs', siteRoot));
+  const groups = [
+    ['Типографика', [['font-family', 'Шрифт'], ['font-size', 'Кегль'], ['font-weight', 'Насыщенность'],
+      ['line-height', 'Межстрочный интервал'], ['letter-spacing', 'Межбуквенный интервал'], ['text-align', 'Выравнивание']]],
+    ['Поверхность', [['color', 'Цвет текста', true], ['background-color', 'Фон плашки', true],
+      ['border-color', 'Цвет рамки', true], ['border-width', 'Толщина рамки'], ['border-style', 'Стиль рамки'],
+      ['border-radius', 'Скругление'], ['opacity', 'Непрозрачность']]],
+    ['Размеры', [['width', 'Ширина'], ['max-width', 'Максимальная ширина'], ['height', 'Высота'],
+      ['min-height', 'Минимальная высота'], ['object-fit', 'Заполнение медиа']]],
+  ];
+  const typographyOptions = {
+    'font-family': ['Onest', 'Arial', 'Georgia', 'Verdana', 'Trebuchet MS', 'system-ui'],
+    'font-size': [12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 96].map(size => `${size}px`),
+    'font-weight': ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+    'line-height': ['normal', '1', '1.1', '1.2', '1.3', '1.4', '1.5', '1.75', '2', '20px', '24px', '28px', '32px', '36px', '40px', '48px'],
+    'letter-spacing': ['normal', '-2px', '-1px', '-0.5px', '0px', '0.5px', '1px', '2px'],
+    'text-align': ['start', 'left', 'center', 'right', 'end', 'justify'],
+  };
+  const spacingGroups = [
+    ['Внутренние отступы', [['padding-top', 'Сверху'], ['padding-right', 'Справа'],
+      ['padding-bottom', 'Снизу'], ['padding-left', 'Слева']]],
+    ['Внешние отступы', [['margin-top', 'Сверху'], ['margin-right', 'Справа'],
+      ['margin-bottom', 'Снизу'], ['margin-left', 'Слева'], ['gap', 'Между элементами']]],
+  ];
+  const mediaGroups = [
+    ['Размеры и форма', [['width', 'Ширина'], ['height', 'Высота'], ['max-width', 'Максимальная ширина'],
+      ['max-height', 'Максимальная высота'], ['border-radius', 'Скругление'], ['aspect-ratio', 'Пропорции']]],
+    ['Кадрирование', [['object-position', 'Положение в рамке']]],
+  ];
+  const typeNames = { text: 'Текст', heading: 'Заголовок', card: 'Плашка', img: 'Картинка',
+    video: 'Видео', link: 'Ссылка', project: 'Проект' };
+  const tagNames = {
+    section: 'Раздел', article: 'Плашка', div: 'Контейнер', span: 'Блок', ul: 'Список', ol: 'Список',
+    li: 'Пункт списка', img: 'Изображение', video: 'Видео', source: 'Источник', header: 'Шапка', dialog: 'Окно',
+    figure: 'Обложка', a: 'Ссылка', button: 'Кнопка', nav: 'Навигация', aside: 'Боковая плашка', p: 'Текст',
+    dd: 'Значение', dt: 'Подпись', h1: 'Заголовок', h2: 'Заголовок', h3: 'Заголовок', h4: 'Заголовок',
+  };
+  let content, revision, saved, baseTree, tokens;
+  let page = 'index.html';
+  let section = '#hero';
+  let chosen = '';
+  let tab = 'content';
+  let mode = 'element';
+  let operation = false;
+  let previewTimer;
+  let scrollToSelection = false;
+  let previewScroll = 0;
+  let openBlockType = 'text';
+  let previewWidth = 1440;
+  let device = 'desktop';
+  let refreshDeviceFields = false;
+  let draggedSection = '';
+  let moving = false;
+  let stopPreviewLottie = () => {};
+  let caseBlockFile;
+  let recommendation = 0;
+  const history = [];
+  let undoInput = null;
+  const profile = (name, create = false) => create
+    ? (content.variants ||= {})[name] ||= { edits: {}, tokens: {} }
+    : content.variants?.[name];
+
+  const imageDialog = element('image-dialog');
+  const imageDraft = element('image-draft');
+  const imageFile = element('image-file');
+  const imageDrop = element('image-drop');
+  const imageSave = element('image-save');
+  const imageMessage = element('image-message');
+  const imageDeleteDialog = element('image-delete-dialog');
+  const imageDeleteNo = element('image-delete-no');
+  const imageDeleteYes = element('image-delete-yes');
+  const imageDeleteMessage = element('image-delete-message');
+  let hoveredItem;
+  let imageTarget;
+  let imageSelection;
+  let imageObjectURL;
+  let imageSaving = false;
+  let imageDeleteTarget;
+  let hoveredCaseBlock;
+  const imageTrigger = button('Сменить картинку', () => {
+    if (!hoveredItem || hoveredItem.kind === 'text' || operation) return;
+    imageTarget = { ...hoveredItem, page, device };
+    resetImageDraft();
+    imageDialog.showModal();
+  }, 'image-replace-trigger');
+  imageTrigger.hidden = true;
+  const deleteTrigger = button('', () => {
+    if (!hoveredItem || operation) return;
+    const isText = hoveredItem.kind === 'text';
+    imageDeleteTarget = { key: hoveredItem.deleteKey, page, isText };
+    element('image-delete-title').textContent = isText ? 'Удалить текст?' : 'Удалить картинку?';
+    element('image-delete-description').textContent = isText
+      ? 'Текст исчезнет из десктопной и мобильной версий.'
+      : 'Картинка исчезнет из десктопной и мобильной версий.';
+    imageDeleteMessage.textContent = '';
+    imageDeleteDialog.showModal();
+  }, 'image-delete-trigger');
+  deleteTrigger.setAttribute('aria-label', 'Удалить картинку');
+  deleteTrigger.title = 'Удалить картинку';
+  deleteTrigger.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+  deleteTrigger.hidden = true;
+  const orderControls = make('div', '', 'case-order-controls');
+  orderControls.setAttribute('role', 'group');
+  orderControls.setAttribute('aria-label', 'Порядок блоков кейса');
+  const up = button('↑', () => moveCaseBlock(-1));
+  const down = button('↓', () => moveCaseBlock(1));
+  up.title = 'Переместить блок вверх';
+  down.title = 'Переместить блок вниз';
+  for (const control of [up, down]) control.setAttribute('aria-label', control.title);
+  orderControls.append(up, down);
+  orderControls.hidden = true;
+  stage.append(imageTrigger, deleteTrigger, orderControls);
+
+  function updateCaseControls(doc, target, place) {
+    const hovered = target.closest('.case-story > *');
+    if (!hovered) return;
+    const blocks = caseBlocks(hovered.parentElement);
+    const visible = blocks.filter(({ node }) => node.getClientRects().length);
+    const index = visible.findIndex(({ node }) => node === hovered);
+    if (index === -1) return;
+    hoveredCaseBlock = { block: visible[index], above: visible[index - 1], below: visible[index + 1], blocks };
+    up.disabled = !hoveredCaseBlock.above;
+    down.disabled = !hoveredCaseBlock.below;
+    const rect = hovered.getBoundingClientRect();
+    place(orderControls, rect.left, Math.max(0, rect.top));
+    orderControls.hidden = visible.length < 2 || rect.bottom <= 0 || rect.top >= doc.defaultView.innerHeight;
+  }
+
+  function moveCaseBlock(direction) {
+    if (!hoveredCaseBlock || operation) return;
+    const { block, above, below, blocks } = hoveredCaseBlock;
+    const neighbor = direction < 0 ? above : below;
+    if (!neighbor) return;
+    const order = blocks.map(({ key }) => key);
+    const from = order.indexOf(block.key);
+    const to = order.indexOf(neighbor.key);
+    [order[from], order[to]] = [order[to], order[from]];
+    const targetPage = page;
+    hideImageTrigger();
+    return runOperation(async () => {
+      await saveCaseOrder(targetPage, order);
+      record();
+      (content.caseOrder ||= {})[targetPage] = order;
+      if (page === targetPage) {
+        preview();
+        frame.addEventListener('load', () => {
+          if (frame.contentDocument.documentElement.dataset.editorPage === targetPage) {
+            resolve(frame.contentDocument, block.key)?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          }
+        }, { once: true });
+      }
+    }, 'Сохраняю порядок блоков…');
+  }
+
+  function hideImageTrigger() {
+    hoveredItem = undefined;
+    hoveredCaseBlock = undefined;
+    imageTrigger.hidden = true;
+    deleteTrigger.hidden = true;
+    orderControls.hidden = true;
+  }
+  stage.addEventListener('pointerleave', hideImageTrigger);
+
+  function bindImageReplacement(doc) {
+    hideImageTrigger();
+    const view = doc.defaultView;
+    const showControls = event => {
+      hideImageTrigger();
+      if (moving || operation || imageDialog.open || imageDeleteDialog.open) return;
+      const stageBox = stage.getBoundingClientRect();
+      const viewBox = frame.getBoundingClientRect();
+      const scale = viewBox.width / frame.offsetWidth;
+      const place = (control, left, top) => {
+        control.style.left = `${viewBox.left - stageBox.left + left * scale}px`;
+        control.style.top = `${viewBox.top - stageBox.top + top * scale}px`;
+      };
+      updateCaseControls(doc, event.target, place);
+      const image = event.target.closest('img');
+      const text = !image && event.target.closest('.case-story :is(p, h1, h2, h3, h4, h5, h6, blockquote, li, dt, dd, figcaption)');
+      const background = image ? null : event.target.closest('figure, .case-story__placeholder, .showcase__media, [style*="background-image"]');
+      const hasBackground = background && view.getComputedStyle(background).backgroundImage.includes('url(');
+      const emptyMedia = background?.matches('.case-story__placeholder, .showcase__media:not(:has(img, video))');
+      const target = image || (text?.textContent.trim() && text) ||
+        ((hasBackground || emptyMedia) && background);
+      const key = target && address(target);
+      if (!key || !resolve(baseTree, key)) return;
+      const targetBox = target.getBoundingClientRect();
+      const top = Math.max(0, targetBox.top);
+      const bottom = Math.min(view.innerHeight, targetBox.bottom);
+      if (top >= bottom) return;
+      const wrapper = image && target.parentElement.closest('.case-photo, .showcase__media');
+      const deleteWrapper = wrapper?.matches('.case-photo') && wrapper.children.length === 1;
+      const isText = target === text;
+      hoveredItem = {
+        key, width: target.offsetWidth, kind: isText ? 'text' : image ? 'src' : 'background',
+        deleteKey: deleteWrapper ? address(wrapper) : key,
+        fullWidth: Boolean(image?.matches('img.portfolio-added') && image.closest('.case-story')),
+        wrapper,
+      };
+      place(imageTrigger, targetBox.left + targetBox.width / 2, (top + bottom) / 2);
+      imageTrigger.textContent = image || hasBackground ? 'Сменить картинку' : 'Прикрепить картинку';
+      imageTrigger.hidden = isText;
+      deleteTrigger.title = isText ? 'Удалить текст' : 'Удалить картинку';
+      deleteTrigger.setAttribute('aria-label', deleteTrigger.title);
+      deleteTrigger.style.left = `${Math.min(stageBox.width, viewBox.left - stageBox.left + targetBox.right * scale) - 8}px`;
+      deleteTrigger.style.top = `${viewBox.top - stageBox.top + top * scale + 8}px`;
+      deleteTrigger.hidden = !(image || hasBackground || isText);
+    };
+    doc.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') showControls(event); }, { passive: true });
+    doc.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') showControls(event); }, { passive: true });
+    doc.addEventListener('scroll', hideImageTrigger, { capture: true, passive: true });
+  }
+
+  imageDeleteNo.addEventListener('click', () => imageDeleteDialog.close());
+  imageDeleteDialog.addEventListener('cancel', event => { if (operation) event.preventDefault(); });
+  element('image-delete-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (operation || !imageDeleteTarget) return;
+    const { key, page: targetPage, isText } = imageDeleteTarget;
+    operation = imageDeleteNo.disabled = imageDeleteYes.disabled = true;
+    imageDeleteMessage.textContent = isText ? 'Удаляю текст…' : 'Удаляю картинку…';
+    status();
+    try {
+      const snapshot = savedSnapshotForPage(targetPage);
+      setRemoval(snapshot, targetPage, key, true);
+      ({ revision } = await api('content', { revision, content: snapshot }));
+      saved = JSON.stringify(snapshot);
+      record();
+      setRemoval(content, targetPage, key, true);
+      imageDeleteDialog.close();
+      hideImageTrigger();
+      renderInspector();
+      changed();
+    } catch (error) {
+      imageDeleteMessage.textContent = error.message;
+    } finally {
+      operation = imageDeleteNo.disabled = imageDeleteYes.disabled = false;
+      status();
+    }
+  });
+
+  function resetImageDraft() {
+    if (imageObjectURL) URL.revokeObjectURL(imageObjectURL);
+    imageObjectURL = undefined;
+    imageSelection = undefined;
+    imageDraft.removeAttribute('src');
+    imageDraft.hidden = true;
+    imageFile.value = '';
+    imageSave.disabled = true;
+    imageMessage.textContent = '';
+    delete imageDrop.dataset.dragging;
+  }
+
+  async function selectReplacement(file) {
+    if (!file || imageSaving) return;
+    resetImageDraft();
+    if (!/\.(?:jpe?g|png|webp|avif|gif)$/i.test(file.name) || file.size > 20_000_000) {
+      imageMessage.textContent = 'Выберите изображение JPG, PNG, WebP, AVIF или GIF до 20 МБ.';
+      return;
+    }
+    const source = imageObjectURL = URL.createObjectURL(file);
+    imageDraft.src = source;
+    try {
+      await imageDraft.decode();
+      if (source !== imageObjectURL) return;
+      imageSelection = { file, ratio: `${imageDraft.naturalWidth} / ${imageDraft.naturalHeight}` };
+      imageDraft.hidden = false;
+      imageSave.disabled = false;
+    } catch {
+      if (source === imageObjectURL) imageMessage.textContent = 'Не удалось открыть изображение.';
+    }
+  }
+
+  imageFile.addEventListener('change', () => void selectReplacement(imageFile.files[0]));
+  imageDrop.addEventListener('dragover', event => {
+    event.preventDefault();
+    if (!imageSaving) imageDrop.dataset.dragging = '';
+  });
+  imageDrop.addEventListener('dragleave', event => {
+    if (!imageDrop.contains(event.relatedTarget)) delete imageDrop.dataset.dragging;
+  });
+  imageDrop.addEventListener('drop', event => {
+    event.preventDefault();
+    delete imageDrop.dataset.dragging;
+    void selectReplacement(event.dataTransfer.files[0]);
+  });
+  element('close-image-dialog').addEventListener('click', () => { if (!imageSaving) imageDialog.close(); });
+  imageDialog.addEventListener('cancel', event => { if (imageSaving) event.preventDefault(); });
+  imageDialog.addEventListener('close', resetImageDraft);
+  element('image-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!imageSelection || imageSaving || operation) return;
+    const { file, ratio } = imageSelection;
+    const { key, kind, width, wrapper, fullWidth, page: targetPage, device: targetDevice } = imageTarget;
+    const wrapperKey = wrapper && address(wrapper);
+    imageSaving = operation = true;
+    imageFile.disabled = imageSave.disabled = true;
+    imageMessage.textContent = 'Сохраняю изображение…';
+    status();
+    try {
+      const media = await api('upload?name=' + encodeURIComponent(file.name), file, true);
+      const applyReplacement = draft => {
+        const variants = draft.variants ||= {};
+        const variant = variants[targetDevice] ||= { edits: {}, tokens: {} };
+        const edits = variant.edits[targetPage] ||= {};
+        const edit = edits[key] ||= {};
+        (edit.attrs ||= {})[kind] = media.src;
+        const layout = { height: 'auto', 'max-height': 'none', 'aspect-ratio': fullWidth ? 'auto' : ratio };
+        if (kind === 'src') {
+          layout.width = wrapperKey || fullWidth ? '100%' : `${width}px`;
+          layout['max-width'] = '100%';
+          layout['object-fit'] = 'contain';
+        }
+        Object.assign(edit.style ||= {}, layout);
+        if (wrapperKey) Object.assign((edits[wrapperKey] ||= {}).style ||= {}, { 'aspect-ratio': ratio });
+      };
+      const snapshot = savedSnapshotForPage(targetPage);
+      applyReplacement(snapshot);
+      ({ revision } = await api('content', { revision, content: snapshot }));
+      saved = JSON.stringify(snapshot);
+      record();
+      applyReplacement(content);
+      hideImageTrigger();
+      imageDialog.close();
+      renderInspector();
+      changed();
+    } catch (error) {
+      imageMessage.textContent = error.message;
+    } finally {
+      imageSaving = operation = false;
+      imageFile.disabled = false;
+      imageSave.disabled = !imageSelection;
+      status();
+    }
+  });
+
+  function fitPreview() {
+    if (!stage.clientWidth || !stage.clientHeight) return;
+    const scale = Math.min(1, stage.clientWidth / previewWidth);
+    frame.style.width = previewWidth + 'px';
+    frame.style.setProperty('--preview-scale', scale);
+    const story = frame.contentDocument?.querySelector('.case-story');
+    caseToolbar.hidden = !story || frame.contentDocument.documentElement.dataset.editorPage !== page;
+    if (!caseToolbar.hidden) {
+      const box = story.getBoundingClientRect();
+      const left = frame.getBoundingClientRect().left - stage.getBoundingClientRect().left + box.left * scale;
+      caseToolbar.style.setProperty('--case-toolbar-left', `${Math.max(0, left)}px`);
+      caseToolbar.style.setProperty('--case-toolbar-width', `${box.width * scale}px`);
+    }
+    frame.style.height = Math.max(0, Math.floor((stage.clientHeight - caseToolbar.offsetHeight) / scale)) + 'px';
+    if (frame.contentDocument?.getElementById('patent-popup')?.hasAttribute('data-editor-open')) selectedFrame(false);
+  }
+  new ResizeObserver(fitPreview).observe(stage);
+
+  function make(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  async function api(path, body, raw = false) {
+    if (window.PortfolioGitHub) return window.PortfolioGitHub.request(path, body);
+    const response = await fetch('/api/' + path, body === undefined ? {} : {
+      method: 'POST', headers: { 'Content-Type': raw ? 'application/octet-stream' : 'application/json' },
+      body: raw ? body : JSON.stringify(body),
+    });
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(new Error(result.error), { status: response.status });
+    return result;
+  }
+
+  function loggedIn(visible) {
+    element('sign-in').hidden = visible;
+    element('workspace').hidden = !visible;
+    if (!visible) {
+      clearTimeout(previewTimer);
+      frame.removeAttribute('srcdoc');
+      element('login').reset();
+      element('login').elements.username.focus();
+    }
+  }
+
+  function errorNotice(error) {
+    if (error.status === 401) {
+      loggedIn(false);
+      element('login-error').textContent = error.message;
+    } else {
+      element('editor-message').textContent = error.message;
+    }
+  }
+
+  const dirty = () => content && JSON.stringify(content) !== saved;
+  function status(message) {
+    element('status').textContent = message || (dirty() ? 'Есть несохранённые правки' : 'Правки сохранены');
+    element('save').disabled = operation || !dirty();
+    element('undo').disabled = operation || !history.length;
+    element('publish').disabled = operation;
+    element('logout').disabled = operation;
+  }
+
+  async function runOperation(work, label) {
+    if (operation) return;
+    operation = true;
+    status(label);
+    element('editor-message').textContent = '';
+    try { await work(); } catch (error) { errorNotice(error); } finally {
+      operation = false;
+      status();
+    }
+  }
+
+  async function save() {
+    if (!dirty()) return;
+    const snapshot = structuredClone(content);
+    ({ revision } = await api('content', { revision, content: snapshot }));
+    saved = JSON.stringify(snapshot);
+  }
+
+  async function saveSectionOrder() {
+    const snapshot = JSON.parse(saved);
+    if (content.sectionOrder) snapshot.sectionOrder = [...content.sectionOrder];
+    else delete snapshot.sectionOrder;
+    ({ revision } = await api('content', { revision, content: snapshot }));
+    saved = JSON.stringify(snapshot);
+  }
+
+  function savedSnapshotForPage(targetPage) {
+    const snapshot = JSON.parse(saved);
+    const project = content.cases?.[targetPage];
+    if (project && !snapshot.cases?.[targetPage]) {
+      (snapshot.cases ||= {})[targetPage] = project;
+      const card = content.blocks.find(block => block.id === project.cardId);
+      if (card) snapshot.blocks.push(card);
+    }
+    return snapshot;
+  }
+
+  async function saveCaseOrder(targetPage, order) {
+    const snapshot = savedSnapshotForPage(targetPage);
+    if (order) (snapshot.caseOrder ||= {})[targetPage] = order;
+    else if (snapshot.caseOrder) {
+      delete snapshot.caseOrder[targetPage];
+      if (!Object.keys(snapshot.caseOrder).length) delete snapshot.caseOrder;
+    }
+    ({ revision } = await api('content', { revision, content: snapshot }));
+    saved = JSON.stringify(snapshot);
+  }
+
+  function downloadSource(name) {
+    return fetch(new URL(name, siteRoot)).then(response => {
+      if (!response.ok) throw new Error('Не удалось открыть ' + name);
+      return response.text();
+    });
+  }
+
+  function parse(source) {
+    const doc = new DOMParser().parseFromString(source, 'text/html');
+    doc.querySelectorAll('script, template').forEach(node => node.remove());
+    return doc;
+  }
+
+  function rebuildTree() {
+    baseTree = parse(sources.get(page));
+    apply(baseTree, page, { blocks: content.blocks });
+  }
+
+  function preview() {
+    clearTimeout(previewTimer);
+    if (!sources.has(page)) return;
+    if (!scrollToSelection) previewScroll = frame.contentDocument?.scrollingElement?.scrollTop || 0;
+    const doc = parse(sources.get(page));
+    apply(doc, page, content, device);
+    const panel = doc.querySelector('.proof__panel');
+    if (panel) showRecommendation(panel, readRecommendation(panel), content.recommendations, mode === 'recommendations' ? recommendation : 0);
+    doc.querySelectorAll('video[data-src], video source[data-src]').forEach(node => {
+      if (!node.hasAttribute('src')) node.setAttribute('src', node.getAttribute('data-src'));
+    });
+    const base = doc.createElement('base');
+    base.href = siteRoot.href;
+    doc.head.prepend(base);
+    doc.documentElement.dataset.editorPage = page;
+    doc.documentElement.dataset.editorDevice = device;
+    const guide = doc.createElement('style');
+    guide.textContent = '[data-editor-selected]{outline:2px solid #ff0051;outline-offset:-2px} ' +
+      'html,body{cursor:auto!important} dialog[data-editor-open]{position:fixed;inset:10% 5% auto;z-index:9999;visibility:visible;opacity:1} ' +
+      'img{pointer-events:auto!important} ' +
+      '.hero__expertise{pointer-events:auto} ' +
+      '#patent-popup[data-editor-open] :is(.patent-popup__panel,.patent-popup__card){pointer-events:auto} ' +
+      '@media(min-width:701px){#patent-popup[data-editor-open] .patent-popup__panel{inset-block-start:max(16px,calc(var(--patent-card-y) - var(--patent-panel-height) - var(--patent-panel-card-gap)))}} ' +
+      'html[data-editor-moving] [data-editor-selected],html[data-editor-moving] [data-editor-selected] *{cursor:grab!important;touch-action:none;user-select:none}';
+    doc.head.append(guide);
+    doc.documentElement.classList.add('is-static');
+    doc.querySelectorAll('[data-reveal]').forEach(node => node.classList.add('is-ready'));
+    const html = doc.documentElement.outerHTML;
+    frame.srcdoc = '<!doctype html>' + (window.PortfolioGitHub?.preview(html) ?? html);
+  }
+
+  function titleFor(node) {
+    if (!node) return 'Выберите элемент';
+    const patent = {
+      'patent-popup': 'Окно авторского патента', 'patent-popup__panel': 'Плашка окна',
+      'patent-popup__image': 'Область документа', 'patent-popup__content': 'Текстовая колонка',
+      'patent-popup__agency': 'Ведомство', 'patent-popup__description': 'Описание патента',
+      'patent-popup__card': 'Розовая карточка',
+    };
+    if (node.closest('#patent-popup') && patent[node.classList[0]]) return patent[node.classList[0]];
+    const tag = tagNames[node.localName] || node.localName;
+    const own = textSlots(node).map(slot => slot.data.trim()).join(' ');
+    const labelIds = node.getAttribute('aria-labelledby')?.trim().split(/\s+/) || [];
+    const labelled = labelIds.map(id => node.ownerDocument.getElementById(id)?.textContent.trim()).filter(Boolean).join(' / ');
+    if (node.matches('.hero-focus-segment')) {
+      const year = node.closest('.hero-focus-year')?.querySelector('p')?.textContent.trim();
+      return [year, labelled].filter(Boolean).join(' / ');
+    }
+    const label = own || node.getAttribute('alt') || node.getAttribute('aria-label') ||
+      labelled ||
+      node.querySelector(':scope > h2, :scope > h3, :scope > h4')?.textContent.trim() ||
+      node.getAttribute('src')?.split('/').at(-1) || node.classList[0] || node.id;
+    return label ? `${tag} · ${label.replace(/\s+/g, ' ').slice(0, 74)}` : tag;
+  }
+
+  function selectedFrame(scroll) {
+    const doc = frame.contentDocument;
+    if (!doc?.body) return;
+    doc.documentElement.toggleAttribute('data-editor-moving', moving);
+    doc.querySelector('[data-editor-selected]')?.removeAttribute('data-editor-selected');
+    const target = mode === 'recommendations' ? doc.querySelector('.proof__panel') : mode === 'element' && resolve(doc, chosen);
+    doc.querySelectorAll('[data-editor-open]').forEach(node => {
+      node.removeAttribute('open');
+      node.removeAttribute('data-editor-open');
+      node.classList.remove('is-visible');
+    });
+    if (!target) return;
+    const popup = target.closest('dialog, .patent-popup');
+    if (popup) {
+      if (popup.id === 'patent-popup') {
+        if (scroll) doc.scrollingElement.scrollTop = 0;
+        const trigger = doc.querySelector('.hero__stat--outlined').getBoundingClientRect();
+        popup.style.setProperty('--patent-card-x', trigger.left + 'px');
+        popup.style.setProperty('--patent-card-y', trigger.top + 'px');
+      }
+      if (popup.matches('dialog')) popup.setAttribute('open', '');
+      popup.setAttribute('data-editor-open', '');
+      popup.classList.add('is-visible');
+    }
+    target.setAttribute('data-editor-selected', '');
+    if (scroll && !popup) target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (doc?.documentElement?.dataset.editorPage !== page || doc.documentElement.dataset.editorDevice !== device) return;
+    stopPreviewLottie();
+    if (doc.querySelector('[data-lottie-src]')) {
+      void import(new URL('js/portfolio-lottie.js', siteRoot)).then(({ playPortfolioLottie }) => {
+        if (frame.contentDocument === doc) stopPreviewLottie = playPortfolioLottie(doc);
+      }).catch(() => {});
+    }
+    fitPreview();
+    if (!scrollToSelection && doc.scrollingElement) doc.scrollingElement.scrollTop = previewScroll;
+    selectedFrame(scrollToSelection);
+    scrollToSelection = false;
+    renderItems();
+    if (refreshDeviceFields) {
+      refreshDeviceFields = false;
+      renderInspector();
+    } else if (mode === 'element') {
+      const target = resolve(doc, chosen);
+      if (target) {
+        const computed = frame.contentWindow.getComputedStyle(target);
+        fields.querySelectorAll('[data-style-property]').forEach(input => {
+          const property = input.dataset.styleProperty;
+          if (property !== 'width' || !target.matches('.hero-focus-segment')) {
+            input.placeholder = computed.getPropertyValue(property);
+          }
+          input.title = 'На предпросмотре: ' + computed.getPropertyValue(property);
+        });
+      }
+    }
+    bindDragging(doc);
+    bindImageReplacement(doc);
+    doc.addEventListener('click', event => {
+      if (moving) { event.preventDefault(); return; }
+      const clicked = event.target.closest('svg')?.parentElement || event.target;
+      if (clicked.closest('video[data-editor-selected]')) return;
+      event.preventDefault();
+      const indicator = clicked.closest('.proof__indicator');
+      if (indicator) {
+        openRecommendations([...doc.querySelectorAll('.proof__indicator')].indexOf(indicator));
+        return;
+      }
+      if (clicked.matches('[data-portfolio-copy-row]')) return;
+      const key = address(clicked);
+      if (!key || !resolve(baseTree, key)) return;
+      const match = sectionsFor(page).findLast(([selector]) => clicked.closest(selector));
+      if (match) section = match[0];
+      choose(key, false);
+    }, true);
+  });
+
+  function button(label, handler, className) {
+    const node = make('button', label, className);
+    node.type = 'button';
+    node.addEventListener('click', handler);
+    return node;
+  }
+
+  function renderNavigation() {
+    const sectionButtons = element('sections');
+    const available = sectionsFor(page).filter(([selector]) => baseTree.querySelector(selector));
+    const order = page === 'index.html' ? mainSections(baseTree, content.sectionOrder).map(node => '#' + node.id) : [];
+    const labels = new Map(available);
+    const fixed = available.filter(([selector]) => !order.includes(selector));
+    sectionButtons.replaceChildren(...[...fixed, ...order.map(selector => [selector, labels.get(selector)])].map(([selector, label]) => {
+      const control = button(label, () => {
+        section = selector;
+        if (selector === '#patent-popup') tab = 'content';
+        const node = baseTree.querySelector(section);
+        choose(address(node), true);
+      });
+      if (mode === 'element' && section === selector) control.setAttribute('aria-current', 'true');
+      if (!order.includes(selector)) return control;
+      const row = make('div', '', 'section-order-row');
+      const handle = button('⠿', () => {});
+      handle.className = 'section-order-handle';
+      handle.draggable = true;
+      handle.title = 'Перетащить. С клавиатуры Alt + ↑ или ↓';
+      handle.setAttribute('aria-label', 'Переместить раздел «' + label + '»');
+      handle.setAttribute('aria-keyshortcuts', 'Alt+ArrowUp Alt+ArrowDown');
+      const move = (from, to, focus = false) => {
+        if (operation || from === to) return;
+        const next = order.map(id => id === from ? to : id === to ? from : id);
+        record();
+        content.sectionOrder = next.map(id => id.slice(1));
+        renderNavigation();
+        if (focus) element('sections').querySelectorAll('.section-order-handle')[next.indexOf(from)]?.focus();
+        changed();
+        void runOperation(saveSectionOrder, 'Сохраняю порядок разделов…');
+      };
+      handle.addEventListener('keydown', event => {
+        if (!event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        const down = event.key === 'ArrowDown';
+        const target = order[order.indexOf(selector) + (down ? 1 : -1)];
+        if (target) move(selector, target, true);
+      });
+      handle.addEventListener('dragstart', event => {
+        draggedSection = selector;
+        event.dataTransfer.setData('text/plain', selector);
+        event.dataTransfer.effectAllowed = 'move';
+      });
+      const clearDrop = () => {
+        draggedSection = '';
+        sectionButtons.querySelectorAll('[data-drop]').forEach(node => node.removeAttribute('data-drop'));
+      };
+      handle.addEventListener('dragend', clearDrop);
+      row.addEventListener('dragover', event => {
+        if (!draggedSection || draggedSection === selector) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        row.setAttribute('data-drop', '');
+      });
+      row.addEventListener('dragleave', event => {
+        if (!row.contains(event.relatedTarget)) row.removeAttribute('data-drop');
+      });
+      row.addEventListener('drop', event => {
+        if (!draggedSection) return;
+        event.preventDefault();
+        const from = draggedSection;
+        clearDrop();
+        move(from, selector);
+      });
+      row.append(handle, control);
+      return row;
+    }));
+    if (page === 'index.html') {
+      const reviews = button('Рекомендации 1–3', () => openRecommendations(recommendation));
+      if (mode === 'recommendations') reviews.setAttribute('aria-current', 'true');
+      sectionButtons.append(reviews);
+    }
+    element('global').setAttribute('aria-current', String(mode === 'global'));
+    renderItems();
+  }
+
+  function renderItems() {
+    const root = baseTree?.querySelector(section);
+    const list = element('elements');
+    list.replaceChildren();
+    if (!root || mode === 'recommendations') return;
+    const term = element('search').value.trim().toLowerCase();
+    for (const node of [root, ...root.querySelectorAll('*')]) {
+      if (node.matches('br, path, svg *, canvas, template, script, noscript, picture, use, line, [data-portfolio-copy-row]') ||
+          (node !== root && sectionsFor(page).some(([selector]) => selector !== section &&
+            node.closest(selector) && root.contains(node.closest(selector))))) continue;
+      const key = address(node);
+      if (!key) continue;
+      const title = titleFor(resolve(frame.contentDocument || baseTree, key) || node) +
+        (content.edits[page]?.[key]?.removed ? ' (удалено)' : '');
+      if (term && !title.toLowerCase().includes(term)) continue;
+      const control = button(title, () => choose(key, true));
+      control.title = title;
+      if (mode === 'element' && key === chosen) control.setAttribute('aria-current', 'true');
+      list.append(control);
+    }
+  }
+
+  function choose(key, scroll) {
+    const wasRecommendations = mode === 'recommendations';
+    if (mode !== 'element') tab = 'content';
+    moving = false;
+    mode = 'element';
+    chosen = key;
+    if (tab === 'content' && resolve(baseTree, key)?.matches('img, video, source')) tab = 'media';
+    element('editor-message').textContent = '';
+    renderNavigation();
+    renderInspector();
+    selectedFrame(scroll);
+    if (wasRecommendations) preview();
+  }
+
+  function changed() {
+    status();
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(preview, 160);
+  }
+
+  function record(group = false) {
+    const active = group && document.activeElement?.matches('textarea, input') ? document.activeElement : null;
+    if (active && undoInput === active) return;
+    undoInput = active;
+    history.push(structuredClone(content));
+    if (history.length > 10) history.shift();
+  }
+
+  async function undo() {
+    if (operation || !history.length) return;
+    const currentPage = page;
+    const currentSelection = chosen;
+    const currentSection = section;
+    const currentMode = mode;
+    const currentOrder = JSON.stringify(content.sectionOrder);
+    const currentCaseOrders = content.caseOrder || {};
+    content = history.pop();
+    undoInput = null;
+    const nextPage = pages.includes(currentPage) || Object.hasOwn(content.cases || {}, currentPage) ? currentPage : pages[0];
+    await openPage(nextPage);
+    if (currentPage === nextPage && resolve(baseTree, currentSelection)) {
+      section = currentSection;
+      choose(currentSelection, false);
+    }
+    if (currentMode === 'global') element('global').click();
+    if (currentMode === 'recommendations' && page === 'index.html') openRecommendations(recommendation, false);
+    if (JSON.stringify(content.sectionOrder) !== currentOrder) {
+      await runOperation(saveSectionOrder, 'Сохраняю порядок разделов…');
+    }
+    for (const targetPage of new Set([...Object.keys(currentCaseOrders), ...Object.keys(content.caseOrder || {})])) {
+      const order = content.caseOrder?.[targetPage];
+      if (JSON.stringify(order) !== JSON.stringify(currentCaseOrders[targetPage])) {
+        await runOperation(() => saveCaseOrder(targetPage, order), 'Сохраняю порядок блоков…');
+      }
+    }
+    status('Действие отменено');
+  }
+
+  function updateEdit(group, name, value, targetPage = page, key = chosen, targetDevice = device, remember = true) {
+    const scoped = group === 'style' || (group === 'attrs' && ['background', 'src', 'poster'].includes(name));
+    let store = scoped ? profile(targetDevice)?.edits : content.edits;
+    if (store?.[targetPage]?.[key]?.[group]?.[name] === value) return;
+    if (remember) record(true);
+    if (!store) store = profile(targetDevice, true).edits;
+    const edits = store[targetPage] ||= {};
+    const edit = edits[key] ||= {};
+    const values = edit[group] ||= {};
+    if (value === undefined) delete values[name];
+    else values[name] = value;
+    if (!Object.keys(values).length) delete edit[group];
+    if (!Object.keys(edit).length) delete edits[key];
+    if (!Object.keys(edits).length) delete store[targetPage];
+    changed();
+  }
+
+  function field(parent, label, options = {}) {
+    const { value = '', placeholder = '', onInput, multiline = false, name, color = false, event = 'input' } = options;
+    const row = make('div', '', 'field-row');
+    const wrapper = make('label', label);
+    const input = make(multiline ? 'textarea' : 'input');
+    input.value = value;
+    input.placeholder = placeholder;
+    if (name) input.name = name;
+    if (onInput) input.addEventListener(event, () => onInput(input.value));
+    wrapper.append(input);
+    row.append(wrapper);
+    if (color) {
+      const swatch = make('input', '', 'swatch');
+      swatch.type = 'color';
+      swatch.setAttribute('aria-label', label + ' · палитра');
+      swatch.value = toHex(value || placeholder);
+      swatch.addEventListener('input', () => {
+        input.value = swatch.value;
+        onInput(input.value);
+      });
+      input.addEventListener('input', () => { swatch.value = toHex(input.value || input.placeholder); });
+      row.append(swatch);
+    }
+    parent.append(row);
+    return input;
+  }
+
+  const colorCanvas = document.createElement('canvas').getContext('2d');
+  function toHex(value) {
+    colorCanvas.fillStyle = '#000000';
+    colorCanvas.fillStyle = value || '#000000';
+    const result = colorCanvas.fillStyle;
+    if (result.startsWith('#')) return result.slice(0, 7);
+    return '#' + (result.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(part => Number(part).toString(16).padStart(2, '0')).join('');
+  }
+
+  function select(parent, label, options) {
+    const wrapper = make('label', label);
+    const control = make('select');
+    control.append(...options.map(([value, title]) => {
+      const option = make('option', title);
+      option.value = value;
+      return option;
+    }));
+    wrapper.append(control);
+    parent.append(wrapper);
+    return control;
+  }
+
+  const caseAddDialog = element('case-add-dialog');
+  const caseAddForm = element('case-add-form');
+  const caseAddFields = element('case-add-fields');
+  const caseAddMessage = element('case-add-message');
+  const caseAddSave = element('case-add-save');
+  const caseBlockTypes = {
+    img: ['Картинка', '.jpg,.jpeg,.png,.webp,.avif,.gif'],
+    video: ['Видео', '.mp4,.webm'],
+    gif: ['GIF', '.gif'],
+    lottie: ['Lottie', '.json,.lottie'],
+  };
+  const caseTextProperties = [
+    ['font-family', 'Шрифт'], ['font-size', 'Кегль'], ['font-weight', 'Насыщенность'],
+    ['line-height', 'Межстрочный интервал'], ['letter-spacing', 'Межбуквенный интервал'],
+    ['text-align', 'Выравнивание'], ['font-style', 'Начертание', ['normal', 'italic']],
+    ['text-decoration-line', 'Подчёркивание', ['none', 'underline', 'line-through']],
+    ['color', 'Цвет текста'], ['background-color', 'Цвет фона'],
+  ];
+
+  function openCaseAdd(kind) {
+    if (operation || !baseTree.querySelector('.case-story')) return;
+    caseAddForm.dataset.kind = kind;
+    caseAddFields.replaceChildren();
+    caseAddMessage.textContent = '';
+    caseBlockFile = undefined;
+    element('case-add-title').textContent = kind === 'text' ? 'Text Editor' : kind === 'animation' ? 'Добавить GIF / Lottie' : 'Добавить: ' + caseBlockTypes[kind][0];
+    if (kind === 'text') {
+      field(caseAddFields, 'Текст', { name: 'text', multiline: true }).required = true;
+      const format = make('div', '', 'case-add-format');
+      caseAddFields.append(format);
+      for (const [property, label, values = typographyOptions[property]] of caseTextProperties) {
+        const input = field(format, label, { name: property });
+        if (!values) continue;
+        const list = make('datalist');
+        list.id = 'case-add-options-' + property;
+        for (const value of values) {
+          const option = make('option');
+          option.value = value;
+          list.append(option);
+        }
+        input.setAttribute('list', list.id);
+        format.append(list);
+      }
+    } else {
+      const format = kind === 'animation' && select(caseAddFields, 'Формат', [['gif', 'GIF'], ['lottie', 'Lottie']]);
+      if (format) format.name = 'format';
+      const drop = make('div', '', 'case-add-drop');
+      const label = make('label', 'Выберите файл или перетащите его сюда');
+      const file = make('input');
+      file.type = 'file';
+      const chooseFile = selected => {
+        const type = format ? format.value : kind;
+        const extension = selected?.name.match(/\.[^.]+$/)?.[0].toLowerCase();
+        caseBlockFile = selected && caseBlockTypes[type][1].split(',').includes(extension) ? selected : undefined;
+        caseAddMessage.textContent = caseBlockFile?.name || (selected ? 'Выберите файл нужного формата.' : '');
+        caseAddSave.disabled = !caseBlockFile;
+      };
+      const refreshAccept = () => {
+        file.accept = caseBlockTypes[format ? format.value : kind][1];
+        file.value = '';
+        chooseFile();
+      };
+      file.addEventListener('change', () => chooseFile(file.files[0]));
+      format && format.addEventListener('change', refreshAccept);
+      drop.addEventListener('dragover', event => { event.preventDefault(); drop.dataset.dragging = ''; });
+      drop.addEventListener('dragleave', () => delete drop.dataset.dragging);
+      drop.addEventListener('drop', event => {
+        event.preventDefault();
+        delete drop.dataset.dragging;
+        chooseFile(event.dataTransfer.files[0]);
+      });
+      label.append(file);
+      drop.append(label);
+      caseAddFields.append(drop);
+      if (kind !== 'video') field(caseAddFields, 'Описание изображения или анимации', { name: 'alt' });
+      refreshAccept();
+    }
+    caseAddSave.disabled = kind !== 'text';
+    caseAddDialog.showModal();
+  }
+
+  caseToolbar.querySelectorAll('[data-case-add]').forEach(control => {
+    control.addEventListener('click', () => openCaseAdd(control.dataset.caseAdd));
+  });
+  element('case-add-close').addEventListener('click', () => { if (!operation) caseAddDialog.close(); });
+  caseAddDialog.addEventListener('cancel', event => { if (operation) event.preventDefault(); });
+  caseAddForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const kind = caseAddForm.dataset.kind;
+    if (operation || (kind !== 'text' && !caseBlockFile)) return;
+    const values = new FormData(caseAddForm);
+    const type = kind === 'animation' ? values.get('format') : kind;
+    const story = baseTree.querySelector('.case-story');
+    if (!story) return;
+    const id = 'portfolio-' + crypto.randomUUID();
+    const block = { id, page, type: type === 'gif' ? 'img' : type, anchor: address(story), position: 'end' };
+    const styles = {};
+    if (type === 'text') {
+      block.text = values.get('text').trim();
+      if (!block.text) { caseAddMessage.textContent = 'Введите текст.'; return; }
+      for (const [property, label] of caseTextProperties) {
+        let value = values.get(property).trim();
+        if (!value) continue;
+        if (['font-size', 'letter-spacing'].includes(property) && /^-?\d+(\.\d+)?$/.test(value)) value += 'px';
+        if (!CSS.supports(property, value)) {
+          caseAddMessage.textContent = 'Проверьте поле «' + label + '».';
+          return;
+        }
+        styles[property] = value;
+      }
+    }
+    operation = true;
+    caseAddSave.disabled = true;
+    caseAddMessage.textContent = 'Сохраняю…';
+    status();
+    try {
+      if (type !== 'text') {
+        const file = caseBlockFile;
+        const uploaded = await api('upload?name=' + encodeURIComponent(file.name), file, true);
+        block.src = uploaded.src;
+        block.alt = values.get('alt')?.trim() || '';
+      }
+      const addBlock = draft => {
+        draft.blocks.push(block);
+        if (Object.keys(styles).length) (draft.edits[block.page] ||= {})[JSON.stringify([id])] = { style: styles };
+      };
+      const snapshot = savedSnapshotForPage(block.page);
+      addBlock(snapshot);
+      ({ revision } = await api('content', { revision, content: snapshot }));
+      saved = JSON.stringify(snapshot);
+      record();
+      addBlock(content);
+      caseAddDialog.close();
+      if (page === block.page) {
+        section = '.case-story';
+        tab = 'content';
+        rebuildTree();
+        choose(JSON.stringify([id]), false);
+        scrollToSelection = true;
+        preview();
+      }
+    } catch (error) {
+      caseAddMessage.textContent = error.message;
+    } finally {
+      operation = false;
+      caseAddSave.disabled = false;
+      status();
+    }
+  });
+
+  function group(parent, label) {
+    const section = make('section', '', 'form-group');
+    section.append(make('h3', label));
+    parent.append(section);
+    return section;
+  }
+
+  function uploadField(parent, label, accept, onUpload, message = element('editor-message')) {
+    const wrapper = make('label', label);
+    const control = make('input');
+    control.type = 'file';
+    control.accept = accept;
+    control.addEventListener('change', async () => {
+      const file = control.files[0];
+      if (!file) return;
+      control.disabled = true;
+      message.textContent = 'Загружаю файл…';
+      try {
+        const media = await api('upload?name=' + encodeURIComponent(file.name), file, true);
+        onUpload(media);
+        message.textContent = 'Файл загружен. Сохраните правки, чтобы использовать его на сайте.';
+      } catch (error) {
+        if (error.status === 401) errorNotice(error);
+        else message.textContent = error.message;
+      } finally {
+        control.value = '';
+        control.disabled = false;
+      }
+    });
+    wrapper.append(control);
+    parent.append(wrapper);
+  }
+
+  function linkField(parent, label, name, original, existing, key, accept) {
+    const targetPage = page;
+    const targetDevice = device;
+    const setter = value => {
+      updateEdit('attrs', name, value.trim() || undefined, targetPage, key, targetDevice);
+    };
+    const input = field(parent, label, { value: existing, placeholder: original || 'https://…', onInput: value => {
+      const valid = !value.trim() || url(value, name === 'href');
+      input.setCustomValidity(valid ? '' : 'Проверьте адрес.');
+      if (valid) setter(value);
+    } });
+    input.addEventListener('change', () => input.reportValidity());
+    if (accept) uploadField(parent, name === 'src' ? 'Заменить файл' : 'Загрузить файл', accept, media => {
+      if (media.video !== accept.startsWith('video/')) throw new Error('Выберите файл подходящего типа.');
+      input.value = media.src;
+      setter(media.src);
+    });
+  }
+
+  function contentFields(node, edit) {
+    const slots = textSlots(node);
+    slots.forEach((slot, index) => field(fields, slots.length === 1 ? 'Текст' : 'Фрагмент текста ' + (index + 1), {
+      multiline: true, value: edit.text?.[index] ?? slot.data.trim(),
+      onInput: value => updateEdit('text', index, value === slot.data.trim() ? undefined : value),
+    }));
+    if (canLink(node)) linkField(fields, 'Адрес ссылки', 'href', node.getAttribute('href'), edit.attrs?.href, chosen);
+    if (node.matches('img')) field(fields, 'Описание изображения', {
+      value: edit.attrs?.alt ?? node.getAttribute('alt') ?? '',
+      onInput: value => updateEdit('attrs', 'alt', value),
+    });
+    field(fields, 'Доступное название', {
+      value: edit.attrs?.['aria-label'] ?? '', placeholder: node.getAttribute('aria-label') || '',
+      onInput: value => updateEdit('attrs', 'aria-label', value || undefined),
+    });
+    if (!slots.length) fields.prepend(make('p', 'Чтобы править текст внутри блока, выберите нужный элемент в списке или на странице.', 'field-note'));
+  }
+
+  function styleFields(styleGroups, edit, container = fields, compact = false) {
+    const target = resolve(frame.contentDocument || baseTree, chosen);
+    const computed = target?.isConnected && frame.contentWindow?.getComputedStyle(target);
+    for (const [name, properties] of styleGroups) {
+      const area = group(container, name);
+      const grid = compact ? make('div', '', 'layout-sides') : area;
+      if (compact) area.append(grid);
+      for (const [property, label, color] of properties) {
+        const share = property === 'width' && target?.matches('.hero-focus-segment');
+        const input = field(grid, label, {
+          value: edit.style?.[property] || '',
+          placeholder: share ? target.style.width : computed?.getPropertyValue(property),
+          color,
+          event: property === 'line-height' ? 'change' : 'input',
+          onInput: value => {
+            let next = value.trim();
+            if (next && /^-?\d+(\.\d+)?$/.test(next) && /^(font-size|letter-spacing|padding-|margin-|gap|border-(width|radius)|(?:(?:min|max)-)?(?:width|height))/.test(property)) next += 'px';
+            if (property === 'line-height') {
+              next = next.replace(/^(\d+),(\d+)$/, '$1.$2');
+              if (/^\d+(\.\d+)?$/.test(next) && Number(next) >= 4) next += 'px';
+            }
+            input.setCustomValidity(next && !CSS.supports(property, next) ? 'Проверьте значение.' : '');
+            if (input.validity.valid) {
+              if (property === 'line-height') input.value = next;
+              updateEdit('style', property, next || undefined);
+            }
+          },
+        });
+        input.classList.add('current-style');
+        input.dataset.styleProperty = property;
+        if (computed) input.title = 'На предпросмотре: ' + computed.getPropertyValue(property);
+        input.addEventListener('change', () => input.reportValidity());
+        const choices = typographyOptions[property];
+        if (choices) {
+          const list = make('datalist');
+          list.id = 'style-options-' + property;
+          for (const value of choices) {
+            const option = make('option');
+            option.value = value;
+            list.append(option);
+          }
+          input.setAttribute('list', list.id);
+          area.append(list);
+        }
+      }
+    }
+  }
+
+  function designFields(node, edit) {
+    fields.append(make('p', 'Выберите значение из списка или введите своё. Для межстрочного интервала можно указать 36px или коэффициент 1,4. Пустое поле возвращает исходный стиль.', 'field-note'));
+    styleFields(groups, edit);
+    linkField(fields, 'Фоновое изображение', 'background', '', edit.attrs?.background, chosen, 'image/*');
+  }
+
+  function mediaFields(node, edit) {
+    const video = node.matches('video') || node.parentElement?.matches('video');
+    const source = group(fields, video ? 'Видеофайл' : 'Изображение');
+    linkField(source, video ? 'Адрес видео' : 'Адрес изображения', 'src',
+      node.getAttribute('data-src') || node.getAttribute('src') || node.getAttribute('srcset'),
+      edit.attrs?.src, chosen, video ? 'video/mp4,video/webm' : 'image/*');
+    if (node.matches('video')) {
+      linkField(source, 'Обложка видео', 'poster', node.getAttribute('poster'), edit.attrs?.poster, chosen, 'image/*');
+    }
+    if (node.matches('source')) return;
+    source.append(button('На всю ширину блока', () => {
+      record();
+      updateEdit('style', 'width', '100%', page, chosen, device, false);
+      updateEdit('style', 'max-width', '100%', page, chosen, device, false);
+      renderInspector();
+    }));
+    styleFields(mediaGroups, edit, fields, true);
+    const fit = select(fields, 'Как вписать в рамку', [
+      ['', 'Исходное значение'], ['cover', 'Заполнить с обрезкой'], ['contain', 'Показать целиком'],
+      ['fill', 'Растянуть'], ['none', 'Исходный размер'], ['scale-down', 'Уменьшить, если не помещается'],
+    ]);
+    fit.value = edit.style?.['object-fit'] || '';
+    fit.addEventListener('change', () => updateEdit('style', 'object-fit', fit.value || undefined));
+  }
+
+  const axes = () => (profile(device)?.edits[page]?.[chosen]?.style?.translate?.match(/-?\d+/g) || ['0', '0']).map(Number);
+  const movement = (x, y) => `${Math.round(x)}px ${Math.round(y)}px`;
+
+  function moveElement(x, y) {
+    updateEdit('style', 'translate', x || y ? movement(x, y) : undefined);
+    const xField = element('layout-x');
+    const yField = element('layout-y');
+    if (xField) xField.value = Math.round(x);
+    if (yField) yField.value = Math.round(y);
+  }
+
+  function layoutFields(edit) {
+    const area = group(fields, 'Смещение элемента');
+    area.append(make('p', 'X сдвигает вправо или влево, Y — вниз или вверх. Смещение сохраняет место элемента в вёрстке.', 'field-note'));
+    const grid = make('div', '', 'layout-axes');
+    area.append(grid);
+    const [originalX, originalY] = axes();
+    const x = field(grid, 'X, px', { value: originalX });
+    const y = field(grid, 'Y, px', { value: originalY });
+    [[x, 'layout-x'], [y, 'layout-y']].forEach(([input, id]) => {
+      input.id = id;
+      input.type = 'number';
+      input.step = '1';
+      input.addEventListener('change', () => moveElement(Number(x.value), Number(y.value)));
+    });
+    const actions = make('div', '', 'layout-actions');
+    for (const [arrow, dx, dy, label] of [
+      ['←', -10, 0, 'Влево на 10 px'], ['↑', 0, -10, 'Вверх на 10 px'],
+      ['↓', 0, 10, 'Вниз на 10 px'], ['→', 10, 0, 'Вправо на 10 px'],
+    ]) {
+      const nudge = button(arrow, () => moveElement(Number(x.value) + dx, Number(y.value) + dy));
+      nudge.setAttribute('aria-label', label);
+      actions.append(nudge);
+    }
+    actions.append(button('Сбросить X/Y', () => moveElement(0, 0)));
+    area.append(actions);
+    const drag = button(moving ? 'Закончить перемещение' : 'Перетащить в предпросмотре', () => {
+      moving = !moving;
+      selectedFrame(false);
+      renderInspector();
+    });
+    drag.setAttribute('aria-pressed', String(moving));
+    area.append(drag);
+    styleFields(spacingGroups, edit, fields, true);
+  }
+
+  function bindDragging(doc) {
+    let drag;
+    doc.addEventListener('pointerdown', event => {
+      const target = doc.querySelector('[data-editor-selected]');
+      if (!moving || event.button !== 0 || !target?.contains(event.target)) return;
+      event.preventDefault();
+      clearTimeout(previewTimer);
+      const [x, y] = axes();
+      drag = { target, pointer: event.pointerId, startX: event.clientX, startY: event.clientY, x, y, nextX: x, nextY: y };
+      target.setPointerCapture(event.pointerId);
+    }, true);
+    doc.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.pointer) return;
+      drag.nextX = drag.x + event.clientX - drag.startX;
+      drag.nextY = drag.y + event.clientY - drag.startY;
+      drag.target.style.translate = movement(drag.nextX, drag.nextY);
+    });
+    const finish = event => {
+      if (!drag || event.pointerId !== drag.pointer) return;
+      if (moving) moveElement(drag.nextX, drag.nextY);
+      drag = null;
+    };
+    doc.addEventListener('pointerup', finish);
+    doc.addEventListener('pointercancel', finish);
+  }
+
+  function globalFields() {
+    fields.append(make('p', 'Палитра, шрифты и размеры для всей выбранной версии. Для отдельной плашки выберите элемент в предпросмотре.', 'field-note'));
+    const search = field(fields, 'Найти настройку', { placeholder: 'Например, color или gap' });
+    const list = make('div', '', 'form-fields');
+    fields.append(list);
+    const render = () => {
+      list.replaceChildren();
+      const query = search.value.toLowerCase().trim();
+      for (const [name, baseline] of tokens) {
+        if (query && !name.includes(query)) continue;
+        field(list, name.slice(2), {
+          value: profile(device)?.tokens[name] || '', placeholder: baseline,
+          color: CSS.supports('color', baseline) && !baseline.startsWith('var('),
+          onInput: value => {
+            if ((profile(device)?.tokens[name] || '') === value.trim()) return;
+            record(true);
+            if (value.trim()) profile(device, true).tokens[name] = value.trim();
+            else if (profile(device)) delete profile(device).tokens[name];
+            changed();
+          },
+        });
+      }
+    };
+    search.addEventListener('input', render);
+    render();
+  }
+
+  function addFields(node) {
+    const form = make('form', '', 'form-fields');
+    const type = select(form, 'Что добавить', Object.entries(typeNames).filter(([value]) => value !== 'project' || page === 'index.html'));
+    type.value = openBlockType;
+    if (!type.value) type.value = 'text';
+    const options = make('div', '', 'form-fields');
+    form.append(options);
+    const add = make('button', 'Добавить', 'primary');
+    add.type = 'submit';
+    form.append(add);
+    fields.append(form);
+    let selectedUpload;
+    const rebuild = () => {
+      openBlockType = type.value;
+      selectedUpload = null;
+      options.replaceChildren();
+      const project = type.value === 'project';
+      const hasMedia = project || ['img', 'video'].includes(type.value);
+      if (project) {
+        field(options, 'Название проекта', { name: 'title' }).required = true;
+        field(options, 'Категория', { name: 'tag' });
+      }
+      if (type.value === 'card') field(options, 'Заголовок плашки', { name: 'title' }).required = true;
+      if (['project', 'card', 'text', 'heading', 'link'].includes(type.value)) {
+        const input = field(options, project || type.value === 'card' ? 'Описание' : 'Текст', {
+          name: 'text', multiline: !['heading', 'link'].includes(type.value),
+        });
+        input.required = !['project', 'card'].includes(type.value);
+      }
+      if (hasMedia) {
+        if (project) select(options, 'Обложка', [['img', 'Изображение'], ['video', 'Видео']]).name = 'mediaType';
+        const source = field(options, 'Адрес файла', { name: 'src', placeholder: 'https://… или загрузите файл' });
+        source.required = !project;
+        uploadField(options, 'Загрузить файл', project ? 'image/*,video/mp4,video/webm' :
+          type.value === 'video' ? 'video/mp4,video/webm' : 'image/*', media => {
+          source.value = media.src;
+          selectedUpload = media;
+          if (form.elements.mediaType) form.elements.mediaType.value = media.video ? 'video' : 'img';
+        });
+        if (type.value !== 'video') field(options, 'Описание изображения', { name: 'alt' });
+      }
+      if (project || type.value === 'link') {
+        field(options, project ? 'Ссылка на детали проекта' : 'Адрес ссылки', { name: 'href', placeholder: 'https://…' }).required = !project;
+        if (project) {
+          field(options, 'Подпись кнопки', { name: 'button', placeholder: 'Детали проекта' });
+          for (let index = 1; index <= 3; index++) {
+            const matches = group(options, 'Показатель ' + index);
+            field(matches, 'Значение', { name: 'value' + index, placeholder: '↓ 30%' });
+            field(matches, 'Подпись', { name: 'label' + index });
+          }
+        }
+      }
+      if (!project) {
+        const positions = [['after', 'После элемента'], ['before', 'Перед элементом']];
+        if (node.matches('section, article, main, div, aside, header, figure, li, dialog, nav')) {
+          positions.unshift(['end', 'В конец блока'], ['start', 'В начало блока']);
+        }
+        select(options, 'Расположение', positions).name = 'position';
+      }
+    };
+    type.addEventListener('change', rebuild);
+    rebuild();
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const values = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, value.trim()]));
+      if ((values.src && !url(values.src)) || (values.href && !url(values.href, true))) {
+        element('editor-message').textContent = 'Проверьте адрес файла или ссылки.';
+        return;
+      }
+      const project = type.value === 'project';
+      const video = project ? values.mediaType === 'video' : type.value === 'video';
+      if (selectedUpload && selectedUpload.src === values.src && selectedUpload.video !== video) {
+        element('editor-message').textContent = 'Выберите файл нужного типа.';
+        return;
+      }
+      const id = 'portfolio-' + crypto.randomUUID();
+      const metrics = [1, 2, 3].map(index => ({ label: values['label' + index], value: values['value' + index] }))
+        .filter(metric => metric.label && metric.value);
+      const { title, text, tag, src, alt, href, button: label } = values;
+      record();
+      content.blocks.push({ id, page, type: type.value, anchor: project ? address(baseTree.querySelector('.showcase__list')) : chosen,
+        position: project ? 'end' : values.position, title, text, tag, src, alt, href, button: label, video, metrics });
+      if (project) section = '#section-4';
+      tab = 'content';
+      rebuildTree();
+      choose(JSON.stringify([id]), false);
+      scrollToSelection = true;
+      preview();
+      status();
+    });
+  }
+
+  function renderInspector() {
+    fields.replaceChildren();
+    const node = resolve(baseTree, chosen);
+    const global = mode === 'global';
+    const media = node?.matches('img, video, source');
+    const reviewing = mode === 'recommendations';
+    if (tab === 'media' && !media && !global) tab = 'content';
+    const scoped = global || ['style', 'layout', 'media'].includes(tab);
+    const scope = element('device-scope');
+    scope.toggleAttribute('data-specific', scoped && !reviewing);
+    scope.textContent = scoped && !reviewing
+      ? (device === 'mobile' ? 'Только мобильная версия · до 768 px' : 'Только десктопная версия · от 769 px')
+      : 'Общее содержимое обеих версий';
+    element('selected').textContent = reviewing ? 'Рекомендации' : global ? 'Общие стили' : titleFor(node);
+    for (const control of document.querySelectorAll('[data-tab]')) {
+      control.hidden = reviewing || global || (control.dataset.tab === 'media' && !media);
+      control.setAttribute('aria-pressed', String(control.dataset.tab === tab));
+    }
+    if (reviewing) return recommendationFields();
+    if (global) return globalFields();
+    if (!node) return;
+    fields.append(button('Копировать', copySelected));
+    if (page === 'index.html' && section === '#section-4' && tab === 'add') {
+      fields.append(button('Создать кейс со своей страницей', () => openCaseForm(), 'primary'));
+    }
+    const store = scoped ? profile(device)?.edits : content.edits;
+    const edit = store?.[page]?.[chosen] || {};
+    if (tab === 'style') designFields(node, edit);
+    else if (tab === 'layout') layoutFields(edit);
+    else if (tab === 'media') mediaFields(node, edit);
+    else if (tab === 'add') addFields(node);
+    else contentFields(node, edit);
+    if (Object.keys(edit).some(key => key !== 'removed') && tab !== 'add') {
+      const resetLabel = scoped ? 'Сбросить правки этой версии' : 'Сбросить правки содержимого';
+      fields.append(button(resetLabel, () => {
+        record();
+        if (edit.removed) store[page][chosen] = { removed: true };
+        else delete store[page][chosen];
+        if (!Object.keys(store[page]).length) delete store[page];
+        renderInspector();
+        changed();
+      }));
+    }
+    if (tab !== 'add') {
+      const removed = content.edits[page]?.[chosen]?.removed;
+      fields.append(button(removed ? 'Восстановить элемент' : 'Удалить элемент в обеих версиях', () => {
+        record();
+        setRemoval(content, page, chosen, !removed);
+        renderInspector();
+        changed();
+      }, removed ? '' : 'danger'));
+    }
+  }
+
+  function setRemoval(draft, targetPage, key, removed) {
+    const edits = draft.edits[targetPage] ||= {};
+    const item = edits[key] ||= {};
+    if (removed) item.removed = true;
+    else delete item.removed;
+    if (!Object.keys(item).length) delete edits[key];
+    if (!Object.keys(edits).length) delete draft.edits[targetPage];
+  }
+
+  function openRecommendations(index, scroll = true) {
+    mode = 'recommendations';
+    recommendation = index;
+    moving = false;
+    section = '#client-recommendations';
+    scrollToSelection = scroll;
+    renderNavigation();
+    renderInspector();
+    preview();
+  }
+
+  function recommendationFields() {
+    const original = parse(sources.get(page));
+    apply(original, page, { edits: content.edits });
+    const reference = readRecommendation(original.querySelector('.proof__panel'));
+    const list = make('div', '', 'layout-actions');
+    for (let index = 0; index < 3; index++) {
+      const control = button('Рекомендация ' + (index + 1), () => openRecommendations(index, false));
+      control.setAttribute('aria-pressed', String(index === recommendation));
+      list.append(control);
+    }
+    fields.append(list);
+    const active = recommendation;
+    for (const [name, label] of [['quote', 'Текст рекомендации'], ['author', 'Автор'], ['role', 'Должность и компания']]) {
+      const current = content.recommendations?.[active]?.[name] ?? reference[name];
+      field(fields, label, { value: current, multiline: name === 'quote', onInput: value => {
+        if ((content.recommendations?.[active]?.[name] ?? reference[name]) === value) return;
+        record(true);
+        const slides = content.recommendations ||= [{}, {}, {}];
+        if (value === reference[name]) delete slides[active][name];
+        else slides[active][name] = value;
+        changed();
+      } });
+    }
+  }
+
+  function copySelected() {
+    const sourceDocument = parse(sources.get(page));
+    apply(sourceDocument, page, { ...content, variants: undefined });
+    const source = resolve(sourceDocument, chosen);
+    if (!source?.parentElement) return;
+    const viewportNode = resolve(frame.contentDocument, chosen);
+    const css = viewportNode && frame.contentWindow.getComputedStyle(viewportNode);
+    const layout = {};
+    const properties = ['grid-row-start', 'grid-row-end', 'grid-column-start', 'grid-column-end', 'align-self', 'justify-self', 'order'];
+    if (css && ['absolute', 'fixed', 'sticky'].includes(css.position)) properties.push('position', 'top', 'right', 'bottom', 'left');
+    for (const property of properties) {
+      const value = css?.getPropertyValue(property);
+      if (value && value !== 'auto') layout[property] = value;
+    }
+    const sourceElements = [source, ...source.querySelectorAll('*')].filter(node => !node.matches('[data-portfolio-copy-row]') && address(node));
+    const snapshot = source.cloneNode(true);
+    snapshot.hidden = false;
+    snapshot.removeAttribute('data-portfolio-removed');
+    snapshot.style.removeProperty('display');
+    const id = 'portfolio-' + crypto.randomUUID();
+    const key = JSON.stringify([id]);
+    record();
+    content.blocks.push({ type: 'copy', id, page, anchor: chosen, position: 'after', html: snapshot.outerHTML, layout });
+    rebuildTree();
+    const copy = resolve(baseTree, key);
+    if (copy) {
+      const copyElements = [copy, ...copy.querySelectorAll('*')].filter(node => address(node));
+      if (sourceElements.length === copyElements.length) {
+        for (const store of [content.edits, ...Object.values(content.variants || {}).map(variant => variant.edits)]) {
+          const edits = store[page];
+          if (!edits) continue;
+          sourceElements.forEach((node, index) => {
+            const edit = edits[address(node)];
+            if (!edit || copyElements[index].localName !== node.localName) return;
+            if (store !== content.edits) edits[address(copyElements[index])] = structuredClone(edit);
+            else if (node.matches('button') && edit.attrs?.href) {
+              edits[address(copyElements[index])] = { attrs: { href: edit.attrs.href } };
+            }
+          });
+        }
+      }
+    }
+    choose(key, false);
+    scrollToSelection = true;
+    preview();
+    status();
+  }
+
+  function refreshPages(active = page) {
+    const picker = element('page-select');
+    [...picker.options].filter(option => option.dataset.added).forEach(option => option.remove());
+    for (const [name, project] of Object.entries(content.cases || {})) {
+      const option = make('option', project.title);
+      option.value = name;
+      option.dataset.added = 'true';
+      picker.append(option);
+    }
+    if ([...picker.options].some(option => option.value === active)) picker.value = active;
+    element('edit-case').hidden = !Object.hasOwn(content.cases || {}, picker.value);
+  }
+
+  let opening = 0;
+  async function openPage(nextPage) {
+    const request = ++opening;
+    if (Object.hasOwn(content.cases || {}, nextPage)) {
+      const template = await caseTemplate();
+      if (!sources.has('eis-sob.html')) sources.set('eis-sob.html', await downloadSource('eis-sob.html'));
+      sources.set(nextPage, template.renderCase(sources.get('eis-sob.html'), content.cases[nextPage]));
+    } else if (!sources.has(nextPage)) {
+      sources.set(nextPage, await downloadSource(nextPage));
+    }
+    if (request !== opening) return;
+    page = nextPage;
+    refreshPages();
+    sessionStorage.setItem('portfolio.editor.page', page);
+    section = page === 'index.html' ? '#hero' : '.case-sidebar';
+    element('open-site').href = '/' + page;
+    element('search').value = '';
+    rebuildTree();
+    choose(address(baseTree.querySelector(section)), false);
+    scrollToSelection = true;
+    preview();
+  }
+
+  function openCaseForm(name) {
+    const dialog = element('case-form-dialog');
+    const form = element('case-form');
+    const area = element('case-fields');
+    const message = element('case-form-message');
+    const submit = element('case-submit');
+    const existing = content.cases?.[name] || {};
+    area.replaceChildren();
+    message.textContent = '';
+    element('case-form-title').textContent = name ? 'Параметры кейса' : 'Новый кейс';
+    submit.textContent = name ? 'Применить' : 'Создать кейс';
+    const title = field(area, 'Название кейса', { name: 'title', value: existing.title });
+    title.required = true;
+    if (!name) {
+      const slug = field(area, 'Адрес страницы', { name: 'slug', placeholder: 'Например, avtotekhnolog' });
+      slug.maxLength = 70;
+      slug.pattern = '[a-z0-9]+(?:-[a-z0-9]+)*';
+      area.append(make('p', 'Латинские строчные буквы, цифры и дефисы. Пустое поле создаст адрес автоматически.', 'field-note'));
+    }
+    field(area, 'Категория', { name: 'category', value: existing.category });
+    field(area, 'Подзаголовок левой плашки', { name: 'subtitle', value: existing.subtitle });
+    field(area, 'Краткое описание для карточки и страницы', { name: 'summary', value: existing.summary, multiline: true });
+    const facts = group(area, 'Информация для левой плашки');
+    for (const [key, label] of [['client', 'Заказчик'], ['period', 'Период'], ['role', 'Роль'], ['team', 'Команда'], ['task', 'Задача'], ['skills', 'Навыки, по одному на строку']]) {
+      field(facts, label, { name: key, value: existing[key], multiline: key === 'skills' || key === 'task' });
+    }
+    const results = group(area, 'Показатели после запуска');
+    field(results, 'Заголовок блока', { name: 'resultsTitle', value: existing.resultsTitle });
+    for (const index of [1, 2, 3]) {
+      const value = `metric${index}Value`;
+      const label = `metric${index}Label`;
+      field(results, `Значение ${index}`, { name: value, value: existing[value], placeholder: '↓ 67%' });
+      field(results, `Подпись ${index}`, { name: label, value: existing[label] });
+    }
+    const cover = group(area, 'Обложка');
+    const mediaType = select(cover, 'Тип файла', [['img', 'Изображение'], ['video', 'Видео']]);
+    mediaType.name = 'kind';
+    mediaType.value = existing.video ? 'video' : 'img';
+    const src = field(cover, 'Адрес файла', { name: 'src', value: existing.src, placeholder: 'https://… или загрузите файл' });
+    uploadField(cover, 'Загрузить обложку', 'image/*,video/mp4,video/webm', media => {
+      src.value = media.src;
+      mediaType.value = media.video ? 'video' : 'img';
+    }, message);
+    field(cover, 'Описание изображения', { name: 'alt', value: existing.alt });
+    field(area, 'Текст кейса по абзацам', { name: 'details', value: existing.details, multiline: true });
+    area.append(make('p', 'После создания можно добавлять разделы, изображения и видео через вкладку «Добавить».', 'field-note'));
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      submit.disabled = true;
+      try {
+        const template = await caseTemplate();
+        const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+        if (!values.title || (values.src && !template.caseMedia(values.src))) {
+          message.textContent = 'Укажите название и проверьте адрес обложки.';
+          return;
+        }
+        if (template.caseMetricFields.some(([value, label]) => Boolean(values[value]) !== Boolean(values[label]))) {
+          message.textContent = 'У каждого показателя должны быть значение и подпись.';
+          return;
+        }
+        const file = name || `case-${values.slug || crypto.randomUUID().slice(0, 8)}.html`;
+        if (!template.isCaseFile(file) || pages.includes(file) || (!name && Object.hasOwn(content.cases || {}, file))) {
+          message.textContent = 'Выберите другой адрес страницы.';
+          return;
+        }
+        const project = Object.fromEntries(template.caseFields.map(key => [key, values[key] || '']));
+        project.video = values.kind === 'video';
+        const card = content.blocks.find(block => block.id === existing.cardId);
+        project.cardId = card?.id || 'portfolio-' + crypto.randomUUID();
+        const mainSource = sources.get('index.html') || await downloadSource('index.html');
+        sources.set('index.html', mainSource);
+        record();
+        Object.assign(content.cases ||= {}, { [file]: project });
+        const data = {
+          id: project.cardId, page: 'index.html', type: 'project',
+          anchor: address(parse(mainSource).querySelector('.showcase__list')),
+          position: 'end', title: project.title, text: project.summary, tag: project.category,
+          src: project.src, alt: project.alt, video: project.video, href: file,
+        };
+        if (card) Object.assign(card, data);
+        else content.blocks.push(data);
+        // Путь карточки стабилен, даже когда параметры или обложка кейса изменены.
+        dialog.close();
+        tab = 'content';
+        refreshPages(file);
+        status();
+        await openPage(file);
+        element('editor-message').textContent = 'Кейс и карточка готовы. Нажмите «Сохранить», чтобы записать изменения.';
+      } catch (error) {
+        if (dialog.open) message.textContent = error.message;
+        else errorNotice(error);
+      } finally {
+        submit.disabled = false;
+      }
+    };
+    dialog.showModal();
+    title.focus();
+  }
+
+  async function initialize(state) {
+    ({ content, revision } = state);
+    history.length = 0;
+    undoInput = null;
+    saved = JSON.stringify(content);
+    const stylesheet = await downloadSource('styles/tokens.css');
+    tokens = new Map([...stylesheet.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;\n]+);/gm)]
+      .filter(([, , value]) => !value.includes('url(')).map(([, name, value]) => [name, value]));
+    loggedIn(true);
+    setDevice(sessionStorage.getItem('portfolio.editor.device') === 'mobile' ? 'mobile' : 'desktop');
+    const lastPage = sessionStorage.getItem('portfolio.editor.page');
+    refreshPages(lastPage);
+    await openPage(element('page-select').value);
+    status();
+  }
+
+  element('login').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submit = form.querySelector('button');
+    submit.disabled = true;
+    element('login-error').textContent = '';
+    try {
+      await api('login', Object.fromEntries(new FormData(form)));
+      await initialize(await api('content'));
+    } catch (error) {
+      loggedIn(false);
+      element('login-error').textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  element('page-select').addEventListener('change', event => openPage(event.target.value).catch(errorNotice));
+  element('new-case').addEventListener('click', () => openCaseForm());
+  element('edit-case').addEventListener('click', () => openCaseForm(page));
+  element('close-case-form').addEventListener('click', () => element('case-form-dialog').close());
+  element('search').addEventListener('input', renderItems);
+  element('global').addEventListener('click', () => {
+    mode = 'global';
+    moving = false;
+    element('editor-message').textContent = '';
+    renderNavigation();
+    renderInspector();
+    selectedFrame(false);
+  });
+  for (const control of document.querySelectorAll('[data-tab]')) {
+    control.addEventListener('click', () => {
+      tab = control.dataset.tab;
+      moving = false;
+      selectedFrame(false);
+      openBlockType = section === '#section-4' ? 'project' : 'text';
+      renderInspector();
+    });
+  }
+  function setDevice(next) {
+    device = next;
+    previewWidth = device === 'mobile' ? 390 : 1440;
+    sessionStorage.setItem('portfolio.editor.device', device);
+    for (const item of document.querySelectorAll('[data-width]')) {
+      item.setAttribute('aria-pressed', String(item.dataset.width === device));
+    }
+    fitPreview();
+  }
+  for (const control of document.querySelectorAll('[data-width]')) {
+    control.addEventListener('click', () => {
+      if (device === control.dataset.width) return;
+      moving = false;
+      setDevice(control.dataset.width);
+      renderInspector();
+      refreshDeviceFields = true;
+      preview();
+    });
+  }
+  element('save').addEventListener('click', () => runOperation(save, 'Сохраняю…'));
+  element('undo').addEventListener('click', () => undo().catch(errorNotice));
+  element('publish').addEventListener('click', () => runOperation(async () => {
+    await save();
+    const result = await api('publish', { revision });
+    const message = element('editor-message');
+    const link = make('a', 'Открыть публикацию ↗');
+    link.href = result.live;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const publication = document.createTextNode('Версия отправлена на GitHub Pages. Проверяю развёртывание. ');
+    message.replaceChildren(publication, link);
+    const deployUrl = result.commit && new URL('https://github.com/aipopovuxui-cpu/portfolio/actions?query=branch%3Amain');
+    if (deployUrl) {
+      const deployLink = make('a', 'Ход развёртывания ↗');
+      deployLink.href = deployUrl.href;
+      deployLink.target = '_blank';
+      deployLink.rel = 'noopener';
+      message.append(' · ', deployLink);
+    }
+    void (async () => {
+      for (let attempt = 0; attempt < 24 && publication.isConnected; attempt++) {
+        const check = new URL(result.live);
+        check.searchParams.set('publication', Date.now());
+        try {
+          const response = await fetch(check, { cache: 'no-store' });
+          if (response.ok && result.version &&
+              (await response.text()).includes('data/portfolio-content.js?v=' + result.version + '"')) {
+            publication.data = 'Версия опубликована. ';
+            return;
+          }
+        } catch { /* GitHub Pages may still be deploying. */ }
+        await new Promise(resolve => setTimeout(resolve, 5000));
+      }
+      publication.data = 'Версия отправлена. Развёртывание ещё не подтверждено. ';
+    })();
+  }, 'Публикую…'));
+  element('logout').addEventListener('click', () => {
+    if (dirty() && !confirm('Выйти без сохранения правок?')) return;
+    runOperation(async () => { await api('logout', {}); content = null; loggedIn(false); }, 'Выход…');
+  });
+  window.addEventListener('beforeunload', event => {
+    if (dirty()) event.preventDefault();
+  });
+  document.addEventListener('focusout', () => { undoInput = null; });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && !element('workspace').hidden) {
+      event.preventDefault();
+      runOperation(save, 'Сохраняю…');
+    }
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z' &&
+        !element('workspace').hidden && !element('case-form-dialog').open && history.length) {
+      event.preventDefault();
+      undo().catch(errorNotice);
+    }
+  });
+  api('content').then(initialize).catch(error => {
+    if (error.status !== 401) element('login-error').textContent = error.message;
+  });
+})();

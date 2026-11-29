@@ -1,0 +1,188 @@
+(() => {
+  if (location.hostname !== 'aipopovuxui-cpu.github.io') return;
+
+  const repo = '/repos/aipopovuxui-cpu/portfolio';
+  const dataPath = 'data/portfolio-content.js';
+  const assignment = 'window.PORTFOLIO_CONTENT = ';
+  const siteRoot = new URL('/portfolio/', location.origin);
+  const pages = ['index.html', 'eis-sob.html', 'case-2.html', 'case-3.html', 'case-4.html', 'case-5.html'];
+  const assets = new Map();
+  let token, draft, database;
+
+  const error = (message, status) => Object.assign(new Error(message), { status });
+  const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const bytes = source => new TextEncoder().encode(source);
+
+  function openDrafts() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open('portfolio-editor', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('drafts');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function storage(write, value) {
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction('drafts', write ? 'readwrite' : 'readonly');
+      const store = transaction.objectStore('drafts');
+      const request = write ? (value ? store.put(value, 'portfolio') : store.delete('portfolio')) : store.get('portfolio');
+      transaction.oncomplete = () => resolve(request.result);
+      transaction.onabort = () => reject(transaction.error);
+      transaction.onerror = () => reject(transaction.error);
+    });
+  }
+
+  async function github(path, method = 'GET', body) {
+    const response = await fetch('https://api.github.com' + path, {
+      method, cache: 'no-store', redirect: 'error',
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      const message = response.status === 401 ? 'Проверьте токен GitHub.' :
+        response.status === 403 ? 'GitHub отклонил запись. Проверьте право Contents: Read and write для portfolio.' :
+        data.message || 'Запрос GitHub не выполнен.';
+      throw error(message, response.status);
+    }
+    return data;
+  }
+
+  async function remoteData(ref) {
+    const file = await github(repo + '/contents/' + dataPath + '?ref=' + encodeURIComponent(ref));
+    const source = new TextDecoder().decode(Uint8Array.from(atob(file.content), char => char.charCodeAt(0)));
+    if (!source.startsWith(assignment)) throw error('Не удалось прочитать данные портфолио.', 409);
+    return { sha: file.sha, content: JSON.parse(source.slice(assignment.length).trim().replace(/;$/, '')) };
+  }
+
+  function cacheMedia(path, file) {
+    if (!assets.has(path)) assets.set(path, URL.createObjectURL(file));
+  }
+
+  async function login(credentials) {
+    token = credentials.password.trim();
+    try {
+      const remote = await github(repo);
+      if (!remote.permissions?.push) throw error('Нужен доступ на запись в репозиторий portfolio.', 403);
+      const current = await remoteData('main');
+      database ||= await openDrafts();
+      draft = await storage(false) || { base: current.sha, revision: current.sha, content: current.content, uploads: {} };
+      for (const [path, file] of Object.entries(draft.uploads)) cacheMedia(path, file);
+      return { ok: true };
+    } catch (failure) {
+      token = undefined;
+      throw failure;
+    }
+  }
+
+  async function upload(path, file) {
+    const name = new URLSearchParams(path.split('?')[1]).get('name') || '';
+    const extension = name.split('.').at(-1).toLowerCase().replace(/^jpeg$/, 'jpg');
+    const video = /^(mp4|webm)$/.test(extension);
+    if (!/^(jpg|png|webp|avif|gif|mp4|webm|json|lottie)$/.test(extension))
+      throw error('Выберите JPG, PNG, WebP, AVIF, GIF, MP4, WebM или Lottie.', 415);
+    if (!file.size || file.size > (video ? 95_000_000 : 20_000_000))
+      throw error('Файл пуст или превышает допустимый размер.', 413);
+    const src = 'assets/uploads/' + await digest(await file.arrayBuffer()) + '.' + extension;
+    const next = { ...draft, uploads: { ...draft.uploads, [src]: file } };
+    await storage(true, next);
+    draft = next;
+    cacheMedia(src, file);
+    return { src, video };
+  }
+
+  function checkRevision(revision) {
+    if (revision !== draft.revision) throw error('Сначала откройте актуальную версию правок.', 409);
+  }
+
+  async function publish(revision) {
+    checkRevision(revision);
+    const { object: head } = await github(repo + '/git/ref/heads/main');
+    const current = await remoteData(head.sha);
+    if (current.sha !== draft.base) throw error('Портфолио изменилось на GitHub. Сохраните копию правок перед повторной публикацией.', 409);
+    const { tree } = await github(repo + '/git/commits/' + head.sha);
+    const source = assignment + JSON.stringify(draft.content, null, 2).replaceAll('<', '\\u003c') + ';\n';
+    const version = (await digest(bytes(source))).slice(0, 12);
+    const versioned = html => html.replace(/src="data\/portfolio-content\.js(?:\?v=[^"]*)?"/,
+      'src="data/portfolio-content.js?v=' + version + '"');
+    const readPage = async path => {
+      const file = await github(repo + '/contents/' + path + '?ref=' + head.sha);
+      return new TextDecoder().decode(Uint8Array.from(atob(file.content), char => char.charCodeAt(0)));
+    };
+    const html = await Promise.all(pages.map(readPage));
+    const textEntry = (path, content) => ({ path, mode: '100644', type: 'blob', content });
+    const entries = [textEntry(dataPath, source), ...pages.map((page, index) => textEntry(page, versioned(html[index])))];
+    const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs', siteRoot));
+    for (const [path, project] of Object.entries(draft.content.cases || {})) {
+      if (!isCaseFile(path) || pages.includes(path)) throw error('Некорректный адрес кейса.', 400);
+      entries.push(textEntry(path, versioned(renderCase(html[1], project))));
+    }
+    for (const [path, file] of Object.entries(draft.uploads)) {
+      if (!source.includes(path)) continue;
+      const view = new Uint8Array(await file.arrayBuffer());
+      const parts = [];
+      for (let index = 0; index < view.length; index += 0x8000)
+        parts.push(String.fromCharCode(...view.subarray(index, index + 0x8000)));
+      const { sha } = await github(repo + '/git/blobs', 'POST', { content: btoa(parts.join('')), encoding: 'base64' });
+      entries.push({ path, mode: '100644', type: 'blob', sha });
+    }
+    const nextTree = await github(repo + '/git/trees', 'POST', { base_tree: tree.sha, tree: entries });
+    if (nextTree.sha === tree.sha) {
+      await storage(true, null);
+      return { live: siteRoot.href, version, changed: false };
+    }
+    const commit = await github(repo + '/git/commits', 'POST', {
+      message: 'Update portfolio content', tree: nextTree.sha, parents: [head.sha],
+    });
+    await github(repo + '/git/refs/heads/main', 'PATCH', { sha: commit.sha, force: false });
+    const content = bytes(source);
+    const gitBlob = new Blob([bytes('blob ' + content.length + '\0'), content]);
+    const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-1', await gitBlob.arrayBuffer()))]
+      .map(byte => byte.toString(16).padStart(2, '0')).join('');
+    const next = { ...draft, base: sha, uploads: {} };
+    await storage(true, null);
+    draft = next;
+    return { live: siteRoot.href, commit: commit.sha, version, changed: true };
+  }
+
+  window.PortfolioGitHub = {
+    preview(html) {
+      for (const [path, blob] of assets) html = html.replaceAll(path, blob);
+      return html;
+    },
+    async request(path, body) {
+      if (path === 'login') return login(body);
+      if (!token || !draft) throw error('Войдите с токеном GitHub.', 401);
+      if (path === 'logout') {
+        for (const blob of assets.values()) URL.revokeObjectURL(blob);
+        assets.clear();
+        token = draft = undefined;
+        return { ok: true };
+      }
+      if (path.startsWith('upload?')) return upload(path, body);
+      if (path === 'publish') return publish(body.revision);
+      if (path === 'content' && !body) return { content: structuredClone(draft.content), revision: draft.revision };
+      if (path === 'content') {
+        checkRevision(body.revision);
+        const next = { ...draft, content: body.content, revision: crypto.randomUUID() };
+        await storage(true, next);
+        draft = next;
+        return { revision: next.revision };
+      }
+      throw error('Запрос не найден.', 404);
+    },
+  };
+
+  const form = document.getElementById('login');
+  form.elements.username.disabled = true;
+  form.elements.username.closest('label').hidden = true;
+  const input = form.elements.password;
+  input.autocomplete = 'off';
+  input.closest('label').firstChild.textContent = 'Токен GitHub ';
+  const note = document.createElement('p');
+  note.className = 'field-note';
+  note.textContent = 'Нужен токен для репозитория portfolio с правом Contents: Read and write. Токен действует в этой вкладке до выхода.';
+  input.closest('label').after(note);
+})();

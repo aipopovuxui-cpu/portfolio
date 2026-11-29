@@ -464,6 +464,18 @@
   --case-facts-type: 400 14px/20px var(--font-hero-side);
   --case-caption-type: 400 16px/20px var(--font-hero-side);
   --case-photo-ratio: 1053 / 741.886;
+  --radar-cover-ratio: 1064 / 750;
+  --radar-step-border: 1px;
+  --radar-audit-crop: inset(16% 1.5% 16% 47%);
+  --radar-audit-ratio: 1648 / 1224;
+  --radar-architecture-crop: inset(47% 11% 1% 10%);
+  --radar-architecture-ratio: 2528 / 936;
+  --radar-components-crop: inset(7% 42% 20% 2.5%);
+  --radar-components-ratio: 1776 / 1314;
+  --radar-integration-crop: inset(16% 1.5% 14% 48%);
+  --radar-integration-ratio: 1616 / 1260;
+  --radar-result-crop: inset(52% 0.5% 0.5% 0.5%);
+  --radar-result-ratio: 3168 / 855;
   --case-placeholder-height: min(704px, 66.86vw);
   --hero-copy: 400 clamp(11px, .82vw, 24px)/1.42 Arial, sans-serif;
   --hero-display: 700 96px/75px "Onest", Arial, sans-serif;
