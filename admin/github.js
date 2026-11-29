@@ -50,11 +50,44 @@
     return data;
   }
 
-  async function remoteData(ref) {
-    const file = await github(repo + '/contents/' + dataPath + '?ref=' + encodeURIComponent(ref));
+  function decodeData(file) {
     const source = new TextDecoder().decode(Uint8Array.from(atob(file.content), char => char.charCodeAt(0)));
     if (!source.startsWith(assignment)) throw error('Не удалось прочитать данные портфолио.', 409);
     return { sha: file.sha, content: JSON.parse(source.slice(assignment.length).trim().replace(/;$/, '')) };
+  }
+
+  async function remoteData(ref) {
+    return decodeData(await github(repo + '/contents/' + dataPath + '?ref=' + encodeURIComponent(ref)));
+  }
+
+  const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const same = (first, second) => JSON.stringify(first) === JSON.stringify(second);
+
+  function mergeContent(base, local, current) {
+    let conflicts = 0;
+    const merge = (before, ours, theirs, path = []) => {
+      if (same(ours, before)) return theirs;
+      if (same(theirs, before) || same(ours, theirs)) return ours;
+      if (path.length === 1 && path[0] === 'blocks' && [before, ours, theirs].every(Array.isArray)) {
+        const byId = blocks => Object.fromEntries(blocks.map(block => [block.id, block]));
+        return Object.values(merge(byId(before), byId(ours), byId(theirs), ['blocksById']));
+      }
+      if (path.length === 1 && path[0] === 'recommendations' && [before, ours, theirs].every(value =>
+        value === undefined || (Array.isArray(value) && value.length === 3))) {
+        return [0, 1, 2].map(index => merge(before?.[index], ours?.[index], theirs?.[index], [...path, index]) || {});
+      }
+      if ((before === undefined || isRecord(before)) && isRecord(ours) && isRecord(theirs)) {
+        const keys = new Set([...Object.keys(theirs), ...Object.keys(ours), ...Object.keys(before || {})]);
+        return Object.fromEntries([...keys].flatMap(key => {
+          const own = record => record && Object.hasOwn(record, key) ? record[key] : undefined;
+          const value = merge(own(before), own(ours), own(theirs), [...path, key]);
+          return value === undefined ? [] : [[key, value]];
+        }));
+      }
+      conflicts++;
+      return ours;
+    };
+    return { content: merge(base, local, current), conflicts };
   }
 
   function cacheMedia(path, file) {
@@ -68,7 +101,9 @@
       if (!remote.permissions?.push) throw error('Нужен доступ на запись в репозиторий portfolio.', 403);
       const current = await remoteData('main');
       database ||= await openDrafts();
-      draft = await storage(false) || { base: current.sha, revision: current.sha, content: current.content, uploads: {} };
+      draft = await storage(false) || {
+        base: current.sha, baseContent: current.content, revision: current.sha, content: current.content, uploads: {},
+      };
       for (const [path, file] of Object.entries(draft.uploads)) cacheMedia(path, file);
       document.getElementById('login').elements.password.value = '';
       return { ok: true };
@@ -98,13 +133,24 @@
     if (revision !== draft.revision) throw error('Сначала откройте актуальную версию правок.', 409);
   }
 
-  async function publish(revision) {
+  async function publish(revision, resolveAgainst, retry = true) {
     checkRevision(revision);
     const { object: head } = await github(repo + '/git/ref/heads/main');
     const current = await remoteData(head.sha);
-    if (current.sha !== draft.base) throw error('Портфолио изменилось на GitHub. Сохраните копию правок перед повторной публикацией.', 409);
+    let content = draft.content;
+    if (current.sha !== draft.base) {
+      const base = draft.baseContent || decodeData(await github(repo + '/git/blobs/' + draft.base)).content;
+      const merged = mergeContent(base, draft.content, current.content);
+      if (merged.conflicts && resolveAgainst !== current.sha) {
+        const conflict = error('Одни и те же поля изменились в черновике и на GitHub. Черновик сохранён.', 409);
+        conflict.mergeHead = current.sha;
+        conflict.conflicts = merged.conflicts;
+        throw conflict;
+      }
+      content = merged.content;
+    }
     const { tree } = await github(repo + '/git/commits/' + head.sha);
-    const source = assignment + JSON.stringify(draft.content, null, 2).replaceAll('<', '\\u003c') + ';\n';
+    const source = assignment + JSON.stringify(content, null, 2).replaceAll('<', '\\u003c') + ';\n';
     const version = (await digest(bytes(source))).slice(0, 12);
     const versioned = html => html.replace(/src="data\/portfolio-content\.js(?:\?v=[^"]*)?"/,
       'src="data/portfolio-content.js?v=' + version + '"');
@@ -116,7 +162,7 @@
     const textEntry = (path, content) => ({ path, mode: '100644', type: 'blob', content });
     const entries = [textEntry(dataPath, source), ...pages.map((page, index) => textEntry(page, versioned(html[index])))];
     const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs?v=2', siteRoot));
-    for (const [path, project] of Object.entries(draft.content.cases || {})) {
+    for (const [path, project] of Object.entries(content.cases || {})) {
       if (!isCaseFile(path) || pages.includes(path)) throw error('Некорректный адрес кейса.', 400);
       entries.push(textEntry(path, versioned(renderCase(html[1], project))));
     }
@@ -130,22 +176,30 @@
       entries.push({ path, mode: '100644', type: 'blob', sha });
     }
     const nextTree = await github(repo + '/git/trees', 'POST', { base_tree: tree.sha, tree: entries });
-    if (nextTree.sha === tree.sha) {
-      await storage(true, null);
-      return { live: siteRoot.href, version, changed: false };
+    let commit;
+    if (nextTree.sha !== tree.sha) {
+      commit = await github(repo + '/git/commits', 'POST', {
+        message: 'Update portfolio content', tree: nextTree.sha, parents: [head.sha],
+      });
+      try {
+        await github(repo + '/git/refs/heads/main', 'PATCH', { sha: commit.sha, force: false });
+      } catch (failure) {
+        if (!retry || ![409, 422].includes(failure.status)) throw failure;
+        const latest = await github(repo + '/git/ref/heads/main');
+        if (latest.object.sha === head.sha) throw failure;
+        return publish(revision, resolveAgainst, false);
+      }
     }
-    const commit = await github(repo + '/git/commits', 'POST', {
-      message: 'Update portfolio content', tree: nextTree.sha, parents: [head.sha],
-    });
-    await github(repo + '/git/refs/heads/main', 'PATCH', { sha: commit.sha, force: false });
-    const content = bytes(source);
-    const gitBlob = new Blob([bytes('blob ' + content.length + '\0'), content]);
+    const sourceBytes = bytes(source);
+    const gitBlob = new Blob([bytes('blob ' + sourceBytes.length + '\0'), sourceBytes]);
     const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-1', await gitBlob.arrayBuffer()))]
       .map(byte => byte.toString(16).padStart(2, '0')).join('');
-    const next = { ...draft, base: sha, uploads: {} };
+    const merged = current.sha !== draft.base;
+    const next = { ...draft, base: sha, baseContent: content, content, uploads: {} };
     await storage(true, null);
     draft = next;
-    return { live: siteRoot.href, commit: commit.sha, version, changed: true };
+    return { live: siteRoot.href, commit: commit?.sha, version, changed: Boolean(commit),
+      ...(merged ? { state: { content: structuredClone(content), revision: next.revision } } : {}) };
   }
 
   window.PortfolioGitHub = {
@@ -163,7 +217,7 @@
         return { ok: true };
       }
       if (path.startsWith('upload?')) return upload(path, body);
-      if (path === 'publish') return publish(body.revision);
+      if (path === 'publish') return publish(body.revision, body.resolveAgainst);
       if (path === 'content' && !body) return { content: structuredClone(draft.content), revision: draft.revision };
       if (path === 'content') {
         checkRevision(body.revision);

@@ -2040,8 +2040,31 @@
   element('save').addEventListener('click', () => runOperation(save, 'Сохраняю…'));
   element('undo').addEventListener('click', () => undo().catch(errorNotice));
   element('publish').addEventListener('click', () => runOperation(async () => {
-    await save();
-    const result = await api('publish', { revision });
+    const workspace = element('workspace');
+    workspace.inert = true;
+    let result;
+    try {
+      await save();
+      try {
+        result = await api('publish', { revision });
+      } catch (error) {
+        if (!error.mergeHead) throw error;
+        if (!window.confirm('Одни и те же поля изменились в черновике и на GitHub. Опубликовать ваши значения для этих полей? Остальные правки GitHub сохранятся.')) {
+          element('editor-message').textContent = 'Публикация отменена. Черновик сохранён.';
+          return;
+        }
+        result = await api('publish', { revision, resolveAgainst: error.mergeHead });
+      }
+      if (result.state) {
+        ({ content, revision } = result.state);
+        saved = JSON.stringify(content);
+        history.length = 0;
+        undoInput = null;
+        await openPage(pages.includes(page) || Object.hasOwn(content.cases || {}, page) ? page : 'index.html');
+      }
+    } finally {
+      workspace.inert = false;
+    }
     const message = element('editor-message');
     const link = make('a', 'Открыть публикацию ↗');
     link.href = result.live;
