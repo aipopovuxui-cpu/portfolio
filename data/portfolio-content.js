@@ -778,7 +778,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"\",3,0,0,1,2,5,1]": {
         "text": {
-          "0": "Создание понятных дашбордов для мониторинга PnL проектов (Forecast vs. Actual), которые позволят Delivery-менеджерам в реальном времени отслеживать burn rate, предотвращать перерасход бюджета и защищать маржинальность проекта"
+          "0": "Трансформация устаревшей системы в современную, масштабируемую экосистему (Delivery Central) для удобного управления финансами проектов."
         }
       },
       "[\"\",3,0,0,1,2,4,1]": {
@@ -789,7 +789,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-audit\",1]": {
         "text": {
-          "0": "Что делал: Собрал рабочие экраны платформы, провел масштабную инвентаризацию всех существующих компонентов. Выявил дубли, визуальные расхождения и UX-конфликты. Систематизировал находки на Miro-борде, распределив их по статусам (Done, Check, Out of Scope)."
+          "0": "Что делал: Проводил Stakeholder interviews (интервью с заинтересованными сторонами) для понимания текущих процессов.\n\nПроводил UX research и аудит старой версии платформы (Delivery Health Monitor).\n\nВыявлял «боли» пользователей: старая версия не справлялась с большими объемами информации, отсутствовал нужный функционал, UX/UI был не проработан.\nАнализировал текущие компоненты на платформе DC.\n\nПрорабатывал процессы контрактов (Process contract) и изменений (Process CO)."
         },
         "fragments": {
           "0:10": {
@@ -807,7 +807,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-architecture\",1]": {
         "text": {
-          "0": "Что делал: Провел анатомическое деление интерфейса на атомы. Детально проработал поведение, состояния и триггеры каждого компонента в FigJam. Построил логические деревья решений для сложных элементов (edge cases). Транслировал архитектуру в подробные задачи в Jira."
+          "0": "Что делал: Создавал Roadmaps и User flows (карты пользовательских путей) в Miro.\n\nАнализировал текущие компоненты на платформе DC.\n\nПрорабатывал процессы контрактов (Process contract) и изменений (Process CO)."
         },
         "fragments": {
           "0:11": {
@@ -822,7 +822,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-components\",1]": {
         "text": {
-          "0": "Что делал: Разработал масштабируемую библиотеку компонентов в Figma. Заложил систему семантических токенов (цвета, типографика, отступы, состояния: hover, disabled). Задокументировал анатомию, правила использования и технические ограничения для верстки."
+          "0": "Что делал: Разрабатывал сложные финансовые графики (Project view cumulative, Margin/Profitability trend), соответствующие всем требованиям бизнеса.\n\nСоздавал и настраивал параметризованные UI-компоненты в библиотеке (Figma).\n\nУлучшал механику и свойства старых компонентов для дальнейшего переиспользования."
         },
         "fragments": {
           "0:10": {
@@ -837,7 +837,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-integration\",1]": {
         "text": {
-          "0": "Что делал: Нашел и закартировал 1500+ мест использования старых компонентов на платформе. Передал разработчикам карту замен. Вместе с командой детально разобрал сложные кейсы для безболезненного перехода на новую систему. Синхронизировал библиотеку со Storybook."
+          "0": "Что делал: Проводил Design Workshops (онлайн и офлайн), подготавливал интерактивные прототипы по бизнес-процессам.\n\nОрганизовывал Usability Testing и Design reviews.\n\nСобирал обратную связь от команды (стикеры на Zoom/Miro) и проводил итерации."
         },
         "fragments": {
           "0:11": {
@@ -852,7 +852,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-result\",1]": {
         "text": {
-          "0": "Что делал: Провел компоненты через все этапы экспертизы (дизайн, документация, разработка, QA). Сделал систему доступной для всех команд во всей экосистеме EPAM (Figma + Storybook)."
+          "0": "Что делал: Готовил задачи для команды разработки (DEV).\n\nОписывал анатомию компонентов и поведенческие сценарии каждого элемента.\n\nКонтролировал полный переход финансовой платформы на новый UI и интеграцию модуля Finance в экосистему DC."
         },
         "fragments": {
           "0:10": {
@@ -870,12 +870,13 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-audit-title\"]": {
         "text": {
-          "0": "Этап 1. Аудит и анализ текущего интерфейса (UX/UI Discovery)"
-        }
+          "0": "Этап 2. Проектирование логики и пользовательских сценариев (UX Strategy & Architecture)\n"
+        },
+        "removed": true
       },
       "[\"portfolio-912900b3ac951ade925bff77cb71d705\"]": {
         "text": {
-          "0": "Цель: Понять реальный масштаб накопленного хаоса. Сформировать прозрачную карту проблем для стейкхолдеров, чтобы проектировать систему на основе данных и реальных болей, а не просто «перерисовывать кнопки»."
+          "0": "Цель: Сформировать логичную архитектуру нового модуля Finance, связать бизнес-требования с реальными сценариями работы менеджеров и подготовить базу для этапа проектирования."
         },
         "fragments": {
           "0:6": {
@@ -886,16 +887,17 @@ window.PORTFOLIO_CONTENT = {
               "font-weight": "600"
             }
           }
-        }
+        },
+        "removed": true
       },
       "[\"radar-architecture-title\"]": {
         "text": {
-          "0": "Этап 2. Проектирование архитектуры и логики (Design Architecture)\n\n"
+          "0": "Этап 2. Проектирование логики и пользовательских сценариев (UX Strategy & Architecture)\n"
         }
       },
       "[\"portfolio-9500b71d4e210ad7c471e3d24fe2c7f6\"]": {
         "text": {
-          "0": "Цель: Исключить двусмысленность в трактовке компонентов. Обеспечить дизайнеров и разработчиков единым пониманием логики работы интерфейса, чтобы предотвратить появление новых багов и неконсистентности на этапе разработки.\n\n"
+          "0": "Цель: Сформировать логичную архитектуру нового модуля Finance, связать бизнес-требования с реальными сценариями работы менеджеров и подготовить базу для этапа проектирования."
         },
         "fragments": {
           "0:5": {
@@ -910,12 +912,12 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-components-title\"]": {
         "text": {
-          "0": "Этап 3. Создание UI-библиотеки на токенах \n"
+          "0": "Этап 3. Дизайн интерфейса и систематизация (UI Design & Design System)\n"
         }
       },
       "[\"portfolio-fe4c6d54f089e89256d7aa90ac125a2e\"]": {
         "text": {
-          "0": "Цель: Обеспечить визуальную консистентность платформы. Создать «единый источник правды» (Single Source of Truth), который легко поддерживать, обновлять и масштабировать на новые модули без потери качества."
+          "0": "Цель: Обеспечить наглядную визуализацию сложных финансовых данных, снизить когнитивную нагрузку на пользователя и создать масштабируемую дизайн-систему для всей экосистемы DC."
         },
         "fragments": {
           "0:5": {
@@ -930,12 +932,12 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-integration-title\"]": {
         "text": {
-          "0": "Этап 4. Интеграция и синхронизация с разработкой"
+          "0": "Этап 4. Валидация и фасилитация (Testing & Design Workshops)"
         }
       },
       "[\"portfolio-64ed4d873b05a30a078cbfa9fb6add4b\"]": {
         "text": {
-          "0": "Цель: Устранить технический и дизайн-долг в живом продукте. Связать дизайн и код, чтобы внедрение изменений происходило быстрее, а UI/UX старых экранов был приведен в порядок без поломки текущих сценариев."
+          "0": "Цель: Проверить гипотезы до начала разработки, синхронизировать видение продукта между дизайнерами, продактами и разработчиками, а также повысить командную коммуникацию."
         },
         "fragments": {
           "0:6": {
@@ -950,12 +952,12 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-result-title\"]": {
         "text": {
-          "0": "Этап 5. Завершение и масштабирование"
+          "0": "Этап 5. Интеграция и передача в разработку (Handoff & Implementation)"
         }
       },
       "[\"portfolio-1b65f64f4d6fab5201db682db799bd8d\"]": {
         "text": {
-          "0": "Цель: Ускорить time-to-market для новых продуктов компании. Дать командам единый инструмент с четкими правилами. "
+          "0": "Цель: Обеспечить бесшовный процесс внедрения (Handoff), ускорить взаимодействие с разработчиками и выпустить интуитивно понятный продукт. "
         },
         "fragments": {
           "0:5": {
@@ -970,13 +972,13 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"portfolio-2814e7e399b8d6cd2e311fa732f31624\"]": {
         "text": {
-          "0": "Результат: Успешно завершил полный цикл создания Design System. Интегрировал новые компоненты в платформу Radar и вывел их в общую экосистему EPAM. Обеспечил сквозной процесс: каждый компонент прошел путь от проектирования и документирования до разработки и QA. Подготовил исчерпывающую документацию для дизайнеров и разработчиков, а также запустил Storybook как единый источник правды. Проект получил внутренние награды «EPAM TOP 100» и «Team of Stars»."
+          "0": "Результаты: Финансовая платформа полностью переведена на новый UI, а модуль Finance успешно интегрирован в экосистему Delivery Central.\n\nРазработаны сценарии по новым бизнес-требованиям, которые решают проблему перерасхода бюджета (наглядно видно по графикам PnL и Taximeter).\n\nСоздана библиотека переиспользуемых компонентов и описана их анатомия, что ускорило взаимодействие с командой разработки.\n\nРабота получила внутреннюю награду «Great Design Work», а продукт стал удобным и понятным для пользователей."
         },
         "fragments": {
           "0:11": {
             "start": 0,
             "end": 11,
-            "quote": "Результат: ",
+            "quote": "Результаты:",
             "style": {
               "font-weight": "600",
               "font-size": "20px"
@@ -995,6 +997,64 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "FINANCE — финансовый модуль, часть системы Delivery Central"
         }
+      },
+      "[\"\",3,0,1,1,1]": {
+        "text": {
+          "0": "Delivery Central — это корпоративная экосистема (внутренняя платформа), предназначенная для комплексного управления IT-проектами, ресурсами и финансами. Платформа выступает в роли единого источника правды (Single Source of Truth) для Delivery-менеджеров, финансовых контролеров и стейкхолдеров."
+        },
+        "fragments": {
+          "0:16": {
+            "start": 0,
+            "end": 16,
+            "quote": "Delivery Central",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"portfolio-59e5c9f3-e695-4f01-81dd-984e9187d66e\"]": {
+        "text": {
+          "0": "Модуль Finance является ключевым компонентом этой экосистемы, отвечающим за прозрачность юнит-экономики проектов. Основная цель редизайна модуля - Трансформация устаревшей системы в современную, масштабируемую экосистему (Delivery Central) для удобного управления финансами проектов."
+        },
+        "fragments": {
+          "7:14": {
+            "start": 7,
+            "end": 14,
+            "quote": "Finance",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"portfolio-6c2388d5-2f83-4c5b-87f1-43ce63f643fa\"]": {
+        "removed": true
+      },
+      "[\"portfolio-b35a8be9-300f-46d5-9092-5370a2f9c8c0\"]": {
+        "text": {
+          "0": "Понять реальные потребности бизнеса и пользователей, зафиксировать проблемы текущего интерфейса и определить рамки нового продукта (информирование о PnL, предотвращение перерасхода)."
+        }
+      },
+      "[\"portfolio-b35a8be9-300f-46d5-9092-5370a2f9c8c0\",0]": {
+        "text": {
+          "0": "Цель:"
+        }
+      },
+      "[\"radar-audit\"]": {
+        "childOrder": [
+          "[\"portfolio-group-7b10f1c2c8e0b3d20a078588e5e7d229\"]",
+          "[\"portfolio-034cd0f0-9868-412f-b88d-969c63370cda\"]"
+        ]
+      },
+      "[\"portfolio-fa58006f-110c-40d7-a39d-95afb12a3885\"]": {
+        "text": {
+          "0": "Создавал Roadmaps и User flows (карты пользовательских путей) в Miro.\n\nАнализировал текущие компоненты на платформе DC.\n\nПрорабатывал процессы контрактов (Process contract) и изменений (Process CO).\n\nПроводил UX research и аудит старой версии платформы (Delivery Health Monitor).\n\nВыявлял «боли» пользователей: старая версия не справлялась с большими объемами информации, отсутствовал нужный функционал, UX/UI был не проработан."
+        },
+        "removed": true
+      },
+      "[\"radar-audit\",2]": {
+        "removed": true
       }
     },
     "case-4.html": {
@@ -2211,6 +2271,94 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-59e5c9f3-e695-4f01-81dd-984e9187d66e",
+      "page": "case-3.html",
+      "anchor": "[\"\",3,0,1,1,1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\" data-portfolio-address=\"[&quot;&quot;,3,0,1,1,1]\">Delivery Central — это корпоративная экосистема (внутренняя платформа), предназначенная для комплексного управления IT-проектами, ресурсами и финансами. Платформа выступает в роли единого источника правды (Single Source of Truth) для Delivery-менеджеров, финансовых контролеров и стейкхолдеров.\n\nМодуль Finance является ключевым компонентом этой экосистемы, отвечающим за прозрачность юнит-экономики проектов.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-7fc3c132-1df6-4e4d-a45f-435d23f28134",
+      "page": "case-3.html",
+      "anchor": "[\"radar-audit-title\"]",
+      "position": "below",
+      "html": "\u003ch3 id=\"radar-audit-title\" class=\"title-m\" data-portfolio-address=\"[&quot;radar-audit-title&quot;]\" style=\"margin-block: 0px !important; translate: none !important;\">Этап 1. Исследование и выявление болей (Discovery &amp; Research)\u003c/h3>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-fa58006f-110c-40d7-a39d-95afb12a3885",
+      "page": "case-3.html",
+      "anchor": "[\"radar-audit\",1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\" data-portfolio-address=\"[&quot;radar-audit&quot;,1]\" style=\"margin-block: 0px !important; translate: none !important;\">\u003cspan data-portfolio-inline-style=\"[&quot;radar-audit&quot;,1]\" style=\"font-weight: 600;\">Что делал:\u003c/span> Проводил Stakeholder interviews (интервью с заинтересованными сторонами) для понимания текущих процессов.\n\nПроводил UX research и аудит старой версии платформы (Delivery Health Monitor).\n\nВыявлял «боли» пользователей: старая версия не справлялась с большими объемами информации, отсутствовал нужный функционал, UX/UI был не проработан.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-6c2388d5-2f83-4c5b-87f1-43ce63f643fa",
+      "page": "case-3.html",
+      "anchor": "[\"portfolio-912900b3ac951ade925bff77cb71d705\"]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" id=\"portfolio-912900b3ac951ade925bff77cb71d705\" data-portfolio-copy-below=\"\" data-portfolio-address=\"[&quot;portfolio-912900b3ac951ade925bff77cb71d705&quot;]\" style=\"margin-block: 0px !important; translate: none !important;\">\u003cspan data-portfolio-inline-style=\"[&quot;portfolio-912900b3ac951ade925bff77cb71d705&quot;]\" style=\"font-weight: 600;\">Цель: \u003c/span>Понять реальные потребности бизнеса и пользователей, зафиксировать проблемы текущего интерфейса и определить рамки нового продукта (информирование о PnL, предотвращение перерасхода).\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-b35a8be9-300f-46d5-9092-5370a2f9c8c0",
+      "page": "case-3.html",
+      "anchor": "[\"portfolio-fa58006f-110c-40d7-a39d-95afb12a3885\"]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" style=\"translate: none !important; margin-block: 0px !important;\" id=\"portfolio-fa58006f-110c-40d7-a39d-95afb12a3885\" data-portfolio-copy-below=\"\" data-portfolio-address=\"[&quot;portfolio-fa58006f-110c-40d7-a39d-95afb12a3885&quot;]\">\u003cspan style=\"font-weight: 600;\" data-portfolio-address=\"[&quot;portfolio-fa58006f-110c-40d7-a39d-95afb12a3885&quot;,0]\">Что делал:\u003c/span> Проводил Stakeholder interviews (интервью с заинтересованными сторонами) для понимания текущих процессов.\n\nПроводил UX research и аудит старой версии платформы (Delivery Health Monitor).\n\nВыявлял «боли» пользователей: старая версия не справлялась с большими объемами информации, отсутствовал нужный функционал, UX/UI был не проработан.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-0516996c-f3df-4195-9dfb-ada597ad06c2",
+      "page": "case-3.html",
+      "anchor": "[\"radar-audit\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/audit.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Доска аудита с примерами компонентов на разных экранах Radar\" src=\"assets/img/projects/radar/audit.webp\" data-portfolio-address=\"[&quot;radar-audit&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "id": "portfolio-034cd0f0-9868-412f-b88d-969c63370cda",
+      "page": "case-3.html",
+      "type": "img",
+      "anchor": "[\"portfolio-b35a8be9-300f-46d5-9092-5370a2f9c8c0\"]",
+      "position": "after",
+      "src": "assets/uploads/bc907f85f7b105767bc68a70ae6efef7b4e298269f1d873c936205ae1026ada4.jpg",
+      "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-1a20904d-d201-4bb0-b272-619d6094520b",
+      "page": "case-3.html",
+      "anchor": "[\"radar-result\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/result.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Фрагменты готовой документации Radar Design System по компонентам\" src=\"assets/img/projects/radar/result.webp\" data-portfolio-address=\"[&quot;radar-result&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -2674,7 +2822,7 @@ window.PORTFOLIO_CONTENT = {
         "case-3.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/1e3f40b8873631412b26bcac6ecd07d38954124c7ce73af5bfbd57223c82fd0d.png",
+              "src": "assets/uploads/3ecfd6c28803642b33a7ec9b5a9958db113584893f5392326e89fa29dded35d2.jpg",
               "width": "2128",
               "height": "1500"
             },
@@ -2687,14 +2835,14 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             },
             "attrs": {
-              "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
+              "src": "assets/uploads/3ecfd6c28803642b33a7ec9b5a9958db113584893f5392326e89fa29dded35d2.jpg",
               "width": "2128",
-              "height": "1160"
+              "height": "1500"
             }
           },
           "[\"radar-components\",2]": {
             "attrs": {
-              "src": "assets/uploads/2e99cb4c1db86cad0ade27e02765c8a1d24868d22a4a20096b7244bd0ab592fc.jpg",
+              "src": "assets/uploads/ab257194375513ef4be9e6c07f74e2d73022ebae5b0ae994abd4adb01b2da9a7.jpg",
               "width": "2128",
               "height": "1500"
             },
@@ -2704,7 +2852,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-integration\",2]": {
             "attrs": {
-              "src": "assets/uploads/3cb4b82958d2df639dd796d0e95949af162726c9d4eee68a2d88bb8734648e93.jpg",
+              "src": "assets/uploads/f78ddb10cde8fbf7558541b481c6d55cf1b026b796486503250b415b98001578.jpg",
               "width": "2128",
               "height": "1500"
             },
@@ -2714,9 +2862,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\",2]": {
             "attrs": {
-              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "src": "assets/uploads/4e7ccdeaa163877c503e8074721d7b4ad26c7c85e0f3a93cb4f40edbb486a477.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "1986"
             },
             "style": {
               "border-radius": "20px"
@@ -2729,9 +2877,36 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
+              "src": "assets/uploads/64fa1f8d749ca8e54c66479dd1462c916334701839a2ab4934e49bafca35ad0a.jpg",
+              "width": "2260",
+              "height": "1720"
+            }
+          },
+          "[\"portfolio-0516996c-f3df-4195-9dfb-ada597ad06c2\"]": {
+            "attrs": {
+              "src": "assets/uploads/bc907f85f7b105767bc68a70ae6efef7b4e298269f1d873c936205ae1026ada4.jpg",
               "width": "2128",
               "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-034cd0f0-9868-412f-b88d-969c63370cda\"]": {
+            "attrs": {
+              "src": "assets/uploads/57828afa3a9be3f5316a005624ac7c5be8cb465bf571cadaf2ef5cea91d63ee2.jpg",
+              "width": "2128",
+              "height": "1500"
+            }
+          },
+          "[\"portfolio-1a20904d-d201-4bb0-b272-619d6094520b\"]": {
+            "attrs": {
+              "src": "assets/uploads/c0a07413221110146c302709408e632157034a9195ed5155c0c4b6484907c7a1.jpg",
+              "width": "2128",
+              "height": "2852"
+            },
+            "style": {
+              "border-radius": "20px"
             }
           }
         },
@@ -2906,9 +3081,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\",2]": {
             "attrs": {
-              "src": "assets/uploads/5feba9317565bcd284afa2d593698b45854d502152fe9913c2eadcb5552966c6.jpg",
+              "src": "assets/uploads/4ea26f1410c1ac4aab279a2f12eb14b136ac2aff96675545ae093970afd3c6a3.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "2334"
             },
             "style": {
               "border-radius": "20px"
@@ -3181,9 +3356,14 @@ window.PORTFOLIO_CONTENT = {
       {
         "id": "portfolio-group-7b10f1c2c8e0b3d20a078588e5e7d229",
         "members": [
-          "[\"radar-audit-title\"]",
+          "[\"portfolio-7fc3c132-1df6-4e4d-a45f-435d23f28134\"]",
           "[\"radar-audit\",1]",
+          "[\"portfolio-b35a8be9-300f-46d5-9092-5370a2f9c8c0\"]",
+          "[\"radar-audit-title\"]",
+          "[\"portfolio-6c2388d5-2f83-4c5b-87f1-43ce63f643fa\"]",
           "[\"portfolio-912900b3ac951ade925bff77cb71d705\"]",
+          "[\"portfolio-fa58006f-110c-40d7-a39d-95afb12a3885\"]",
+          "[\"portfolio-0516996c-f3df-4195-9dfb-ada597ad06c2\"]",
           "[\"radar-audit\",2]"
         ],
         "gap": 40
@@ -3195,7 +3375,8 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-result\",1]",
           "[\"portfolio-1b65f64f4d6fab5201db682db799bd8d\"]",
           "[\"portfolio-2814e7e399b8d6cd2e311fa732f31624\"]",
-          "[\"radar-result\",2]"
+          "[\"radar-result\",2]",
+          "[\"portfolio-1a20904d-d201-4bb0-b272-619d6094520b\"]"
         ],
         "gap": 40
       },
