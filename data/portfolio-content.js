@@ -1005,42 +1005,50 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"work-focus\",1,1,1]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "10px 0px"
             }
           },
           "[\"work-focus\",1,1,2]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "20px 0px"
             }
           },
           "[\"work-focus\",1,1,3]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "30px 0px"
             }
           },
           "[\"work-focus\",1,1,4]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "40px 0px"
             }
           },
           "[\"work-focus\",2,1,1]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "10px 0px"
             }
           },
           "[\"work-focus\",2,1,2]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "20px 0px"
             }
           },
           "[\"work-focus\",2,1,3]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "30px 0px"
             }
           },
           "[\"work-focus\",2,1,4]": {
             "style": {
-              "border-radius": "8px"
+              "border-radius": "8px",
+              "translate": "40px 0px"
             }
           },
           "[\"focus-design\"]": {
