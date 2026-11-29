@@ -245,7 +245,7 @@ const frameExpertise = el => {
   update();
 };
 
-const frameSequence = screen => {
+const frameSequence = (screen, lenis) => {
   const section = screen.closest('section');
   const image = screen.querySelector('.hero__frame');
   const total = Number(screen.dataset.frameCount);
@@ -254,6 +254,7 @@ const frameSequence = screen => {
   const swapDistance = parseFloat(css('--hero-focus-swap-distance'));
   const revealDistance = parseFloat(css('--hero-focus-reveal-distance'));
   const holdDistance = parseFloat(css('--hero-focus-hold-distance'));
+  const fillStart = distance + swapDistance + revealDistance;
   const specialization = screen.querySelector('.hero__expertise');
   const focusText = screen.querySelector('.hero__focus > .hero-focus-copy');
   const typeFocus = focusText ? expertiseTyping(focusText, true) : () => {};
@@ -269,20 +270,61 @@ const frameSequence = screen => {
   const focusBars = screen.querySelectorAll('.hero-focus-bar');
   const focusYears = screen.querySelectorAll('.hero-focus-year');
   const visibleFocusYears = new Set();
-  const startFocusChart = () => screen.classList.add('has-focus-fill');
-  const resetFocusChart = () => screen.classList.remove('has-focus-fill', 'has-focus-chart');
+  const pendingBars = new Set();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let lockY = null;
+  let chartTimer;
+  let lastOffset = 0;
+  const place = y => lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y);
+  const releaseFocusScroll = () => {
+    if (lockY === null) return;
+    lockY = null;
+    document.documentElement.classList.remove('is-focus-scroll-locked');
+    lenis?.start();
+  };
+  const finishFocusChart = () => {
+    clearTimeout(chartTimer);
+    pendingBars.clear();
+    screen.classList.add('has-focus-chart');
+    releaseFocusScroll();
+  };
+  const startFocusChart = (y = window.scrollY) => {
+    if (!focusBars.length || screen.classList.contains('has-focus-fill')) return;
+    screen.classList.add('has-focus-fill');
+    if (reducedMotion.matches) {
+      finishFocusChart();
+      return;
+    }
+    focusBars.forEach(bar => pendingBars.add(bar));
+    lockY = y;
+    lenis?.stop();
+    document.documentElement.classList.add('is-focus-scroll-locked');
+    if (Math.abs(window.scrollY - y) > 1) place(y);
+    const timeout = ['--hero-focus-chart-duration', '--hero-focus-chart-stagger', '--hero-focus-finish-buffer']
+      .reduce((sum, name) => sum + parseFloat(css(name)), 0);
+    chartTimer = setTimeout(finishFocusChart, timeout);
+  };
+  const resetFocusChart = () => {
+    clearTimeout(chartTimer);
+    pendingBars.clear();
+    releaseFocusScroll();
+    screen.classList.remove('has-focus-fill', 'has-focus-chart');
+  };
   const focusObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) visibleFocusYears.add(entry.target);
       else visibleFocusYears.delete(entry.target);
     }
     if (!visibleFocusYears.size) resetFocusChart();
-    else if (entries.some(entry => entry.intersectionRatio >= 0.5)) startFocusChart();
+    else if (entries.some(entry => entry.target === focusYears[focusYears.length - 1] && entry.intersectionRatio >= 0.5)) startFocusChart();
   }, { threshold: [0, 0.5] });
   if (focusBars.length) {
     screen.classList.add('has-focus-motion');
-    focusBars[focusBars.length - 1].addEventListener('animationend', event => {
-      if (event.animationName === 'hero-focus-fill') screen.classList.add('has-focus-chart');
+    focusBars.forEach(bar => bar.addEventListener('animationend', event => {
+      if (event.animationName === 'hero-focus-fill' && pendingBars.delete(bar) && !pendingBars.size) finishFocusChart();
+    }));
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches && pendingBars.size) finishFocusChart();
     });
   }
   const fixedImage = image.hasAttribute('data-portfolio-still') && !image.dataset.portfolioFrameSource;
@@ -328,7 +370,13 @@ const frameSequence = screen => {
   const update = () => {
     updatePending = false;
     if (mobile.matches) return;
-    const offset = Math.max(0, -section.getBoundingClientRect().top);
+    const sectionTop = section.getBoundingClientRect().top;
+    let offset = Math.max(0, -sectionTop);
+    if (lastOffset < fillStart && offset >= fillStart && offset < fillStart + holdDistance + swapDistance) {
+      startFocusChart(window.scrollY + sectionTop + fillStart);
+      if (lockY !== null) offset = fillStart;
+    }
+    lastOffset = offset;
     screen.classList.toggle('has-scrolled', offset > 0);
     screen.style.setProperty('--hero-opacity', Math.max(0, 1 - offset / fadeDistance));
     screen.style.setProperty('--hero-side-progress', Math.min(1, offset / window.innerHeight));
@@ -341,7 +389,13 @@ const frameSequence = screen => {
     const exitStart = revealDistance + holdDistance;
     const exit = Math.min(1, Math.max(0, (afterSpecialization - exitStart) / swapDistance));
     if (reveal === 0 || exit === 1) resetFocusChart();
-    else if (reveal === 1) startFocusChart();
+    else if (reveal === 1 && lockY === null && !screen.classList.contains('has-focus-fill')) {
+      if (exit === 0) startFocusChart();
+      else {
+        screen.classList.add('has-focus-fill');
+        finishFocusChart();
+      }
+    }
     const exitShift = exit * exit * (3 - 2 * exit);
     const exitFog = Math.max(0, (exit - 0.45) / 0.55);
     const appear = 1 - (1 - reveal) ** 3;
@@ -387,11 +441,13 @@ const frameSequence = screen => {
   window.addEventListener('resize', measureBlocks);
   ready(screen);
   window.addEventListener('scroll', () => {
+    if (lockY !== null && Math.abs(window.scrollY - lockY) > 1) place(lockY);
     if (mobile.matches || updatePending) return;
     updatePending = true;
     requestAnimationFrame(update);
   }, { passive: true });
   const switchMode = () => {
+    resetFocusChart();
     section.classList.toggle('is-sequenced', !mobile.matches);
     if (mobile.matches) {
       screen.classList.remove('has-scrolled', 'has-expertise', 'has-focus-exited');

@@ -71,10 +71,11 @@
 
   const caseImageLayout = new Set([
     'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height',
-    'margin-left', 'margin-right', 'translate', 'aspect-ratio', 'object-fit', 'object-position',
+    'margin-left', 'margin-right', 'aspect-ratio', 'object-fit', 'object-position',
   ]);
   function editableStyle(element, property, value) {
     if (!validStyle(property, value)) return false;
+    if (property === 'translate' && element.matches('.hero-focus-segment')) return false;
     if (!caseImageLayout.has(property)) return true;
     if (element.matches('.case-story :is(img, picture, figure:has(img))')) return false;
     return property === 'aspect-ratio' || !element.matches('.case-story .case-story__placeholder');
@@ -86,11 +87,19 @@
 
   const background = source => `url("${source.replaceAll('"', '%22')}")`;
 
-  function media(doc, type, value, alt = '') {
+  function imageDimensions(element, attrs) {
+    for (const key of ['width', 'height']) {
+      if (typeof attrs[key] === 'string' && /^[1-9]\d*$/.test(attrs[key])) element.setAttribute(key, attrs[key]);
+      else element.removeAttribute(key);
+    }
+  }
+
+  function media(doc, type, value, alt = '', defer = false) {
     const source = url(value);
     if (!source) return null;
     const element = create(doc, type);
-    element.src = source;
+    if (defer) element.dataset.portfolioSrc = source;
+    else element.src = source;
     if (type === 'img') {
       element.alt = alt;
       element.loading = 'lazy';
@@ -142,7 +151,8 @@
       }
       case 'img':
       case 'video':
-        element = media(doc, type, src, alt);
+        element = media(doc, type, src, alt, type === 'img' && block.page !== 'index.html');
+        if (element && type === 'img') imageDimensions(element, block);
         break;
       case 'lottie': {
         if (!url(src)) return null;
@@ -253,6 +263,7 @@
       if (typeof attrs[name] === 'string') element.setAttribute(name, attrs[name]);
     }
     if (element.matches('img, video, source') && url(attrs.src)) {
+      if (element.matches('.case-story img')) imageDimensions(element, attrs);
       element.setAttribute(element.hasAttribute('data-src') ? 'data-src' : 'src', url(attrs.src));
       element.removeAttribute('srcset');
       if (element.matches('.hero__frame')) element.dataset.portfolioStill = '';
@@ -287,7 +298,8 @@
     const pictureSource = element.matches('picture > source');
     const video = element.closest('video');
     const originalLazy = element.getAttribute('data-src');
-    const originalSource = element.getAttribute('src');
+    const originalSource = element.getAttribute('src') || element.dataset.portfolioSrc || null;
+    const dimensions = { width: element.getAttribute('width'), height: element.getAttribute('height') };
     const originalSet = element.getAttribute('srcset');
     const originalPoster = element.getAttribute('poster');
     const hero = element.matches('.hero__frame');
@@ -313,6 +325,7 @@
       } else if (lazy) {
         changed = update('data-src', source || originalLazy);
       } else {
+        if (element.matches('.case-story img')) imageDimensions(element, source ? attrs : dimensions);
         changed = update('src', source || originalSource || originalLazy);
         if (element.matches('img')) update('srcset', source ? null : originalSet);
       }
@@ -452,6 +465,9 @@
       if (element) applyEdit(element, edit);
     });
     bindVariants(doc, page, content.variants, previewDevice);
+    doc.querySelectorAll('img[data-portfolio-src]:not([src])').forEach(image => {
+      image.src = image.dataset.portfolioSrc;
+    });
     applyCaseOrder(doc, content.caseOrder?.[page]);
     if (page === 'index.html' && content.sectionOrder?.length) {
       const sections = mainSections(doc);
@@ -473,9 +489,10 @@
   }
 
   window.PortfolioEditor = { address, apply, canLink, caseBlocks, children, mainSections, pages, readRecommendation, resolve, showRecommendation, textSlots, url };
-  if (script?.hasAttribute('data-apply') && window.PORTFOLIO_CONTENT) {
+  if (script?.hasAttribute('data-apply')) {
     const name = location.pathname.split('/').at(-1);
-    const page = pages.includes(name) || Object.hasOwn(window.PORTFOLIO_CONTENT.cases || {}, name) ? name : pages[0];
-    apply(document, page, window.PORTFOLIO_CONTENT);
+    const content = window.PORTFOLIO_CONTENT || {};
+    const page = pages.includes(name) || Object.hasOwn(content.cases || {}, name) ? name : pages[0];
+    apply(document, page, content);
   }
 })();

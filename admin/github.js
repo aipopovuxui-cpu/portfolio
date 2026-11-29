@@ -115,7 +115,7 @@
     const html = await Promise.all(pages.map(readPage));
     const textEntry = (path, content) => ({ path, mode: '100644', type: 'blob', content });
     const entries = [textEntry(dataPath, source), ...pages.map((page, index) => textEntry(page, versioned(html[index])))];
-    const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs', siteRoot));
+    const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs?v=2', siteRoot));
     for (const [path, project] of Object.entries(draft.content.cases || {})) {
       if (!isCaseFile(path) || pages.includes(path)) throw error('Некорректный адрес кейса.', 400);
       entries.push(textEntry(path, versioned(renderCase(html[1], project))));

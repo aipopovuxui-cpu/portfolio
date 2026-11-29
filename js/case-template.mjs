@@ -25,7 +25,7 @@ export function renderCase(shell, project) {
     .map(paragraph => `<p class="case-story__text">${escape(paragraph)}</p>`).join('');
   const cover = !caseMedia(src) ? '' : video
     ? `<figure id="case-cover" class="portfolio-case-video"><video src="${escape(src)}" controls playsinline preload="metadata"></video></figure>`
-    : `<figure id="case-cover" class="case-photo"><img src="${escape(src)}" alt="${escape(alt)}"></figure>`;
+    : `<figure id="case-cover" class="case-photo"><img data-portfolio-src="${escape(src)}" alt="${escape(alt)}"></figure>`;
   const back = shell.match(/<a class="case-back"[\s\S]*?<\/a>/)?.[0];
   const metrics = caseMetricFields.map(([value, label], index) => project[value] && project[label]
     ? `<div id="case-metric-${index + 1}"><dt>${escape(project[label])}</dt><dd>${escape(project[value])}</dd></div>`

@@ -23,7 +23,7 @@
   };
   const sectionsFor = name => sectionLists[name] || sectionLists['eis-sob.html'];
   const siteRoot = new URL('../', location.href);
-  const caseTemplate = () => import(new URL('js/case-template.mjs', siteRoot));
+  const caseTemplate = () => import(new URL('js/case-template.mjs?v=2', siteRoot));
   const groups = [
     ['Типографика', [['font-family', 'Шрифт'], ['font-size', 'Кегль'], ['font-weight', 'Насыщенность'],
       ['line-height', 'Межстрочный интервал'], ['letter-spacing', 'Межбуквенный интервал'], ['text-align', 'Выравнивание']]],
@@ -289,11 +289,25 @@
     try {
       await imageDraft.decode();
       if (source !== imageObjectURL) return;
-      imageSelection = { file, ratio: `${imageDraft.naturalWidth} / ${imageDraft.naturalHeight}` };
+      const width = String(imageDraft.naturalWidth);
+      const height = String(imageDraft.naturalHeight);
+      imageSelection = { file, width, height, ratio: `${width} / ${height}` };
       imageDraft.hidden = false;
       imageSave.disabled = false;
     } catch {
       if (source === imageObjectURL) imageMessage.textContent = 'Не удалось открыть изображение.';
+    }
+  }
+
+  async function imageFileDimensions(file) {
+    const image = new Image();
+    const source = URL.createObjectURL(file);
+    try {
+      image.src = source;
+      await image.decode();
+      return { width: String(image.naturalWidth), height: String(image.naturalHeight) };
+    } finally {
+      URL.revokeObjectURL(source);
     }
   }
 
@@ -316,7 +330,7 @@
   element('image-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (!imageSelection || imageSaving || operation) return;
-    const { file, ratio } = imageSelection;
+    const { file, ratio, width: naturalWidth, height: naturalHeight } = imageSelection;
     const { key, kind, width, wrapper, fullWidth, page: targetPage, device: targetDevice } = imageTarget;
     const wrapperKey = wrapper && address(wrapper);
     imageSaving = operation = true;
@@ -332,7 +346,8 @@
         const edit = edits[key] ||= {};
         (edit.attrs ||= {})[kind] = media.src;
         if (fullWidth) {
-          for (const property of ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'aspect-ratio', 'object-fit', 'object-position', 'translate']) {
+          Object.assign(edit.attrs, { width: naturalWidth, height: naturalHeight });
+          for (const property of ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'aspect-ratio', 'object-fit', 'object-position']) {
             delete edit.style?.[property];
           }
         } else {
@@ -794,7 +809,7 @@
   }
 
   function updateEdit(group, name, value, targetPage = page, key = chosen, targetDevice = device, remember = true) {
-    const scoped = group === 'style' || (group === 'attrs' && ['background', 'src', 'poster'].includes(name));
+    const scoped = group === 'style' || (group === 'attrs' && ['background', 'src', 'poster', 'width', 'height'].includes(name));
     let store = scoped ? profile(targetDevice)?.edits : content.edits;
     if (store?.[targetPage]?.[key]?.[group]?.[name] === value) return;
     if (remember) record(true);
@@ -977,6 +992,7 @@
     try {
       if (type !== 'text') {
         const file = caseBlockFile;
+        if (block.type === 'img') Object.assign(block, await imageFileDimensions(file));
         const uploaded = await api('upload?name=' + encodeURIComponent(file.name), file, true);
         block.src = uploaded.src;
         block.alt = values.get('alt')?.trim() || '';
@@ -1028,7 +1044,7 @@
       message.textContent = 'Загружаю файл…';
       try {
         const media = await api('upload?name=' + encodeURIComponent(file.name), file, true);
-        onUpload(media);
+        await onUpload(media, file);
         message.textContent = 'Файл загружен. Сохраните правки, чтобы использовать его на сайте.';
       } catch (error) {
         if (error.status === 401) errorNotice(error);
@@ -1045,8 +1061,14 @@
   function linkField(parent, label, name, original, existing, key, accept) {
     const targetPage = page;
     const targetDevice = device;
-    const setter = value => {
+    const sizedImage = name === 'src' && caseImage(resolve(baseTree, key));
+    const setter = (value, dimensions) => {
       updateEdit('attrs', name, value.trim() || undefined, targetPage, key, targetDevice);
+      if (sizedImage) {
+        for (const property of ['width', 'height']) {
+          updateEdit('attrs', property, dimensions?.[property], targetPage, key, targetDevice, false);
+        }
+      }
     };
     const input = field(parent, label, { value: existing, placeholder: original || 'https://…', onInput: value => {
       const valid = !value.trim() || url(value, name === 'href');
@@ -1054,10 +1076,10 @@
       if (valid) setter(value);
     } });
     input.addEventListener('change', () => input.reportValidity());
-    if (accept) uploadField(parent, name === 'src' ? 'Заменить файл' : 'Загрузить файл', accept, media => {
+    if (accept) uploadField(parent, name === 'src' ? 'Заменить файл' : 'Загрузить файл', accept, async (media, file) => {
       if (media.video !== accept.startsWith('video/')) throw new Error('Выберите файл подходящего типа.');
       input.value = media.src;
-      setter(media.src);
+      setter(media.src, sizedImage ? await imageFileDimensions(file) : undefined);
     });
   }
 
@@ -1174,7 +1196,7 @@
     if (yField) yField.value = Math.round(y);
   }
 
-  function layoutFields(edit) {
+  function layoutFields(edit, onlyOffset = false) {
     const area = group(fields, 'Смещение элемента');
     area.append(make('p', 'X сдвигает вправо или влево, Y — вниз или вверх. Смещение сохраняет место элемента в вёрстке.', 'field-note'));
     const grid = make('div', '', 'layout-axes');
@@ -1206,7 +1228,7 @@
     });
     drag.setAttribute('aria-pressed', String(moving));
     area.append(drag);
-    styleFields(spacingGroups, edit, fields, true);
+    if (!onlyOffset) styleFields(spacingGroups, edit, fields, true);
   }
 
   function bindDragging(doc) {
@@ -1383,8 +1405,8 @@
     const store = scoped ? profile(device)?.edits : content.edits;
     const edit = store?.[page]?.[chosen] || {};
     if (tab === 'style') designFields(node, edit);
-    else if (tab === 'layout' && caseImage(node)) fields.append(make('p', 'Изображение выровнено по краям центральной колонки.', 'field-note'));
-    else if (tab === 'layout') layoutFields(edit);
+    else if (tab === 'layout' && node.matches('.hero-focus-segment')) fields.append(make('p', 'Интервалы между сегментами распределяются внутри полосы.', 'field-note'));
+    else if (tab === 'layout') layoutFields(edit, caseImage(node));
     else if (tab === 'media') mediaFields(node, edit);
     else if (tab === 'add') addFields(node);
     else contentFields(node, edit);
