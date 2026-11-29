@@ -1066,6 +1066,11 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "8px",
               "translate": "0px -10px"
             }
+          },
+          "[\"work-focus\"]": {
+            "style": {
+              "width": "420px"
+            }
           }
         },
         "eis-sob.html": {
@@ -1098,6 +1103,22 @@ window.PORTFOLIO_CONTENT = {
               "width": "100%",
               "max-width": "100%",
               "object-fit": "contain"
+            }
+          }
+        },
+        "case-5.html": {
+          "[\"radar-audit\",2]": {
+            "attrs": {
+              "src": "assets/uploads/2219c393ca2a9cde8db93e1a7b8c9d8319ddd80ba2e754b065bdab9b9f7a9989.png"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "1064 / 750",
+              "width": "795px",
+              "max-width": "100%",
+              "object-fit": "contain",
+              "translate": "0px 10px"
             }
           }
         }
