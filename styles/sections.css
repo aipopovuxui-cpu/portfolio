@@ -306,6 +306,14 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   color: var(--color-fg-on-dark);
   pointer-events: none;
 }
+.hero.is-sequenced .hero__screen.has-expertise::before {
+  content: "";
+  grid-area: 1 / 1;
+  z-index: var(--z-content);
+  pointer-events: none;
+  background: var(--hero-expertise-shade);
+  opacity: var(--hero-expertise-shade-opacity, 0);
+}
 .expertise-lead { max-width: var(--expertise-width); }
 .expertise-chips {
   display: grid;
@@ -1589,6 +1597,10 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
 .contacts__accent { color: var(--contacts-accent); }
 .contacts__links { display: grid; justify-items: start; gap: var(--space-8); }
 .contacts a:hover, .contacts a:focus-visible { text-decoration: underline; }
+.contacts__links a:is(:hover, :focus-visible) {
+  color: var(--hero-pink);
+  text-decoration: none;
+}
 .contacts__conversation { margin-block-start: calc(-1 * var(--contacts-invitation-offset)); }
 .contacts__invitation {
   max-inline-size: var(--contacts-invitation-width);

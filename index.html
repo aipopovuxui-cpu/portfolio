@@ -32,10 +32,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=11">
+  <link rel="stylesheet" href="styles/tokens.css?v=14">
   <link rel="stylesheet" href="styles/base.css?v=7">
   <link rel="stylesheet" href="styles/components.css?v=3">
-  <link rel="stylesheet" href="styles/sections.css?v=26">
+  <link rel="stylesheet" href="styles/sections.css?v=33">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=9">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -89,8 +89,8 @@
   </dialog>
   <main>
     <section id="hero" class="section section--dark hero" aria-labelledby="hero-title">
-      <div class="hero__screen" data-reveal="frame-sequence" data-frame-count="90" data-expertise-frame="50">
-        <img class="hero__frame" data-reveal="frame-approach" data-final-frame="assets/img/hero/dialog-final.jpg" src="https://raw.githubusercontent.com/aipopovuxui-cpu/ui/06da657cb4cadb976e70baa6924a7b380da10fae/1.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      <div class="hero__screen" data-reveal="frame-sequence" data-frame-count="90" data-expertise-frame="34">
+        <img class="hero__frame" data-reveal="frame-approach" data-expertise-still="assets/img/hero/dialog-specialization.jpg" data-final-frame="assets/img/hero/dialog-final.jpg" src="https://raw.githubusercontent.com/aipopovuxui-cpu/ui/06da657cb4cadb976e70baa6924a7b380da10fae/1.jpg" alt="" width="1920" height="1080" fetchpriority="high">
         <div class="hero__content">
           <h1 id="hero-title" class="hero__title hero-display" lang="en" aria-label="Senior Product Ai Designer">
             <span class="hero-senior">Senior</span> <span>Product</span> <span><small class="hero__title-ai"><span>Ai</span></small><span class="hero__title-designer">Designer</span></span>
@@ -608,8 +608,8 @@
     </section>
   </main>
 
-  <script src="data/portfolio-content.js?v=06753870f2f5"></script>
+  <script src="data/portfolio-content.js?v=03370c89b3cc"></script>
   <script src="js/portfolio-content.js?v=9" data-apply></script>
-  <script type="module" src="js/main.js?v=20"></script>
+  <script type="module" src="js/main.js?v=22"></script>
 </body>
 </html>

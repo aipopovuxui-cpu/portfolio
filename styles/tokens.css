@@ -580,6 +580,7 @@
   --hero-stats-width: 20vw;
   --hero-stat-padding: 2.55vh;
   --hero-mobile-shade: linear-gradient(0deg, rgba(17,16,22,.94), rgba(17,16,22,.64) 30%, transparent 55%);
+  --hero-expertise-shade: linear-gradient(90deg, rgba(17,16,22,.78), rgba(17,16,22,.63) 25%, transparent 48%);
   --hero-short-screen: 640px;
   --expertise-width: 506px;
   --expertise-inset: var(--hero-design-inset);

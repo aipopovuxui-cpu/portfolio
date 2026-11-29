@@ -214,7 +214,7 @@ const frameExpertise = el => {
   update();
 };
 
-const frameSequence = (screen) => {
+const frameSequence = screen => {
   const section = screen.closest('section');
   const image = screen.querySelector('.hero__frame');
   const total = Number(screen.dataset.frameCount);
@@ -233,6 +233,7 @@ const frameSequence = (screen) => {
   const loaded = new Set([1]);
   const originalSource = image.dataset.portfolioFrameSource || image.src;
   const finalSource = image.dataset.finalFrame;
+  const expertiseSource = image.dataset.expertiseStill;
   const mobile = window.matchMedia('(max-width: 768px)');
   const focusBars = screen.querySelectorAll('.hero-focus-bar');
   const focusYears = screen.querySelectorAll('.hero-focus-year');
@@ -254,15 +255,16 @@ const frameSequence = (screen) => {
     });
   }
   const fixedImage = image.hasAttribute('data-portfolio-still') && !image.dataset.portfolioFrameSource;
-  const queue = new Set(fixedImage ? [] : [total, ...Array.from({ length: total - 2 }, (_, i) => i + 2)]);
+  const queue = new Set(fixedImage ? [] : [expertiseFrame, total, ...Array.from({ length: total - 2 }, (_, i) => i + 2)]);
   let target = 1;
   let rendered = 1;
   let inFlight = 0;
   let updatePending = false;
 
-  const frameURL = number => number === total && finalSource
-    ? new URL(finalSource, document.baseURI).href
-    : new URL(`${number}.jpg`, originalSource).href;
+  const frameURL = number => {
+    const local = number === total ? finalSource : number === expertiseFrame ? expertiseSource : '';
+    return local ? new URL(local, document.baseURI).href : new URL(`${number}.jpg`, originalSource).href;
+  };
   const draw = () => {
     if (mobile.matches || image.hasAttribute('data-portfolio-still') || !loaded.has(target)) return;
     const source = frameURL(target);
@@ -301,6 +303,7 @@ const frameSequence = (screen) => {
     screen.style.setProperty('--hero-side-progress', Math.min(1, offset / window.innerHeight));
     const progress = Math.min(1, offset / distance);
     target = 1 + Math.round(progress * (total - 1));
+    screen.style.setProperty('--hero-expertise-shade-opacity', Math.max(0, 1 - (target - expertiseFrame) / 16));
     const swap = Math.min(1, Math.max(0, (offset - distance) / swapDistance));
     const afterSpecialization = offset - distance - swapDistance;
     const reveal = Math.min(1, Math.max(0, afterSpecialization / revealDistance));
