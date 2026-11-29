@@ -1275,7 +1275,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\"]": {
         "text": {
-          "0": "Спроектировал сложную Data-heavy карточку контейнера в формате Drawer-панели. Объединил разрозненные данные о грузе, документах, трекинге и логистическом плече в единый интерфейс. Внедрил визуальный таймлайн для быстрого считывания статуса и вынес критически важные действия (синхронизация с 1С, отмена заявки) на уровень быстрого доступа."
+          "0": "Разработал сложную Data-heavy карточку контейнера в формате Drawer-панели. Объединил разрозненные данные о грузе, документах, трекинге и логистическом плече в единый интерфейс. Внедрил визуальный таймлайн для быстрого считывания статуса и вынес критически важные действия (синхронизация с 1С, отмена заявки) на уровень быстрого доступа."
         }
       },
       "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\",0]": {
@@ -1286,6 +1286,11 @@ window.PORTFOLIO_CONTENT = {
       "[\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\"]": {
         "text": {
           "0": "Спроектировал модуль интерактивного трекинга поездов (Geo-UI) в формате модального окна. Перевел табличные данные о перевозках в визуальный формат для быстрого считывания статуса. Спроектировал кастомные тултипы с ключевыми метриками (номер поезда, расстояние, время), что позволило логистам оперативно отслеживать местоположение грузов, не покидая основной реестр."
+        }
+      },
+      "[\"portfolio-34e72a08-3e76-4f65-9826-a1fa220e8025\"]": {
+        "text": {
+          "0": "Создал интерфейс создания заявки на вывоз контейнера. Реализовал паттерн Sticky Sidebar для моментального отображения предварительного расчета стоимости. Внедрил умный поиск и автозаполнение данных водителя (интеграция с реестрами) для сокращения ручного ввода. Использовал условную логику (табы, чекбоксы) для упрощения сложных логистических сценариев и снижения количества ошибок оператора."
         }
       }
     },
@@ -2184,6 +2189,28 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-34e72a08-3e76-4f65-9826-a1fa220e8025",
+      "page": "case-4.html",
+      "anchor": "[\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\"]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" data-portfolio-copy-below=\"\" style=\"translate: none !important; margin-block: 0px !important;\" id=\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\" data-portfolio-address=\"[&quot;portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab&quot;]\">\u003cspan style=\"font-weight: 600;\" data-portfolio-address=\"[&quot;portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab&quot;,0]\">Экраны:\u003c/span> Спроектировал модуль интерактивного трекинга поездов (Geo-UI) в формате модального окна. Перевел табличные данные о перевозках в визуальный формат для быстрого считывания статуса. Спроектировал кастомные тултипы с ключевыми метриками (номер поезда, расстояние, время), что позволило логистам оперативно отслеживать местоположение грузов, не покидая основной реестр.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-1791b905-50b3-40ac-8704-05fec07b5b95",
+      "page": "case-4.html",
+      "anchor": "[\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\"]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/components.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Страницы библиотеки Radar с базовыми цветами, состояниями и вариантами компонентов\" src=\"assets/img/projects/radar/components.webp\" style=\"translate: none !important; margin-block: 0px !important;\" class=\"portfolio-copy portfolio-added\" data-portfolio-copy-below=\"\" id=\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\" data-portfolio-address=\"[&quot;portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39&quot;]\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -2918,6 +2945,16 @@ window.PORTFOLIO_CONTENT = {
             "style": {
               "border-radius": "20px"
             }
+          },
+          "[\"portfolio-1791b905-50b3-40ac-8704-05fec07b5b95\"]": {
+            "attrs": {
+              "src": "assets/uploads/b606a6d7fefb1b2e8be2fbecac2fe4d0a366e2ee8a9a9439cb9f5c6ff1bcad24.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
           }
         }
       },
@@ -3235,7 +3272,9 @@ window.PORTFOLIO_CONTENT = {
           "[\"portfolio-31e7438f-7eb2-4e2f-b34e-9c02aecf357d\"]",
           "[\"portfolio-d0843f36-c27e-4816-87a9-11d845b97f90\"]",
           "[\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\"]",
-          "[\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\"]"
+          "[\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\"]",
+          "[\"portfolio-34e72a08-3e76-4f65-9826-a1fa220e8025\"]",
+          "[\"portfolio-1791b905-50b3-40ac-8704-05fec07b5b95\"]"
         ],
         "gap": 40
       },
