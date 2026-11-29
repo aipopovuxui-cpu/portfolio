@@ -104,6 +104,8 @@
   let imageDeleteTarget;
   let hoveredCaseBlock;
   const selection = new Set();
+  let textFragment;
+  const textTarget = '.case-story :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, figcaption, blockquote, a.portfolio-added)';
   const collapsedGroups = new Set();
   const groupsForPage = () => content.caseGroups?.[page] || [];
 
@@ -168,45 +170,54 @@
   orderControls.hidden = true;
   stage.append(imageTrigger, deleteTrigger, copyTrigger, orderControls);
 
-  function updateCaseControls(doc, target, place) {
-    const divider = target.closest('.case-story hr');
-    const hovered = divider || target.closest('.case-story > *');
-    if (!hovered) return;
-    const blocks = caseBlocks(hovered.parentElement);
+  function caseMoveTarget(node) {
+    if (!node?.matches('.case-story *')) return;
+    const parent = node.parentElement;
+    const blocks = caseBlocks(parent);
     const visible = blocks.filter(({ node }) => node.getClientRects().length);
-    const index = visible.findIndex(({ node }) => node === hovered);
+    const index = visible.findIndex(item => item.node === node);
     if (index === -1) return;
-    const nestedDivider = divider && !divider.parentElement.matches('.case-story');
-    hoveredCaseBlock = { block: visible[index], above: visible[index - 1], below: visible[index + 1], blocks, nestedDivider };
+    return { block: visible[index], above: visible[index - 1], below: visible[index + 1], blocks, parent };
+  }
+
+  function updateCaseControls(doc, target, place) {
+    const exact = target.closest(textTarget + ', .case-story :is(img, video, hr, .portfolio-animation)');
+    const item = caseMoveTarget(exact);
+    const hovered = item?.above || item?.below ? exact : target.closest('.case-story > *');
+    hoveredCaseBlock = caseMoveTarget(hovered);
+    if (!hoveredCaseBlock) return;
     up.disabled = !hoveredCaseBlock.above;
     down.disabled = !hoveredCaseBlock.below;
     const rect = hovered.getBoundingClientRect();
-    place(orderControls, rect.left, Math.max(0, rect.top));
-    orderControls.hidden = visible.length < 2 || rect.bottom <= 0 || rect.top >= doc.defaultView.innerHeight;
+    place(orderControls, rect.right, Math.max(48, rect.top));
+    orderControls.hidden = (up.disabled && down.disabled) || rect.bottom <= 0 || rect.top >= doc.defaultView.innerHeight;
   }
 
-  function moveCaseBlock(direction) {
-    if (!hoveredCaseBlock || operation) return;
-    const { block, above, below, blocks, nestedDivider } = hoveredCaseBlock;
+  function moveCaseBlock(direction, target = hoveredCaseBlock) {
+    if (!target || operation) return;
+    const { block, above, below, blocks, parent } = target;
     const neighbor = direction < 0 ? above : below;
     if (!neighbor) return;
-    if (nestedDivider) {
-      const group = (content.caseGroups?.[page] || []).find(item => item.members.includes(block.key));
-      const divider = content.blocks.find(item => item.page === page && JSON.stringify([item.id]) === block.key);
-      if (!group && !divider) return;
+    if (!parent.matches('.case-story')) {
+      const group = groupsForPage().find(item => item.id === parent.id);
       record();
       if (group && group.members.includes(neighbor.key)) {
         const from = group.members.indexOf(block.key);
         const to = group.members.indexOf(neighbor.key);
         [group.members[from], group.members[to]] = [group.members[to], group.members[from]];
-      } else if (divider) {
-        divider.anchor = neighbor.key;
-        divider.position = direction < 0 ? 'before' : 'after';
+      } else {
+        const key = address(parent);
+        const edits = content.edits[page] ||= {};
+        const order = blocks.map(item => item.key);
+        const from = order.indexOf(block.key);
+        const to = order.indexOf(neighbor.key);
+        [order[from], order[to]] = [order[to], order[from]];
+        (edits[key] ||= {}).childOrder = order;
       }
       hideImageTrigger();
       rebuildTree();
       changed();
-      return;
+      return true;
     }
     const order = blocks.map(({ key }) => key);
     const from = order.indexOf(block.key);
@@ -240,11 +251,11 @@
   stage.addEventListener('pointerleave', hideImageTrigger);
 
   function dividerAt(event) {
-    return event.target.closest('.case-story hr') || [...event.target.children, ...(event.target.parentElement?.children || [])].find(node => {
+    return event.target.closest('.case-story hr') || [...event.target.closest('.case-story')?.querySelectorAll('hr:not([hidden])') || []].find(node => {
       if (!node.matches('.case-story hr:not([hidden])')) return false;
       const bounds = node.getBoundingClientRect();
       return event.clientX >= bounds.left && event.clientX <= bounds.right &&
-        Math.abs(event.clientY - (bounds.top + bounds.height / 2)) <= 7;
+        bounds.width > 0 && Math.abs(event.clientY - (bounds.top + bounds.height / 2)) <= 9;
     });
   }
 
@@ -253,7 +264,8 @@
     const view = doc.defaultView;
     const showControls = event => {
       hideImageTrigger();
-      if (moving || operation || imageDialog.open || imageDeleteDialog.open) return;
+      if ((event.type === 'pointermove' && event.buttons) || event.ctrlKey || event.metaKey ||
+          moving || operation || imageDialog.open || imageDeleteDialog.open) return;
       const stageBox = stage.getBoundingClientRect();
       const viewBox = frame.getBoundingClientRect();
       const scale = viewBox.width / frame.offsetWidth;
@@ -574,7 +586,9 @@
 
   function rebuildTree() {
     baseTree = parse(sources.get(page));
-    apply(baseTree, page, { blocks: content.blocks, caseOrder: content.caseOrder, caseGroups: content.caseGroups });
+    const layoutEdits = Object.fromEntries(Object.entries(content.edits[page] || {})
+      .filter(([, edit]) => edit.childOrder).map(([key, { childOrder }]) => [key, { childOrder }]));
+    apply(baseTree, page, { blocks: content.blocks, edits: { [page]: layoutEdits }, caseOrder: content.caseOrder, caseGroups: content.caseGroups });
   }
 
   function preview() {
@@ -666,6 +680,49 @@
     if (scroll && !popup) target.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 
+  function captureTextSelection(doc) {
+    const selected = doc.getSelection();
+    if (!selected?.rangeCount || selected.isCollapsed) return false;
+    const range = selected.getRangeAt(0);
+    const node = range.startContainer.nodeType === Node.ELEMENT_NODE
+      ? range.startContainer : range.startContainer.parentElement;
+    const element = node?.closest(textTarget);
+    if (!element?.contains(range.endContainer) || !range.toString().trim()) return false;
+    const key = address(element);
+    if (!resolve(baseTree, key)) return false;
+    const prefix = doc.createRange();
+    prefix.selectNodeContents(element);
+    prefix.setEnd(range.startContainer, range.startOffset);
+    const start = prefix.toString().length;
+    const quote = range.toString();
+    selection.clear();
+    chosen = key;
+    section = '.case-story';
+    mode = 'element';
+    textFragment = { start, end: start + quote.length, quote };
+    renderNavigation();
+    renderInspector();
+    return true;
+  }
+
+  function caseKeyboard(event) {
+    if (event.key === 'Control' || event.key === 'Meta') hideImageTrigger();
+    if (!['ArrowUp', 'ArrowDown'].includes(event.key) || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || operation || moving || selection.size > 1 || textFragment ||
+        mode !== 'element' || section !== '.case-story' ||
+        event.target.closest?.('input, textarea, select, [contenteditable], dialog, [role="dialog"]')) return;
+    const direction = event.key === 'ArrowUp' ? -1 : 1;
+    let node = resolve(frame.contentDocument, chosen);
+    let target = caseMoveTarget(node);
+    while (target && !target.above && !target.below) {
+      node = node.parentElement;
+      target = caseMoveTarget(node);
+    }
+    if (!(direction < 0 ? target?.above : target?.below)) return;
+    event.preventDefault();
+    moveCaseBlock(direction, target);
+  }
+
   frame.addEventListener('load', () => {
     const doc = frame.contentDocument;
     if (doc?.documentElement?.dataset.editorPage !== page || doc.documentElement.dataset.editorDevice !== device) return;
@@ -698,11 +755,22 @@
     }
     bindDragging(doc);
     bindImageReplacement(doc);
+    doc.addEventListener('keydown', caseKeyboard);
+    doc.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' && event.target.closest(textTarget)) hideImageTrigger();
+    });
+    doc.addEventListener('dragstart', event => {
+      if (event.target.closest('.case-story')) event.preventDefault();
+    });
+    doc.addEventListener('mouseup', event => {
+      if (!moving && !event.ctrlKey && !event.metaKey) captureTextSelection(doc);
+    });
     doc.addEventListener('click', event => {
       if (moving) { event.preventDefault(); return; }
       const clicked = dividerAt(event) || event.target.closest('svg')?.parentElement || event.target;
       if (clicked.closest('video[data-editor-selected]')) return;
       event.preventDefault();
+      if (!event.ctrlKey && !event.metaKey && captureTextSelection(doc)) return;
       const indicator = clicked.closest('.proof__indicator');
       if (indicator) {
         openRecommendations([...doc.querySelectorAll('.proof__indicator')].indexOf(indicator));
@@ -855,6 +923,8 @@
   function selectItem(key, scroll, multi) {
     const item = resolve(baseTree, key);
     if (!multi || !item?.matches('.case-story *') || item.matches('.portfolio-group')) return choose(key, scroll);
+    textFragment = undefined;
+    frame.contentDocument?.getSelection()?.removeAllRanges();
     if (selection.has(key)) selection.delete(key);
     else selection.add(key);
     chosen = selection.has(key) ? key : [...selection].at(-1) || '';
@@ -868,6 +938,8 @@
 
   function choose(key, scroll) {
     selection.clear();
+    textFragment = undefined;
+    frame.contentDocument?.getSelection()?.removeAllRanges();
     const wasRecommendations = mode === 'recommendations';
     if (mode !== 'element') tab = 'content';
     moving = false;
@@ -1524,10 +1596,15 @@
     scope.textContent = scoped && !reviewing
       ? (device === 'mobile' ? 'Только мобильная версия · до 768 px' : 'Только десктопная версия · от 769 px')
       : 'Общее содержимое обеих версий';
-    element('selected').textContent = multiple ? `Выбрано элементов: ${selection.size}` : reviewing ? 'Рекомендации' : global ? 'Общие стили' : titleFor(node);
+    element('selected').textContent = textFragment ? 'Выделенный текст' : multiple ? `Выбрано элементов: ${selection.size}` : reviewing ? 'Рекомендации' : global ? 'Общие стили' : titleFor(node);
     for (const control of document.querySelectorAll('[data-tab]')) {
-      control.hidden = multiple || Boolean(activeGroup) || reviewing || global || (control.dataset.tab === 'media' && !media);
+      control.hidden = Boolean(textFragment) || multiple || Boolean(activeGroup) || reviewing || global || (control.dataset.tab === 'media' && !media);
       control.setAttribute('aria-pressed', String(control.dataset.tab === tab));
+    }
+    if (textFragment) {
+      scope.textContent = 'Только выделенный фрагмент · обе версии';
+      fragmentFields();
+      return;
     }
     if (multiple) {
       const control = button('▣ Сгруппировать', groupSelection, 'primary');
@@ -1595,6 +1672,53 @@
         changed();
       }, removed ? '' : 'danger'));
     }
+  }
+
+  function fragmentFields() {
+    const key = chosen;
+    const { start, end, quote } = textFragment;
+    const rangeKey = start + ':' + end;
+    const savedStyle = () => content.edits[page]?.[key]?.fragments?.[rangeKey]?.style || {};
+    fields.append(make('p', quote.slice(0, 160), 'field-note'));
+    const properties = [
+      ['font-family', 'Шрифт'], ['font-size', 'Кегль'], ['font-weight', 'Насыщенность'],
+      ['font-style', 'Начертание'], ['text-decoration-line', 'Подчёркивание'],
+      ['letter-spacing', 'Межбуквенный интервал'], ['color', 'Цвет', true], ['background-color', 'Фон', true],
+    ];
+    const node = resolve(frame.contentDocument, key);
+    const computed = node && frame.contentWindow.getComputedStyle(node);
+    for (const [property, label, color] of properties) {
+      const input = field(fields, label, {
+        value: savedStyle()[property] || '', placeholder: computed?.getPropertyValue(property), color, event: 'change',
+        onInput: value => {
+          let next = value.trim();
+          if (next && ['font-size', 'letter-spacing'].includes(property) && /^-?\d+(\.\d+)?$/.test(next)) next += 'px';
+          input.setCustomValidity(next && !CSS.supports(property, next) ? 'Проверьте значение.' : '');
+          if (!input.reportValidity()) return;
+          const styles = { ...savedStyle() };
+          if (next) styles[property] = next;
+          else delete styles[property];
+          updateEdit('fragments', rangeKey, Object.keys(styles).length ? { start, end, quote, style: styles } : undefined, page, key);
+        },
+      });
+      const examples = { 'font-style': ['normal', 'italic'], 'text-decoration-line': ['none', 'underline', 'line-through'] };
+      const values = typographyOptions[property] || examples[property];
+      if (values) {
+        const options = make('datalist');
+        options.id = 'fragment-' + property;
+        for (const value of values) {
+          const option = make('option');
+          option.value = value;
+          options.append(option);
+        }
+        input.setAttribute('list', options.id);
+        fields.append(options);
+      }
+    }
+    fields.append(button('Сбросить стиль фрагмента', () => {
+      updateEdit('fragments', rangeKey, undefined, page, key);
+      renderInspector();
+    }), button('К настройкам блока', () => choose(key, false)));
   }
 
   function setRemoval(draft, targetPage, key, removed) {
@@ -1876,6 +2000,7 @@
   element('search').addEventListener('input', renderItems);
   element('global').addEventListener('click', () => {
     selection.clear();
+    textFragment = undefined;
     mode = 'global';
     moving = false;
     element('editor-message').textContent = '';
@@ -1957,6 +2082,7 @@
   });
   document.addEventListener('focusout', () => { undoInput = null; });
   document.addEventListener('keydown', event => {
+    caseKeyboard(event);
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && !element('workspace').hidden) {
       event.preventDefault();
       runOperation(save, 'Сохраняю…');

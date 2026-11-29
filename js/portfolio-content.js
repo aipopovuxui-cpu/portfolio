@@ -11,8 +11,9 @@
   ]);
   const skip = 'script, style, link, svg, canvas, noscript, template';
   const inlineLink = '[data-portfolio-inline-link]';
+  const inlineStyle = '[data-portfolio-inline-style]';
   const copyRow = '[data-portfolio-copy-row]';
-  const transparent = inlineLink + ', ' + copyRow;
+  const transparent = inlineLink + ', ' + copyRow + ', ' + inlineStyle;
   const children = element => {
     const nodes = [...element.children].flatMap(child => child.matches(transparent) ? children(child) : [child])
       .filter(child => !child.matches(skip + ', .portfolio-added'));
@@ -34,6 +35,7 @@
   };
 
   function address(element) {
+    if (element.matches(inlineStyle)) return element.dataset.portfolioInlineStyle;
     if (element.dataset?.portfolioAddress) return element.dataset.portfolioAddress;
     if (element.matches(inlineLink)) element = element.parentElement;
     const path = [];
@@ -203,7 +205,7 @@
     for (const node of [root, ...root.querySelectorAll('*')]) {
       for (const attribute of [...node.attributes]) {
         const name = attribute.name.toLowerCase();
-        if (/^on|^data-editor/.test(name) || /^(?:id|name|autofocus|srcdoc|action|formaction|ping|srcset|data-reveal|data-portfolio-copy-row|data-portfolio-original|data-portfolio-address|data-portfolio-case-index)$/.test(name)) {
+        if (/^on|^data-editor/.test(name) || /^(?:id|name|autofocus|srcdoc|action|formaction|ping|srcset|data-reveal|data-portfolio-copy-row|data-portfolio-original|data-portfolio-address|data-portfolio-case-index|data-portfolio-inline-style)$/.test(name)) {
           node.removeAttributeNode(attribute);
         } else if (/^(?:href|xlink:href|src|data-src|data-portfolio-src|poster)$/.test(name) && !url(attribute.value, name.endsWith('href'))) {
           node.removeAttributeNode(attribute);
@@ -429,13 +431,18 @@
     }
   }
 
-  function applyCaseGroups(doc, groups) {
-    const story = doc.querySelector('.case-story');
-    if (!story || !groups?.length) return;
+  function stableCaseAddresses(story) {
     const stable = new Map([story, ...story.querySelectorAll('*')]
       .filter(node => !node.matches(transparent))
       .map(node => [address(node), node]).filter(([key]) => key));
     for (const [key, node] of stable) node.setAttribute('data-portfolio-address', key);
+    return stable;
+  }
+
+  function applyCaseGroups(doc, groups) {
+    const story = doc.querySelector('.case-story');
+    if (!story || !groups?.length) return;
+    const stable = stableCaseAddresses(story);
     for (const { id, members, gap } of groups) {
       if (!/^portfolio-group-[a-z0-9-]+$/.test(id) || !Array.isArray(members) ||
           !Number.isFinite(gap) || gap < 0) continue;
@@ -458,6 +465,56 @@
         if (parent !== story && !parent.children.length && !parent.textContent.trim()) {
           parent.hidden = true;
           parent.dataset.portfolioGroupSource = '';
+        }
+      }
+    }
+  }
+
+  function applyChildOrders(doc, edits) {
+    const story = doc.querySelector('.case-story');
+    const orders = edits.filter(([, edit]) => Array.isArray(edit.childOrder));
+    if (!story || !orders.length) return;
+    stableCaseAddresses(story);
+    for (const [key, { childOrder }] of orders) {
+      const parent = resolve(doc, key);
+      if (!parent || !story.contains(parent)) continue;
+      const blocks = caseBlocks(parent);
+      const byKey = new Map(blocks.map(block => [block.key, block.node]));
+      const ranked = childOrder.filter(item => byKey.has(item));
+      const known = new Set(ranked);
+      let next = 0;
+      parent.append(...blocks.map(block => known.has(block.key) ? byKey.get(ranked[next++]) : block.node));
+    }
+  }
+
+  function applyInlineStyles(doc, edits) {
+    for (const [key, edit] of edits) {
+      if (!edit.fragments) continue;
+      const element = resolve(doc, key);
+      if (!element) continue;
+      for (const fragment of Object.values(edit.fragments)) {
+        const { start, end, quote, style: styles } = fragment || {};
+        if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start ||
+            !quote || element.textContent.slice(start, end) !== quote) continue;
+        const walker = doc.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const parts = [];
+        let offset = 0;
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const from = Math.max(0, start - offset);
+          const to = Math.min(node.length, end - offset);
+          if (to > from) parts.push({ node, from, to });
+          offset += node.length;
+          if (offset >= end) break;
+        }
+        for (const { node, from, to } of parts) {
+          const range = doc.createRange();
+          range.setStart(node, from);
+          range.setEnd(node, to);
+          const span = doc.createElement('span');
+          span.dataset.portfolioInlineStyle = key;
+          for (const [name, value] of Object.entries(styles || {})) style(span, name, value);
+          range.surroundContents(span);
         }
       }
     }
@@ -538,6 +595,8 @@
     if (groups?.some(group => content.caseOrder?.[page]?.includes(JSON.stringify([group.id])))) {
       applyCaseOrder(doc, content.caseOrder[page], []);
     }
+    applyChildOrders(doc, edits);
+    applyInlineStyles(doc, edits);
     if (page === 'index.html' && content.sectionOrder?.length) {
       const sections = mainSections(doc);
       const ordered = mainSections(doc, content.sectionOrder);
