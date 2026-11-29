@@ -1766,7 +1766,8 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px"
+              "translate": "0px 50px",
+              "border-radius": "20px"
             }
           },
           "[\"radar-audit\",1]": {
@@ -1786,7 +1787,8 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-architecture\",2]": {
             "style": {
-              "translate": "0px 50px"
+              "translate": "0px 50px",
+              "border-radius": "20px"
             },
             "attrs": {
               "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
@@ -1816,7 +1818,8 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px"
+              "translate": "0px 60px",
+              "border-radius": "20px"
             }
           },
           "[\"radar-components-title\"]": {
@@ -1841,7 +1844,8 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px"
+              "translate": "0px 50px",
+              "border-radius": "20px"
             }
           },
           "[\"radar-result\"]": {
@@ -1856,7 +1860,8 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px"
+              "translate": "0px 60px",
+              "border-radius": "20px"
             }
           },
           "[\"radar-result-title\"]": {
