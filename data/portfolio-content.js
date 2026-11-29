@@ -2359,6 +2359,17 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-0f5148cb-e802-4354-a80c-fdec053cf6fb",
+      "page": "case-3.html",
+      "anchor": "[\"radar-components\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/components.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Страницы библиотеки Radar с базовыми цветами, состояниями и вариантами компонентов\" src=\"assets/img/projects/radar/components.webp\" data-portfolio-address=\"[&quot;radar-components&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -2901,9 +2912,19 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-1a20904d-d201-4bb0-b272-619d6094520b\"]": {
             "attrs": {
-              "src": "assets/uploads/c0a07413221110146c302709408e632157034a9195ed5155c0c4b6484907c7a1.jpg",
+              "src": "assets/uploads/8b66dd4384291e13c07c081975578102808b7da6e50840f83fd0b31318881601.jpg",
               "width": "2128",
               "height": "2852"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-0f5148cb-e802-4354-a80c-fdec053cf6fb\"]": {
+            "attrs": {
+              "src": "assets/uploads/8a42b80a933563e8f700cee7d8d3932478bd25b357c76e801ad7e4959eb22576.jpg",
+              "width": "2128",
+              "height": "1500"
             },
             "style": {
               "border-radius": "20px"
@@ -3374,8 +3395,8 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-result-title\"]",
           "[\"radar-result\",1]",
           "[\"portfolio-1b65f64f4d6fab5201db682db799bd8d\"]",
-          "[\"portfolio-2814e7e399b8d6cd2e311fa732f31624\"]",
           "[\"radar-result\",2]",
+          "[\"portfolio-2814e7e399b8d6cd2e311fa732f31624\"]",
           "[\"portfolio-1a20904d-d201-4bb0-b272-619d6094520b\"]"
         ],
         "gap": 40
@@ -3396,7 +3417,8 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-components-title\"]",
           "[\"radar-components\",1]",
           "[\"portfolio-fe4c6d54f089e89256d7aa90ac125a2e\"]",
-          "[\"radar-components\",2]"
+          "[\"radar-components\",2]",
+          "[\"portfolio-0f5148cb-e802-4354-a80c-fdec053cf6fb\"]"
         ],
         "gap": 40
       },
