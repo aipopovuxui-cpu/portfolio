@@ -2775,7 +2775,7 @@ window.PORTFOLIO_CONTENT = {
         "case-4.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/1e3f40b8873631412b26bcac6ecd07d38954124c7ce73af5bfbd57223c82fd0d.png",
+              "src": "assets/uploads/a657e81b607f8a3c98c47418176b4c9e97dfc54ddf2513b4efb4235f11d3ffab.jpg",
               "width": "2128",
               "height": "1500"
             },
@@ -2795,7 +2795,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-components\",2]": {
             "attrs": {
-              "src": "assets/uploads/2e99cb4c1db86cad0ade27e02765c8a1d24868d22a4a20096b7244bd0ab592fc.jpg",
+              "src": "assets/uploads/a18ace1d1d5c69503cd0a94bb457c4fba313649891e35e139b3072b66f15c84c.jpg",
               "width": "2128",
               "height": "1500"
             },
