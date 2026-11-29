@@ -649,6 +649,9 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "Успешно завершил полный цикл создания Design System. Интегрировал новые компоненты в платформу Radar и вывел их в общую экосистему EPAM. Обеспечил сквозной процесс: каждый компонент прошел путь от проектирования и документирования до разработки и QA (что отражено в карточках компонентов). Подготовил исчерпывающую документацию для дизайнеров и разработчиков, а также запустил Storybook как единый источник правды. Проект получил внутренние награды «EPAM TOP 100» и «Team of Stars»."
         }
+      },
+      "[\"portfolio-7ee6dcb7-cada-4a2f-ac71-bc727f129b78\"]": {
+        "removed": true
       }
     }
   },
@@ -845,6 +848,17 @@ window.PORTFOLIO_CONTENT = {
       "text": "ыаываыаваы",
       "video": false,
       "metrics": []
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-7ee6dcb7-cada-4a2f-ac71-bc727f129b78",
+      "page": "case-5.html",
+      "anchor": "[\"\",3,0,1,1,1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Radar помогает командам EPAM работать с данными в реальном времени. Из-за независимой разработки одни и те же элементы отличались на разных экранах. Моей задачей было собрать общую библиотеку и связать её с кодом.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -1070,7 +1084,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-5\",1]": {
             "attrs": {
-              "background": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg"
+              "background": "assets/uploads/4ac1b3357caea57fb1ebbc02395fb4be4467d88cdac2884fd1a4df0dead8738b.png"
             },
             "style": {
               "height": "auto",
