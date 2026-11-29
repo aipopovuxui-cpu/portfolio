@@ -167,6 +167,9 @@
       case 'heading':
         element = create(doc, 'h3', '', text);
         break;
+      case 'divider':
+        element = create(doc, 'hr', 'portfolio-divider');
+        break;
       case 'text':
         element = create(doc, 'p', '', text);
         break;
@@ -199,7 +202,7 @@
         const name = attribute.name.toLowerCase();
         if (/^on|^data-editor/.test(name) || /^(?:id|name|autofocus|srcdoc|action|formaction|ping|srcset|data-reveal|data-portfolio-copy-row|data-portfolio-original)$/.test(name)) {
           node.removeAttributeNode(attribute);
-        } else if (/^(?:href|xlink:href|src|data-src|poster)$/.test(name) && !url(attribute.value, name.endsWith('href'))) {
+        } else if (/^(?:href|xlink:href|src|data-src|data-portfolio-src|poster)$/.test(name) && !url(attribute.value, name.endsWith('href'))) {
           node.removeAttributeNode(attribute);
         }
       }
@@ -404,7 +407,7 @@
     });
   }
 
-  function applyCaseOrder(doc, order) {
+  function applyCaseOrder(doc, order, linkedBlocks) {
     const story = doc.querySelector('.case-story');
     if (!story || !order?.length) return;
     const blocks = caseBlocks(story);
@@ -415,6 +418,12 @@
     children(story).forEach((node, index) => { node.dataset.portfolioCaseIndex = index; });
     let next = 0;
     story.append(...blocks.map(({ node, key }) => known.has(key) ? byKey.get(ranked[next++]) : node));
+    for (const { anchor, element, position } of linkedBlocks) {
+      if (anchor.parentElement === story && element.parentElement === story && !known.has(address(element))) {
+        if (position === 'before') anchor.before(element);
+        else anchor.after(element);
+      }
+    }
   }
 
   function apply(doc, page, content, previewDevice) {
@@ -426,14 +435,22 @@
     const sectionAttachments = new Map();
     const startTail = new Map();
     const afterTail = new Map();
+    const linkedBlocks = [];
     blocks.forEach((block, index) => {
       const anchor = anchors[index] || resolve(doc, block.anchor);
       if (!anchor) return;
       const element = createBlock(doc, block);
       if (!element) return;
       if (block.type === 'copy') {
-        const previous = afterTail.get(anchor) || anchor;
-        attachCopy(doc, previous, element, block.layout);
+        if (block.position === 'below') {
+          element.dataset.portfolioCopyBelow = '';
+          anchor.after(element);
+          linkedBlocks.push({ anchor, element, position: 'after' });
+        } else {
+          const previous = afterTail.get(anchor) || anchor;
+          attachCopy(doc, previous, element, block.layout);
+          afterTail.set(anchor, element);
+        }
         if (element.closest('.case-story')) {
           for (const node of [element, ...element.querySelectorAll('[style]')]) {
             for (const property of caseImageLayout) {
@@ -442,7 +459,6 @@
             }
           }
         }
-        afterTail.set(anchor, element);
       } else if (block.position === 'before') {
         anchor.before(element);
       } else if (block.position === 'after') {
@@ -454,6 +470,9 @@
         startTail.set(anchor, element);
       } else {
         anchor.append(element);
+      }
+      if (block.type === 'divider' && ['before', 'after'].includes(block.position)) {
+        linkedBlocks.push({ anchor, element, position: block.position });
       }
       if (element.parentElement?.matches('main') && ['before', 'after'].includes(block.position)) {
         const section = anchor.matches('section[id]') ? anchor : sectionAttachments.get(anchor);
@@ -468,7 +487,7 @@
     doc.querySelectorAll('img[data-portfolio-src]:not([src])').forEach(image => {
       image.src = image.dataset.portfolioSrc;
     });
-    applyCaseOrder(doc, content.caseOrder?.[page]);
+    applyCaseOrder(doc, content.caseOrder?.[page], linkedBlocks);
     if (page === 'index.html' && content.sectionOrder?.length) {
       const sections = mainSections(doc);
       const ordered = mainSections(doc, content.sectionOrder);

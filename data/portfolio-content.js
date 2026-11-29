@@ -302,6 +302,34 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"\",3,0,0,1,2,4,1]": {
         "removed": true
+      },
+      "[\"radar-audit\",1]": {
+        "text": {
+          "0": "На старте проекта Radar мы столкнулись с классической проблемой: каждая команда исторически добавляла свои компоненты, из-за чего появились дубли и конфликты в UX. Моей первой задачей стал глубокий анализ. Я собрал все рабочие экраны, провел их инвентаризацию и сопоставил компоненты между собой. В Miro я систематизировал все находки: отметил места единообразия, которые можно масштабировать и переиспользовать, и выделил конфликтные элементы. Также я разложил все экраны по трем блокам — Done, Check и Out of Scope, чтобы команда четко видела границы текущей работы. Этот этап позволил нам не просто нарисовать новые компоненты, а подготовить обоснованную архитектуру системы и выявить реальные UX-проблемы до этапа интеграции."
+        }
+      },
+      "[\"portfolio-3d25b272e15fdf85b10d87499c069a11\"]": {
+        "removed": true
+      },
+      "[\"radar-architecture\",1]": {
+        "text": {
+          "0": "После анализа я перешел к архитектуре, чтобы выстроить систему, а не просто нарисовать компоненты. В Miro я разложил интерфейс на базовые атомы и выстроил их связи. В FigJam глубоко проработал анатомию, состояния и триггеры компонентов, а для сложных элементов построил деревья решений, чтобы закрыть все edge cases. Финалом стало формирование понятных и приоритизированных задач в Jira для этапа проектирования."
+        }
+      },
+      "[\"radar-components\",1]": {
+        "text": {
+          "0": "Моей задачей было создать готовую к коду систему. Я провел токенизацию (семантические цвета и состояния), задокументировал анатомию, правила и ограничения компонентов. Собрав это в единую базу знаний, я защитил решения перед дизайнерами и разработчиками. Итог — полностью утвержденная библиотека, переданная в разработку для интеграции."
+        }
+      },
+      "[\"radar-integration\",1]": {
+        "text": {
+          "0": "На этапе интеграции я нашел и структурировал в Figma 1500+ мест использования компонентов. Передал разработчикам карту замен и вместе с командой разобрал сложные кейсы , чтобы избежать поломки логики. В результате мы внедрили 1500+ компонентов и попутно устранили UX-несоответствия старых экранов."
+        }
+      },
+      "[\"radar-result\",1]": {
+        "text": {
+          "0": "Успешно завершил полный цикл создания Design System. Интегрировал новые компоненты в платформу Radar и вывел их в общую экосистему EPAM. Обеспечил сквозной процесс: каждый компонент прошел путь от проектирования и документирования до разработки и QA (что отражено в карточках компонентов). Подготовил исчерпывающую документацию для дизайнеров и разработчиков, а также запустил Storybook как единый источник правды. Проект получил внутренние награды «EPAM TOP 100» и «Team of Stars»."
+        }
       }
     },
     "eis-sob.html": {
@@ -316,23 +344,32 @@ window.PORTFOLIO_CONTENT = {
       "[\"\",3,0,0,1,2,4,1]": {
         "removed": true
       },
-      "[\"portfolio-130d419a-fb40-4ab6-a8ad-85588c09e083\"]": {
-        "style": {
-          "font-family": "Onest",
-          "font-size": "20px",
-          "font-weight": "400"
-        },
-        "removed": true
-      },
-      "[\"portfolio-418411ef-eb7e-4905-a468-ab6baa9b1b51\"]": {
-        "removed": true
-      },
-      "[\"\",3,0,1,2]": {
-        "removed": true
-      },
-      "[\"portfolio-bc75ea72-80b1-4803-af4d-4bc480e2282c\"]": {
+      "[\"radar-audit\",1]": {
         "text": {
-          "0": "Содержимое — можно назначить ссылку кнопке или тексту и удалить выбранный элемент. Удалённый элемент можно восстановить из списка.\n- Медиа — можно заменить изображение или видео для выбранной версии сайта.\n- Отменить — возвращает до 10 последних действий за сеанс. Работает и Ctrl+Z.\nНа мобильном первый экран теперь статичный, с первым кадром и без звуковой волны. Остальные разделы доступны обычной прокруткой."
+          "0": "На старте проекта Radar мы столкнулись с классической проблемой: каждая команда исторически добавляла свои компоненты, из-за чего появились дубли и конфликты в UX. Моей первой задачей стал глубокий анализ. Я собрал все рабочие экраны, провел их инвентаризацию и сопоставил компоненты между собой. В Miro я систематизировал все находки: отметил места единообразия, которые можно масштабировать и переиспользовать, и выделил конфликтные элементы. Также я разложил все экраны по трем блокам — Done, Check и Out of Scope, чтобы команда четко видела границы текущей работы. Этот этап позволил нам не просто нарисовать новые компоненты, а подготовить обоснованную архитектуру системы и выявить реальные UX-проблемы до этапа интеграции."
+        }
+      },
+      "[\"portfolio-29f307e863f89bcbf8aa5917caaaeb82\"]": {
+        "removed": true
+      },
+      "[\"radar-architecture\",1]": {
+        "text": {
+          "0": "После анализа я перешел к архитектуре, чтобы выстроить систему, а не просто нарисовать компоненты. В Miro я разложил интерфейс на базовые атомы и выстроил их связи. В FigJam глубоко проработал анатомию, состояния и триггеры компонентов, а для сложных элементов построил деревья решений, чтобы закрыть все edge cases. Финалом стало формирование понятных и приоритизированных задач в Jira для этапа проектирования."
+        }
+      },
+      "[\"radar-components\",1]": {
+        "text": {
+          "0": "Моей задачей было создать готовую к коду систему. Я провел токенизацию (семантические цвета и состояния), задокументировал анатомию, правила и ограничения компонентов. Собрав это в единую базу знаний, я защитил решения перед дизайнерами и разработчиками. Итог — полностью утвержденная библиотека, переданная в разработку для интеграции."
+        }
+      },
+      "[\"radar-integration\",1]": {
+        "text": {
+          "0": "На этапе интеграции я нашел и структурировал в Figma 1500+ мест использования компонентов. Передал разработчикам карту замен и вместе с командой разобрал сложные кейсы , чтобы избежать поломки логики. В результате мы внедрили 1500+ компонентов и попутно устранили UX-несоответствия старых экранов."
+        }
+      },
+      "[\"radar-result\",1]": {
+        "text": {
+          "0": "Успешно завершил полный цикл создания Design System. Интегрировал новые компоненты в платформу Radar и вывел их в общую экосистему EPAM. Обеспечил сквозной процесс: каждый компонент прошел путь от проектирования и документирования до разработки и QA (что отражено в карточках компонентов). Подготовил исчерпывающую документацию для дизайнеров и разработчиков, а также запустил Storybook как единый источник правды. Проект получил внутренние награды «EPAM TOP 100» и «Team of Stars»."
         }
       }
     },
@@ -398,14 +435,33 @@ window.PORTFOLIO_CONTENT = {
       "[\"\",3,0,0,1,2,4,0]": {
         "removed": true
       },
-      "[\"\",3,0,1,0]": {
+      "[\"radar-audit\",1]": {
+        "text": {
+          "0": "На старте проекта Radar мы столкнулись с классической проблемой: каждая команда исторически добавляла свои компоненты, из-за чего появились дубли и конфликты в UX. Моей первой задачей стал глубокий анализ. Я собрал все рабочие экраны, провел их инвентаризацию и сопоставил компоненты между собой. В Miro я систематизировал все находки: отметил места единообразия, которые можно масштабировать и переиспользовать, и выделил конфликтные элементы. Также я разложил все экраны по трем блокам — Done, Check и Out of Scope, чтобы команда четко видела границы текущей работы. Этот этап позволил нам не просто нарисовать новые компоненты, а подготовить обоснованную архитектуру системы и выявить реальные UX-проблемы до этапа интеграции."
+        }
+      },
+      "[\"portfolio-60b5d2251da11761af93915d000350d3\"]": {
         "removed": true
       },
-      "[\"\",3,0,1,2]": {
-        "removed": true
+      "[\"radar-architecture\",1]": {
+        "text": {
+          "0": "После анализа я перешел к архитектуре, чтобы выстроить систему, а не просто нарисовать компоненты. В Miro я разложил интерфейс на базовые атомы и выстроил их связи. В FigJam глубоко проработал анатомию, состояния и триггеры компонентов, а для сложных элементов построил деревья решений, чтобы закрыть все edge cases. Финалом стало формирование понятных и приоритизированных задач в Jira для этапа проектирования."
+        }
       },
-      "[\"\",3,0,1,3]": {
-        "removed": true
+      "[\"radar-components\",1]": {
+        "text": {
+          "0": "Моей задачей было создать готовую к коду систему. Я провел токенизацию (семантические цвета и состояния), задокументировал анатомию, правила и ограничения компонентов. Собрав это в единую базу знаний, я защитил решения перед дизайнерами и разработчиками. Итог — полностью утвержденная библиотека, переданная в разработку для интеграции."
+        }
+      },
+      "[\"radar-integration\",1]": {
+        "text": {
+          "0": "На этапе интеграции я нашел и структурировал в Figma 1500+ мест использования компонентов. Передал разработчикам карту замен и вместе с командой разобрал сложные кейсы , чтобы избежать поломки логики. В результате мы внедрили 1500+ компонентов и попутно устранили UX-несоответствия старых экранов."
+        }
+      },
+      "[\"radar-result\",1]": {
+        "text": {
+          "0": "Успешно завершил полный цикл создания Design System. Интегрировал новые компоненты в платформу Radar и вывел их в общую экосистему EPAM. Обеспечил сквозной процесс: каждый компонент прошел путь от проектирования и документирования до разработки и QA (что отражено в карточках компонентов). Подготовил исчерпывающую документацию для дизайнеров и разработчиков, а также запустил Storybook как единый источник правды. Проект получил внутренние награды «EPAM TOP 100» и «Team of Stars»."
+        }
       }
     },
     "case-4.html": {
@@ -468,6 +524,34 @@ window.PORTFOLIO_CONTENT = {
       "[\"\",3,0,0,1,2,0,1]": {
         "text": {
           "0": "2022-2023"
+        }
+      },
+      "[\"radar-audit\",1]": {
+        "text": {
+          "0": "На старте проекта Radar мы столкнулись с классической проблемой: каждая команда исторически добавляла свои компоненты, из-за чего появились дубли и конфликты в UX. Моей первой задачей стал глубокий анализ. Я собрал все рабочие экраны, провел их инвентаризацию и сопоставил компоненты между собой. В Miro я систематизировал все находки: отметил места единообразия, которые можно масштабировать и переиспользовать, и выделил конфликтные элементы. Также я разложил все экраны по трем блокам — Done, Check и Out of Scope, чтобы команда четко видела границы текущей работы. Этот этап позволил нам не просто нарисовать новые компоненты, а подготовить обоснованную архитектуру системы и выявить реальные UX-проблемы до этапа интеграции."
+        }
+      },
+      "[\"portfolio-05743f09d4641878af5606ec404833d5\"]": {
+        "removed": true
+      },
+      "[\"radar-architecture\",1]": {
+        "text": {
+          "0": "После анализа я перешел к архитектуре, чтобы выстроить систему, а не просто нарисовать компоненты. В Miro я разложил интерфейс на базовые атомы и выстроил их связи. В FigJam глубоко проработал анатомию, состояния и триггеры компонентов, а для сложных элементов построил деревья решений, чтобы закрыть все edge cases. Финалом стало формирование понятных и приоритизированных задач в Jira для этапа проектирования."
+        }
+      },
+      "[\"radar-components\",1]": {
+        "text": {
+          "0": "Моей задачей было создать готовую к коду систему. Я провел токенизацию (семантические цвета и состояния), задокументировал анатомию, правила и ограничения компонентов. Собрав это в единую базу знаний, я защитил решения перед дизайнерами и разработчиками. Итог — полностью утвержденная библиотека, переданная в разработку для интеграции."
+        }
+      },
+      "[\"radar-integration\",1]": {
+        "text": {
+          "0": "На этапе интеграции я нашел и структурировал в Figma 1500+ мест использования компонентов. Передал разработчикам карту замен и вместе с командой разобрал сложные кейсы , чтобы избежать поломки логики. В результате мы внедрили 1500+ компонентов и попутно устранили UX-несоответствия старых экранов."
+        }
+      },
+      "[\"radar-result\",1]": {
+        "text": {
+          "0": "Успешно завершил полный цикл создания Design System. Интегрировал новые компоненты в платформу Radar и вывел их в общую экосистему EPAM. Обеспечил сквозной процесс: каждый компонент прошел путь от проектирования и документирования до разработки и QA (что отражено в карточках компонентов). Подготовил исчерпывающую документацию для дизайнеров и разработчиков, а также запустил Storybook как единый источник правды. Проект получил внутренние награды «EPAM TOP 100» и «Team of Stars»."
         }
       }
     },
@@ -570,27 +654,6 @@ window.PORTFOLIO_CONTENT = {
   },
   "blocks": [
     {
-      "id": "portfolio-41d2fe75-bdcb-47b6-ab56-956194526b56",
-      "page": "eis-sob.html",
-      "type": "img",
-      "anchor": "[\"\",3,0,1]",
-      "position": "end",
-      "src": "assets/uploads/d14124fac40fc7f3ab26d6981d44ad827846560c529323853ac632682a40203b.jpg",
-      "alt": "",
-      "video": false,
-      "metrics": []
-    },
-    {
-      "id": "portfolio-bc75ea72-80b1-4803-af4d-4bc480e2282c",
-      "page": "eis-sob.html",
-      "type": "text",
-      "anchor": "[\"\",3,0,1]",
-      "position": "end",
-      "text": "- Содержимое — можно назначить ссылку кнопке или тексту и удалить выбранный элемент. Удалённый элемент можно восстановить из списка.\n- Медиа — можно заменить изображение или видео для выбранной версии сайта.\n- Отменить — возвращает до 10 последних действий за сеанс. Работает и Ctrl+Z.\nНа мобильном первый экран теперь статичный, с первым кадром и без звуковой волны. Остальные разделы доступны обычной прокруткой.",
-      "video": false,
-      "metrics": []
-    },
-    {
       "type": "copy",
       "id": "portfolio-c2ee3ab1-a1bf-44b1-b71c-c7c137145482",
       "page": "index.html",
@@ -679,34 +742,6 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     {
-      "id": "portfolio-130d419a-fb40-4ab6-a8ad-85588c09e083",
-      "page": "eis-sob.html",
-      "type": "text",
-      "anchor": "[\"\",3,0,1]",
-      "position": "end",
-      "text": "Сделать сложный инструмент отчётности для СБ простым, масштабируемым и удобным в ежедневной работе"
-    },
-    {
-      "id": "portfolio-418411ef-eb7e-4905-a468-ab6baa9b1b51",
-      "page": "eis-sob.html",
-      "type": "img",
-      "anchor": "[\"\",3,0,1]",
-      "position": "end",
-      "src": "assets/uploads/60a96eb38f8dcbf329ce7d09fb0d78203c6f3ab29cdb9cceb90464b2c66639aa.png",
-      "alt": ""
-    },
-    {
-      "id": "portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812",
-      "page": "case-3.html",
-      "type": "img",
-      "anchor": "[\"\",3,0,1]",
-      "position": "start",
-      "src": "assets/uploads/eee2a597d4f7d5ae875dd1d090311072f099bd247cf2772ca379f5657f096be3.jpg",
-      "alt": "",
-      "video": false,
-      "metrics": []
-    },
-    {
       "id": "portfolio-9699f875-c908-4a69-81d3-46066e1b5f9d",
       "page": "case-5.html",
       "type": "img",
@@ -720,6 +755,90 @@ window.PORTFOLIO_CONTENT = {
     {
       "id": "portfolio-8970269b-1808-43d2-8590-64ea126dc3bd",
       "page": "case-5.html",
+      "type": "text",
+      "anchor": "[\"radar-result\"]",
+      "position": "end",
+      "text": "ыаываыаваы",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-29f307e863f89bcbf8aa5917caaaeb82",
+      "page": "eis-sob.html",
+      "type": "img",
+      "anchor": "[\"radar-result\"]",
+      "position": "start",
+      "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png",
+      "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-47972cc9b83d49eafb063a33d4c6de9d",
+      "page": "eis-sob.html",
+      "type": "text",
+      "anchor": "[\"radar-result\"]",
+      "position": "end",
+      "text": "ыаываыаваы",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-3d25b272e15fdf85b10d87499c069a11",
+      "page": "case-2.html",
+      "type": "img",
+      "anchor": "[\"radar-result\"]",
+      "position": "start",
+      "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png",
+      "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-b44d9c2e9f4e0276a4e9a087dd8cb20d",
+      "page": "case-2.html",
+      "type": "text",
+      "anchor": "[\"radar-result\"]",
+      "position": "end",
+      "text": "ыаываыаваы",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-60b5d2251da11761af93915d000350d3",
+      "page": "case-3.html",
+      "type": "img",
+      "anchor": "[\"radar-result\"]",
+      "position": "start",
+      "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png",
+      "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-1c983ccbbbd7acbc0e9220d2f191b221",
+      "page": "case-3.html",
+      "type": "text",
+      "anchor": "[\"radar-result\"]",
+      "position": "end",
+      "text": "ыаываыаваы",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-05743f09d4641878af5606ec404833d5",
+      "page": "case-4.html",
+      "type": "img",
+      "anchor": "[\"radar-result\"]",
+      "position": "start",
+      "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png",
+      "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-61b050592b524abba957850d0e6922f1",
+      "page": "case-4.html",
       "type": "text",
       "anchor": "[\"radar-result\"]",
       "position": "end",
@@ -1118,35 +1237,266 @@ window.PORTFOLIO_CONTENT = {
           }
         },
         "eis-sob.html": {
-          "[\"portfolio-41d2fe75-bdcb-47b6-ab56-956194526b56\"]": {
-            "style": {
-              "border-radius": "20px"
-            }
-          },
-          "[\"portfolio-bc75ea72-80b1-4803-af4d-4bc480e2282c\"]": {
-            "style": {
-              "line-height": "1.2",
-              "font-family": "Onest"
-            }
-          },
-          "[\"portfolio-130d419a-fb40-4ab6-a8ad-85588c09e083\"]": {
-            "style": {
-              "font-size": "18px"
-            }
-          }
-        },
-        "case-3.html": {
-          "[\"portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812\"]": {
+          "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/a4969cb63e8230fd90fcd8587f9e28705da7040c4944bfe2130138ea195fedf6.png"
+              "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png"
             },
             "style": {
               "height": "auto",
               "max-height": "none",
-              "aspect-ratio": "auto",
-              "width": "100%",
+              "aspect-ratio": "2128 / 1500",
+              "width": "795px",
               "max-width": "100%",
-              "object-fit": "contain"
+              "object-fit": "contain",
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-audit\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-audit-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\"]": {
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-architecture\",2]": {
+            "style": {
+              "translate": "0px 50px"
+            },
+            "attrs": {
+              "src": "assets/uploads/bdc527d68cb31fb9034271d43597237f9a8e809175c19843ddaeb6654d96045d.jpg",
+              "width": "2128",
+              "height": "1160"
+            }
+          },
+          "[\"radar-architecture-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-components\"]": {
+            "style": {
+              "translate": "0px 120px"
+            }
+          },
+          "[\"radar-components\",2]": {
+            "attrs": {
+              "src": "assets/uploads/09df0242683f14f5a33b93bbbc300c92d5d89066fa0e670638c815a79f7b9f7c.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-components-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-components\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-integration\"]": {
+            "style": {
+              "translate": "0px 190px"
+            }
+          },
+          "[\"radar-integration\",2]": {
+            "attrs": {
+              "src": "assets/uploads/54ad165210a8a0b5bdea5c382502d07e009dadee73bb127f286b675978e34636.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-result\"]": {
+            "style": {
+              "translate": "0px 250px"
+            }
+          },
+          "[\"radar-result\",2]": {
+            "attrs": {
+              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-result-title\"]": {
+            "style": {
+              "translate": "0px 20px"
+            }
+          },
+          "[\"radar-result\",1]": {
+            "style": {
+              "translate": "0px 40px"
+            }
+          },
+          "[\"portfolio-47972cc9b83d49eafb063a33d4c6de9d\"]": {
+            "style": {
+              "translate": "0px 60px",
+              "color": "#ffffff"
+            }
+          },
+          "[\"radar-integration-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-integration\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          }
+        },
+        "case-3.html": {
+          "[\"radar-audit\",2]": {
+            "attrs": {
+              "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2128 / 1500",
+              "width": "795px",
+              "max-width": "100%",
+              "object-fit": "contain",
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-audit\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-audit-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\"]": {
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-architecture\",2]": {
+            "style": {
+              "translate": "0px 50px"
+            },
+            "attrs": {
+              "src": "assets/uploads/bdc527d68cb31fb9034271d43597237f9a8e809175c19843ddaeb6654d96045d.jpg",
+              "width": "2128",
+              "height": "1160"
+            }
+          },
+          "[\"radar-architecture-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-components\"]": {
+            "style": {
+              "translate": "0px 120px"
+            }
+          },
+          "[\"radar-components\",2]": {
+            "attrs": {
+              "src": "assets/uploads/09df0242683f14f5a33b93bbbc300c92d5d89066fa0e670638c815a79f7b9f7c.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-components-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-components\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-integration\"]": {
+            "style": {
+              "translate": "0px 190px"
+            }
+          },
+          "[\"radar-integration\",2]": {
+            "attrs": {
+              "src": "assets/uploads/54ad165210a8a0b5bdea5c382502d07e009dadee73bb127f286b675978e34636.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-result\"]": {
+            "style": {
+              "translate": "0px 250px"
+            }
+          },
+          "[\"radar-result\",2]": {
+            "attrs": {
+              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-result-title\"]": {
+            "style": {
+              "translate": "0px 20px"
+            }
+          },
+          "[\"radar-result\",1]": {
+            "style": {
+              "translate": "0px 40px"
+            }
+          },
+          "[\"portfolio-1c983ccbbbd7acbc0e9220d2f191b221\"]": {
+            "style": {
+              "translate": "0px 60px",
+              "color": "#ffffff"
+            }
+          },
+          "[\"radar-integration-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-integration\",1]": {
+            "style": {
+              "translate": "0px 30px"
             }
           }
         },
@@ -1281,6 +1631,270 @@ window.PORTFOLIO_CONTENT = {
               "translate": "0px 30px"
             }
           }
+        },
+        "case-2.html": {
+          "[\"radar-audit\",2]": {
+            "attrs": {
+              "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2128 / 1500",
+              "width": "795px",
+              "max-width": "100%",
+              "object-fit": "contain",
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-audit\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-audit-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\"]": {
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-architecture\",2]": {
+            "style": {
+              "translate": "0px 50px"
+            },
+            "attrs": {
+              "src": "assets/uploads/bdc527d68cb31fb9034271d43597237f9a8e809175c19843ddaeb6654d96045d.jpg",
+              "width": "2128",
+              "height": "1160"
+            }
+          },
+          "[\"radar-architecture-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-components\"]": {
+            "style": {
+              "translate": "0px 120px"
+            }
+          },
+          "[\"radar-components\",2]": {
+            "attrs": {
+              "src": "assets/uploads/09df0242683f14f5a33b93bbbc300c92d5d89066fa0e670638c815a79f7b9f7c.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-components-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-components\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-integration\"]": {
+            "style": {
+              "translate": "0px 190px"
+            }
+          },
+          "[\"radar-integration\",2]": {
+            "attrs": {
+              "src": "assets/uploads/54ad165210a8a0b5bdea5c382502d07e009dadee73bb127f286b675978e34636.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-result\"]": {
+            "style": {
+              "translate": "0px 250px"
+            }
+          },
+          "[\"radar-result\",2]": {
+            "attrs": {
+              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-result-title\"]": {
+            "style": {
+              "translate": "0px 20px"
+            }
+          },
+          "[\"radar-result\",1]": {
+            "style": {
+              "translate": "0px 40px"
+            }
+          },
+          "[\"portfolio-b44d9c2e9f4e0276a4e9a087dd8cb20d\"]": {
+            "style": {
+              "translate": "0px 60px",
+              "color": "#ffffff"
+            }
+          },
+          "[\"radar-integration-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-integration\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          }
+        },
+        "case-4.html": {
+          "[\"radar-audit\",2]": {
+            "attrs": {
+              "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2128 / 1500",
+              "width": "795px",
+              "max-width": "100%",
+              "object-fit": "contain",
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-audit\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-audit-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\"]": {
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-architecture\",2]": {
+            "style": {
+              "translate": "0px 50px"
+            },
+            "attrs": {
+              "src": "assets/uploads/bdc527d68cb31fb9034271d43597237f9a8e809175c19843ddaeb6654d96045d.jpg",
+              "width": "2128",
+              "height": "1160"
+            }
+          },
+          "[\"radar-architecture-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-components\"]": {
+            "style": {
+              "translate": "0px 120px"
+            }
+          },
+          "[\"radar-components\",2]": {
+            "attrs": {
+              "src": "assets/uploads/09df0242683f14f5a33b93bbbc300c92d5d89066fa0e670638c815a79f7b9f7c.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-components-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-components\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          },
+          "[\"radar-integration\"]": {
+            "style": {
+              "translate": "0px 190px"
+            }
+          },
+          "[\"radar-integration\",2]": {
+            "attrs": {
+              "src": "assets/uploads/54ad165210a8a0b5bdea5c382502d07e009dadee73bb127f286b675978e34636.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 50px"
+            }
+          },
+          "[\"radar-result\"]": {
+            "style": {
+              "translate": "0px 250px"
+            }
+          },
+          "[\"radar-result\",2]": {
+            "attrs": {
+              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "translate": "0px 60px"
+            }
+          },
+          "[\"radar-result-title\"]": {
+            "style": {
+              "translate": "0px 20px"
+            }
+          },
+          "[\"radar-result\",1]": {
+            "style": {
+              "translate": "0px 40px"
+            }
+          },
+          "[\"portfolio-61b050592b524abba957850d0e6922f1\"]": {
+            "style": {
+              "translate": "0px 60px",
+              "color": "#ffffff"
+            }
+          },
+          "[\"radar-integration-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-integration\",1]": {
+            "style": {
+              "translate": "0px 30px"
+            }
+          }
         }
       },
       "tokens": {}
@@ -1297,13 +1911,42 @@ window.PORTFOLIO_CONTENT = {
   ],
   "caseOrder": {
     "case-3.html": [
-      "[\"portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812\"]",
-      "[\"\",3,0,1,0]",
+      "[\"radar-cover\"]",
       "[\"\",3,0,1,1]",
-      "[\"\",3,0,1,2]",
-      "[\"\",3,0,1,3]"
+      "[\"radar-audit\"]",
+      "[\"radar-architecture\"]",
+      "[\"radar-components\"]",
+      "[\"radar-integration\"]",
+      "[\"radar-result\"]"
     ],
     "case-5.html": [
+      "[\"radar-cover\"]",
+      "[\"\",3,0,1,1]",
+      "[\"radar-audit\"]",
+      "[\"radar-architecture\"]",
+      "[\"radar-components\"]",
+      "[\"radar-integration\"]",
+      "[\"radar-result\"]"
+    ],
+    "eis-sob.html": [
+      "[\"radar-cover\"]",
+      "[\"\",3,0,1,1]",
+      "[\"radar-audit\"]",
+      "[\"radar-architecture\"]",
+      "[\"radar-components\"]",
+      "[\"radar-integration\"]",
+      "[\"radar-result\"]"
+    ],
+    "case-2.html": [
+      "[\"radar-cover\"]",
+      "[\"\",3,0,1,1]",
+      "[\"radar-audit\"]",
+      "[\"radar-architecture\"]",
+      "[\"radar-components\"]",
+      "[\"radar-integration\"]",
+      "[\"radar-result\"]"
+    ],
+    "case-4.html": [
       "[\"radar-cover\"]",
       "[\"\",3,0,1,1]",
       "[\"radar-audit\"]",

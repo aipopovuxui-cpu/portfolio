@@ -54,12 +54,12 @@
   ];
   const caseImage = node => Boolean(node?.matches('.case-story img'));
   const typeNames = { text: 'Текст', heading: 'Заголовок', card: 'Плашка', img: 'Картинка',
-    video: 'Видео', link: 'Ссылка', project: 'Проект' };
+    video: 'Видео', link: 'Ссылка', project: 'Проект', divider: 'Разделитель' };
   const tagNames = {
     section: 'Раздел', article: 'Плашка', div: 'Контейнер', span: 'Блок', ul: 'Список', ol: 'Список',
     li: 'Пункт списка', img: 'Изображение', video: 'Видео', source: 'Источник', header: 'Шапка', dialog: 'Окно',
     figure: 'Обложка', a: 'Ссылка', button: 'Кнопка', nav: 'Навигация', aside: 'Боковая плашка', p: 'Текст',
-    dd: 'Значение', dt: 'Подпись', h1: 'Заголовок', h2: 'Заголовок', h3: 'Заголовок', h4: 'Заголовок',
+    dd: 'Значение', dt: 'Подпись', h1: 'Заголовок', h2: 'Заголовок', h3: 'Заголовок', h4: 'Заголовок', hr: 'Разделитель',
   };
   let content, revision, saved, baseTree, tokens;
   let page = 'index.html';
@@ -125,6 +125,13 @@
   deleteTrigger.title = 'Удалить картинку';
   deleteTrigger.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
   deleteTrigger.hidden = true;
+  const copyTrigger = button('', () => {
+    if (hoveredItem && !operation) copySelected(hoveredItem.key);
+  }, 'image-delete-trigger case-copy-trigger');
+  copyTrigger.title = 'Копировать ниже';
+  copyTrigger.setAttribute('aria-label', copyTrigger.title);
+  copyTrigger.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+  copyTrigger.hidden = true;
   const orderControls = make('div', '', 'case-order-controls');
   orderControls.setAttribute('role', 'group');
   orderControls.setAttribute('aria-label', 'Порядок блоков кейса');
@@ -135,7 +142,7 @@
   for (const control of [up, down]) control.setAttribute('aria-label', control.title);
   orderControls.append(up, down);
   orderControls.hidden = true;
-  stage.append(imageTrigger, deleteTrigger, orderControls);
+  stage.append(imageTrigger, deleteTrigger, copyTrigger, orderControls);
 
   function updateCaseControls(doc, target, place) {
     const hovered = target.closest('.case-story > *');
@@ -183,6 +190,7 @@
     hoveredCaseBlock = undefined;
     imageTrigger.hidden = true;
     deleteTrigger.hidden = true;
+    copyTrigger.hidden = true;
     orderControls.hidden = true;
   }
   stage.addEventListener('pointerleave', hideImageTrigger);
@@ -206,7 +214,8 @@
       const background = image ? null : event.target.closest('figure, .case-story__placeholder, .showcase__media, [style*="background-image"]');
       const hasBackground = background && view.getComputedStyle(background).backgroundImage.includes('url(');
       const emptyMedia = background?.matches('.case-story__placeholder, .showcase__media:not(:has(img, video))');
-      const target = image || (text?.textContent.trim() && text) ||
+      const caseMedia = event.target.closest('.case-story :is(video, .portfolio-animation, hr, a.portfolio-added)');
+      const target = image || (text?.textContent.trim() && text) || caseMedia ||
         ((hasBackground || emptyMedia) && background);
       const key = target && address(target);
       if (!key || !resolve(baseTree, key)) return;
@@ -215,7 +224,7 @@
       const bottom = Math.min(view.innerHeight, targetBox.bottom);
       if (top >= bottom) return;
       const wrapper = image && target.parentElement.closest('.case-photo, .showcase__media');
-      const deleteWrapper = wrapper?.matches('.case-photo') && wrapper.children.length === 1;
+      const deleteWrapper = wrapper?.matches('.case-photo') && target.parentElement === wrapper && wrapper.children.length === 1;
       const isText = target === text;
       hoveredItem = {
         key, width: target.offsetWidth, kind: isText ? 'text' : image ? 'src' : 'background',
@@ -225,12 +234,15 @@
       };
       place(imageTrigger, targetBox.left + targetBox.width / 2, (top + bottom) / 2);
       imageTrigger.textContent = image || hasBackground ? 'Сменить картинку' : 'Прикрепить картинку';
-      imageTrigger.hidden = isText;
+      imageTrigger.hidden = !(image || hasBackground || emptyMedia);
       deleteTrigger.title = isText ? 'Удалить текст' : 'Удалить картинку';
       deleteTrigger.setAttribute('aria-label', deleteTrigger.title);
       deleteTrigger.style.left = `${Math.min(stageBox.width, viewBox.left - stageBox.left + targetBox.right * scale) - 8}px`;
       deleteTrigger.style.top = `${viewBox.top - stageBox.top + top * scale + 8}px`;
       deleteTrigger.hidden = !(image || hasBackground || isText);
+      copyTrigger.style.left = `${parseFloat(deleteTrigger.style.left) - (deleteTrigger.hidden ? 0 : 40)}px`;
+      copyTrigger.style.top = deleteTrigger.style.top;
+      copyTrigger.hidden = !target.closest('.case-story');
     };
     doc.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') showControls(event); }, { passive: true });
     doc.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') showControls(event); }, { passive: true });
@@ -958,6 +970,18 @@
   caseToolbar.querySelectorAll('[data-case-add]').forEach(control => {
     control.addEventListener('click', () => openCaseAdd(control.dataset.caseAdd));
   });
+  element('add-case-divider').addEventListener('click', () => {
+    if (operation) return;
+    const story = baseTree.querySelector('.case-story');
+    if (!story) return;
+    const target = resolve(baseTree, chosen);
+    const reference = target?.closest('ul, ol, dl, figure, table') || target;
+    const after = reference && reference !== story && story.contains(reference);
+    const id = 'portfolio-' + crypto.randomUUID();
+    record();
+    content.blocks.push({ id, page, type: 'divider', anchor: address(after ? reference : story), position: after ? 'after' : 'end' });
+    revealAddedBlock(id);
+  });
   element('case-add-close').addEventListener('click', () => { if (!operation) caseAddDialog.close(); });
   caseAddDialog.addEventListener('cancel', event => { if (operation) event.preventDefault(); });
   caseAddForm.addEventListener('submit', async event => {
@@ -1286,7 +1310,8 @@
 
   function addFields(node) {
     const form = make('form', '', 'form-fields');
-    const type = select(form, 'Что добавить', Object.entries(typeNames).filter(([value]) => value !== 'project' || page === 'index.html'));
+    const type = select(form, 'Что добавить', Object.entries(typeNames).filter(([value]) =>
+      (value !== 'project' || page === 'index.html') && (value !== 'divider' || node.closest('.case-story'))));
     type.value = openBlockType;
     if (!type.value) type.value = 'text';
     const options = make('div', '', 'form-fields');
@@ -1398,7 +1423,7 @@
     if (reviewing) return recommendationFields();
     if (global) return globalFields();
     if (!node) return;
-    fields.append(button('Копировать', copySelected));
+    fields.append(button('Копировать', () => copySelected()));
     if (page === 'index.html' && section === '#section-4' && tab === 'add') {
       fields.append(button('Создать кейс со своей страницей', () => openCaseForm(), 'primary'));
     }
@@ -1477,12 +1502,20 @@
     }
   }
 
-  function copySelected() {
+  function revealAddedBlock(id) {
+    rebuildTree();
+    choose(JSON.stringify([id]), false);
+    scrollToSelection = true;
+    preview();
+    status();
+  }
+
+  function copySelected(anchor = chosen) {
     const sourceDocument = parse(sources.get(page));
     apply(sourceDocument, page, { ...content, variants: undefined });
-    const source = resolve(sourceDocument, chosen);
+    const source = resolve(sourceDocument, anchor);
     if (!source?.parentElement) return;
-    const viewportNode = resolve(frame.contentDocument, chosen);
+    const viewportNode = resolve(frame.contentDocument, anchor);
     const css = viewportNode && frame.contentWindow.getComputedStyle(viewportNode);
     const layout = {};
     const properties = ['grid-row-start', 'grid-row-end', 'grid-column-start', 'grid-column-end', 'align-self', 'justify-self', 'order'];
@@ -1499,7 +1532,8 @@
     const id = 'portfolio-' + crypto.randomUUID();
     const key = JSON.stringify([id]);
     record();
-    content.blocks.push({ type: 'copy', id, page, anchor: chosen, position: 'after', html: snapshot.outerHTML, layout });
+    const position = source.closest('.case-story') ? 'below' : 'after';
+    content.blocks.push({ type: 'copy', id, page, anchor, position, html: snapshot.outerHTML, layout });
     rebuildTree();
     const copy = resolve(baseTree, key);
     if (copy) {

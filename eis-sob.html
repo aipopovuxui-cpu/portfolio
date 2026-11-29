@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ЕИС СОБ | Игорь Попов</title>
   <meta name="description" content="Кейс Игоря Попова о системе отчётности и контроля для службы безопасности Северстали">
-  <link rel="stylesheet" href="styles/tokens.css?v=19">
+  <link rel="stylesheet" href="styles/tokens.css?v=20">
   <link rel="stylesheet" href="styles/base.css?v=3">
   <link rel="stylesheet" href="styles/components.css?v=3">
   <link rel="stylesheet" href="styles/sections.css?v=39">
-  <link rel="stylesheet" href="styles/portfolio-content.css?v=12">
+  <link rel="stylesheet" href="styles/portfolio-content.css?v=13">
 </head>
 <body class="case-page">
   <div class="scroll-progress" role="progressbar" aria-label="Прогресс прокрутки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
@@ -61,15 +61,38 @@
         </aside>
       </div>
       <article class="case-story" aria-labelledby="case-story-title">
-        <figure class="case-photo">
-          <img data-portfolio-src="assets/img/projects/showcase-laptop.png" width="1448" height="1086" alt="Ноутбук с интерфейсом платформы">
+        <figure id="radar-cover" class="case-photo">
+          <img data-portfolio-src="assets/uploads/6de8ef07c5daef9b816dabef5676acfbeadcc2840d8d412ab63861b528a2e56b.png" width="1064" height="856" alt="Обложка библиотеки Radar Design System в Figma">
         </figure>
         <div class="case-story__intro">
-          <h2 id="case-story-title" class="showcase__case-title">Система отчётности и контроля для службы безопасности (СБ)</h2>
-          <p class="case-story__text">Спроектировать и внедрить единую платформу СБ «Северстали» для сбора данных всех подсистем, автоматизации учёта инцидентов, проверок и отчётности, KPI-дашбордов и аналитики рисков в реальном времени.</p>
+          <h2 id="case-story-title" class="showcase__case-title">Radar Design System</h2>
+          <p class="case-story__text">Radar помогает командам EPAM работать с данными в реальном времени. Из-за независимой разработки одни и те же элементы отличались на разных экранах. Моей задачей было собрать общую библиотеку и связать её с кодом.</p>
         </div>
-        <div class="case-story__placeholder" role="presentation"></div>
-        <p class="case-story__text">Спроектировать и внедрить единую платформу СБ «Северстали» для сбора данных всех подсистем, автоматизации учёта инцидентов, проверок и отчётности, KPI-дашбордов и аналитики рисков в реальном времени.</p>
+        <section id="radar-audit" class="radar-step" aria-labelledby="radar-audit-title">
+          <h3 id="radar-audit-title" class="title-m">1. Аудит интерфейса</h3>
+          <p class="case-story__text">Сопоставил компоненты на рабочих экранах, отметил дубли и конфликты поведения. Сгруппировал находки для переиспользования и разбора UX-проблем.</p>
+          <img data-portfolio-src="assets/img/projects/radar/audit.webp" width="1920" height="1080" loading="lazy" alt="Доска аудита с примерами компонентов на разных экранах Radar">
+        </section>
+        <section id="radar-architecture" class="radar-step" aria-labelledby="radar-architecture-title">
+          <h3 id="radar-architecture-title" class="title-m">2. Архитектура</h3>
+          <p class="case-story__text">Разложил компоненты на переиспользуемые части, описал их поведение и правила применения. Затем расставил приоритеты задач в&nbsp;Jira.</p>
+          <img data-portfolio-src="assets/img/projects/radar/architecture.webp" width="1920" height="1080" loading="lazy" alt="Рабочие схемы анатомии компонентов и правила их использования">
+        </section>
+        <section id="radar-components" class="radar-step" aria-labelledby="radar-components-title">
+          <h3 id="radar-components-title" class="title-m">3. Проектирование</h3>
+          <p class="case-story__text">Собрал библиотеку в Figma на токенах. Согласовал варианты и состояния с дизайнерами и разработчиками, затем передал библиотеку с документацией в разработку.</p>
+          <img data-portfolio-src="assets/img/projects/radar/components.webp" width="1920" height="1080" loading="lazy" alt="Страницы библиотеки Radar с базовыми цветами, состояниями и вариантами компонентов">
+        </section>
+        <section id="radar-integration" class="radar-step" aria-labelledby="radar-integration-title">
+          <h3 id="radar-integration-title" class="title-m">4. Интеграция</h3>
+          <p class="case-story__text">Нашёл более 1&nbsp;500 мест использования компонентов и передал разработчикам карту замен. Вместе разобрали расхождения между библиотекой и рабочими экранами.</p>
+          <img data-portfolio-src="assets/img/projects/radar/integration.webp" width="1920" height="1080" loading="lazy" alt="Рабочий файл со списком компонентов и примерами для интеграции">
+        </section>
+        <section id="radar-result" class="radar-step" aria-labelledby="radar-result-title">
+          <h3 id="radar-result-title" class="title-m">5. Результат</h3>
+          <p class="case-story__text">Компоненты внедрили в Radar и сделали доступными в экосистеме EPAM. Команды получили общий набор в Figma и Storybook с правилами использования.</p>
+          <img data-portfolio-src="assets/img/projects/radar/result.webp" width="1920" height="1080" loading="lazy" alt="Фрагменты готовой документации Radar Design System по компонентам">
+        </section>
       </article>
       <div class="case-rail">
         <aside class="case-results" aria-labelledby="case-results-title">
@@ -84,8 +107,8 @@
       </div>
     </div>
   </main>
-  <script src="data/portfolio-content.js?v=20a96b41a75b"></script>
-  <script src="js/portfolio-content.js?v=13" data-apply></script>
+  <script src="data/portfolio-content.js?v=32401c828afb"></script>
+  <script src="js/portfolio-content.js?v=14" data-apply></script>
   <script type="module" src="js/case-page.js?v=11"></script>
 </body>
 </html>

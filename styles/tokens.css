@@ -448,6 +448,7 @@
   --case-inset-end: clamp(16px, 2.1vw, 40px);
   --case-rails-gap: clamp(20px, 2.21vw, 42px);
   --case-side-gap: 6px;
+  --case-copy-gap: 10px;
   --case-sidebar-share: calc(341 / (341 + 1053 + 319));
   --case-results-width: 200px;
   --case-metric-height: 148px;
