@@ -940,7 +940,12 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-3\",1]": {
             "attrs": {
-              "background": "assets/uploads/b8a206db346b3cc2cd45a3f2e7d730913096f817cae94ed691fbc2c6bf5ab294.png"
+              "background": "assets/uploads/64fa1f8d749ca8e54c66479dd1462c916334701839a2ab4934e49bafca35ad0a.jpg"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2260 / 1720"
             }
           },
           "[\"case-card-4\",1]": {
