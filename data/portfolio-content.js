@@ -403,6 +403,9 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"\",3,0,1,2]": {
         "removed": true
+      },
+      "[\"\",3,0,1,3]": {
+        "removed": true
       }
     },
     "case-4.html": {
@@ -1178,7 +1181,7 @@ window.PORTFOLIO_CONTENT = {
         "case-3.html": {
           "[\"portfolio-e4f63703-f0d7-4c6c-8040-73d1c8de6812\"]": {
             "attrs": {
-              "src": "assets/uploads/e28b058d04ee5fb16968e41a0f6482ca993315b4e433169147b8138c4aaeeb40.jpg"
+              "src": "assets/uploads/a4969cb63e8230fd90fcd8587f9e28705da7040c4944bfe2130138ea195fedf6.png"
             },
             "style": {
               "height": "auto",
