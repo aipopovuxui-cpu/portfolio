@@ -545,6 +545,11 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"portfolio-9699f875-c908-4a69-81d3-46066e1b5f9d\"]": {
         "removed": true
+      },
+      "[\"radar-architecture\",1]": {
+        "text": {
+          "0": "После анализа я перешел к архитектуре, чтобы выстроить систему, а не просто нарисовать компоненты. В Miro я разложил интерфейс на базовые атомы и выстроил их связи. В FigJam глубоко проработал анатомию, состояния и триггеры компонентов, а для сложных элементов построил деревья решений, чтобы закрыть все edge cases. Финалом стало формирование понятных и приоритизированных задач в Jira для этапа проектирования."
+        }
       }
     }
   },
@@ -1148,6 +1153,31 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-architecture\"]": {
             "style": {
               "translate": "0px 20px"
+            }
+          },
+          "[\"radar-architecture\",2]": {
+            "style": {
+              "translate": "0px 20px"
+            },
+            "attrs": {
+              "src": "assets/uploads/bdc527d68cb31fb9034271d43597237f9a8e809175c19843ddaeb6654d96045d.jpg",
+              "width": "2128",
+              "height": "1160"
+            }
+          },
+          "[\"radar-architecture-title\"]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-architecture\",1]": {
+            "style": {
+              "translate": "0px 10px"
+            }
+          },
+          "[\"radar-components\"]": {
+            "style": {
+              "translate": "0px 30px"
             }
           }
         }
