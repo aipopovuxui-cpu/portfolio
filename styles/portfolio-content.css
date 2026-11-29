@@ -58,6 +58,14 @@
   border: 0;
   border-block-start: var(--case-picker-border-width) solid var(--case-divider);
 }
+.portfolio-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--portfolio-group-gap);
+  min-inline-size: 0;
+}
+.portfolio-group > * { margin-block: 0; }
+[data-portfolio-group-source][hidden] { display: none; }
 
 .portfolio-case-details {
   display: grid;

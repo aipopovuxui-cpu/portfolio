@@ -103,6 +103,29 @@
   let imageSaving = false;
   let imageDeleteTarget;
   let hoveredCaseBlock;
+  const selection = new Set();
+  const collapsedGroups = new Set();
+  const groupsForPage = () => content.caseGroups?.[page] || [];
+
+  function groupSelection() {
+    if (operation || selection.size < 2) return;
+    const nodes = [...selection].map(key => resolve(baseTree, key)).filter(Boolean);
+    if (nodes.some(node => node.closest('.portfolio-group') || node.matches('li, dt, dd, td, th, tr')) ||
+        nodes.some(node => nodes.some(other => other !== node && node.contains(other)))) {
+      element('editor-message').textContent = 'Выберите отдельные блоки без вложенных элементов. Список или таблицу можно выбрать целиком.';
+      return;
+    }
+    nodes.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    const id = 'portfolio-group-' + crypto.randomUUID();
+    record();
+    ((content.caseGroups ||= {})[page] ||= []).push({ id, members: nodes.map(address), gap: 20 });
+    revealAddedBlock(id);
+  }
+
+  function groupMemberAfter(reference, key) {
+    const group = groupsForPage().find(item => item.members.includes(reference));
+    if (group) group.members.splice(group.members.indexOf(reference) + 1, 0, key);
+  }
   const imageTrigger = button('Сменить картинку', () => {
     if (!hoveredItem || hoveredItem.kind === 'text' || operation) return;
     imageTarget = { ...hoveredItem, page, device };
@@ -113,9 +136,10 @@
   const deleteTrigger = button('', () => {
     if (!hoveredItem || operation) return;
     const isText = hoveredItem.kind === 'text';
-    imageDeleteTarget = { key: hoveredItem.deleteKey, page, isText };
-    element('image-delete-title').textContent = isText ? 'Удалить текст?' : 'Удалить картинку?';
-    element('image-delete-description').textContent = isText
+    const divider = hoveredItem.kind === 'divider';
+    imageDeleteTarget = { key: hoveredItem.deleteKey, page, isText, divider };
+    element('image-delete-title').textContent = divider ? 'Удалить разделитель?' : isText ? 'Удалить текст?' : 'Удалить картинку?';
+    element('image-delete-description').textContent = divider ? 'Разделитель исчезнет из обеих версий.' : isText
       ? 'Текст исчезнет из десктопной и мобильной версий.'
       : 'Картинка исчезнет из десктопной и мобильной версий.';
     imageDeleteMessage.textContent = '';
@@ -145,13 +169,15 @@
   stage.append(imageTrigger, deleteTrigger, copyTrigger, orderControls);
 
   function updateCaseControls(doc, target, place) {
-    const hovered = target.closest('.case-story > *');
+    const divider = target.closest('.case-story hr');
+    const hovered = divider || target.closest('.case-story > *');
     if (!hovered) return;
     const blocks = caseBlocks(hovered.parentElement);
     const visible = blocks.filter(({ node }) => node.getClientRects().length);
     const index = visible.findIndex(({ node }) => node === hovered);
     if (index === -1) return;
-    hoveredCaseBlock = { block: visible[index], above: visible[index - 1], below: visible[index + 1], blocks };
+    const nestedDivider = divider && !divider.parentElement.matches('.case-story');
+    hoveredCaseBlock = { block: visible[index], above: visible[index - 1], below: visible[index + 1], blocks, nestedDivider };
     up.disabled = !hoveredCaseBlock.above;
     down.disabled = !hoveredCaseBlock.below;
     const rect = hovered.getBoundingClientRect();
@@ -161,9 +187,27 @@
 
   function moveCaseBlock(direction) {
     if (!hoveredCaseBlock || operation) return;
-    const { block, above, below, blocks } = hoveredCaseBlock;
+    const { block, above, below, blocks, nestedDivider } = hoveredCaseBlock;
     const neighbor = direction < 0 ? above : below;
     if (!neighbor) return;
+    if (nestedDivider) {
+      const group = (content.caseGroups?.[page] || []).find(item => item.members.includes(block.key));
+      const divider = content.blocks.find(item => item.page === page && JSON.stringify([item.id]) === block.key);
+      if (!group && !divider) return;
+      record();
+      if (group && group.members.includes(neighbor.key)) {
+        const from = group.members.indexOf(block.key);
+        const to = group.members.indexOf(neighbor.key);
+        [group.members[from], group.members[to]] = [group.members[to], group.members[from]];
+      } else if (divider) {
+        divider.anchor = neighbor.key;
+        divider.position = direction < 0 ? 'before' : 'after';
+      }
+      hideImageTrigger();
+      rebuildTree();
+      changed();
+      return;
+    }
     const order = blocks.map(({ key }) => key);
     const from = order.indexOf(block.key);
     const to = order.indexOf(neighbor.key);
@@ -195,6 +239,15 @@
   }
   stage.addEventListener('pointerleave', hideImageTrigger);
 
+  function dividerAt(event) {
+    return event.target.closest('.case-story hr') || [...event.target.children, ...(event.target.parentElement?.children || [])].find(node => {
+      if (!node.matches('.case-story hr:not([hidden])')) return false;
+      const bounds = node.getBoundingClientRect();
+      return event.clientX >= bounds.left && event.clientX <= bounds.right &&
+        Math.abs(event.clientY - (bounds.top + bounds.height / 2)) <= 7;
+    });
+  }
+
   function bindImageReplacement(doc) {
     hideImageTrigger();
     const view = doc.defaultView;
@@ -208,14 +261,15 @@
         control.style.left = `${viewBox.left - stageBox.left + left * scale}px`;
         control.style.top = `${viewBox.top - stageBox.top + top * scale}px`;
       };
-      updateCaseControls(doc, event.target, place);
+      const dividerHit = dividerAt(event);
+      updateCaseControls(doc, dividerHit || event.target, place);
       const image = event.target.closest('img');
       const text = !image && event.target.closest('.case-story :is(p, h1, h2, h3, h4, h5, h6, blockquote, li, dt, dd, figcaption)');
       const background = image ? null : event.target.closest('figure, .case-story__placeholder, .showcase__media, [style*="background-image"]');
       const hasBackground = background && view.getComputedStyle(background).backgroundImage.includes('url(');
       const emptyMedia = background?.matches('.case-story__placeholder, .showcase__media:not(:has(img, video))');
       const caseMedia = event.target.closest('.case-story :is(video, .portfolio-animation, hr, a.portfolio-added)');
-      const target = image || (text?.textContent.trim() && text) || caseMedia ||
+      const target = dividerHit || image || (text?.textContent.trim() && text) || caseMedia ||
         ((hasBackground || emptyMedia) && background);
       const key = target && address(target);
       if (!key || !resolve(baseTree, key)) return;
@@ -226,8 +280,9 @@
       const wrapper = image && target.parentElement.closest('.case-photo, .showcase__media');
       const deleteWrapper = wrapper?.matches('.case-photo') && target.parentElement === wrapper && wrapper.children.length === 1;
       const isText = target === text;
+      const divider = target.matches('hr');
       hoveredItem = {
-        key, width: target.offsetWidth, kind: isText ? 'text' : image ? 'src' : 'background',
+        key, width: target.offsetWidth, kind: divider ? 'divider' : isText ? 'text' : image ? 'src' : 'background',
         deleteKey: deleteWrapper ? address(wrapper) : key,
         fullWidth: caseImage(image),
         wrapper,
@@ -235,11 +290,11 @@
       place(imageTrigger, targetBox.left + targetBox.width / 2, (top + bottom) / 2);
       imageTrigger.textContent = image || hasBackground ? 'Сменить картинку' : 'Прикрепить картинку';
       imageTrigger.hidden = !(image || hasBackground || emptyMedia);
-      deleteTrigger.title = isText ? 'Удалить текст' : 'Удалить картинку';
+      deleteTrigger.title = divider ? 'Удалить разделитель' : isText ? 'Удалить текст' : 'Удалить картинку';
       deleteTrigger.setAttribute('aria-label', deleteTrigger.title);
       deleteTrigger.style.left = `${Math.min(stageBox.width, viewBox.left - stageBox.left + targetBox.right * scale) - 8}px`;
       deleteTrigger.style.top = `${viewBox.top - stageBox.top + top * scale + 8}px`;
-      deleteTrigger.hidden = !(image || hasBackground || isText);
+      deleteTrigger.hidden = !(image || hasBackground || isText || divider);
       copyTrigger.style.left = `${parseFloat(deleteTrigger.style.left) - (deleteTrigger.hidden ? 0 : 40)}px`;
       copyTrigger.style.top = deleteTrigger.style.top;
       copyTrigger.hidden = !target.closest('.case-story');
@@ -254,9 +309,9 @@
   element('image-delete-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (operation || !imageDeleteTarget) return;
-    const { key, page: targetPage, isText } = imageDeleteTarget;
+    const { key, page: targetPage, isText, divider } = imageDeleteTarget;
     operation = imageDeleteNo.disabled = imageDeleteYes.disabled = true;
-    imageDeleteMessage.textContent = isText ? 'Удаляю текст…' : 'Удаляю картинку…';
+    imageDeleteMessage.textContent = divider ? 'Удаляю разделитель…' : isText ? 'Удаляю текст…' : 'Удаляю картинку…';
     status();
     try {
       const snapshot = savedSnapshotForPage(targetPage);
@@ -519,7 +574,7 @@
 
   function rebuildTree() {
     baseTree = parse(sources.get(page));
-    apply(baseTree, page, { blocks: content.blocks });
+    apply(baseTree, page, { blocks: content.blocks, caseOrder: content.caseOrder, caseGroups: content.caseGroups });
   }
 
   function preview() {
@@ -555,6 +610,7 @@
 
   function titleFor(node) {
     if (!node) return 'Выберите элемент';
+    if (node.matches('.portfolio-group')) return `Группа · ${node.children.length} эл.`;
     const patent = {
       'patent-popup': 'Окно авторского патента', 'patent-popup__panel': 'Плашка окна',
       'patent-popup__image': 'Область документа', 'patent-popup__content': 'Текстовая колонка',
@@ -581,13 +637,18 @@
     const doc = frame.contentDocument;
     if (!doc?.body) return;
     doc.documentElement.toggleAttribute('data-editor-moving', moving);
-    doc.querySelector('[data-editor-selected]')?.removeAttribute('data-editor-selected');
+    doc.querySelectorAll('[data-editor-selected]').forEach(node => node.removeAttribute('data-editor-selected'));
     const target = mode === 'recommendations' ? doc.querySelector('.proof__panel') : mode === 'element' && resolve(doc, chosen);
     doc.querySelectorAll('[data-editor-open]').forEach(node => {
       node.removeAttribute('open');
       node.removeAttribute('data-editor-open');
       node.classList.remove('is-visible');
     });
+    if (selection.size) {
+      for (const key of selection) resolve(doc, key)?.setAttribute('data-editor-selected', '');
+      if (scroll) target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return;
+    }
     if (!target) return;
     const popup = target.closest('dialog, .patent-popup');
     if (popup) {
@@ -639,7 +700,7 @@
     bindImageReplacement(doc);
     doc.addEventListener('click', event => {
       if (moving) { event.preventDefault(); return; }
-      const clicked = event.target.closest('svg')?.parentElement || event.target;
+      const clicked = dividerAt(event) || event.target.closest('svg')?.parentElement || event.target;
       if (clicked.closest('video[data-editor-selected]')) return;
       event.preventDefault();
       const indicator = clicked.closest('.proof__indicator');
@@ -648,11 +709,14 @@
         return;
       }
       if (clicked.matches('[data-portfolio-copy-row]')) return;
-      const key = address(clicked);
+      const item = event.ctrlKey || event.metaKey
+        ? clicked.closest('.case-story :is(img, video, hr, h1, h2, h3, h4, h5, h6, p, blockquote, li, figcaption, a.portfolio-added)') || clicked
+        : clicked;
+      const key = address(item);
       if (!key || !resolve(baseTree, key)) return;
       const match = sectionsFor(page).findLast(([selector]) => clicked.closest(selector));
       if (match) section = match[0];
-      choose(key, false);
+      selectItem(key, false, event.ctrlKey || event.metaKey);
     }, true);
   });
 
@@ -746,6 +810,7 @@
     list.replaceChildren();
     if (!root || mode === 'recommendations') return;
     const term = element('search').value.trim().toLowerCase();
+    const branches = new Map();
     for (const node of [root, ...root.querySelectorAll('*')]) {
       if (node.matches('br, path, svg *, canvas, template, script, noscript, picture, use, line, [data-portfolio-copy-row]') ||
           (node !== root && sectionsFor(page).some(([selector]) => selector !== section &&
@@ -754,15 +819,55 @@
       if (!key) continue;
       const title = titleFor(resolve(frame.contentDocument || baseTree, key) || node) +
         (content.edits[page]?.[key]?.removed ? ' (удалено)' : '');
+      const groupContent = branches.get(node.parentElement?.closest('.portfolio-group'));
+      const parent = groupContent || list;
+      if (node.matches('.portfolio-group')) {
+        const branch = make('details', '', 'case-group-tree');
+        branch.open = Boolean(term) || !collapsedGroups.has(key);
+        branch.addEventListener('toggle', () => {
+          if (term) return;
+          if (branch.open) collapsedGroups.delete(key);
+          else collapsedGroups.add(key);
+        });
+        const summary = make('summary', title);
+        const groupButton = button('⚙', event => {
+          event.preventDefault();
+          choose(key, true);
+        }, 'case-group-settings');
+        groupButton.title = 'Настройки группы';
+        groupButton.setAttribute('aria-label', groupButton.title);
+        const childrenList = make('div', '', 'case-group-children');
+        if (key === chosen) groupButton.setAttribute('aria-current', 'true');
+        summary.append(groupButton);
+        branch.append(summary, childrenList);
+        parent.append(branch);
+        branches.set(node, childrenList);
+        continue;
+      }
       if (term && !title.toLowerCase().includes(term)) continue;
-      const control = button(title, () => choose(key, true));
+      const control = button(title, event => selectItem(key, true, event.ctrlKey || event.metaKey));
       control.title = title;
-      if (mode === 'element' && key === chosen) control.setAttribute('aria-current', 'true');
-      list.append(control);
+      if (mode === 'element' && (selection.size ? selection.has(key) : key === chosen)) control.setAttribute('aria-current', 'true');
+      parent.append(control);
     }
   }
 
+  function selectItem(key, scroll, multi) {
+    const item = resolve(baseTree, key);
+    if (!multi || !item?.matches('.case-story *') || item.matches('.portfolio-group')) return choose(key, scroll);
+    if (selection.has(key)) selection.delete(key);
+    else selection.add(key);
+    chosen = selection.has(key) ? key : [...selection].at(-1) || '';
+    mode = 'element';
+    section = '.case-story';
+    moving = false;
+    renderNavigation();
+    renderInspector();
+    selectedFrame(scroll);
+  }
+
   function choose(key, scroll) {
+    selection.clear();
     const wasRecommendations = mode === 'recommendations';
     if (mode !== 'element') tab = 'content';
     moving = false;
@@ -974,12 +1079,14 @@
     if (operation) return;
     const story = baseTree.querySelector('.case-story');
     if (!story) return;
-    const target = resolve(baseTree, chosen);
+    let target = resolve(baseTree, chosen);
+    if (target?.matches('.portfolio-group')) target = target.lastElementChild;
     const reference = target?.closest('ul, ol, dl, figure, table') || target;
     const after = reference && reference !== story && story.contains(reference);
     const id = 'portfolio-' + crypto.randomUUID();
     record();
     content.blocks.push({ id, page, type: 'divider', anchor: address(after ? reference : story), position: after ? 'after' : 'end' });
+    if (after) groupMemberAfter(address(reference), JSON.stringify([id]));
     revealAddedBlock(id);
   });
   element('case-add-close').addEventListener('click', () => { if (!operation) caseAddDialog.close(); });
@@ -1408,6 +1515,8 @@
     const global = mode === 'global';
     const media = node?.matches('img, video, source');
     const reviewing = mode === 'recommendations';
+    const activeGroup = node?.matches('.portfolio-group') && groupsForPage().find(item => item.id === node.id);
+    const multiple = selection.size > 1;
     if (tab === 'media' && !media && !global) tab = 'content';
     const scoped = global || ['style', 'layout', 'media'].includes(tab);
     const scope = element('device-scope');
@@ -1415,10 +1524,40 @@
     scope.textContent = scoped && !reviewing
       ? (device === 'mobile' ? 'Только мобильная версия · до 768 px' : 'Только десктопная версия · от 769 px')
       : 'Общее содержимое обеих версий';
-    element('selected').textContent = reviewing ? 'Рекомендации' : global ? 'Общие стили' : titleFor(node);
+    element('selected').textContent = multiple ? `Выбрано элементов: ${selection.size}` : reviewing ? 'Рекомендации' : global ? 'Общие стили' : titleFor(node);
     for (const control of document.querySelectorAll('[data-tab]')) {
-      control.hidden = reviewing || global || (control.dataset.tab === 'media' && !media);
+      control.hidden = multiple || Boolean(activeGroup) || reviewing || global || (control.dataset.tab === 'media' && !media);
       control.setAttribute('aria-pressed', String(control.dataset.tab === tab));
+    }
+    if (multiple) {
+      const control = button('▣ Сгруппировать', groupSelection, 'primary');
+      control.setAttribute('aria-label', 'Сгруппировать');
+      fields.append(control);
+      return;
+    }
+    if (activeGroup) {
+      scope.textContent = 'Общий отступ для обеих версий';
+      const gap = field(fields, 'Отступ между элементами, px', {
+        value: String(activeGroup.gap), event: 'change', onInput: value => {
+          const next = Number(value);
+          if (!value.trim() || !Number.isFinite(next) || next < 0 || next === activeGroup.gap) return;
+          record();
+          activeGroup.gap = next;
+          changed();
+        },
+      });
+      gap.type = 'number';
+      gap.min = '0';
+      gap.step = 'any';
+      fields.append(button('Разгруппировать', () => {
+        record();
+        content.caseGroups[page] = groupsForPage().filter(item => item.id !== activeGroup.id);
+        if (!content.caseGroups[page].length) delete content.caseGroups[page];
+        rebuildTree();
+        choose(activeGroup.members[0], false);
+        changed();
+      }));
+      return;
     }
     if (reviewing) return recommendationFields();
     if (global) return globalFields();
@@ -1431,6 +1570,7 @@
     const edit = store?.[page]?.[chosen] || {};
     if (tab === 'style') designFields(node, edit);
     else if (tab === 'layout' && node.matches('.hero-focus-segment')) fields.append(make('p', 'Интервалы между сегментами распределяются внутри полосы.', 'field-note'));
+    else if (tab === 'layout' && node.parentElement.matches('.portfolio-group')) fields.append(make('p', 'Отступы между элементами задаются в настройках группы.', 'field-note'));
     else if (tab === 'layout') layoutFields(edit, caseImage(node));
     else if (tab === 'media') mediaFields(node, edit);
     else if (tab === 'add') addFields(node);
@@ -1534,6 +1674,7 @@
     record();
     const position = source.closest('.case-story') ? 'below' : 'after';
     content.blocks.push({ type: 'copy', id, page, anchor, position, html: snapshot.outerHTML, layout });
+    if (position === 'below') groupMemberAfter(anchor, key);
     rebuildTree();
     const copy = resolve(baseTree, key);
     if (copy) {
@@ -1587,7 +1728,7 @@
     refreshPages();
     sessionStorage.setItem('portfolio.editor.page', page);
     section = page === 'index.html' ? '#hero' : '.case-sidebar';
-    element('open-site').href = '/' + page;
+    element('open-site').href = new URL(page, siteRoot).href;
     element('search').value = '';
     rebuildTree();
     choose(address(baseTree.querySelector(section)), false);
