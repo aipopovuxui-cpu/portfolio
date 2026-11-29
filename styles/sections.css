@@ -1544,10 +1544,10 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   background: var(--case-panel-surface);
 }
 .case-story { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--case-column-gap); min-inline-size: 0; }
-.case-story__intro { display: grid; gap: var(--space-24); }
+.case-story__intro { display: grid; gap: var(--case-column-gap); }
 .case-story__intro:not(:has(> :not([hidden]))) { display: none; }
 .case-story__intro h2 { text-wrap: wrap; }
-.case-photo { border-radius: var(--showcase-radius); }
+.case-photo { display: grid; gap: var(--case-column-gap); border-radius: var(--showcase-radius); }
 .case-photo img { border-radius: inherit; }
 .case-story :is(img, picture, figure:has(img), .case-story__placeholder[style*="background-image"]) {
   inline-size: 100%;
@@ -1577,15 +1577,14 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .case-story__placeholder[style*="background-image"] { min-block-size: 0; aspect-ratio: var(--case-photo-ratio); }
 .radar-step {
   display: grid;
-  gap: var(--space-12);
-  padding-block-start: var(--space-24);
+  gap: var(--case-column-gap);
+  padding-block-start: var(--case-column-gap);
   border-block-start: var(--radar-step-border) solid var(--case-divider);
 }
 .radar-step > img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  margin-block-start: var(--space-8);
   border-radius: var(--showcase-radius);
 }
 @supports (object-view-box: inset(0)) {

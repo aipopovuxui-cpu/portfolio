@@ -47,11 +47,11 @@
 .case-story img.portfolio-added { display: block; max-inline-size: 100%; max-block-size: none; }
 .case-story > p.portfolio-added { white-space: pre-wrap; }
 :has(> [data-portfolio-copy-below]) { --case-copy-parent-gap: 0px; }
-.case-story:has(> [data-portfolio-copy-below]) { --case-copy-parent-gap: var(--case-column-gap); }
-:is(.case-story__intro, .portfolio-case-details):has(> [data-portfolio-copy-below]) { --case-copy-parent-gap: var(--space-24); }
-.radar-step:has(> [data-portfolio-copy-below]) { --case-copy-parent-gap: var(--space-12); }
+:is(.case-story, .case-story__intro, .case-photo, .portfolio-case-details, .radar-step, .portfolio-added-card):has(> [data-portfolio-copy-below]) {
+  --case-copy-parent-gap: var(--case-column-gap);
+}
 .case-story [data-portfolio-copy-below] {
-  margin-block-start: calc(var(--case-copy-gap) - var(--case-copy-parent-gap));
+  margin-block-start: calc(var(--case-column-gap) - var(--case-copy-parent-gap));
 }
 .portfolio-divider {
   inline-size: 100%;
@@ -67,10 +67,11 @@
 .portfolio-group > * { margin-block: 0; }
 [data-portfolio-group-source][hidden] { display: none; }
 
-.portfolio-case-details {
+.portfolio-case-details, .case-story .portfolio-added-card {
   display: grid;
-  gap: var(--space-24);
+  gap: var(--case-column-gap);
 }
+.case-story .portfolio-added-card > p:not([data-portfolio-copy-below]) { margin-block-start: 0; }
 
 .portfolio-case-details:empty {
   display: none;

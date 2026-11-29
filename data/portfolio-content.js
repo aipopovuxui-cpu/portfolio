@@ -2509,49 +2509,17 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-audit\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-audit-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\"]": {
-            "style": {
-              "translate": "0px 20px"
             }
           },
           "[\"radar-architecture\",2]": {
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
             },
             "attrs": {
               "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
               "width": "2128",
               "height": "1160"
-            }
-          },
-          "[\"radar-architecture-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-components\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"radar-components\",2]": {
@@ -2561,23 +2529,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-components-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-components\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-integration\"]": {
-            "style": {
-              "translate": "0px 60px"
             }
           },
           "[\"radar-integration\",2]": {
@@ -2587,13 +2539,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result\"]": {
-            "style": {
-              "translate": "0px 80px"
             }
           },
           "[\"radar-result\",2]": {
@@ -2603,34 +2549,12 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result-title\"]": {
-            "style": {
-              "translate": "0px 20px"
-            }
-          },
-          "[\"radar-result\",1]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"portfolio-47972cc9b83d49eafb063a33d4c6de9d\"]": {
             "style": {
-              "translate": "0px 60px",
               "color": "#ffffff"
-            }
-          },
-          "[\"radar-integration-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-integration\",1]": {
-            "style": {
-              "translate": "0px 30px"
             }
           },
           "[\"radar-cover\",0]": {
@@ -2638,36 +2562,6 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
               "width": "2128",
               "height": "1500"
-            }
-          },
-          "[\"portfolio-6f3ae9e63e9ceadf3ed2a81ebfa453f8\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-02977a008e1739556fa58453a33ba5f4\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-b3ab8d84d52fc10e485413a2590ddff5\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-c1532e195618a0bc4d187ef4409394dd\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-3fa034574150e4eed178e5732f0059eb\"]": {
-            "style": {
-              "translate": "0px 40px"
-            }
-          },
-          "[\"portfolio-0821e803705ac18645d7aea3c15db643\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           }
         },
@@ -2679,49 +2573,17 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-audit\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-audit-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\"]": {
-            "style": {
-              "translate": "0px 20px"
             }
           },
           "[\"radar-architecture\",2]": {
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
             },
             "attrs": {
               "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
               "width": "2128",
               "height": "1160"
-            }
-          },
-          "[\"radar-architecture-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-components\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"radar-components\",2]": {
@@ -2731,23 +2593,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-components-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-components\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-integration\"]": {
-            "style": {
-              "translate": "0px 60px"
             }
           },
           "[\"radar-integration\",2]": {
@@ -2757,13 +2603,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result\"]": {
-            "style": {
-              "translate": "0px 80px"
             }
           },
           "[\"radar-result\",2]": {
@@ -2773,34 +2613,12 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result-title\"]": {
-            "style": {
-              "translate": "0px 20px"
-            }
-          },
-          "[\"radar-result\",1]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"portfolio-1c983ccbbbd7acbc0e9220d2f191b221\"]": {
             "style": {
-              "translate": "0px 60px",
               "color": "#ffffff"
-            }
-          },
-          "[\"radar-integration-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-integration\",1]": {
-            "style": {
-              "translate": "0px 30px"
             }
           },
           "[\"radar-cover\",0]": {
@@ -2808,36 +2626,6 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
               "width": "2128",
               "height": "1500"
-            }
-          },
-          "[\"portfolio-912900b3ac951ade925bff77cb71d705\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-9500b71d4e210ad7c471e3d24fe2c7f6\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-fe4c6d54f089e89256d7aa90ac125a2e\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-64ed4d873b05a30a078cbfa9fb6add4b\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-1b65f64f4d6fab5201db682db799bd8d\"]": {
-            "style": {
-              "translate": "0px 40px"
-            }
-          },
-          "[\"portfolio-2814e7e399b8d6cd2e311fa732f31624\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           }
         },
@@ -2849,49 +2637,17 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-audit\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-audit-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\"]": {
-            "style": {
-              "translate": "0px 20px"
             }
           },
           "[\"radar-architecture\",2]": {
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
             },
             "attrs": {
               "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
               "width": "2128",
               "height": "1160"
-            }
-          },
-          "[\"radar-architecture-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-components\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"radar-components\",2]": {
@@ -2901,23 +2657,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-components-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-components\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-integration\"]": {
-            "style": {
-              "translate": "0px 60px"
             }
           },
           "[\"radar-integration\",2]": {
@@ -2927,13 +2667,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result\"]": {
-            "style": {
-              "translate": "0px 80px"
             }
           },
           "[\"radar-result\",2]": {
@@ -2943,34 +2677,12 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result-title\"]": {
-            "style": {
-              "translate": "0px 20px"
-            }
-          },
-          "[\"radar-result\",1]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"portfolio-8970269b-1808-43d2-8590-64ea126dc3bd\"]": {
             "style": {
-              "translate": "0px 60px",
               "color": "#ffffff"
-            }
-          },
-          "[\"radar-integration-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-integration\",1]": {
-            "style": {
-              "translate": "0px 30px"
             }
           },
           "[\"radar-cover\",0]": {
@@ -2978,36 +2690,6 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
               "width": "2128",
               "height": "1500"
-            }
-          },
-          "[\"portfolio-5fc58002-e12b-45b5-b125-a2ac831fdd3e\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-35398d5b-8dc3-4a44-970f-2a8c32546e67\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-a5299ab2-0514-4514-9121-d8fb434b7dfb\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-5f100f8c-eebf-4e3e-9101-159c7d82b1ef\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-436765c9-a93d-46a6-9c63-559f2a148733\"]": {
-            "style": {
-              "translate": "0px 40px"
-            }
-          },
-          "[\"portfolio-f7b1c3a9-e1c8-427f-acaf-033f305c7d0d\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           }
         },
@@ -3019,49 +2701,17 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-audit\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-audit-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\"]": {
-            "style": {
-              "translate": "0px 20px"
             }
           },
           "[\"radar-architecture\",2]": {
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
             },
             "attrs": {
               "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
               "width": "2128",
               "height": "1160"
-            }
-          },
-          "[\"radar-architecture-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-components\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"radar-components\",2]": {
@@ -3071,23 +2721,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-components-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-components\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-integration\"]": {
-            "style": {
-              "translate": "0px 60px"
             }
           },
           "[\"radar-integration\",2]": {
@@ -3097,13 +2731,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result\"]": {
-            "style": {
-              "translate": "0px 80px"
             }
           },
           "[\"radar-result\",2]": {
@@ -3113,34 +2741,12 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result-title\"]": {
-            "style": {
-              "translate": "0px 20px"
-            }
-          },
-          "[\"radar-result\",1]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"portfolio-b44d9c2e9f4e0276a4e9a087dd8cb20d\"]": {
             "style": {
-              "translate": "0px 60px",
               "color": "#ffffff"
-            }
-          },
-          "[\"radar-integration-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-integration\",1]": {
-            "style": {
-              "translate": "0px 30px"
             }
           },
           "[\"radar-cover\",0]": {
@@ -3148,36 +2754,6 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
               "width": "2128",
               "height": "1500"
-            }
-          },
-          "[\"portfolio-058630d4c4e3eb0becd1a5114fa81e83\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-99ab276badd8f49f9f2cef61e14083cf\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-547957abcce305f833d7e87d2d7b4b40\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-c38a476ebc89d1193ddb15b1a28a1814\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-a93aa8754cc9f4f57f46747adc85f736\"]": {
-            "style": {
-              "translate": "0px 40px"
-            }
-          },
-          "[\"portfolio-cabb38612c7facddf397a827a747af7c\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           }
         },
@@ -3189,49 +2765,17 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-audit\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-audit-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\"]": {
-            "style": {
-              "translate": "0px 20px"
             }
           },
           "[\"radar-architecture\",2]": {
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
             },
             "attrs": {
               "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
               "width": "2128",
               "height": "1160"
-            }
-          },
-          "[\"radar-architecture-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-architecture\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-components\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"radar-components\",2]": {
@@ -3241,23 +2785,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-components-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-components\",1]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"radar-integration\"]": {
-            "style": {
-              "translate": "0px 60px"
             }
           },
           "[\"radar-integration\",2]": {
@@ -3267,13 +2795,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 50px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result\"]": {
-            "style": {
-              "translate": "0px 80px"
             }
           },
           "[\"radar-result\",2]": {
@@ -3283,34 +2805,12 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             },
             "style": {
-              "translate": "0px 60px",
               "border-radius": "20px"
-            }
-          },
-          "[\"radar-result-title\"]": {
-            "style": {
-              "translate": "0px 20px"
-            }
-          },
-          "[\"radar-result\",1]": {
-            "style": {
-              "translate": "0px 40px"
             }
           },
           "[\"portfolio-61b050592b524abba957850d0e6922f1\"]": {
             "style": {
-              "translate": "0px 60px",
               "color": "#ffffff"
-            }
-          },
-          "[\"radar-integration-title\"]": {
-            "style": {
-              "translate": "0px 10px"
-            }
-          },
-          "[\"radar-integration\",1]": {
-            "style": {
-              "translate": "0px 30px"
             }
           },
           "[\"radar-cover\",0]": {
@@ -3318,36 +2818,6 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png",
               "width": "2128",
               "height": "1500"
-            }
-          },
-          "[\"portfolio-18067769aae3ad2f7b8638dbf5bb44b4\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-17b77c0d6300f1009442418b395e180b\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-ddb74ecaad2258698d54b5789f13f086\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-e98d3506e5d192e7fad308891c27307f\"]": {
-            "style": {
-              "translate": "0px 30px"
-            }
-          },
-          "[\"portfolio-f79463d485e0940511356d59d9d97db8\"]": {
-            "style": {
-              "translate": "0px 40px"
-            }
-          },
-          "[\"portfolio-d282da95112e41d3ec19b848d847de9d\"]": {
-            "style": {
-              "translate": "0px 40px"
             }
           }
         }

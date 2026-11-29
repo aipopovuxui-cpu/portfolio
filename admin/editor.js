@@ -120,7 +120,8 @@
     nodes.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
     const id = 'portfolio-group-' + crypto.randomUUID();
     record();
-    ((content.caseGroups ||= {})[page] ||= []).push({ id, members: nodes.map(address), gap: 20 });
+    ((content.caseGroups ||= {})[page] ||= []).push({ id, members: nodes.map(address),
+      gap: parseFloat(tokens.get('--case-column-gap')) || 40 });
     revealAddedBlock(id);
   }
 
