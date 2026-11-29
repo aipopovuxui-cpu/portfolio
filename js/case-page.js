@@ -1,4 +1,4 @@
-import { expertiseTyping } from './motion.js?v=18';
+import { expertiseTyping, initCaseStoryTyping } from './motion.js?v=23';
 import { initDotCursor } from './cursor.js';
 import { playPortfolioLottie } from './portfolio-lottie.js';
 
@@ -77,9 +77,11 @@ if (caseTitle) {
 }
 
 if (motionOn) {
+  initCaseStoryTyping(document.querySelector('.case-story'), reducedMotion);
   const elements = document.querySelectorAll('.case-layout :is(h2, h3, h4, p, dt, dd, figcaption, .case-back)');
-  const text = Array.from(elements, element => expertiseTyping(element));
-  text.forEach(type => type(1));
+  for (const element of elements) {
+    if (!element.closest('.case-story')) expertiseTyping(element)(1);
+  }
 }
 
 menuToggle.addEventListener('click', () => {

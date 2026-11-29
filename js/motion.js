@@ -103,8 +103,12 @@ export const expertiseTyping = (el, scrub = false) => {
   };
   render(0);
   if (scrub === true) return render;
-  return target => {
+  return (target, immediate = false) => {
     cancelAnimationFrame(frame);
+    if (immediate) {
+      render(target);
+      return;
+    }
     if (progress === target) return;
     const from = progress;
     const started = performance.now();
@@ -117,6 +121,46 @@ export const expertiseTyping = (el, scrub = false) => {
     frame = requestAnimationFrame(draw);
   };
 };
+
+export function initCaseStoryTyping(story, reducedMotion) {
+  if (!story || !window.CSS?.highlights || !window.Highlight) return;
+  const selector = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, figcaption, blockquote, pre, td, th, a.portfolio-added';
+  const text = new Map([...story.querySelectorAll(selector)]
+    .filter(el => el.textContent.trim() && !el.closest('[hidden]') && !el.parentElement.closest(selector))
+    .map(el => [el, expertiseTyping(el)]));
+  const pending = new Set(text.keys());
+  const threshold = parseFloat(css('--skills-trigger-viewport'));
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    for (const el of pending) {
+      if (el.getBoundingClientRect().top > window.innerHeight * threshold) continue;
+      pending.delete(el);
+      text.get(el)(1);
+    }
+    if (!pending.size) {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    }
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  story.addEventListener('focusin', event => {
+    let el = event.target.closest(selector);
+    while (el && !text.has(el)) el = el.parentElement.closest(selector);
+    if (!el) return;
+    pending.delete(el);
+    text.get(el)(1, true);
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    text.forEach(type => type(1, true));
+    pending.clear();
+    schedule();
+  });
+  update();
+}
 
 const watchExpertiseThreshold = (el, change) => {
   let active = false;
