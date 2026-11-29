@@ -951,12 +951,12 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-5\",1]": {
             "attrs": {
-              "background": "assets/uploads/d019b8b00aa9d26a3285ca13ccf2e84ef7f57f776c2456fe61a22f5dfe04df21.jpg"
+              "background": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg"
             },
             "style": {
               "height": "auto",
               "max-height": "none",
-              "aspect-ratio": "1778 / 1256"
+              "aspect-ratio": "2128 / 1500"
             }
           },
           "[\"case-card-3\",1]": {
