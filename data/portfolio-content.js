@@ -2793,7 +2793,7 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             },
             "attrs": {
-              "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
+              "src": "assets/uploads/92a2381e790900c1edebe461c34b1609d17f9c3ba6cf84d0c4577fe19f0a2d03.jpg",
               "width": "2128",
               "height": "1160"
             }
@@ -2810,7 +2810,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-integration\",2]": {
             "attrs": {
-              "src": "assets/uploads/3cb4b82958d2df639dd796d0e95949af162726c9d4eee68a2d88bb8734648e93.jpg",
+              "src": "assets/uploads/a696de182a857a3874e0f163f0ea4b37dc0d3ed3a9f8a243bab66592d223382a.jpg",
               "width": "2128",
               "height": "1500"
             },
