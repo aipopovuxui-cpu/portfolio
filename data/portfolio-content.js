@@ -1144,6 +1144,11 @@ window.PORTFOLIO_CONTENT = {
             "style": {
               "translate": "0px 10px"
             }
+          },
+          "[\"radar-architecture\"]": {
+            "style": {
+              "translate": "0px 20px"
+            }
           }
         }
       },
