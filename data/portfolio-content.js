@@ -2370,12 +2370,12 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-4\",1]": {
             "attrs": {
-              "background": "assets/uploads/da43ed6e403cad453a2027dc4a1cf6f09633c934df3f2fee52b4fbc653d7e61d.jpg"
+              "background": "assets/uploads/e7843c27afc26eea7502ee777b4ed799b45162a56cc622802de0edd599d29bae.jpg"
             },
             "style": {
               "height": "auto",
               "max-height": "none",
-              "aspect-ratio": "2128 / 1500"
+              "aspect-ratio": "1160 / 860"
             }
           },
           "[\"hero-specialization\",1,0,0]": {
@@ -2835,9 +2835,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/da43ed6e403cad453a2027dc4a1cf6f09633c934df3f2fee52b4fbc653d7e61d.jpg",
-              "width": "2128",
-              "height": "1500"
+              "src": "assets/uploads/e7843c27afc26eea7502ee777b4ed799b45162a56cc622802de0edd599d29bae.jpg",
+              "width": "1160",
+              "height": "860"
             }
           }
         }
