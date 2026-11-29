@@ -2350,7 +2350,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-5\",1]": {
             "attrs": {
-              "background": "assets/uploads/2ca0675dc32b18eb86718abeec03335dd865814a1843c68415bdfa89541f2cc7.png"
+              "background": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png"
             },
             "style": {
               "height": "auto",

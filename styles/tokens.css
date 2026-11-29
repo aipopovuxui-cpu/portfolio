@@ -413,6 +413,12 @@
   --showcase-metrics-height: 74px;
   --showcase-image-share: 51.25%;
   --showcase-media-ratio: 880 / 620;
+  --radar-cover-shimmer-period: 8s;
+  --radar-cover-cursor-period: 6s;
+  --radar-cover-cursor-size: clamp(4.5px, .575vw, 8.5px);
+  --radar-cover-shimmer: linear-gradient(110deg, transparent 34%, rgba(238, 225, 255, .15) 50%, transparent 66%);
+  --radar-cover-monitor-insets: 17.2% 22.2% 39% 22.5%;
+  --radar-cover-gradient-insets: 28.8% 31.9% 49% 39.9%;
   --showcase-mark-large: min(644px, 48vw);
   --showcase-mark-small: 66px;
   --showcase-mark-compact: 40px;

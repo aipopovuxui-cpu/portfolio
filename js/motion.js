@@ -822,7 +822,25 @@ const showcaseFlight = el => {
   update();
 };
 
+const radarCover = cover => {
+  const image = 'c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png';
+  let inView = false;
+  const update = () => {
+    const matches = getComputedStyle(cover).backgroundImage.includes(image);
+    cover.classList.toggle('has-radar-motion', matches);
+    cover.classList.toggle('is-radar-playing', matches && inView);
+  };
+  ready(cover);
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    update();
+  });
+  observer.observe(cover);
+  window.addEventListener('resize', () => requestAnimationFrame(update), { passive: true });
+};
+
 export const PRESETS = {
+  'radar-cover': radarCover,
   'contacts-marks': el => { initContactMarks(el); ready(el); },
   'showcase-flight': showcaseFlight,
   'career-timeline': careerTimeline,
@@ -991,7 +1009,7 @@ export const initMotion = (hasGsap, lenis) => {
       ready(el);
       return;
     }
-    if (hasGsap || name === 'contacts-marks' || fn === showcaseFlight || fn === careerTimeline || fn === brandHover || fn === brandScroll || fn === frameSequence || fn === frameApproach || fn === waveformArrive || fn === chatLoop || fn === clientsMarquee || fn === experienceHover || fn === expertiseType || fn === expertiseCards || fn === frameExpertise) fn(el, lenis);
+    if (hasGsap || name === 'contacts-marks' || fn === radarCover || fn === showcaseFlight || fn === careerTimeline || fn === brandHover || fn === brandScroll || fn === frameSequence || fn === frameApproach || fn === waveformArrive || fn === chatLoop || fn === clientsMarquee || fn === experienceHover || fn === expertiseType || fn === expertiseCards || fn === frameExpertise) fn(el, lenis);
     else ready(el);
   });
   if (hasGsap) ScrollTrigger.refresh();

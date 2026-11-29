@@ -1331,6 +1331,51 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .showcase__media--lilac { background-color: var(--showcase-lilac); }
 .showcase__media--lime { background-color: var(--showcase-lime); }
 .showcase__media--gray { background-color: var(--showcase-gray); }
+.showcase__media--radar {
+  aspect-ratio: var(--radar-cover-ratio);
+  background-image: url("../assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png");
+}
+.showcase__media--radar.has-radar-motion::before,
+.showcase__media--radar.has-radar-motion::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  animation-play-state: paused;
+}
+.showcase__media--radar.has-radar-motion::before {
+  inset: var(--radar-cover-gradient-insets);
+  background-image: var(--radar-cover-shimmer);
+  background-size: 240% 100%;
+  animation-name: radar-cover-shimmer;
+  animation-duration: var(--radar-cover-shimmer-period);
+  animation-timing-function: var(--ease-out);
+  animation-iteration-count: infinite;
+}
+.showcase__media--radar.has-radar-motion::after {
+  inset: var(--radar-cover-monitor-insets);
+  --radar-cursor: url("../assets/img/projects/radar-cursor.svg");
+  background-image: var(--radar-cursor), var(--radar-cursor), var(--radar-cursor);
+  background-size: var(--radar-cover-cursor-size) auto;
+  animation-name: radar-cover-cursors;
+  animation-duration: var(--radar-cover-cursor-period);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.showcase__media--radar.is-radar-playing::before,
+.showcase__media--radar.is-radar-playing::after { animation-play-state: running; }
+@keyframes radar-cover-shimmer {
+  0% { background-position: 100% 0; opacity: 0; }
+  24%, 76% { opacity: 1; }
+  100% { background-position: 0 0; opacity: 0; }
+}
+@keyframes radar-cover-cursors {
+  0%, 100% { background-position: 16% 38%, 67% 63%, 84% 24%; }
+  20% { background-position: 32% 28%, 78% 71%, 64% 16%; }
+  42% { background-position: 49% 53%, 65% 82%, 51% 34%; }
+  64% { background-position: 33% 76%, 42% 66%, 76% 44%; }
+  82% { background-position: 19% 54%, 53% 47%, 90% 35%; }
+}
 
 .finance-chart-loop {
   position: absolute;
