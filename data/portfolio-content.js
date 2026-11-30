@@ -1055,6 +1055,9 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"radar-audit\",2]": {
         "removed": true
+      },
+      "[\"portfolio-034cd0f0-9868-412f-b88d-969c63370cda\"]": {
+        "removed": true
       }
     },
     "case-4.html": {
@@ -2370,6 +2373,17 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-e8bddc07-11b7-4a5c-b151-8ad5109f93b7",
+      "page": "case-3.html",
+      "anchor": "[\"radar-result\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/result.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Фрагменты готовой документации Radar Design System по компонентам\" src=\"assets/img/projects/radar/result.webp\" data-portfolio-address=\"[&quot;radar-result&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -2846,7 +2860,7 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             },
             "attrs": {
-              "src": "assets/uploads/3ecfd6c28803642b33a7ec9b5a9958db113584893f5392326e89fa29dded35d2.jpg",
+              "src": "assets/uploads/6255cee9f7d8dbf677a98a0bd9c4e911eee6f56f845adb0562db5816afa8b89b.jpg",
               "width": "2128",
               "height": "1500"
             }
@@ -2873,7 +2887,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\",2]": {
             "attrs": {
-              "src": "assets/uploads/4e7ccdeaa163877c503e8074721d7b4ad26c7c85e0f3a93cb4f40edbb486a477.jpg",
+              "src": "assets/uploads/23601094e5bde7f8fc7a4f3e655c3a01e64e81d5386b7f19fa2ae69704ab027c.jpg",
               "width": "2128",
               "height": "1986"
             },
@@ -2895,7 +2909,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-0516996c-f3df-4195-9dfb-ada597ad06c2\"]": {
             "attrs": {
-              "src": "assets/uploads/bc907f85f7b105767bc68a70ae6efef7b4e298269f1d873c936205ae1026ada4.jpg",
+              "src": "assets/uploads/f5d6d61319d354ddc0c6957af36de47605e139a121a3410dd106c1d3d15b4e59.jpg",
               "width": "2128",
               "height": "1500"
             },
@@ -2925,6 +2939,16 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/8a42b80a933563e8f700cee7d8d3932478bd25b357c76e801ad7e4959eb22576.jpg",
               "width": "2128",
               "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-e8bddc07-11b7-4a5c-b151-8ad5109f93b7\"]": {
+            "attrs": {
+              "src": "assets/uploads/e5f7a5b3e39731b55e338f95bd0cab28d9947625cddd1c8666aa1b84d7e97b82.jpg",
+              "width": "2128",
+              "height": "1986"
             },
             "style": {
               "border-radius": "20px"
@@ -3396,6 +3420,7 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-result\",1]",
           "[\"portfolio-1b65f64f4d6fab5201db682db799bd8d\"]",
           "[\"radar-result\",2]",
+          "[\"portfolio-e8bddc07-11b7-4a5c-b151-8ad5109f93b7\"]",
           "[\"portfolio-2814e7e399b8d6cd2e311fa732f31624\"]",
           "[\"portfolio-1a20904d-d201-4bb0-b272-619d6094520b\"]"
         ],
