@@ -1409,6 +1409,9 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "Создал интерфейс создания заявки на вывоз контейнера. Реализовал паттерн Sticky Sidebar для моментального отображения предварительного расчета стоимости. Внедрил умный поиск и автозаполнение данных водителя (интеграция с реестрами) для сокращения ручного ввода. Использовал условную логику (табы, чекбоксы) для упрощения сложных логистических сценариев и снижения количества ошибок оператора."
         }
+      },
+      "[\"portfolio-6428ea25-91e1-41d3-be4c-fb8d41a1ad42\"]": {
+        "removed": true
       }
     },
     "case-5.html": {
@@ -2460,6 +2463,17 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-6428ea25-91e1-41d3-be4c-fb8d41a1ad42",
+      "page": "case-4.html",
+      "anchor": "[\"radar-result\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/result.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Фрагменты готовой документации Radar Design System по компонентам\" src=\"assets/img/projects/radar/result.webp\" data-portfolio-address=\"[&quot;radar-result&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -3274,9 +3288,19 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-8a090cab-69fa-413a-b8be-13cfe811663c\"]": {
             "attrs": {
-              "src": "assets/uploads/4ea26f1410c1ac4aab279a2f12eb14b136ac2aff96675545ae093970afd3c6a3.jpg",
+              "src": "assets/uploads/4ac5b3490a7150a03f42eeb6a5d7e9b841b0dfe3743e127e4b080dbfe66b227b.jpg",
               "width": "2128",
               "height": "2334"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-6428ea25-91e1-41d3-be4c-fb8d41a1ad42\"]": {
+            "attrs": {
+              "src": "assets/uploads/a0fd0a214a417237d3512be7bce6ca4521633077a445b154cba2d8e067f9edbe.jpg",
+              "width": "2128",
+              "height": "1500"
             },
             "style": {
               "border-radius": "20px"
@@ -3583,6 +3607,7 @@ window.PORTFOLIO_CONTENT = {
           "[\"portfolio-f79463d485e0940511356d59d9d97db8\"]",
           "[\"portfolio-d282da95112e41d3ec19b848d847de9d\"]",
           "[\"radar-result\",2]",
+          "[\"portfolio-6428ea25-91e1-41d3-be4c-fb8d41a1ad42\"]",
           "[\"portfolio-8a090cab-69fa-413a-b8be-13cfe811663c\"]"
         ],
         "gap": 40
