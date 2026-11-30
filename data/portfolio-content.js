@@ -2709,12 +2709,12 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-3\",1]": {
             "attrs": {
-              "background": "assets/uploads/64fa1f8d749ca8e54c66479dd1462c916334701839a2ab4934e49bafca35ad0a.jpg"
+              "background": "assets/uploads/9bcc978f00caf6936643a5e0fc79e3d993c5e3b759488a814bacc03be7d68f2e.jpg"
             },
             "style": {
               "height": "auto",
               "max-height": "none",
-              "aspect-ratio": "2260 / 1720"
+              "aspect-ratio": "2128 / 1500"
             }
           },
           "[\"case-card-4\",1]": {
@@ -3012,7 +3012,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/f9bc47649497d5bb9e9cf803c84e7f4333cc7f2bbf36d4e4c8395b322c504dda.jpg",
+              "src": "assets/uploads/9bcc978f00caf6936643a5e0fc79e3d993c5e3b759488a814bacc03be7d68f2e.jpg",
               "width": "2128",
               "height": "1500"
             }
