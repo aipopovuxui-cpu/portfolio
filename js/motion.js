@@ -297,7 +297,7 @@ const frameSequence = (screen, lenis) => {
   const distance = parseFloat(css('--hero-scroll-distance'));
   const swapDistance = parseFloat(css('--hero-focus-swap-distance'));
   const revealDistance = parseFloat(css('--hero-focus-reveal-distance'));
-  const holdDistance = parseFloat(css('--hero-focus-hold-distance'));
+  const exitDistance = parseFloat(css('--hero-focus-exit-distance'));
   const fillStart = distance + swapDistance + revealDistance;
   const specialization = screen.querySelector('.hero__expertise');
   const focusText = screen.querySelector('.hero__focus > .hero-focus-copy');
@@ -416,7 +416,7 @@ const frameSequence = (screen, lenis) => {
     if (mobile.matches) return;
     const sectionTop = section.getBoundingClientRect().top;
     let offset = Math.max(0, -sectionTop);
-    if (lastOffset < fillStart && offset >= fillStart && offset < fillStart + holdDistance + swapDistance) {
+    if (lastOffset < fillStart && offset >= fillStart && offset < fillStart + exitDistance) {
       startFocusChart(window.scrollY + sectionTop + fillStart);
       if (lockY !== null) offset = fillStart;
     }
@@ -430,8 +430,7 @@ const frameSequence = (screen, lenis) => {
     const swap = Math.min(1, Math.max(0, (offset - distance) / swapDistance));
     const afterSpecialization = offset - distance - swapDistance;
     const reveal = Math.min(1, Math.max(0, afterSpecialization / revealDistance));
-    const exitStart = revealDistance + holdDistance;
-    const exit = Math.min(1, Math.max(0, (afterSpecialization - exitStart) / swapDistance));
+    const exit = Math.min(1, Math.max(0, (offset - fillStart) / exitDistance));
     if (reveal === 0 || exit === 1) resetFocusChart();
     else if (reveal === 1 && lockY === null && !screen.classList.contains('has-focus-fill')) {
       if (exit === 0) startFocusChart();

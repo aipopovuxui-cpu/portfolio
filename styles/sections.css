@@ -11,7 +11,7 @@
 }
 
 .hero.is-sequenced {
-  min-block-size: calc(100dvh + var(--hero-scroll-distance) + (1 + var(--hero-focus-release-progress)) * var(--hero-focus-swap-distance) + var(--hero-focus-reveal-distance) + var(--hero-focus-hold-distance));
+  min-block-size: calc(100dvh + var(--hero-scroll-distance) + var(--hero-focus-swap-distance) + (1 + var(--hero-focus-release-progress)) * var(--hero-focus-exit-distance) + var(--hero-focus-reveal-distance));
 }
 html.is-focus-scroll-locked { overflow-y: hidden; }
 
