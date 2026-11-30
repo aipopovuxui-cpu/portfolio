@@ -11,9 +11,11 @@
   let token, draft, database;
 
   const error = (message, status) => Object.assign(new Error(message), { status });
-  const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
-    .map(byte => byte.toString(16).padStart(2, '0')).join('');
-  const bytes = source => new TextEncoder().encode(source);
+  const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  const randomId = () => crypto.randomUUID?.() || hex(crypto.getRandomValues(new Uint8Array(16)));
+  const assetId = async file => crypto.subtle
+    ? hex(new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer())))
+    : randomId();
 
   function openDrafts() {
     return new Promise((resolve, reject) => {
@@ -132,7 +134,7 @@
       let json = JSON.stringify(beforeRepair);
       const blocks = beforeRepair.blocks.filter(block => block.page === radar);
       for (const { id } of [...blocks, ...(beforeRepair.caseGroups?.[radar] || [])]) {
-        json = json.replaceAll(id, 'portfolio-' + crypto.randomUUID());
+        json = json.replaceAll(id, 'portfolio-' + randomId());
       }
       beforeRepair = JSON.parse(json);
     }
@@ -201,7 +203,7 @@
       throw error('Выберите JPG, PNG, WebP, AVIF, GIF, MP4, WebM или Lottie.', 415);
     if (!file.size || file.size > (video ? 95_000_000 : 20_000_000))
       throw error('Файл пуст или превышает допустимый размер.', 413);
-    const src = 'assets/uploads/' + await digest(await file.arrayBuffer()) + '.' + extension;
+    const src = 'assets/uploads/' + await assetId(file) + '.' + extension;
     const next = { ...draft, uploads: { ...draft.uploads, [src]: file } };
     await storage(true, next);
     draft = next;
@@ -234,7 +236,8 @@
     }
     const { tree } = await github(repo + '/git/commits/' + head.sha);
     const source = assignment + JSON.stringify(content, null, 2).replaceAll('<', '\\u003c') + ';\n';
-    const version = (await digest(bytes(source))).slice(0, 12);
+    const { sha } = await github(repo + '/git/blobs', 'POST', { content: source, encoding: 'utf-8' });
+    const version = sha.slice(0, 12);
     const versioned = html => html.replace(/src="data\/portfolio-content\.js(?:\?v=[^"]*)?"/,
       'src="data/portfolio-content.js?v=' + version + '"');
     const readPage = async path => {
@@ -243,7 +246,8 @@
     };
     const html = await Promise.all(pages.map(readPage));
     const textEntry = (path, content) => ({ path, mode: '100644', type: 'blob', content });
-    const entries = [textEntry(dataPath, source), ...pages.map((page, index) => textEntry(page, versioned(html[index])))];
+    const entries = [{ path: dataPath, mode: '100644', type: 'blob', sha },
+      ...pages.map((page, index) => textEntry(page, versioned(html[index])))];
     const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs?v=case-copies', siteRoot));
     for (const [path, project] of Object.entries(content.cases || {})) {
       if (!isCaseFile(path) || pages.includes(path)) throw error('Некорректный адрес кейса.', 400);
@@ -274,10 +278,6 @@
         return publish(revision, resolveAgainst, false, scopedEdit);
       }
     }
-    const sourceBytes = bytes(source);
-    const gitBlob = new Blob([bytes('blob ' + sourceBytes.length + '\0'), sourceBytes]);
-    const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-1', await gitBlob.arrayBuffer()))]
-      .map(byte => byte.toString(16).padStart(2, '0')).join('');
     const merged = current.sha !== draft.base;
     const remaining = scopedEdit ? mergeContent(local, draft.content, content).content : content;
     const uploads = scopedEdit ? Object.fromEntries(Object.entries(draft.uploads).filter(([path]) => !source.includes(path))) : {};
@@ -318,6 +318,7 @@
   }
 
   window.PortfolioGitHub = {
+    randomId,
     mediaURL(path) { return assets.get(path) || new URL(path, siteRoot).href; },
     mergeDraft(base, local, remote) { return mergeContent(base, local, remote).content; },
     preview(html) {
@@ -344,7 +345,7 @@
       if (path === 'content' && !body) return { content: structuredClone(draft.content), revision: draft.revision };
       if (path === 'content') {
         checkRevision(body.revision);
-        const next = { ...draft, content: body.content, revision: crypto.randomUUID() };
+        const next = { ...draft, content: body.content, revision: randomId() };
         await storage(true, next);
         draft = next;
         return { revision: next.revision };

@@ -1,6 +1,7 @@
 (() => {
   const { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, projectMedia, readRecommendation, resolve, showRecommendation, textSlots, url } = window.PortfolioEditor;
   const element = id => document.getElementById(id);
+  const randomId = () => window.PortfolioGitHub?.randomId() ?? crypto.randomUUID();
   const frame = element('preview');
   const stage = element('preview-stage');
   const caseToolbar = element('case-add-toolbar');
@@ -118,7 +119,7 @@
       return;
     }
     nodes.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-    const id = 'portfolio-group-' + crypto.randomUUID();
+    const id = 'portfolio-group-' + randomId();
     record();
     ((content.caseGroups ||= {})[page] ||= []).push({ id, members: nodes.map(address),
       gap: parseFloat(tokens.get('--case-column-gap')) || 40 });
@@ -1272,7 +1273,7 @@
     if (target?.matches('.portfolio-group')) target = target.lastElementChild;
     const reference = target?.closest('ul, ol, dl, figure, table') || target;
     const after = reference && reference !== story && story.contains(reference);
-    const id = 'portfolio-' + crypto.randomUUID();
+    const id = 'portfolio-' + randomId();
     record();
     content.blocks.push({ id, page, type: 'divider', anchor: address(after ? reference : story), position: after ? 'after' : 'end' });
     if (after) groupMemberAfter(address(reference), JSON.stringify([id]));
@@ -1288,7 +1289,7 @@
     const type = kind === 'animation' ? values.get('format') : kind;
     const story = baseTree.querySelector('.case-story');
     if (!story) return;
-    const id = 'portfolio-' + crypto.randomUUID();
+    const id = 'portfolio-' + randomId();
     const block = { id, page, type: type === 'gif' ? 'img' : type, anchor: address(story), position: 'end' };
     const styles = {};
     if (type === 'text') {
@@ -1712,7 +1713,7 @@
         element('editor-message').textContent = 'Выберите файл нужного типа.';
         return;
       }
-      const id = 'portfolio-' + crypto.randomUUID();
+      const id = 'portfolio-' + randomId();
       const metrics = [1, 2, 3].map(index => ({ label: values['label' + index], value: values['value' + index] }))
         .filter(metric => metric.label && metric.value);
       const { title, text, tag, src, alt, href, button: label } = values;
@@ -1939,7 +1940,7 @@
     const title = `Копия ${number}`;
     const blocks = content.blocks.filter(block => block.page === sourceFile);
     const ids = new Map([...blocks, ...(content.caseGroups?.[sourceFile] || [])]
-      .map(item => [item.id, 'portfolio-' + crypto.randomUUID()]));
+      .map(item => [item.id, 'portfolio-' + randomId()]));
     const clone = value => {
       let json = JSON.stringify(value);
       for (const [id, replacement] of ids) json = json.replaceAll(id, replacement);
@@ -2032,7 +2033,7 @@
     snapshot.hidden = false;
     snapshot.removeAttribute('data-portfolio-removed');
     snapshot.style.removeProperty('display');
-    const id = 'portfolio-' + crypto.randomUUID();
+    const id = 'portfolio-' + randomId();
     const key = JSON.stringify([id]);
     record();
     const projectCard = page === 'index.html' && source.matches('#section-4 .showcase__card');
@@ -2202,7 +2203,7 @@
           message.textContent = 'У каждого показателя должны быть значение и подпись.';
           return;
         }
-        const file = name || `case-${values.slug || crypto.randomUUID().slice(0, 8)}.html`;
+        const file = name || `case-${values.slug || randomId().slice(0, 8)}.html`;
         if (!template.isCaseFile(file) || pages.includes(file) || (!name && Object.hasOwn(content.cases || {}, file))) {
           message.textContent = 'Выберите другой адрес страницы.';
           return;
@@ -2210,7 +2211,7 @@
         const project = Object.fromEntries(template.caseFields.map(key => [key, values[key] || '']));
         project.video = values.kind === 'video';
         const card = content.blocks.find(block => block.id === existing.cardId);
-        project.cardId = card?.id || 'portfolio-' + crypto.randomUUID();
+        project.cardId = card?.id || 'portfolio-' + randomId();
         const mainSource = sources.get('index.html') || await downloadSource('index.html');
         sources.set('index.html', mainSource);
         record();
