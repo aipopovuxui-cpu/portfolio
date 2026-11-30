@@ -1915,9 +1915,8 @@
     const root = original?.copyRoot || sourceFile;
     const heading = projectHeading(card);
     const name = original?.copyName || shortProjectName(heading) || original?.title || 'Проект';
-    const number = Math.max(0, ...Object.values(cases).filter(project => project.copyRoot === root)
-      .map(project => project.copyNumber || 0)) + 1;
-    const title = `${name} ${number}`;
+    const number = Math.max(0, ...Object.values(cases).map(project => project.copyNumber || 0)) + 1;
+    const title = `Копия ${number}`;
     const blocks = content.blocks.filter(block => block.page === sourceFile);
     const ids = new Map([...blocks, ...(content.caseGroups?.[sourceFile] || [])]
       .map(item => [item.id, 'portfolio-' + crypto.randomUUID()]));
@@ -1970,6 +1969,28 @@
       if (file && file === fileFor(resolve(homepage, block.anchor))) upgraded = createCaseCopy(card, file) || upgraded;
     }
     return upgraded;
+  }
+
+  function normalizeCopyNames() {
+    let number = 0;
+    let changed = false;
+    for (const [file, project] of Object.entries(content.cases || {})) {
+      if (!project.copyRoot) continue;
+      const previous = project.title;
+      const automatic = previous === `${project.copyName} ${project.copyNumber}` || /^Копия \d+$/.test(previous);
+      const next = ++number;
+      if (project.copyNumber !== next) changed = true;
+      project.copyNumber = next;
+      if (automatic) project.title = `Копия ${next}`;
+      if (previous === project.title) continue;
+      const stores = [content.edits, ...Object.values(content.variants || {}).map(variant => variant.edits)];
+      for (const store of stores) {
+        const text = store[file]?.['["case-title"]']?.text;
+        if (text?.[0] === previous) text[0] = project.title;
+      }
+      changed = true;
+    }
+    return changed;
   }
 
   function copySelected(anchor = chosen) {
@@ -2205,7 +2226,8 @@
     saved = JSON.stringify(content);
     const [stylesheet, homepage] = await Promise.all([downloadSource('styles/tokens.css'), downloadSource('index.html')]);
     sources.set('index.html', homepage);
-    if (restoreUnlinkedCaseCopies()) await save();
+    const renamed = normalizeCopyNames();
+    if (restoreUnlinkedCaseCopies() || renamed) await save();
     tokens = new Map([...stylesheet.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;\n]+);/gm)]
       .filter(([, , value]) => !value.includes('url(')).map(([, name, value]) => [name, value]));
     loggedIn(true);

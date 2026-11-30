@@ -94,6 +94,84 @@
     if (!assets.has(path)) assets.set(path, URL.createObjectURL(file));
   }
 
+  function copyPageData(target, file, source, sourceFile = file) {
+    const assign = (ours, theirs) => {
+      if (Object.hasOwn(theirs || {}, sourceFile)) ours[file] = structuredClone(theirs[sourceFile]);
+      else delete ours[file];
+    };
+    for (const field of ['edits', 'caseOrder', 'caseGroups']) {
+      if (target[field] || source[field]?.[sourceFile]) assign(target[field] ||= {}, source[field]);
+    }
+    for (const device of new Set([...Object.keys(target.variants || {}), ...Object.keys(source.variants || {})])) {
+      const variants = target.variants ||= {};
+      const profile = variants[device] ||= { edits: {}, tokens: {} };
+      assign(profile.edits, source.variants?.[device]?.edits);
+    }
+    target.blocks = [...target.blocks.filter(block => block.page !== file),
+      ...source.blocks.filter(block => block.page === sourceFile).map(block => ({ ...block, page: file }))];
+  }
+
+  function repairPrismDraft(base, local, current) {
+    const radar = 'case-5.html';
+    const prism = 'case-6.html';
+    const storyTitle = (data, file) => data.edits?.[file]?.['["case-story-title"]']?.text?.[0] || '';
+    const isPrism = (data, file) => /\bprism\b/i.test(storyTitle(data, file));
+    const canonical = current.blocks.find(block => block.page === 'index.html' && block.html?.includes(`href="${prism}"`));
+    if (!canonical || !isPrism(current, prism)) return false;
+    const alias = Object.keys(local.cases || {}).find(file => local.cases[file].cardId === canonical.id);
+    if (!alias && base.edits?.[prism] && local.edits?.[prism] && !isPrism(local, radar)) return false;
+
+    let beforeRepair = structuredClone(local);
+    copyPageData(base, radar, current);
+    copyPageData(base, prism, current);
+    copyPageData(local, radar, current);
+    const draftPrism = alias && isPrism(beforeRepair, alias) ? alias :
+      isPrism(beforeRepair, prism) ? prism : isPrism(beforeRepair, radar) ? radar : null;
+    if (draftPrism === radar) {
+      let json = JSON.stringify(beforeRepair);
+      const blocks = beforeRepair.blocks.filter(block => block.page === radar);
+      for (const { id } of [...blocks, ...(beforeRepair.caseGroups?.[radar] || [])]) {
+        json = json.replaceAll(id, 'portfolio-' + crypto.randomUUID());
+      }
+      beforeRepair = JSON.parse(json);
+    }
+    copyPageData(local, prism, draftPrism ? beforeRepair : current, draftPrism || prism);
+    const title = local.edits[prism]['["case-title"]'] ||= {};
+    (title.text ||= {})[0] = 'PRISM';
+    if (alias) {
+      copyPageData(local, alias, { blocks: [] });
+      delete local.cases[alias];
+    }
+
+    for (const data of [base, local]) {
+      const card = data.blocks.find(block => block.id === canonical.id);
+      if (card?.html) card.html = card.html.replace(/href="(?:case-5\.html|case-copy-[a-z0-9-]+\.html)"/g, `href="${prism}"`);
+      for (const edits of [data.edits, ...Object.values(data.variants || {}).map(profile => profile.edits)]) {
+        for (const [key, edit] of Object.entries(edits?.['index.html'] || {})) {
+          if (key.startsWith(`["${canonical.id}"`) && edit.attrs?.href) edit.attrs.href = prism;
+        }
+      }
+    }
+    for (const project of Object.values(local.cases || {})) {
+      if ((alias && project.copyRoot === alias) || (project.copyRoot === radar && /^prism$/i.test(project.copyName || ''))) {
+        project.copyRoot = prism;
+        if (project.sourcePage === radar || project.sourcePage === alias) project.sourcePage = prism;
+      }
+    }
+    return true;
+  }
+
+  async function rebaseDraft(current) {
+    const base = structuredClone(draft.baseContent || decodeData(await github(repo + '/git/blobs/' + draft.base)).content);
+    const local = structuredClone(draft.content);
+    const repaired = repairPrismDraft(base, local, current.content);
+    if (draft.base === current.sha && !repaired) return;
+    const merged = mergeContent(base, local, current.content);
+    if (merged.conflicts && !repaired) return;
+    draft = { ...draft, base: current.sha, baseContent: current.content, content: merged.content };
+    await storage(true, draft);
+  }
+
   async function login(credentials) {
     token = credentials.password.trim();
     try {
@@ -104,6 +182,7 @@
       draft = await storage(false) || {
         base: current.sha, baseContent: current.content, revision: current.sha, content: current.content, uploads: {},
       };
+      await rebaseDraft(current);
       for (const [path, file] of Object.entries(draft.uploads)) cacheMedia(path, file);
       document.getElementById('login').elements.password.value = '';
       return { ok: true };
