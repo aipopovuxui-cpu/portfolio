@@ -3226,7 +3226,7 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             },
             "attrs": {
-              "src": "assets/uploads/6e172fea505a71a314b00369d0e44f4ba53c32e34906747c2f88591d6d8dcecc.jpg",
+              "src": "assets/uploads/55e3275a00e4d3f7253d41a00c9daf05bd93e296e7c1d0edf82c5794ba00d331.jpg",
               "width": "2128",
               "height": "1416"
             }
