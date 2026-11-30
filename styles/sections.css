@@ -1471,6 +1471,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 /* Страницы проектов */
 .case-page { background: var(--color-bg-page); color: var(--showcase-ink); }
 .case-page .site-header { background: var(--color-bg-page); }
+.case-page > .scroll-progress { z-index: calc(var(--z-header) + 1); }
 .case-layout {
   --case-sticky-height: calc(100dvh - var(--case-header-offset) - var(--case-column-gap) - var(--space-4));
   padding: var(--case-header-offset) var(--case-inset-end) var(--case-column-gap) var(--case-inset);
