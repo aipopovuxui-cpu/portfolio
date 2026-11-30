@@ -247,7 +247,7 @@ window.PORTFOLIO_CONTENT = {
         "projectHidden": true
       },
       "[\"portfolio-d783af2d-2127-452b-b46f-2397effd1b1f\"]": {
-        "projectHidden": false
+        "projectHidden": true
       },
       "[\"portfolio-d783af2d-2127-452b-b46f-2397effd1b1f\",0,0]": {
         "text": {
@@ -290,6 +290,54 @@ window.PORTFOLIO_CONTENT = {
         }
       },
       "[\"portfolio-d783af2d-2127-452b-b46f-2397effd1b1f\",0,3,2,1]": {
+        "text": {
+          "0": "4+"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\"]": {
+        "projectHidden": false
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,0]": {
+        "text": {
+          "0": "Enterprise Design System"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,1]": {
+        "text": {
+          "0": "RADAR — дизайн система"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,2]": {
+        "text": {
+          "0": "В течении года создавал Design System для платформы Radar. Провёл аудит интерфейсов и кода, выявил расхождения в UX/UI из-за разрозненных решений предыдущих команд. Собрал единые foundations и библиотеку компонентов, синхронизировал дизайн с Development System на базе Storybook и описал правила использования. Заложил общую основу, которая помогает убирать несогласованность в дизайне и коде."
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,3,0,0]": {
+        "text": {
+          "0": "UI-баги из-за неконсистентности"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,3,0,1]": {
+        "text": {
+          "0": "↓ 100%"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,3,1,0]": {
+        "text": {
+          "0": "Покрытие токенами компонентов"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,3,1,1]": {
+        "text": {
+          "0": "↑ 100%"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,3,2,0]": {
+        "text": {
+          "0": "Кол-во команд, использующих DS"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,3,2,1]": {
         "text": {
           "0": "4+"
         }
@@ -2495,6 +2543,17 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-14f25b94-1233-486c-90a1-a85376dd58c1",
+      "page": "index.html",
+      "anchor": "[\"case-card-5\"]",
+      "position": "project-end",
+      "html": "\u003carticle id=\"case-card-5\" class=\"showcase__card\">\n            \u003cdiv class=\"showcase__copy\">\n              \u003cp class=\"showcase__tag\" lang=\"en\">Enterprise Design System\u003c/p>\n              \u003ch3 class=\"showcase__case-title\">RADAR — дизайн система\u003c/h3>\n              \u003cp class=\"showcase__description\">В течении года создавал Design System для платформы Radar. Провёл аудит интерфейсов и кода, выявил расхождения в UX/UI из-за разрозненных решений предыдущих команд. Собрал единые foundations и библиотеку компонентов, синхронизировал дизайн с Development System на базе Storybook и описал правила использования. Заложил общую основу, которая помогает убирать несогласованность в дизайне и коде.\u003c/p>\n              \u003cdl class=\"showcase__metrics\">\n                \u003cdiv>\u003cdt>UI-баги из-за неконсистентности\u003c/dt>\u003cdd>↓ 100%\u003c/dd>\u003c/div>\n                \u003cdiv>\u003cdt>Покрытие токенами компонентов\u003c/dt>\u003cdd>↑ 100%\u003c/dd>\u003c/div>\n                \u003cdiv>\u003cdt>Кол-во команд, использующих DS\u003c/dt>\u003cdd>4+\u003c/dd>\u003c/div>\n              \u003c/dl>\n              \u003ca class=\"showcase__button\" href=\"case-5.html\">Детали проекта\u003c/a>\n            \u003c/div>\n            \u003cfigure class=\"showcase__media showcase__media--gray showcase__media--radar\" data-reveal=\"radar-cover\" role=\"presentation\">\u003c/figure>\n          \u003c/article>",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -2907,12 +2966,27 @@ window.PORTFOLIO_CONTENT = {
             "style": {
               "height": "auto",
               "max-height": "none",
-              "aspect-ratio": "2128 / 1500"
+              "aspect-ratio": "1672 / 1720"
+            }
+          },
+          "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,0]": {
+            "style": {
+              "width": "220px"
+            }
+          },
+          "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,2]": {
+            "style": {
+              "translate": "0px -30px"
             }
           },
           "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",1]": {
             "attrs": {
               "background": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2128 / 1500"
             }
           }
         },
