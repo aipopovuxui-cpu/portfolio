@@ -1035,7 +1035,8 @@ window.PORTFOLIO_CONTENT = {
             "quote": "Результаты:",
             "style": {
               "font-weight": "600",
-              "font-size": "20px"
+              "font-size": "20px",
+              "color": "#ff004c"
             }
           }
         }
@@ -1370,6 +1371,14 @@ window.PORTFOLIO_CONTENT = {
               "font-weight": "600",
               "font-size": "20px"
             }
+          },
+          "0:10": {
+            "start": 0,
+            "end": 10,
+            "quote": "Результат:",
+            "style": {
+              "color": "#ff004c"
+            }
           }
         }
       },
@@ -1674,6 +1683,14 @@ window.PORTFOLIO_CONTENT = {
             "style": {
               "font-weight": "600",
               "font-size": "20px"
+            }
+          },
+          "0:10": {
+            "start": 0,
+            "end": 10,
+            "quote": "Результат:",
+            "style": {
+              "color": "#ff004c"
             }
           }
         }
