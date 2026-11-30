@@ -2909,6 +2909,11 @@ window.PORTFOLIO_CONTENT = {
               "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
+          },
+          "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",1]": {
+            "attrs": {
+              "background": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg"
+            }
           }
         },
         "eis-sob.html": {
