@@ -212,14 +212,14 @@
     if (revision !== draft.revision) throw error('Сначала откройте актуальную версию правок.', 409);
   }
 
-  async function publish(revision, resolveAgainst, retry = true, imageEdit) {
+  async function publish(revision, resolveAgainst, retry = true, scopedEdit) {
     checkRevision(revision);
     const { object: head } = await github(repo + '/git/ref/heads/main');
     const current = await remoteData(head.sha);
     const base = draft.baseContent || (current.sha === draft.base ? current.content :
       decodeData(await github(repo + '/git/blobs/' + draft.base)).content);
-    const local = imageEdit ? structuredClone(base) : draft.content;
-    if (imageEdit) imageEdit(local);
+    const local = scopedEdit ? structuredClone(base) : draft.content;
+    if (scopedEdit && scopedEdit(local) === false) return null;
     let content = local;
     if (current.sha !== draft.base) {
       const merged = mergeContent(base, local, current.content);
@@ -270,7 +270,7 @@
         if (!retry || ![409, 422].includes(failure.status)) throw failure;
         const latest = await github(repo + '/git/ref/heads/main');
         if (latest.object.sha === head.sha) throw failure;
-        return publish(revision, resolveAgainst, false, imageEdit);
+        return publish(revision, resolveAgainst, false, scopedEdit);
       }
     }
     const sourceBytes = bytes(source);
@@ -278,13 +278,42 @@
     const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-1', await gitBlob.arrayBuffer()))]
       .map(byte => byte.toString(16).padStart(2, '0')).join('');
     const merged = current.sha !== draft.base;
-    const remaining = imageEdit ? mergeContent(local, draft.content, content).content : content;
-    const uploads = imageEdit ? Object.fromEntries(Object.entries(draft.uploads).filter(([path]) => !source.includes(path))) : {};
+    const remaining = scopedEdit ? mergeContent(local, draft.content, content).content : content;
+    const uploads = scopedEdit ? Object.fromEntries(Object.entries(draft.uploads).filter(([path]) => !source.includes(path))) : {};
     const next = { ...draft, base: sha, baseContent: content, content: remaining, uploads };
-    await storage(true, imageEdit && (!same(remaining, content) || Object.keys(uploads).length) ? next : null);
+    await storage(true, scopedEdit && (!same(remaining, content) || Object.keys(uploads).length) ? next : null);
     draft = next;
     return { live: siteRoot.href, commit: commit?.sha, version, changed: Boolean(commit),
-      ...(merged || imageEdit ? { state: { content: structuredClone(remaining), revision: next.revision } } : {}) };
+      ...(merged || scopedEdit ? { state: { content: structuredClone(remaining), revision: next.revision } } : {}) };
+  }
+
+  function addUnpublishedCopies(target) {
+    const source = draft.content;
+    const cards = new Map(source.blocks.filter(block => block.page === 'index.html').map(block => [block.id, block]));
+    let added = false;
+    for (const [file, project] of Object.entries(source.cases || {})) {
+      const card = cards.get(project.cardId);
+      if (!project.copyRoot || !card || Object.hasOwn(target.cases || {}, file)) continue;
+      const key = JSON.stringify([card.id]);
+      if (source.edits?.['index.html']?.[key]?.removed) continue;
+      (target.cases ||= {})[file] = structuredClone(project);
+      copyPageData(target, file, source);
+      const existing = target.blocks.findIndex(block => block.id === card.id);
+      if (existing === -1) target.blocks.push(structuredClone(card));
+      else target.blocks[existing] = structuredClone(card);
+      for (const [from, to] of [[source.edits, target.edits], ...Object.entries(source.variants || {}).map(([device, profile]) => {
+        const variant = (target.variants ||= {})[device] ||= { edits: {}, tokens: {} };
+        return [profile.edits, variant.edits];
+      })]) {
+        for (const [address, edit] of Object.entries(from?.['index.html'] || {})) {
+          if (address === key || address.startsWith(key.slice(0, -1) + ',')) {
+            (to['index.html'] ||= {})[address] = structuredClone(edit);
+          }
+        }
+      }
+      added = true;
+    }
+    return added;
   }
 
   window.PortfolioGitHub = {
@@ -306,6 +335,11 @@
       if (path.startsWith('upload?')) return upload(path, body);
       if (path === 'publish') return publish(body.revision, body.resolveAgainst);
       if (path === 'publish-image') return publish(body.revision, undefined, true, body.edit);
+      if (path === 'publish-copies') {
+        const pending = Object.entries(draft.content.cases || {}).some(([file, project]) =>
+          project.copyRoot && !Object.hasOwn(draft.baseContent?.cases || {}, file));
+        return pending ? publish(body.revision, undefined, true, addUnpublishedCopies) : null;
+      }
       if (path === 'content' && !body) return { content: structuredClone(draft.content), revision: draft.revision };
       if (path === 'content') {
         checkRevision(body.revision);

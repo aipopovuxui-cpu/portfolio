@@ -562,6 +562,20 @@
     saved = JSON.stringify(snapshot);
   }
 
+  async function publishNewCopies() {
+    await save();
+    if (!window.PortfolioGitHub) return;
+    const snapshot = JSON.parse(saved);
+    const result = await api('publish-copies', { revision });
+    if (!result) return;
+    content = window.PortfolioGitHub.mergeDraft(snapshot, content, result.state.content);
+    ({ revision } = result.state);
+    saved = JSON.stringify(result.state.content);
+    rebuildTree();
+    refreshPages();
+    watchPublication(result);
+  }
+
   async function saveSectionOrder() {
     const snapshot = JSON.parse(saved);
     if (content.sectionOrder) snapshot.sectionOrder = [...content.sectionOrder];
@@ -2023,6 +2037,7 @@
     if (position === 'below') groupMemberAfter(anchor, key);
     rebuildTree();
     const copy = resolve(baseTree, key);
+    let caseCreated = false;
     if (copy) {
       const copyElements = [copy, ...copy.querySelectorAll('*')].filter(node => address(node));
       if (sourceElements.length === copyElements.length) {
@@ -2044,12 +2059,13 @@
         }
       }
       const destination = projectCard && projectDestination(source, new URL('index.html', siteRoot), content);
-      if (destination) createCaseCopy(copy, destination.pathname.split('/').pop());
+      if (destination) caseCreated = createCaseCopy(copy, destination.pathname.split('/').pop());
     }
     choose(key, false);
     scrollToSelection = true;
     preview();
     status();
+    if (caseCreated && window.PortfolioGitHub) void runOperation(publishNewCopies, 'Публикую копию кейса…');
   }
 
   function refreshPages(active = page, homepage) {
@@ -2236,6 +2252,9 @@
     refreshPages(lastPage);
     await openPage(element('page-select').value);
     status();
+    if (window.PortfolioGitHub && Object.values(content.cases || {}).some(project => project.copyRoot)) {
+      void runOperation(publishNewCopies, 'Публикую новые копии…');
+    }
   }
 
   element('login').addEventListener('submit', async event => {
@@ -2297,7 +2316,7 @@
       preview();
     });
   }
-  element('save').addEventListener('click', () => runOperation(save, 'Сохраняю…'));
+  element('save').addEventListener('click', () => runOperation(publishNewCopies, 'Сохраняю…'));
   element('undo').addEventListener('click', () => undo().catch(errorNotice));
   element('publish').addEventListener('click', () => runOperation(async () => {
     const workspace = element('workspace');

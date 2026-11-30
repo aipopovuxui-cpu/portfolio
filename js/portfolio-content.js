@@ -531,13 +531,13 @@
     const afterTail = new Map();
     const linkedBlocks = [];
     const attachBlock = (block, index) => {
-      const anchor = anchors[index] || resolve(doc, block.anchor);
+      const projectCopy = block.type === 'copy' && block.position === 'project-end' && page === 'index.html';
+      const anchor = projectCopy ? doc.querySelector('#section-4 .showcase__list') : anchors[index] || resolve(doc, block.anchor);
       if (!anchor) return false;
       const element = createBlock(doc, block);
       if (!element) return true;
-      if (block.type === 'copy' && block.position === 'project-end' && page === 'index.html') {
-        const list = doc.querySelector('#section-4 .showcase__list');
-        if (element.matches('.showcase__card')) list?.append(element);
+      if (projectCopy) {
+        if (element.matches('.showcase__card')) anchor.append(element);
       } else if (block.type === 'copy') {
         if (block.position === 'below' || element.matches('hr')) {
           element.dataset.portfolioCopyBelow = '';
