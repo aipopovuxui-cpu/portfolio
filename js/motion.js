@@ -697,6 +697,7 @@ const careerTimeline = (el, lenis) => {
   let entered = false;
 
   const render = step => {
+    stage.classList.toggle('has-scroll-cue', step < lastStep);
     const current = Math.min(step, lastCard);
     if (shown === current) return;
     const previous = shown;

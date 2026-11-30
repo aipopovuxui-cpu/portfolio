@@ -37,7 +37,7 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
 @keyframes hero-frame-approach {
   to { opacity: 1; scale: 1; }
 }
-.hero__scroll-cue, .showcase__scroll-cue {
+.hero__scroll-cue, .showcase__scroll-cue, .career__scroll-cue {
   display: none;
   height: var(--hero-cue-height);
   width: auto;
@@ -660,6 +660,16 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   border-radius: var(--career-stage-radius);
   background: var(--career-studio-shade);
   color: var(--skills-surface);
+}
+.career.is-interactive .career__scroll-cue {
+  display: block;
+  position: absolute;
+  inset: auto 0 var(--space-16);
+  margin-inline: auto;
+  opacity: 0;
+}
+.career.is-interactive .career__stage.is-visible.has-scroll-cue .career__scroll-cue {
+  opacity: .5;
 }
 .career__studio {
   position: absolute;
