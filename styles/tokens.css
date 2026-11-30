@@ -639,6 +639,18 @@
 
 @media (max-width: 768px) {
   :root {
+    --mobile-gutter: var(--page-margin-mobile);
+    --mobile-touch-target: var(--space-48);
+    --mobile-body: 1rem;
+    --mobile-caption: .875rem;
+    --mobile-card-title: 1.25rem;
+    --mobile-section-title: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+    --mobile-display: clamp(2rem, 1rem + 7vw, 3.75rem);
+    --mobile-card-gap: var(--space-16);
+    --mobile-header-height: calc(var(--mobile-touch-target) + 2 * var(--space-8));
+    --mobile-secondary-ink: #595959;
+    --mobile-focus-outline: 2px;
+    --hero-mobile-shade: linear-gradient(0deg, rgba(17,16,22,.94), rgba(17,16,22,.54) 55%, rgba(17,16,22,.34));
     --loader-layout-shift-x: 0px;
     --loader-layout-shift-y: 0px;
     --loader-layout-scale: .7;

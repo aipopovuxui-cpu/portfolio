@@ -3516,26 +3516,6 @@ window.PORTFOLIO_CONTENT = {
               "translate": "30px 0px"
             }
           },
-          "[\"hero-title\",0]": {
-            "style": {
-              "font-size": "60px"
-            }
-          },
-          "[\"hero-title\",1]": {
-            "style": {
-              "font-size": "60px"
-            }
-          },
-          "[\"hero-title\",2,1]": {
-            "style": {
-              "font-size": "60px"
-            }
-          },
-          "[\"hero-title\",2,0,0]": {
-            "style": {
-              "font-size": "60px"
-            }
-          },
           "[\"eis-project\",0,1]": {
             "style": {
               "font-size": "24px",
