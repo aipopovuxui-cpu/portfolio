@@ -297,7 +297,6 @@ const frameSequence = (screen, lenis) => {
   const distance = parseFloat(css('--hero-scroll-distance'));
   const swapDistance = parseFloat(css('--hero-focus-swap-distance'));
   const revealDistance = parseFloat(css('--hero-focus-reveal-distance'));
-  const exitDistance = parseFloat(css('--hero-focus-exit-distance'));
   const fillStart = distance + swapDistance + revealDistance;
   const specialization = screen.querySelector('.hero__expertise');
   const focusText = screen.querySelector('.hero__focus > .hero-focus-copy');
@@ -418,6 +417,7 @@ const frameSequence = (screen, lenis) => {
     updatePending = false;
     if (mobile.matches) return;
     const sectionTop = section.getBoundingClientRect().top;
+    const exitDistance = screen.offsetHeight;
     let offset = Math.max(0, -sectionTop);
     if (lastOffset < fillStart && offset >= fillStart && offset < fillStart + exitDistance) {
       startFocusChart(window.scrollY + sectionTop + fillStart);
@@ -442,7 +442,6 @@ const frameSequence = (screen, lenis) => {
         finishFocusChart();
       }
     }
-    const exitShift = exit * exit * (3 - 2 * exit);
     const exitFog = Math.max(0, (exit - 0.45) / 0.55);
     const appear = 1 - (1 - reveal) ** 3;
     screen.classList.toggle('has-focus-exited', exit === 1);
@@ -454,7 +453,7 @@ const frameSequence = (screen, lenis) => {
     specialization.style.visibility = swap === 1 ? 'hidden' : '';
     screen.style.setProperty('--hero-focus-visibility', reveal > 0 && exit < 1 ? 'visible' : 'hidden');
     screen.style.setProperty('--hero-focus-opacity', appear * (1 - exitFog));
-    screen.style.setProperty('--hero-focus-y', `calc(${1 - appear} * var(--space-16) - ${95 * exitShift}dvh)`);
+    screen.style.setProperty('--hero-focus-y', `calc(${1 - appear} * var(--space-16))`);
     screen.style.setProperty('--hero-focus-blur', `calc(${exitFog} * var(--space-16))`);
     typeFocus(reveal);
     const expertiseActive = target >= expertiseFrame;

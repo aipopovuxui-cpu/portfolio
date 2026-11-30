@@ -11,7 +11,7 @@
 }
 
 .hero.is-sequenced {
-  min-block-size: calc(100dvh + var(--hero-scroll-distance) + var(--hero-focus-swap-distance) + (1 + var(--hero-focus-release-progress)) * var(--hero-focus-exit-distance) + var(--hero-focus-reveal-distance));
+  min-block-size: calc(100dvh + var(--hero-scroll-distance) + var(--hero-focus-swap-distance) + var(--hero-focus-reveal-distance));
 }
 html.is-focus-scroll-locked { overflow-y: hidden; }
 
@@ -380,6 +380,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   display: flex;
   gap: var(--hero-focus-segment-gap);
   height: var(--hero-focus-bar-height);
+  transform-origin: left center;
 }
 .has-motion .hero__screen.has-focus-motion .hero-focus-bar {
   clip-path: inset(0 calc(100% - var(--hero-focus-start-width)) 0 0);
@@ -395,7 +396,9 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   clip-path: none;
 }
 @keyframes hero-focus-fill {
-  to { clip-path: inset(0 0% 0 0); }
+  68% { clip-path: inset(0 0% 0 0); scale: 1.035 1; }
+  85% { clip-path: inset(0 0% 0 0); scale: .99 1; }
+  to { clip-path: inset(0 0% 0 0); scale: 1; }
 }
 .hero-focus-segment { flex-shrink: 1; min-inline-size: 0; background: var(--focus-color); }
 .hero-focus-color--design { --focus-color: var(--hero-focus-design); }
