@@ -3174,7 +3174,7 @@ window.PORTFOLIO_CONTENT = {
         "case-5.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/1e3f40b8873631412b26bcac6ecd07d38954124c7ce73af5bfbd57223c82fd0d.png",
+              "src": "assets/uploads/208716e74b796b8d4107d8e13001b5ccb87a8f5eb7d78d475dc55fdd25e59b12.jpg",
               "width": "2128",
               "height": "1500"
             },
