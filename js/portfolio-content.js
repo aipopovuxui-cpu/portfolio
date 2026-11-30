@@ -9,7 +9,7 @@
     'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'gap', 'width', 'max-width',
     'min-width', 'min-height', 'max-height', 'height', 'aspect-ratio', 'object-fit', 'object-position', 'opacity', 'translate',
   ]);
-  const skip = 'script, style, link, svg, canvas, noscript, template';
+  const skip = 'script, style, link, svg, canvas, noscript, template, [data-editor-project-actions]';
   const inlineLink = '[data-portfolio-inline-link]';
   const inlineStyle = '[data-portfolio-inline-style]';
   const copyRow = '[data-portfolio-copy-row]';
@@ -535,7 +535,10 @@
       if (!anchor) return false;
       const element = createBlock(doc, block);
       if (!element) return true;
-      if (block.type === 'copy') {
+      if (block.type === 'copy' && block.position === 'project-end' && page === 'index.html') {
+        const list = doc.querySelector('#section-4 .showcase__list');
+        if (element.matches('.showcase__card')) list?.append(element);
+      } else if (block.type === 'copy') {
         if (block.position === 'below' || element.matches('hr')) {
           element.dataset.portfolioCopyBelow = '';
           if (block.position === 'before') anchor.before(element);
@@ -597,6 +600,32 @@
     }
     applyChildOrders(doc, edits);
     applyInlineStyles(doc, edits);
+    if (page === 'index.html') {
+      const pageEdits = content.edits?.[page] || {};
+      const cards = [...doc.querySelectorAll('#section-4 .showcase__card')];
+      const order = pageEdits['["section-4"]']?.projectOrder;
+      if (Array.isArray(order)) {
+        const byKey = new Map(cards.map(card => [address(card), card]));
+        const ranked = [...new Set(order)].map(key => byKey.get(key)).filter(Boolean);
+        const placed = new Set(ranked);
+        const slots = cards.map(card => {
+          const slot = doc.createComment('project-card');
+          card.replaceWith(slot);
+          return slot;
+        });
+        [...ranked, ...cards.filter(card => !placed.has(card))].forEach((card, index) => slots[index].replaceWith(card));
+      }
+      for (const card of cards) {
+        const href = card.querySelector('.showcase__button[href]')?.getAttribute('href');
+        const file = href?.split(/[?#]/)[0].split('/').pop();
+        const hidden = pageEdits[address(card)]?.projectHidden ?? (content.hiddenProjects?.[file] === true);
+        card.toggleAttribute('data-portfolio-project-hidden', hidden);
+        if (hidden && doc === document && script?.hasAttribute('data-apply')) {
+          card.hidden = true;
+          card.style.setProperty('display', 'none', 'important');
+        }
+      }
+    }
     if (page === 'index.html' && content.sectionOrder?.length) {
       const sections = mainSections(doc);
       const ordered = mainSections(doc, content.sectionOrder);

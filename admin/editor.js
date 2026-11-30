@@ -756,6 +756,7 @@
     }
     bindDragging(doc);
     bindImageReplacement(doc);
+    bindProjectCards(doc);
     doc.addEventListener('keydown', caseKeyboard);
     doc.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'touch' && event.target.closest(textTarget)) hideImageTrigger();
@@ -767,6 +768,7 @@
       if (!moving && !event.ctrlKey && !event.metaKey) captureTextSelection(doc);
     });
     doc.addEventListener('click', event => {
+      if (event.target.closest('[data-editor-project-actions]')) return;
       if (moving) { event.preventDefault(); return; }
       const clicked = dividerAt(event) || event.target.closest('svg')?.parentElement || event.target;
       if (clicked.closest('video[data-editor-selected]')) return;
@@ -788,6 +790,82 @@
       selectItem(key, false, event.ctrlKey || event.metaKey);
     }, true);
   });
+
+  function bindProjectCards(doc) {
+    if (page !== 'index.html') return;
+    const cards = [...doc.querySelectorAll('#section-4 .showcase__card')];
+    const style = doc.createElement('style');
+    style.textContent = [
+      '.showcase__card:has(>[data-editor-project-actions]){position:relative}',
+      '[data-editor-project-actions]{position:absolute;inset:12px 12px auto auto;z-index:5;display:flex;gap:4px;padding:4px;border-radius:10px;background:#24242c;opacity:0;pointer-events:none}',
+      '.showcase__card:is(:hover,:focus-within)>[data-editor-project-actions],[data-editor-project-actions][data-hidden]{opacity:1;pointer-events:auto}',
+      '[data-editor-project-actions] button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:#fff;cursor:pointer}',
+      '[data-editor-project-actions] button:is(:hover,:focus-visible),[data-editor-project-actions] button[aria-pressed="true"]{background:#40303d;color:#ff5184}',
+      '[data-editor-project-actions] button:disabled{opacity:.4;cursor:default}',
+      '@media(hover:none){[data-editor-project-actions]{opacity:1;pointer-events:auto}}',
+    ].join('');
+    doc.head.append(style);
+    const icons = {
+      eye: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',
+      hidden: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><path d="m3 3 18 18"/>',
+      copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+      up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
+      down: '<path d="M12 4v16m-6-6 6 6 6-6"/>',
+    };
+    cards.forEach((card, index) => {
+      const key = address(card);
+      const toolbar = doc.createElement('div');
+      toolbar.dataset.editorProjectActions = '';
+      toolbar.setAttribute('role', 'group');
+      toolbar.setAttribute('aria-label', 'Управление карточкой проекта');
+      const hidden = card.hasAttribute('data-portfolio-project-hidden');
+      toolbar.toggleAttribute('data-hidden', hidden);
+      const action = (icon, label, handle, disabled = false) => {
+        const control = doc.createElement('button');
+        control.type = 'button';
+        control.title = label;
+        control.setAttribute('aria-label', label);
+        control.disabled = disabled;
+        control.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[icon] + '</svg>';
+        control.addEventListener('click', event => {
+          event.stopPropagation();
+          if (!operation) handle();
+        });
+        toolbar.append(control);
+        return control;
+      };
+      const eye = action(hidden ? 'hidden' : 'eye', hidden ? 'Показать карточку на сайте' : 'Скрыть карточку на сайте', () => {
+        record();
+        const edits = content.edits[page] ||= {};
+        (edits[key] ||= {}).projectHidden = !hidden;
+        card.toggleAttribute('data-portfolio-project-hidden', !hidden);
+        toolbar.toggleAttribute('data-hidden', !hidden);
+        eye.setAttribute('aria-pressed', String(!hidden));
+        eye.title = !hidden ? 'Показать карточку на сайте' : 'Скрыть карточку на сайте';
+        eye.setAttribute('aria-label', eye.title);
+        eye.querySelector('svg').innerHTML = icons[!hidden ? 'hidden' : 'eye'];
+        preview();
+        status();
+      });
+      eye.setAttribute('aria-pressed', String(hidden));
+      action('copy', 'Копировать карточку в конец списка', () => copySelected(key));
+      const move = direction => {
+        const order = cards.map(address);
+        const neighbor = index + direction;
+        [order[index], order[neighbor]] = [order[neighbor], order[index]];
+        record();
+        const edits = content.edits[page] ||= {};
+        (edits['["section-4"]'] ||= {}).projectOrder = order;
+        choose(key, false);
+        scrollToSelection = true;
+        preview();
+        status();
+      };
+      action('up', 'Переместить карточку выше', () => move(-1), index === 0);
+      action('down', 'Переместить карточку ниже', () => move(1), index === cards.length - 1);
+      card.append(toolbar);
+    });
+  }
 
   function button(label, handler, className) {
     const node = make('button', label, className);
@@ -1797,7 +1875,10 @@
     const id = 'portfolio-' + crypto.randomUUID();
     const key = JSON.stringify([id]);
     record();
-    const position = source.closest('.case-story') ? 'below' : 'after';
+    const projectCard = page === 'index.html' && source.matches('#section-4 .showcase__card');
+    const position = projectCard ? 'project-end' : source.closest('.case-story') ? 'below' : 'after';
+    snapshot.removeAttribute('data-portfolio-project-hidden');
+    if (projectCard) (content.edits[page] ||= {})[key] = { projectHidden: false };
     content.blocks.push({ type: 'copy', id, page, anchor, position, html: snapshot.outerHTML, layout });
     if (position === 'below') groupMemberAfter(anchor, key);
     rebuildTree();
@@ -1811,7 +1892,11 @@
           sourceElements.forEach((node, index) => {
             const edit = edits[address(node)];
             if (!edit || copyElements[index].localName !== node.localName) return;
-            if (store !== content.edits) edits[address(copyElements[index])] = structuredClone(edit);
+            if (store !== content.edits || projectCard) {
+              const cloned = structuredClone(edit);
+              if (projectCard) delete cloned.projectHidden;
+              edits[address(copyElements[index])] = cloned;
+            }
             else if (node.matches('button') && edit.attrs?.href) {
               edits[address(copyElements[index])] = { attrs: { href: edit.attrs.href } };
             }
