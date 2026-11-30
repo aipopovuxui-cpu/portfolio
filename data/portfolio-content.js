@@ -3233,6 +3233,13 @@ window.PORTFOLIO_CONTENT = {
               "width": "2128",
               "height": "1500"
             }
+          },
+          "[\"portfolio-3d34e730-a320-440c-9935-b6109c668ea8\"]": {
+            "attrs": {
+              "src": "assets/uploads/208716e74b796b8d4107d8e13001b5ccb87a8f5eb7d78d475dc55fdd25e59b12.jpg",
+              "width": "2128",
+              "height": "1500"
+            }
           }
         },
         "case-2.html": {
