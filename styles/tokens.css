@@ -691,7 +691,7 @@
     --hero-ai-flight-distance: 90px;
     --hero-ai-bounce-distance: 7px;
     --hero-title-ai-drop: var(--space-4);
-    --fs-hero-senior: clamp(27px, 7vw, 42px);
+    --fs-hero-senior: var(--mobile-display);
     --hero-chat-width: calc(100% - var(--space-32));
     --hero-chat-right: var(--space-16);
     --hero-chat-top: calc(24vh - var(--space-16));
