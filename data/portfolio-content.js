@@ -3877,7 +3877,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",1]": {
             "attrs": {
-              "background": "assets/uploads/0b23cf899da14c7aeee25eff2966f57d874a37ba7ef38df8d9065bc63578ac22.jpg"
+              "background": "assets/uploads/93f59458ed3827d4452e9d967f3fce9ee45855380b71f6b0ef6dfebf57257bbc.jpg"
             },
             "style": {
               "height": "auto",
