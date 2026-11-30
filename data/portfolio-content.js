@@ -3196,9 +3196,9 @@ window.PORTFOLIO_CONTENT = {
         "case-4.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/a657e81b607f8a3c98c47418176b4c9e97dfc54ddf2513b4efb4235f11d3ffab.jpg",
+              "src": "assets/uploads/81b1cac482fd1ca68bced19840353306c394cf1b6423ed2fcfe98537d9929d68.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "1820"
             },
             "style": {
               "border-radius": "20px"
@@ -3605,8 +3605,8 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-result-title\"]",
           "[\"radar-result\",1]",
           "[\"portfolio-f79463d485e0940511356d59d9d97db8\"]",
-          "[\"portfolio-d282da95112e41d3ec19b848d847de9d\"]",
           "[\"radar-result\",2]",
+          "[\"portfolio-d282da95112e41d3ec19b848d847de9d\"]",
           "[\"portfolio-6428ea25-91e1-41d3-be4c-fb8d41a1ad42\"]",
           "[\"portfolio-8a090cab-69fa-413a-b8be-13cfe811663c\"]"
         ],
