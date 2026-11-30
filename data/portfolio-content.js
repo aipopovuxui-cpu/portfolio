@@ -1412,7 +1412,8 @@ window.PORTFOLIO_CONTENT = {
       "[\"portfolio-42f6ea8d-706d-4eb3-b6ad-029746864bab\"]": {
         "text": {
           "0": "Спроектировал модуль интерактивного трекинга поездов (Geo-UI) в формате модального окна. Перевел табличные данные о перевозках в визуальный формат для быстрого считывания статуса. Отрисовал тултипы с ключевыми метриками (номер поезда, расстояние, время), что позволило логистам оперативно отслеживать местоположение грузов, не покидая основной реестр."
-        }
+        },
+        "removed": true
       },
       "[\"portfolio-34e72a08-3e76-4f65-9826-a1fa220e8025\"]": {
         "text": {
@@ -1420,6 +1421,9 @@ window.PORTFOLIO_CONTENT = {
         }
       },
       "[\"portfolio-6428ea25-91e1-41d3-be4c-fb8d41a1ad42\"]": {
+        "removed": true
+      },
+      "[\"portfolio-87ebbc4e-5a80-4700-8e78-f91c731cbe39\"]": {
         "removed": true
       }
     },
@@ -3253,9 +3257,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\",2]": {
             "attrs": {
-              "src": "assets/uploads/a0fd0a214a417237d3512be7bce6ca4521633077a445b154cba2d8e067f9edbe.jpg",
+              "src": "assets/uploads/fcdcc89dfc6840edeb9fb4cb1dcc7356da15349c5edfe2302d5e7b76acb8e531.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "1308"
             },
             "style": {
               "border-radius": "20px"
