@@ -13,6 +13,7 @@ if (motionOn) initDotCursor();
 playPortfolioLottie();
 
 const caseTitle = document.getElementById('case-title');
+const shortProjectTitle = title => title?.split(/\s*[—–]\s*|\s+-\s+/u, 1)[0].trim();
 async function loadProjectOptions(content) {
   const homepage = new URL('index.html', location.href);
   const response = await fetch(homepage, { cache: 'no-cache' });
@@ -54,11 +55,11 @@ async function loadProjectOptions(content) {
         const source = resolve(doc, copy.anchor);
         const sourceHeading = source && heading(source);
         const name = source && shortName && originalHeadings.get(source.id) === sourceHeading ? shortName : initial;
-        label = `${name || shortName || file} копия ${copyNumbers.get(card.id)}`;
+        label = `${shortProjectTitle(name) || shortName || file} ${copyNumbers.get(card.id)}`;
       }
     }
     if (card.hidden || card.hasAttribute('data-portfolio-project-hidden')) return [];
-    return [{ id: card.id, href, label: label || shortName || file, isCopy: Boolean(copy) }];
+    return [{ id: card.id, href, label: shortProjectTitle(label) || shortName || file, isCopy: Boolean(copy) }];
   });
 }
 
@@ -70,7 +71,7 @@ if (caseTitle) {
   button.type = 'button';
   button.className = 'case-picker__toggle';
   const titleLabel = document.createElement('span');
-  titleLabel.textContent = caseTitle.textContent.trim();
+  titleLabel.textContent = shortProjectTitle(caseTitle.textContent);
   button.append(titleLabel);
   button.setAttribute('aria-expanded', 'false');
   button.setAttribute('aria-controls', 'case-picker-list');
