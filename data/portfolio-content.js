@@ -2998,9 +2998,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\",2]": {
             "attrs": {
-              "src": "assets/uploads/1f2efbb750fe13cce311ef12a238a4ca3a6bc19c5218f3e49277389c7f30d3ae.jpg",
+              "src": "assets/uploads/a96e8956982cb4c6af9002b3b54909b79a462d839b26311c52933d655b5ceb43.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "1924"
             },
             "style": {
               "border-radius": "20px"
