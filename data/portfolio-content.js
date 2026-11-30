@@ -342,6 +342,62 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "100%"
         }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\"]": {},
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,0]": {
+        "text": {
+          "0": "Enterprise Design System"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,1]": {
+        "text": {
+          "0": "PRISM — корпоративный инструмент для сертификации сотрудников "
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,2]": {
+        "text": {
+          "0": "В течение года проводил редизайн и масштабирование платформы Prism для оценки сотрудников. На основе исследований спроектировал новую архитектуру, отрисовал 90+ экранов и создал UI-библиотеку с документацией. Провел юзабилити-тесты и запустил бету. Заложил масштабируемую дизайн-базу, обеспечившую консистентность интерфейса и ускорение разработки."
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,3,0,0]": {
+        "text": {
+          "0": "Время на прохождение экзамена"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,3,0,1]": {
+        "text": {
+          "0": "↓ 20%"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,3,1,0]": {
+        "text": {
+          "0": "Показатели успешного завершения задач"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,3,1,1]": {
+        "text": {
+          "0": "95%"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,3,2,0]": {
+        "text": {
+          "0": "Покрытие нового функционала"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,3,2,1]": {
+        "text": {
+          "0": "100%"
+        }
+      },
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,4]": {
+        "attrs": {
+          "href": "case-6.html"
+        }
+      },
+      "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,4]": {
+        "attrs": {
+          "href": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html"
+        }
       }
     },
     "case-2.html": {
@@ -1756,6 +1812,301 @@ window.PORTFOLIO_CONTENT = {
         ]
       }
     },
+    "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html": {
+      "[\"case-title\"]": {
+        "text": {
+          "0": "Копия 1"
+        }
+      },
+      "[\"\",3,0,0,1,1]": {
+        "text": {
+          "0": "Дизайн система"
+        }
+      },
+      "[\"\",3,0,0,1,2,0,1]": {
+        "text": {
+          "0": "2021-2022"
+        }
+      },
+      "[\"\",3,0,0,1,2,1,1]": {
+        "text": {
+          "0": "EPAM"
+        }
+      },
+      "[\"\",3,0,0,1,2,4,0]": {
+        "removed": true
+      },
+      "[\"\",3,0,0,1,2,4,1]": {
+        "removed": true
+      },
+      "[\"\",3,0,2,0,1,0,1]": {
+        "text": {
+          "0": "↓ 20%"
+        }
+      },
+      "[\"\",3,0,2,0,1,0,0]": {
+        "text": {
+          "0": "Время на прохождение экзамена"
+        }
+      },
+      "[\"\",3,0,2,0,1,1,1]": {
+        "text": {
+          "0": "95%"
+        }
+      },
+      "[\"\",3,0,2,0,1,1,0]": {
+        "text": {
+          "0": "Показатели успешного завершения задач"
+        }
+      },
+      "[\"\",3,0,2,0,1,2,1]": {
+        "text": {
+          "0": "100%"
+        }
+      },
+      "[\"\",3,0,2,0,1,2,0]": {
+        "text": {
+          "0": "Покрытие нового функционала"
+        }
+      },
+      "[\"case-results-title\"]": {
+        "text": {
+          "0": "Показатели после запуска проекта"
+        }
+      },
+      "[\"\",3,0,0,1,2,5,1]": {
+        "text": {
+          "0": "Провести полный редизайн и масштабирование корпоративной платформы Prism, превратив её в сквозной инструмент полного цикла для совместной оценки, квалификации и сертификации сотрудников, а также внедрить новый функционал и шаблоны под запросы разных организаций."
+        }
+      },
+      "[\"radar-audit\",1]": {
+        "text": {
+          "0": "Что делал: Провел анализ конкурентов, глубинные интервью с бизнесом (заказчиком) и пользователями платформы. Составил профили пользователей и зафиксировал проблематику (Problem statement)."
+        },
+        "fragments": {
+          "0:10": {
+            "start": 0,
+            "end": 10,
+            "quote": "Что делал:",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"portfolio-8ddf0d1d-a862-402a-9b88-ec2055d4b2de\"]": {
+        "removed": true
+      },
+      "[\"radar-architecture\",1]": {
+        "text": {
+          "0": "Что делал: Разработал User flows (пользовательские сценарии), структуру сайта (Sitemap) и стратегическую дорожную карту (Roadmap) проекта. Спроектировал логику взаимодействия для нового функционала (оценка, квалификация, дашборды)."
+        },
+        "fragments": {
+          "0:11": {
+            "start": 0,
+            "end": 11,
+            "quote": "Что делал: ",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-components\",1]": {
+        "text": {
+          "0": "Что делал: Интегрировал новые функции в существующее веб-приложение. Создал библиотеку дополнительных UI-компонентов (таблицы, карточки, модальные окна, графики) и разработал базу знаний по дизайну проекта."
+        },
+        "fragments": {
+          "0:10": {
+            "start": 0,
+            "end": 10,
+            "quote": "Что делал:",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-integration\",1]": {
+        "text": {
+          "0": "Что делал: Подготовил 90+ детализированных макетов всех экранов (включая сложные аналитические радары, списки ассессментов, профили пользователей). Провел A/B и юзабилити-тестирование интерактивных прототипов."
+        },
+        "fragments": {
+          "0:11": {
+            "start": 0,
+            "end": 11,
+            "quote": "Что делал: ",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-result\",1]": {
+        "text": {
+          "0": "Что делал: Написал проектную документацию для разработчиков (design handoff). Провел тестирование функциональных частей продукта после верстки (сравнение экранов «До/После»). Подготовил макеты для следующих релизов."
+        },
+        "fragments": {
+          "0:10": {
+            "start": 0,
+            "end": 10,
+            "quote": "Что делал:",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"portfolio-075a9258-f5d0-450f-9945-5426f1dd3401\"]": {
+        "removed": true
+      },
+      "[\"radar-audit-title\"]": {
+        "text": {
+          "0": "Этап 1. Исследование и аналитика (Discovery)"
+        }
+      },
+      "[\"portfolio-d7bfb38a-78f1-4f80-a9df-cf3eb5a3f703\"]": {
+        "text": {
+          "0": "Цель: Понять текущие боли пользователей, выявить слабые и сильные стороны конкурентов и синхронизировать вектор развития продукта с бизнес-целями заказчика."
+        },
+        "fragments": {
+          "0:6": {
+            "start": 0,
+            "end": 6,
+            "quote": "Цель: ",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-architecture-title\"]": {
+        "text": {
+          "0": "Этап 2. UX-проектирование и архитектура\n\n"
+        }
+      },
+      "[\"portfolio-e12331e7-cf3f-429a-abb6-cc5446269491\"]": {
+        "text": {
+          "0": "Цель: Создать логичный и масштабируемый информационный каркас платформы, чтобы сложные процессы оценки сотрудников (с рейтингами и диаграммами) стали интуитивно понятными."
+        },
+        "fragments": {
+          "0:5": {
+            "start": 0,
+            "end": 5,
+            "quote": "Цель:",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-components-title\"]": {
+        "text": {
+          "0": "Этап 3. Создание дизайн-системы и UI-дизайн"
+        }
+      },
+      "[\"portfolio-b5eb4c8a-9f13-4629-8aff-6b1661d9bae2\"]": {
+        "text": {
+          "0": "Цель: Обеспечить визуальную консистентность интерфейса, ускорить работу команды разработки за счет готовых решений и заложить фундамент для масштабирования продукта."
+        },
+        "fragments": {
+          "0:5": {
+            "start": 0,
+            "end": 5,
+            "quote": "Цель:",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-integration-title\"]": {
+        "text": {
+          "0": "Этап 4. Прототипирование и детализация (High-Fidelity)"
+        }
+      },
+      "[\"portfolio-32eb7534-8c19-4007-bd6b-939cdd0b6550\"]": {
+        "text": {
+          "0": "Цель: Детально проработать каждый сценарий, проверить гипотезы на реальных пользователях и убедиться в высокой конверсии и удобстве интерфейса до передачи в разработку."
+        },
+        "fragments": {
+          "0:6": {
+            "start": 0,
+            "end": 6,
+            "quote": "Цель: ",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"radar-result-title\"]": {
+        "text": {
+          "0": "Этап 5. Передача в разработку, тестирование и запуск"
+        }
+      },
+      "[\"portfolio-e29d15c8-28bc-488f-9bec-0fb08da0389c\"]": {
+        "text": {
+          "0": "Цель: Обеспечить пиксель-перфект реализацию дизайна в коде, успешно запустить тестовую версию продукта (beta) в обновленном интерфейсе и передать команде задел для дальнейшего развития платформы."
+        },
+        "fragments": {
+          "0:5": {
+            "start": 0,
+            "end": 5,
+            "quote": "Цель:",
+            "style": {
+              "font-weight": "600"
+            }
+          }
+        }
+      },
+      "[\"portfolio-c38f2b8d-492d-48d0-b34b-ef81f3ec0f52\"]": {
+        "text": {
+          "0": "Результат: Успешный запуск бета-версии платформы в обновленном дизайне с масштабируемой UI-библиотекой и 90+ экранами, что обеспечило консистентность интерфейса, ускорило работу команды и подготовило продукт к масштабированию под разных клиентов."
+        },
+        "fragments": {
+          "0:11": {
+            "start": 0,
+            "end": 11,
+            "quote": "Результат: ",
+            "style": {
+              "font-weight": "600",
+              "font-size": "20px"
+            }
+          },
+          "0:10": {
+            "start": 0,
+            "end": 10,
+            "quote": "Результат:",
+            "style": {
+              "color": "#ff004c"
+            }
+          }
+        }
+      },
+      "[\"\",3,0,1,1]": {
+        "childOrder": [
+          "[\"case-story-title\"]",
+          "[\"\",3,0,1,1,1]",
+          "[\"portfolio-075a9258-f5d0-450f-9945-5426f1dd3401\"]"
+        ]
+      },
+      "[\"\",3,0,0,1,2,2,1]": {
+        "text": {
+          "0": "Senior UX/UI Designer"
+        }
+      },
+      "[\"\",3,0,1,1,1]": {
+        "text": {
+          "0": "SaaS-платформа для автоматизации процессов оценки и сертификации сотрудников. Задача проекта — упростить сложные сценарии ассессмента, проведя редизайн, внедрив новые функции и заложив основу для масштабирования продукта под запросы разных организаций."
+        }
+      },
+      "[\"case-story-title\"]": {
+        "text": {
+          "0": "Prism DP"
+        }
+      }
+    },
     "case-6.html": {
       "[\"case-title\"]": {
         "text": {
@@ -1838,7 +2189,7 @@ window.PORTFOLIO_CONTENT = {
           }
         }
       },
-      "[\"portfolio-865fb3d2-3900-4c36-86a3-76ed938572db\"]": {
+      "[\"portfolio-17e4e735-c487-47ee-90f9-1ee61a399d4e\"]": {
         "removed": true
       },
       "[\"radar-architecture\",1]": {
@@ -1901,7 +2252,7 @@ window.PORTFOLIO_CONTENT = {
           }
         }
       },
-      "[\"portfolio-a0d58ee1-db81-401e-a9bf-433ca966d299\"]": {
+      "[\"portfolio-aa6da33f-e2f0-43b2-a645-40f4da802082\"]": {
         "removed": true
       },
       "[\"radar-audit-title\"]": {
@@ -1909,7 +2260,7 @@ window.PORTFOLIO_CONTENT = {
           "0": "Этап 1. Исследование и аналитика (Discovery)"
         }
       },
-      "[\"portfolio-0a0701ca-048e-477b-aa01-49f05efc0bac\"]": {
+      "[\"portfolio-b4668ff5-1a35-44c2-b003-d561bccdfaa7\"]": {
         "text": {
           "0": "Цель: Понять текущие боли пользователей, выявить слабые и сильные стороны конкурентов и синхронизировать вектор развития продукта с бизнес-целями заказчика."
         },
@@ -1929,7 +2280,7 @@ window.PORTFOLIO_CONTENT = {
           "0": "Этап 2. UX-проектирование и архитектура\n\n"
         }
       },
-      "[\"portfolio-44f71cc4-374a-44f3-bd65-2057d556e867\"]": {
+      "[\"portfolio-635c6129-b28c-4953-bce2-4c5245c8acf3\"]": {
         "text": {
           "0": "Цель: Создать логичный и масштабируемый информационный каркас платформы, чтобы сложные процессы оценки сотрудников (с рейтингами и диаграммами) стали интуитивно понятными."
         },
@@ -1949,7 +2300,7 @@ window.PORTFOLIO_CONTENT = {
           "0": "Этап 3. Создание дизайн-системы и UI-дизайн"
         }
       },
-      "[\"portfolio-a31557af-cf18-47d9-ae66-08634427e652\"]": {
+      "[\"portfolio-93ee5e56-7869-46cb-8cba-57db96465138\"]": {
         "text": {
           "0": "Цель: Обеспечить визуальную консистентность интерфейса, ускорить работу команды разработки за счет готовых решений и заложить фундамент для масштабирования продукта."
         },
@@ -1969,7 +2320,7 @@ window.PORTFOLIO_CONTENT = {
           "0": "Этап 4. Прототипирование и детализация (High-Fidelity)"
         }
       },
-      "[\"portfolio-828ea7a6-08cd-4c9b-b96f-4e80f1eb7b6a\"]": {
+      "[\"portfolio-ba9df33c-cc3f-47af-881e-33c70ad49fa8\"]": {
         "text": {
           "0": "Цель: Детально проработать каждый сценарий, проверить гипотезы на реальных пользователях и убедиться в высокой конверсии и удобстве интерфейса до передачи в разработку."
         },
@@ -1989,7 +2340,7 @@ window.PORTFOLIO_CONTENT = {
           "0": "Этап 5. Передача в разработку, тестирование и запуск"
         }
       },
-      "[\"portfolio-1953f98c-3e1f-4159-a866-34cfef9f28a5\"]": {
+      "[\"portfolio-d39c0187-2665-4905-9cb2-ea9848c1a3d2\"]": {
         "text": {
           "0": "Цель: Обеспечить пиксель-перфект реализацию дизайна в коде, успешно запустить тестовую версию продукта (beta) в обновленном интерфейсе и передать команде задел для дальнейшего развития платформы."
         },
@@ -2004,7 +2355,7 @@ window.PORTFOLIO_CONTENT = {
           }
         }
       },
-      "[\"portfolio-273bc3dd-aef6-44a3-8637-beacfe22dd5e\"]": {
+      "[\"portfolio-9cc19862-c9c0-4f34-a62c-ef3590c91074\"]": {
         "text": {
           "0": "Результат: Успешный запуск бета-версии платформы в обновленном дизайне с масштабируемой UI-библиотекой и 90+ экранами, что обеспечило консистентность интерфейса, ускорило работу команды и подготовило продукт к масштабированию под разных клиентов."
         },
@@ -2032,7 +2383,7 @@ window.PORTFOLIO_CONTENT = {
         "childOrder": [
           "[\"case-story-title\"]",
           "[\"\",3,0,1,1,1]",
-          "[\"portfolio-a0d58ee1-db81-401e-a9bf-433ca966d299\"]"
+          "[\"portfolio-aa6da33f-e2f0-43b2-a645-40f4da802082\"]"
         ]
       },
       "[\"\",3,0,0,1,2,2,1]": {
@@ -2754,6 +3105,126 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     {
+      "type": "copy",
+      "id": "portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3",
+      "page": "index.html",
+      "anchor": "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\"]",
+      "position": "project-end",
+      "html": "\u003carticle class=\"showcase__card portfolio-copy portfolio-added\" id=\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\">\n            \u003cdiv class=\"showcase__copy\">\n              \u003cp class=\"showcase__tag\" lang=\"en\">Enterprise Design System\u003c/p>\n              \u003ch3 class=\"showcase__case-title\">PRISM — корпоративный инструмент для сертификации сотрудников \u003c/h3>\n              \u003cp class=\"showcase__description\">В течение года проводил редизайн и масштабирование платформы Prism для оценки сотрудников. На основе исследований спроектировал новую архитектуру, отрисовал 90+ экранов и создал UI-библиотеку с документацией. Провел юзабилити-тесты и запустил бету. Заложил масштабируемую дизайн-базу, обеспечившую консистентность интерфейса и ускорение разработки.\u003c/p>\n              \u003cdl class=\"showcase__metrics\">\n                \u003cdiv>\u003cdt>Время на прохождение экзамена\u003c/dt>\u003cdd>↓ 20%\u003c/dd>\u003c/div>\n                \u003cdiv>\u003cdt>Показатели успешного завершения задач\u003c/dt>\u003cdd>95%\u003c/dd>\u003c/div>\n                \u003cdiv>\u003cdt>Покрытие нового функционала\u003c/dt>\u003cdd>100%\u003c/dd>\u003c/div>\n              \u003c/dl>\n              \u003ca class=\"showcase__button\" href=\"case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html\">Детали проекта\u003c/a>\n            \u003c/div>\n            \u003cfigure class=\"showcase__media showcase__media--gray showcase__media--radar\" role=\"presentation\">\u003c/figure>\n          \u003c/article>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "id": "portfolio-8ddf0d1d-a862-402a-9b88-ec2055d4b2de",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "type": "img",
+      "anchor": "[\"radar-result\"]",
+      "position": "start",
+      "src": "assets/uploads/963f0d4a6ee11353f1194fb0814ec411dd7548226f3c16823a86b724ee3d330e.png",
+      "alt": "",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "id": "portfolio-aa09e0b5-6eb5-4a10-84a8-6b0386f41ca2",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "type": "text",
+      "anchor": "[\"radar-result\"]",
+      "position": "end",
+      "text": "ыаываыаваы",
+      "video": false,
+      "metrics": []
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-075a9258-f5d0-450f-9945-5426f1dd3401",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"\",3,0,1,1,1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Radar помогает командам EPAM работать с данными в реальном времени. Из-за независимой разработки одни и те же элементы отличались на разных экранах. Моей задачей было собрать общую библиотеку и связать её с кодом.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-d7bfb38a-78f1-4f80-a9df-cf3eb5a3f703",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"radar-audit\",1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Что делал: Провел глубокий анализ конкурентного рынка логистических платформ и изучил специфику работы операторов ВЭД.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-e12331e7-cf3f-429a-abb6-cc5446269491",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"radar-architecture\",1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Что делал: Разработал масштабируемую библиотеку компонентов (GUI) в Figma, включая сложные Enterprise-паттерны (тяжелые таблицы, фильтры, статусы, drawer-панели).\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-b5eb4c8a-9f13-4629-8aff-6b1661d9bae2",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"radar-components\",1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Что делал: Спроектировал ЛК Оператора и ЛК Клиента: от дашбордов и калькуляторов предварительного расчета до интерактивных карт трекинга и таможенных реестров.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-32eb7534-8c19-4007-bd6b-939cdd0b6550",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"radar-integration\",1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Что делал: Провел серию тестирований прототипов с реальными пользователями, собрал обратную связь, отшлифовал edge cases и подготовил макеты к передаче в разработку.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-e29d15c8-28bc-488f-9bec-0fb08da0389c",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"radar-result\",1]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text\">Что делал: Разработал мобильную версию платформы (трекинг, баланс, быстрые заявки), провел A/B тесты ключевых экранов и подготовил финальный GUI.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-c38f2b8d-492d-48d0-b34b-ef81f3ec0f52",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"portfolio-e29d15c8-28bc-488f-9bec-0fb08da0389c\"]",
+      "position": "below",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" id=\"portfolio-e29d15c8-28bc-488f-9bec-0fb08da0389c\" data-portfolio-copy-below=\"\">Зачем (Impact): Обеспечил кроссплатформенный опыт для пользователей в «полях». Заложил продуктовую базу для релиза мобильного приложения в 2025 году, расширив сценарии использования платформы.\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-ed1f26d6-e67a-4289-98bd-b0a4b477fca7",
+      "page": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html",
+      "anchor": "[\"radar-components\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/components.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Страницы библиотеки Radar с базовыми цветами, состояниями и вариантами компонентов\" src=\"assets/img/projects/radar/components.webp\" data-portfolio-address=\"[&quot;radar-components&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
       "id": "portfolio-9699f875-c908-4a69-81d3-46066e1b5f9d",
       "page": "case-5.html",
       "type": "img",
@@ -2852,7 +3323,7 @@ window.PORTFOLIO_CONTENT = {
       }
     },
     {
-      "id": "portfolio-865fb3d2-3900-4c36-86a3-76ed938572db",
+      "id": "portfolio-17e4e735-c487-47ee-90f9-1ee61a399d4e",
       "page": "case-6.html",
       "type": "img",
       "anchor": "[\"radar-result\"]",
@@ -2863,7 +3334,7 @@ window.PORTFOLIO_CONTENT = {
       "metrics": []
     },
     {
-      "id": "portfolio-18022887-59ea-4ec8-8f68-fa87a93cfcf7",
+      "id": "portfolio-642e3f32-2925-4d79-b9c8-044a2f3dac46",
       "page": "case-6.html",
       "type": "text",
       "anchor": "[\"radar-result\"]",
@@ -2874,7 +3345,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-a0d58ee1-db81-401e-a9bf-433ca966d299",
+      "id": "portfolio-aa6da33f-e2f0-43b2-a645-40f4da802082",
       "page": "case-6.html",
       "anchor": "[\"\",3,0,1,1,1]",
       "position": "below",
@@ -2885,7 +3356,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-0a0701ca-048e-477b-aa01-49f05efc0bac",
+      "id": "portfolio-b4668ff5-1a35-44c2-b003-d561bccdfaa7",
       "page": "case-6.html",
       "anchor": "[\"radar-audit\",1]",
       "position": "below",
@@ -2896,7 +3367,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-44f71cc4-374a-44f3-bd65-2057d556e867",
+      "id": "portfolio-635c6129-b28c-4953-bce2-4c5245c8acf3",
       "page": "case-6.html",
       "anchor": "[\"radar-architecture\",1]",
       "position": "below",
@@ -2907,7 +3378,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-a31557af-cf18-47d9-ae66-08634427e652",
+      "id": "portfolio-93ee5e56-7869-46cb-8cba-57db96465138",
       "page": "case-6.html",
       "anchor": "[\"radar-components\",1]",
       "position": "below",
@@ -2918,7 +3389,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-828ea7a6-08cd-4c9b-b96f-4e80f1eb7b6a",
+      "id": "portfolio-ba9df33c-cc3f-47af-881e-33c70ad49fa8",
       "page": "case-6.html",
       "anchor": "[\"radar-integration\",1]",
       "position": "below",
@@ -2929,7 +3400,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-1953f98c-3e1f-4159-a866-34cfef9f28a5",
+      "id": "portfolio-d39c0187-2665-4905-9cb2-ea9848c1a3d2",
       "page": "case-6.html",
       "anchor": "[\"radar-result\",1]",
       "position": "below",
@@ -2940,18 +3411,18 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       "type": "copy",
-      "id": "portfolio-273bc3dd-aef6-44a3-8637-beacfe22dd5e",
+      "id": "portfolio-9cc19862-c9c0-4f34-a62c-ef3590c91074",
       "page": "case-6.html",
-      "anchor": "[\"portfolio-1953f98c-3e1f-4159-a866-34cfef9f28a5\"]",
+      "anchor": "[\"portfolio-d39c0187-2665-4905-9cb2-ea9848c1a3d2\"]",
       "position": "below",
-      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" id=\"portfolio-1953f98c-3e1f-4159-a866-34cfef9f28a5\" data-portfolio-copy-below=\"\">Зачем (Impact): Обеспечил кроссплатформенный опыт для пользователей в «полях». Заложил продуктовую базу для релиза мобильного приложения в 2025 году, расширив сценарии использования платформы.\u003c/p>",
+      "html": "\u003cp class=\"case-story__text portfolio-copy portfolio-added\" id=\"portfolio-d39c0187-2665-4905-9cb2-ea9848c1a3d2\" data-portfolio-copy-below=\"\">Зачем (Impact): Обеспечил кроссплатформенный опыт для пользователей в «полях». Заложил продуктовую базу для релиза мобильного приложения в 2025 году, расширив сценарии использования платформы.\u003c/p>",
       "layout": {
         "order": "0"
       }
     },
     {
       "type": "copy",
-      "id": "portfolio-08458e11-b50b-4a00-80d0-ade1473c287e",
+      "id": "portfolio-8eb9de55-536f-4d69-b9c0-2c14d9bb8078",
       "page": "case-6.html",
       "anchor": "[\"radar-components\",2]",
       "position": "below",
@@ -3393,6 +3864,26 @@ window.PORTFOLIO_CONTENT = {
               "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
+          },
+          "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,0]": {
+            "style": {
+              "width": "220px"
+            }
+          },
+          "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,2]": {
+            "style": {
+              "translate": "0px -30px"
+            }
+          },
+          "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",1]": {
+            "attrs": {
+              "background": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg"
+            },
+            "style": {
+              "height": "auto",
+              "max-height": "none",
+              "aspect-ratio": "2128 / 1500"
+            }
           }
         },
         "eis-sob.html": {
@@ -3812,6 +4303,80 @@ window.PORTFOLIO_CONTENT = {
             }
           }
         },
+        "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html": {
+          "[\"radar-audit\",2]": {
+            "attrs": {
+              "src": "assets/uploads/fb972be639e961c3a53db9bedf9cb7fb3cb7e2d36a0fd7d968c33e48fc6db28f.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"radar-architecture\",2]": {
+            "style": {
+              "border-radius": "20px"
+            },
+            "attrs": {
+              "src": "assets/uploads/c05fbaf168779913fb2fa70ca12edbc3cb4a4923cb45ebebdf1b15d8017d8c75.jpg",
+              "width": "2128",
+              "height": "1500"
+            }
+          },
+          "[\"radar-components\",2]": {
+            "attrs": {
+              "src": "assets/uploads/9255a51b18de4ac5f88d8379a475a7c5bc5f11d0da906eff3defdb3779fb84c8.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"radar-integration\",2]": {
+            "attrs": {
+              "src": "assets/uploads/ee676ce47b7504b9181eef8be4ea87eb7a119f7ca10951db0060890519867a0a.jpg",
+              "width": "2128",
+              "height": "1760"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"radar-result\",2]": {
+            "attrs": {
+              "src": "assets/uploads/9a4e916c9d13f620652ccabf06cdac96e5385978e8a6ea86ef749f100e7189b1.jpg",
+              "width": "2128",
+              "height": "2852"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-aa09e0b5-6eb5-4a10-84a8-6b0386f41ca2\"]": {
+            "style": {
+              "color": "#ffffff"
+            }
+          },
+          "[\"radar-cover\",0]": {
+            "attrs": {
+              "src": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg",
+              "width": "2128",
+              "height": "1500"
+            }
+          },
+          "[\"portfolio-ed1f26d6-e67a-4289-98bd-b0a4b477fca7\"]": {
+            "attrs": {
+              "src": "assets/uploads/208716e74b796b8d4107d8e13001b5ccb87a8f5eb7d78d475dc55fdd25e59b12.jpg",
+              "width": "2128",
+              "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          }
+        },
         "case-6.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
@@ -3863,7 +4428,7 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             }
           },
-          "[\"portfolio-18022887-59ea-4ec8-8f68-fa87a93cfcf7\"]": {
+          "[\"portfolio-642e3f32-2925-4d79-b9c8-044a2f3dac46\"]": {
             "style": {
               "color": "#ffffff"
             }
@@ -3875,7 +4440,7 @@ window.PORTFOLIO_CONTENT = {
               "height": "1500"
             }
           },
-          "[\"portfolio-08458e11-b50b-4a00-80d0-ade1473c287e\"]": {
+          "[\"portfolio-8eb9de55-536f-4d69-b9c0-2c14d9bb8078\"]": {
             "attrs": {
               "src": "assets/uploads/208716e74b796b8d4107d8e13001b5ccb87a8f5eb7d78d475dc55fdd25e59b12.jpg",
               "width": "2128",
@@ -3937,6 +4502,15 @@ window.PORTFOLIO_CONTENT = {
       "[\"radar-result\"]"
     ],
     "case-4.html": [
+      "[\"radar-cover\"]",
+      "[\"\",3,0,1,1]",
+      "[\"radar-audit\"]",
+      "[\"radar-architecture\"]",
+      "[\"radar-components\"]",
+      "[\"radar-integration\"]",
+      "[\"radar-result\"]"
+    ],
+    "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html": [
       "[\"radar-cover\"]",
       "[\"\",3,0,1,1]",
       "[\"radar-audit\"]",
@@ -4237,59 +4811,124 @@ window.PORTFOLIO_CONTENT = {
         "gap": 40
       }
     ],
-    "case-6.html": [
+    "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html": [
       {
-        "id": "portfolio-5152b9f8-5f65-45fb-980f-72d7c598f1a5",
+        "id": "portfolio-180c936e-3cca-480f-bfd6-a758eec82c86",
         "members": [
           "[\"radar-audit-title\"]",
           "[\"radar-audit\",1]",
-          "[\"portfolio-0a0701ca-048e-477b-aa01-49f05efc0bac\"]",
+          "[\"portfolio-d7bfb38a-78f1-4f80-a9df-cf3eb5a3f703\"]",
           "[\"radar-audit\",2]"
         ],
         "gap": 40
       },
       {
-        "id": "portfolio-145e22f1-f549-45b0-a54e-a973378d0e54",
+        "id": "portfolio-0e12eb7a-0eb7-43f6-954e-e3432405d71c",
         "members": [
           "[\"radar-result-title\"]",
           "[\"radar-result\",1]",
-          "[\"portfolio-1953f98c-3e1f-4159-a866-34cfef9f28a5\"]",
-          "[\"portfolio-273bc3dd-aef6-44a3-8637-beacfe22dd5e\"]",
+          "[\"portfolio-e29d15c8-28bc-488f-9bec-0fb08da0389c\"]",
+          "[\"portfolio-c38f2b8d-492d-48d0-b34b-ef81f3ec0f52\"]",
           "[\"radar-result\",2]"
         ],
         "gap": 40
       },
       {
-        "id": "portfolio-a695603e-f94b-4c25-b16b-05817302ff3a",
+        "id": "portfolio-5425a3b0-9e71-4a86-a4d2-fa90e2b91b72",
         "members": [
           "[\"radar-integration-title\"]",
           "[\"radar-integration\",1]",
-          "[\"portfolio-828ea7a6-08cd-4c9b-b96f-4e80f1eb7b6a\"]",
+          "[\"portfolio-32eb7534-8c19-4007-bd6b-939cdd0b6550\"]",
           "[\"radar-integration\",2]"
         ],
         "gap": 40
       },
       {
-        "id": "portfolio-63b03b89-b627-4344-bff5-5f83655c5a12",
+        "id": "portfolio-584f40a2-4b02-4563-ab19-c39f76026309",
         "members": [
           "[\"radar-components-title\"]",
           "[\"radar-components\",1]",
-          "[\"portfolio-a31557af-cf18-47d9-ae66-08634427e652\"]",
+          "[\"portfolio-b5eb4c8a-9f13-4629-8aff-6b1661d9bae2\"]",
           "[\"radar-components\",2]",
-          "[\"portfolio-08458e11-b50b-4a00-80d0-ade1473c287e\"]"
+          "[\"portfolio-ed1f26d6-e67a-4289-98bd-b0a4b477fca7\"]"
         ],
         "gap": 40
       },
       {
-        "id": "portfolio-08fb5311-f434-4945-bea7-96308c813557",
+        "id": "portfolio-0ca3e7ed-b503-4de6-8f61-1bdde611dac6",
         "members": [
           "[\"radar-architecture-title\"]",
           "[\"radar-architecture\",1]",
-          "[\"portfolio-44f71cc4-374a-44f3-bd65-2057d556e867\"]",
+          "[\"portfolio-e12331e7-cf3f-429a-abb6-cc5446269491\"]",
+          "[\"radar-architecture\",2]"
+        ],
+        "gap": 40
+      }
+    ],
+    "case-6.html": [
+      {
+        "id": "portfolio-5cace924-05b6-49b5-bf89-0bb83d1e1afd",
+        "members": [
+          "[\"radar-audit-title\"]",
+          "[\"radar-audit\",1]",
+          "[\"portfolio-b4668ff5-1a35-44c2-b003-d561bccdfaa7\"]",
+          "[\"radar-audit\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-f2d1857f-3963-455e-af01-6dd975d1ff30",
+        "members": [
+          "[\"radar-result-title\"]",
+          "[\"radar-result\",1]",
+          "[\"portfolio-d39c0187-2665-4905-9cb2-ea9848c1a3d2\"]",
+          "[\"portfolio-9cc19862-c9c0-4f34-a62c-ef3590c91074\"]",
+          "[\"radar-result\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-5c69956d-9e44-43b8-9964-261678a26c9f",
+        "members": [
+          "[\"radar-integration-title\"]",
+          "[\"radar-integration\",1]",
+          "[\"portfolio-ba9df33c-cc3f-47af-881e-33c70ad49fa8\"]",
+          "[\"radar-integration\",2]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-ba326ae6-8844-4d7a-a63e-2c13513c9355",
+        "members": [
+          "[\"radar-components-title\"]",
+          "[\"radar-components\",1]",
+          "[\"portfolio-93ee5e56-7869-46cb-8cba-57db96465138\"]",
+          "[\"radar-components\",2]",
+          "[\"portfolio-8eb9de55-536f-4d69-b9c0-2c14d9bb8078\"]"
+        ],
+        "gap": 40
+      },
+      {
+        "id": "portfolio-702cae69-6417-4750-99cb-fd1d48e953a6",
+        "members": [
+          "[\"radar-architecture-title\"]",
+          "[\"radar-architecture\",1]",
+          "[\"portfolio-635c6129-b28c-4953-bce2-4c5245c8acf3\"]",
           "[\"radar-architecture\",2]"
         ],
         "gap": 40
       }
     ]
+  },
+  "cases": {
+    "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html": {
+      "title": "Копия 1",
+      "cardId": "portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3",
+      "copyRoot": "case-6.html",
+      "copyName": "PRISM",
+      "copyNumber": 1,
+      "copyHeading": "PRISM — корпоративный инструмент для сертификации сотрудников",
+      "sourcePage": "case-6.html"
+    }
   }
 };
