@@ -1,10 +1,12 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart } from './motion.js?v=focus-speed';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart } from './motion.js?v=projects-center';
 import { initDotCursor } from './cursor.js';
 
 const params = new URLSearchParams(location.search);
+const root = document.documentElement;
+let lenis;
 const isStatic = params.has('static');
 if (isStatic) document.documentElement.classList.add('is-static');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -121,7 +123,7 @@ const closeMenu = () => {
     menu.classList.remove('is-closing');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Открыть меню');
-    menuToggle.focus();
+    menuToggle.focus({ preventScroll: true });
   };
   if (isStatic || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
   const onTransitionEnd = event => {
@@ -154,8 +156,27 @@ menu.addEventListener('click', event => {
   closeMenu();
 });
 menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
+const projectsIntro = document.getElementById('projects-intro');
+const projectsTop = () => Math.ceil(projectsIntro.getBoundingClientRect().top + window.scrollY);
+let projectJumpTimer;
+const endProjectJump = () => {
+  clearTimeout(projectJumpTimer);
+  delete root.dataset.projectJump;
+};
 const scrollToProjectsIntro = () => {
-  document.getElementById('projects-intro').scrollIntoView({ block: 'start' });
+  if (!motionOn) {
+    projectsIntro.closest('.showcase').classList.add('is-intro-landing');
+    window.scrollTo({ top: projectsTop(), behavior: 'instant' });
+    return;
+  }
+  root.dataset.projectJump = '';
+  document.dispatchEvent(new Event('projects-navigation'));
+  clearTimeout(projectJumpTimer);
+  projectJumpTimer = setTimeout(endProjectJump, 1600);
+  if (lenis) {
+    lenis.resize();
+    lenis.scrollTo(projectsTop(), { duration: 1, force: true, onComplete: endProjectJump });
+  } else window.scrollTo({ top: projectsTop(), behavior: 'smooth' });
 };
 projectsCard.querySelector('a[aria-describedby="projects-popup"]')?.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -237,19 +258,31 @@ const placePage = (top, lenis) => {
 };
 
 const landOnProjectsIntro = async lenis => {
-  const intro = document.getElementById('projects-intro');
-  if (!motionOn) intro.closest('.showcase').classList.add('is-intro-landing');
-  const position = () => placePage(Math.ceil(intro.getBoundingClientRect().top + window.scrollY), lenis);
+  if (!motionOn) projectsIntro.closest('.showcase').classList.add('is-intro-landing');
+  const position = () => {
+    if (Math.abs(projectsIntro.getBoundingClientRect().top) <= 1) return;
+    lenis?.resize();
+    placePage(projectsTop(), lenis);
+  };
+  const observer = new ResizeObserver(position);
+  observer.observe(document.querySelector('main'));
+  const landing = new AbortController();
+  const stop = () => {
+    observer.disconnect();
+    landing.abort();
+  };
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, stop, { signal: landing.signal, passive: true });
+  }
+  window.addEventListener('pageshow', position, { once: true, signal: landing.signal });
   position();
   await new Promise(resolve => requestAnimationFrame(resolve));
   position();
   history.replaceState(history.state, '', '#projects-intro');
 };
 
-const root = document.documentElement;
 root.dataset.siteBoot = 'preparing';
 document.fonts.ready.then(async () => {
-  let lenis;
   if (motionOn) {
     document.documentElement.classList.add('has-motion');
     if (hasGsap) gsap.registerPlugin(ScrollTrigger, SplitText);

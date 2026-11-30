@@ -335,7 +335,7 @@ const frameSequence = (screen, lenis) => {
   const startFocusChart = (y = window.scrollY) => {
     if (!focusBars.length || screen.classList.contains('has-focus-fill')) return;
     screen.classList.add('has-focus-fill');
-    if (reducedMotion.matches) {
+    if (reducedMotion.matches || document.documentElement.hasAttribute('data-project-jump')) {
       finishFocusChart();
       return;
     }
@@ -363,6 +363,9 @@ const frameSequence = (screen, lenis) => {
     else if (entries.some(entry => entry.target === focusYears[focusYears.length - 1] && entry.intersectionRatio >= 0.5)) startFocusChart();
   }, { threshold: [0, 0.5] });
   if (focusBars.length) {
+    document.addEventListener('projects-navigation', () => {
+      if (lockY !== null) finishFocusChart();
+    });
     screen.classList.add('has-focus-motion');
     focusBars.forEach(bar => bar.addEventListener('animationend', event => {
       if (event.animationName === 'hero-focus-fill' && pendingBars.delete(bar) && !pendingBars.size) finishFocusChart();
