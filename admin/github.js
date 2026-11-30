@@ -164,10 +164,11 @@
     const html = await Promise.all(pages.map(readPage));
     const textEntry = (path, content) => ({ path, mode: '100644', type: 'blob', content });
     const entries = [textEntry(dataPath, source), ...pages.map((page, index) => textEntry(page, versioned(html[index])))];
-    const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs?v=2', siteRoot));
+    const { isCaseFile, renderCase } = await import(new URL('js/case-template.mjs?v=case-copies', siteRoot));
     for (const [path, project] of Object.entries(content.cases || {})) {
       if (!isCaseFile(path) || pages.includes(path)) throw error('Некорректный адрес кейса.', 400);
-      entries.push(textEntry(path, versioned(renderCase(html[1], project))));
+      const sourceIndex = pages.indexOf(project.sourcePage);
+      entries.push(textEntry(path, versioned(renderCase(html[1], project, sourceIndex > 0 ? html[sourceIndex] : undefined))));
     }
     for (const [path, file] of Object.entries(draft.uploads)) {
       if (!source.includes(path)) continue;

@@ -47,9 +47,12 @@ async function loadProjectOptions(content) {
     const file = href.pathname.split('/').pop();
     const title = heading(card);
     const shortName = builtInNames.get(file);
+    const project = content.cases?.[file];
     let label = title === originalHeadings.get(card.id) && shortName ? shortName : title;
     const copy = copies.get(card.id);
-    if (copy) {
+    if (project?.copyRoot) {
+      if (title === project.copyHeading) label = project.title;
+    } else if (copy) {
       const initial = heading(parser.parseFromString(copy.html, 'text/html'));
       if (title === initial) {
         const source = resolve(doc, copy.anchor);

@@ -23,7 +23,7 @@
   };
   const sectionsFor = name => sectionLists[name] || sectionLists['eis-sob.html'];
   const siteRoot = new URL('../', location.href);
-  const caseTemplate = () => import(new URL('js/case-template.mjs?v=2', siteRoot));
+  const caseTemplate = () => import(new URL('js/case-template.mjs?v=case-copies', siteRoot));
   const groups = [
     ['Типографика', [['font-family', 'Шрифт'], ['font-size', 'Кегль'], ['font-weight', 'Насыщенность'],
       ['line-height', 'Межстрочный интервал'], ['letter-spacing', 'Межбуквенный интервал'], ['text-align', 'Выравнивание']]],
@@ -1902,6 +1902,76 @@
     status();
   }
 
+  const projectHeading = card => card.querySelector('.showcase__case-title')?.textContent.trim() || '';
+  const shortProjectName = title => title.split(/\s*[—–]\s*|\s+-\s+/u, 1)[0].trim();
+
+  function createCaseCopy(card, sourceFile) {
+    const block = content.blocks.find(block => block.id === card.id);
+    const file = `case-copy-${card.id.replace(/^portfolio-/, '')}.html`;
+    const cases = content.cases ||= {};
+    if (!block || Object.hasOwn(cases, file)) return false;
+
+    const original = cases[sourceFile];
+    const root = original?.copyRoot || sourceFile;
+    const heading = projectHeading(card);
+    const name = original?.copyName || shortProjectName(heading) || original?.title || 'Проект';
+    const number = Math.max(0, ...Object.values(cases).filter(project => project.copyRoot === root)
+      .map(project => project.copyNumber || 0)) + 1;
+    const title = `${name} ${number}`;
+    const blocks = content.blocks.filter(block => block.page === sourceFile);
+    const ids = new Map([...blocks, ...(content.caseGroups?.[sourceFile] || [])]
+      .map(item => [item.id, 'portfolio-' + crypto.randomUUID()]));
+    const clone = value => {
+      let json = JSON.stringify(value);
+      for (const [id, replacement] of ids) json = json.replaceAll(id, replacement);
+      return JSON.parse(json);
+    };
+    const stores = [content.edits, content.caseOrder, content.caseGroups,
+      ...Object.values(content.variants || {}).map(variant => variant.edits)];
+    for (const store of stores) {
+      if (Object.hasOwn(store || {}, sourceFile)) store[file] = clone(store[sourceFile]);
+    }
+    content.blocks.push(...blocks.map(block => ({ ...clone(block), page: file })));
+    cases[file] = { ...original, title, cardId: card.id, copyRoot: root, copyName: name, copyNumber: number,
+      copyHeading: heading, sourcePage: original?.sourcePage || (pages.includes(sourceFile) ? sourceFile : undefined) };
+    const caseEdits = content.edits[file] ||= {};
+    const titleEdit = caseEdits['["case-title"]'] ||= {};
+    (titleEdit.text ||= {})[0] = title;
+    for (const variant of Object.values(content.variants || {})) {
+      const edit = variant.edits?.[file]?.['["case-title"]'];
+      if (edit?.text) edit.text[0] = title;
+    }
+
+    const linkKey = address(card.querySelector('.showcase__button[href]'));
+    const snapshot = parse(block.html);
+    snapshot.querySelector('.showcase__button[href]').setAttribute('href', file);
+    block.html = snapshot.body.firstElementChild.outerHTML;
+    const home = content.edits['index.html'] ||= {};
+    ((home[linkKey] ||= {}).attrs ||= {}).href = file;
+    for (const variant of Object.values(content.variants || {})) {
+      const attrs = variant.edits?.['index.html']?.[linkKey]?.attrs;
+      if (attrs?.href) attrs.href = file;
+    }
+    return true;
+  }
+
+  function restoreUnlinkedCaseCopies() {
+    const homepage = parse(sources.get('index.html'));
+    apply(homepage, 'index.html', content);
+    const base = new URL('index.html', siteRoot);
+    const fileFor = card => card && projectDestination(card, base, content)?.pathname.split('/').pop();
+    const linked = new Set(Object.values(content.cases || {}).map(project => project.cardId));
+    let upgraded = false;
+    for (const block of [...content.blocks]) {
+      if (block.page !== 'index.html' || block.position !== 'project-end' || linked.has(block.id)) continue;
+      const card = homepage.getElementById(block.id);
+      if (!card || card.hasAttribute('data-portfolio-removed')) continue;
+      const file = fileFor(card);
+      if (file && file === fileFor(resolve(homepage, block.anchor))) upgraded = createCaseCopy(card, file) || upgraded;
+    }
+    return upgraded;
+  }
+
   function copySelected(anchor = chosen) {
     const sourceDocument = parse(sources.get(page));
     apply(sourceDocument, page, { ...content, variants: undefined });
@@ -1952,6 +2022,8 @@
           });
         }
       }
+      const destination = projectCard && projectDestination(source, new URL('index.html', siteRoot), content);
+      if (destination) createCaseCopy(copy, destination.pathname.split('/').pop());
     }
     choose(key, false);
     scrollToSelection = true;
@@ -1975,7 +2047,9 @@
       const entry = byPage.get(file) || { hidden: true, label: '' };
       const hidden = card.hidden || card.hasAttribute('data-portfolio-project-hidden');
       if (entry.hidden && (!entry.label || !hidden)) {
-        entry.label = card.querySelector('.showcase__case-title')?.textContent.split(/\s*[—–]\s*|\s+-\s+/u, 1)[0].trim();
+        const heading = projectHeading(card);
+        const project = content.cases?.[file];
+        entry.label = heading === project?.copyHeading ? project.title : shortProjectName(heading);
       }
       entry.hidden &&= hidden;
       byPage.set(file, entry);
@@ -1992,7 +2066,8 @@
       return option;
     }));
     picker.value = files.includes(active) ? active : files[0];
-    element('edit-case').hidden = !Object.hasOwn(content.cases || {}, picker.value);
+    const selected = content.cases?.[picker.value];
+    element('edit-case').hidden = !selected || Boolean(selected.copyRoot);
   }
 
   let opening = 0;
@@ -2001,7 +2076,11 @@
     if (Object.hasOwn(content.cases || {}, nextPage)) {
       const template = await caseTemplate();
       if (!sources.has('eis-sob.html')) sources.set('eis-sob.html', await downloadSource('eis-sob.html'));
-      sources.set(nextPage, template.renderCase(sources.get('eis-sob.html'), content.cases[nextPage]));
+      const project = content.cases[nextPage];
+      if (pages.includes(project.sourcePage) && project.sourcePage !== 'index.html' && !sources.has(project.sourcePage)) {
+        sources.set(project.sourcePage, await downloadSource(project.sourcePage));
+      }
+      sources.set(nextPage, template.renderCase(sources.get('eis-sob.html'), project, sources.get(project.sourcePage)));
     } else if (!sources.has(nextPage)) {
       sources.set(nextPage, await downloadSource(nextPage));
     }
@@ -2126,6 +2205,7 @@
     saved = JSON.stringify(content);
     const [stylesheet, homepage] = await Promise.all([downloadSource('styles/tokens.css'), downloadSource('index.html')]);
     sources.set('index.html', homepage);
+    if (restoreUnlinkedCaseCopies()) await save();
     tokens = new Map([...stylesheet.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;\n]+);/gm)]
       .filter(([, , value]) => !value.includes('url(')).map(([, name, value]) => [name, value]));
     loggedIn(true);

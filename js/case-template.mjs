@@ -12,7 +12,10 @@ const escape = (value = '') => value.replace(/[&<>"']/g, symbol => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[symbol]);
 
-export function renderCase(shell, project) {
+export function renderCase(shell, project, sourceShell) {
+  if (sourceShell) {
+    return sourceShell.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(project.title)} | Игорь Попов</title>`);
+  }
   const { title, category, subtitle, summary, details, period, client, role, team, task, skills, src, alt, video } = project;
   const facts = [['category', 'Категория', category], ['period', 'Период', period], ['client', 'Заказчик', client],
     ['role', 'Роль', role]].filter(([, , value]) => value)
