@@ -133,14 +133,17 @@
     if (revision !== draft.revision) throw error('Сначала откройте актуальную версию правок.', 409);
   }
 
-  async function publish(revision, resolveAgainst, retry = true) {
+  async function publish(revision, resolveAgainst, retry = true, imageEdit) {
     checkRevision(revision);
     const { object: head } = await github(repo + '/git/ref/heads/main');
     const current = await remoteData(head.sha);
-    let content = draft.content;
+    const base = draft.baseContent || (current.sha === draft.base ? current.content :
+      decodeData(await github(repo + '/git/blobs/' + draft.base)).content);
+    const local = imageEdit ? structuredClone(base) : draft.content;
+    if (imageEdit) imageEdit(local);
+    let content = local;
     if (current.sha !== draft.base) {
-      const base = draft.baseContent || decodeData(await github(repo + '/git/blobs/' + draft.base)).content;
-      const merged = mergeContent(base, draft.content, current.content);
+      const merged = mergeContent(base, local, current.content);
       if (merged.conflicts && resolveAgainst !== current.sha) {
         const conflict = error('Одни и те же поля изменились в черновике и на GitHub. Черновик сохранён.', 409);
         conflict.mergeHead = current.sha;
@@ -187,7 +190,7 @@
         if (!retry || ![409, 422].includes(failure.status)) throw failure;
         const latest = await github(repo + '/git/ref/heads/main');
         if (latest.object.sha === head.sha) throw failure;
-        return publish(revision, resolveAgainst, false);
+        return publish(revision, resolveAgainst, false, imageEdit);
       }
     }
     const sourceBytes = bytes(source);
@@ -195,14 +198,18 @@
     const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-1', await gitBlob.arrayBuffer()))]
       .map(byte => byte.toString(16).padStart(2, '0')).join('');
     const merged = current.sha !== draft.base;
-    const next = { ...draft, base: sha, baseContent: content, content, uploads: {} };
-    await storage(true, null);
+    const remaining = imageEdit ? mergeContent(local, draft.content, content).content : content;
+    const uploads = imageEdit ? Object.fromEntries(Object.entries(draft.uploads).filter(([path]) => !source.includes(path))) : {};
+    const next = { ...draft, base: sha, baseContent: content, content: remaining, uploads };
+    await storage(true, imageEdit && (!same(remaining, content) || Object.keys(uploads).length) ? next : null);
     draft = next;
     return { live: siteRoot.href, commit: commit?.sha, version, changed: Boolean(commit),
-      ...(merged ? { state: { content: structuredClone(content), revision: next.revision } } : {}) };
+      ...(merged || imageEdit ? { state: { content: structuredClone(remaining), revision: next.revision } } : {}) };
   }
 
   window.PortfolioGitHub = {
+    mediaURL(path) { return assets.get(path) || new URL(path, siteRoot).href; },
+    mergeDraft(base, local, remote) { return mergeContent(base, local, remote).content; },
     preview(html) {
       for (const [path, blob] of assets) html = html.replaceAll(path, blob);
       return html;
@@ -218,6 +225,7 @@
       }
       if (path.startsWith('upload?')) return upload(path, body);
       if (path === 'publish') return publish(body.revision, body.resolveAgainst);
+      if (path === 'publish-image') return publish(body.revision, undefined, true, body.edit);
       if (path === 'content' && !body) return { content: structuredClone(draft.content), revision: draft.revision };
       if (path === 'content') {
         checkRevision(body.revision);

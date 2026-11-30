@@ -295,10 +295,9 @@
       const isText = target === text;
       const divider = target.matches('hr');
       hoveredItem = {
-        key, width: target.offsetWidth, kind: divider ? 'divider' : isText ? 'text' : image ? 'src' : 'background',
+        key, kind: divider ? 'divider' : isText ? 'text' : image ? 'src' : 'background',
         deleteKey: deleteWrapper ? address(wrapper) : key,
         fullWidth: caseImage(image),
-        wrapper,
       };
       place(imageTrigger, targetBox.left + targetBox.width / 2, (top + bottom) / 2);
       imageTrigger.textContent = image || hasBackground ? 'Сменить картинку' : 'Прикрепить картинку';
@@ -371,7 +370,7 @@
       if (source !== imageObjectURL) return;
       const width = String(imageDraft.naturalWidth);
       const height = String(imageDraft.naturalHeight);
-      imageSelection = { file, width, height, ratio: `${width} / ${height}` };
+      imageSelection = { file, width, height };
       imageDraft.hidden = false;
       imageSave.disabled = false;
     } catch {
@@ -389,6 +388,55 @@
     } finally {
       URL.revokeObjectURL(source);
     }
+  }
+
+  async function replaceUploadedImage(media, dimensions, { key, kind, fullWidth, targetPage, targetDevice }) {
+    const sizing = ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'aspect-ratio', 'object-fit', 'object-position'];
+    const applyReplacement = draft => {
+      const variants = draft.variants ||= {};
+      const variant = variants[targetDevice] ||= { edits: {}, tokens: {} };
+      const edits = variant.edits[targetPage] ||= {};
+      const edit = edits[key] ||= {};
+      const attrs = edit.attrs ||= {};
+      if (media.src) attrs[kind] = media.src;
+      else delete attrs[kind];
+      if (fullWidth) {
+        delete attrs.width;
+        delete attrs.height;
+        Object.assign(attrs, dimensions);
+        for (const property of sizing) delete edit.style?.[property];
+      }
+    };
+    const snapshot = savedSnapshotForPage(targetPage);
+    applyReplacement(snapshot);
+    ({ revision } = await api('content', { revision, content: snapshot }));
+    saved = JSON.stringify(snapshot);
+    record();
+    applyReplacement(content);
+    const image = page === targetPage && device === targetDevice && resolve(frame.contentDocument, key);
+    if (image && media.src && (!fullWidth || dimensions)) {
+      const src = window.PortfolioGitHub?.mediaURL(media.src) || new URL(media.src, siteRoot).href;
+      if (kind === 'background') image.style.backgroundImage = `url(${JSON.stringify(src)})`;
+      else if (kind === 'poster') image.poster = src;
+      else {
+        if (fullWidth) {
+          for (const property of sizing) image.style.removeProperty(property);
+          for (const [name, value] of Object.entries(dimensions)) image.setAttribute(name, value);
+        }
+        image.removeAttribute('srcset');
+        image.src = src;
+      }
+    } else changed();
+    renderInspector();
+    if (!window.PortfolioGitHub) return 'Изображение сохранено.';
+
+    const result = await api('publish-image', { revision, edit: applyReplacement });
+    content = window.PortfolioGitHub.mergeDraft(snapshot, content, result.state.content);
+    ({ revision } = result.state);
+    saved = JSON.stringify(result.state.content);
+    rebuildTree();
+    watchPublication(result);
+    return 'Изображение отправлено на GitHub Pages.';
   }
 
   imageFile.addEventListener('change', () => void selectReplacement(imageFile.files[0]));
@@ -410,45 +458,17 @@
   element('image-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (!imageSelection || imageSaving || operation) return;
-    const { file, ratio, width: naturalWidth, height: naturalHeight } = imageSelection;
-    const { key, kind, width, wrapper, fullWidth, page: targetPage, device: targetDevice } = imageTarget;
-    const wrapperKey = wrapper && address(wrapper);
+    const { file, width, height } = imageSelection;
+    const { key, kind, fullWidth, page: targetPage, device: targetDevice } = imageTarget;
     imageSaving = operation = true;
     imageFile.disabled = imageSave.disabled = true;
     imageMessage.textContent = 'Сохраняю изображение…';
     status();
     try {
       const media = await api('upload?name=' + encodeURIComponent(file.name), file, true);
-      const applyReplacement = draft => {
-        const variants = draft.variants ||= {};
-        const variant = variants[targetDevice] ||= { edits: {}, tokens: {} };
-        const edits = variant.edits[targetPage] ||= {};
-        const edit = edits[key] ||= {};
-        (edit.attrs ||= {})[kind] = media.src;
-        if (fullWidth) {
-          Object.assign(edit.attrs, { width: naturalWidth, height: naturalHeight });
-          for (const property of ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'aspect-ratio', 'object-fit', 'object-position']) {
-            delete edit.style?.[property];
-          }
-        } else {
-          const layout = { height: 'auto', 'max-height': 'none', 'aspect-ratio': ratio };
-          if (kind === 'src') Object.assign(layout, {
-            width: wrapperKey ? '100%' : `${width}px`, 'max-width': '100%', 'object-fit': 'contain',
-          });
-          Object.assign(edit.style ||= {}, layout);
-          if (wrapperKey) Object.assign((edits[wrapperKey] ||= {}).style ||= {}, { 'aspect-ratio': ratio });
-        }
-      };
-      const snapshot = savedSnapshotForPage(targetPage);
-      applyReplacement(snapshot);
-      ({ revision } = await api('content', { revision, content: snapshot }));
-      saved = JSON.stringify(snapshot);
-      record();
-      applyReplacement(content);
+      await replaceUploadedImage(media, { width, height }, { key, kind, fullWidth, targetPage, targetDevice });
       hideImageTrigger();
       imageDialog.close();
-      renderInspector();
-      changed();
     } catch (error) {
       imageMessage.textContent = error.message;
     } finally {
@@ -1326,8 +1346,8 @@
       message.textContent = 'Загружаю файл…';
       try {
         const media = await api('upload?name=' + encodeURIComponent(file.name), file, true);
-        await onUpload(media, file);
-        message.textContent = 'Файл загружен. Сохраните правки, чтобы использовать его на сайте.';
+        const result = await onUpload(media, file);
+        if (result !== true) message.textContent = 'Файл загружен. Сохраните правки, чтобы использовать его на сайте.';
       } catch (error) {
         if (error.status === 401) errorNotice(error);
         else message.textContent = error.message;
@@ -1344,6 +1364,7 @@
     const targetPage = page;
     const targetDevice = device;
     const sizedImage = name === 'src' && caseImage(resolve(baseTree, key));
+    const publishImageURL = accept === 'image/*' && window.PortfolioGitHub;
     const setter = (value, dimensions) => {
       updateEdit('attrs', name, value.trim() || undefined, targetPage, key, targetDevice);
       if (sizedImage) {
@@ -1355,11 +1376,38 @@
     const input = field(parent, label, { value: existing, placeholder: original || 'https://…', onInput: value => {
       const valid = !value.trim() || url(value, name === 'href');
       input.setCustomValidity(valid ? '' : 'Проверьте адрес.');
-      if (valid) setter(value);
+      if (valid && !publishImageURL) setter(value);
     } });
-    input.addEventListener('change', () => input.reportValidity());
+    input.addEventListener('change', () => {
+      if (!input.reportValidity() || !publishImageURL) return;
+      const src = input.value.trim();
+      if (src === (existing || '')) return;
+      void runOperation(async () => {
+        let dimensions;
+        if (src) {
+          const image = new Image();
+          image.src = publishImageURL.mediaURL(src);
+          await image.decode();
+          if (sizedImage) dimensions = { width: String(image.naturalWidth), height: String(image.naturalHeight) };
+        }
+        await replaceUploadedImage({ src }, dimensions, { key, kind: name, fullWidth: sizedImage, targetPage, targetDevice });
+      }, 'Сохраняю изображение…');
+    });
     if (accept) uploadField(parent, name === 'src' ? 'Заменить файл' : 'Загрузить файл', accept, async (media, file) => {
       if (media.video !== accept.startsWith('video/')) throw new Error('Выберите файл подходящего типа.');
+      if (accept === 'image/*') {
+        if (operation) throw new Error('Дождитесь завершения текущего действия.');
+        operation = true;
+        status('Сохраняю изображение…');
+        try {
+          const result = await replaceUploadedImage(media, await imageFileDimensions(file), { key, kind: name, fullWidth: sizedImage, targetPage, targetDevice });
+          if (!window.PortfolioGitHub) element('editor-message').textContent = result;
+          return true;
+        } finally {
+          operation = false;
+          status();
+        }
+      }
       input.value = media.src;
       setter(media.src, sizedImage ? await imageFileDimensions(file) : undefined);
     });
@@ -2150,6 +2198,10 @@
     } finally {
       workspace.inert = false;
     }
+    watchPublication(result);
+  }, 'Публикую…'));
+
+  function watchPublication(result) {
     const message = element('editor-message');
     const link = make('a', 'Открыть публикацию ↗');
     link.href = result.live;
@@ -2181,7 +2233,7 @@
       }
       publication.data = 'Версия отправлена. Развёртывание ещё не подтверждено. ';
     })();
-  }, 'Публикую…'));
+  }
   element('logout').addEventListener('click', () => {
     if (dirty() && !confirm('Выйти без сохранения правок?')) return;
     runOperation(async () => { await api('logout', {}); content = null; loggedIn(false); }, 'Выход…');
