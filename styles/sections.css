@@ -1392,16 +1392,14 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   stroke: var(--finance-chart-highlight);
   stroke-linecap: round;
   stroke-width: 2.5;
-  stroke-dasharray: 7 110;
-  animation: finance-chart-trace var(--finance-chart-duration) linear infinite;
+  animation: finance-chart-pulse var(--finance-chart-duration) ease-in-out infinite paused;
 }
-.finance-chart-loop path + path {
-  stroke: var(--finance-chart-highlight-alt);
-  animation-delay: var(--finance-chart-phase);
+.finance-chart-loop.is-playing path {
+  animation-play-state: running;
 }
-@keyframes finance-chart-trace {
-  from { stroke-dashoffset: 8; }
-  to { stroke-dashoffset: -101; }
+@keyframes finance-chart-pulse {
+  0%, 74%, 100% { opacity: 0; }
+  84% { opacity: .58; }
 }
 @media (prefers-reduced-motion: reduce) {
   .finance-chart-loop { display: none; }
