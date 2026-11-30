@@ -10,8 +10,9 @@ let lenis;
 const isStatic = params.has('static');
 if (isStatic) document.documentElement.classList.add('is-static');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = window.matchMedia('(max-width: 768px)').matches;
 const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof SplitText !== 'undefined';
-const motionOn = !isStatic && !reduce;
+const motionOn = !isStatic && !reduce && !mobile;
 if (motionOn) {
   initDotCursor();
   initFinanceChart();
@@ -125,7 +126,7 @@ const closeMenu = () => {
     menuToggle.setAttribute('aria-label', 'Открыть меню');
     menuToggle.focus({ preventScroll: true });
   };
-  if (isStatic || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+  if (!motionOn) { finish(); return; }
   const onTransitionEnd = event => {
     if (event.target !== panel || event.propertyName !== 'transform') return;
     panel.removeEventListener('transitionend', onTransitionEnd);
@@ -141,7 +142,7 @@ menuToggle.addEventListener('click', () => {
   menuToggle.classList.add('is-open');
   menuToggle.setAttribute('aria-expanded', 'true');
   menuToggle.setAttribute('aria-label', 'Закрыть меню');
-  const delay = isStatic || reduce ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--menu-icon-duration'));
+  const delay = motionOn ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--menu-icon-duration')) : 0;
   setTimeout(() => {
     menu.prepend(menuToggle);
     menu.showModal();
@@ -199,16 +200,34 @@ document.querySelectorAll('.project-dialog').forEach(dialog => {
   dialog.querySelector('.project-dialog__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 });
-if (motionOn && !window.matchMedia('(max-width: 768px)').matches) {
+if (motionOn) {
   initStatCount();
   initIntroTyping();
+}
+
+if (mobile && !isStatic && !reduce) {
+  const career = document.querySelector('.career__stage');
+  if (career) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      career.classList.add('is-mobile-arrived');
+      observer.disconnect();
+    });
+    observer.observe(career);
+  }
 }
 
 /* Ленивое видео: в разметке data-src + preload="none"; src подставляется, когда секция в полутора экранах */
 const lazyVideo = () => {
   const vids = document.querySelectorAll('video[data-src]');
   if (!vids.length) return;
-  const load = v => { v.src = v.dataset.src; v.removeAttribute('data-src'); v.load(); if (v.autoplay) v.play().catch(() => {}); };
+  const load = v => {
+    if (mobile) v.autoplay = false;
+    v.src = v.dataset.src;
+    v.removeAttribute('data-src');
+    v.load();
+    if (v.autoplay) v.play().catch(() => {});
+  };
   if (isStatic || !('IntersectionObserver' in window)) { vids.forEach(load); return; }
   const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), { rootMargin: '50% 0px' });
   vids.forEach(v => io.observe(v));
@@ -220,7 +239,7 @@ const lazyScene = () => {
   if (!host) return;
   const canvas = document.createElement('canvas');
   const webgl = !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-  if (!webgl || isStatic || reduce) return;
+  if (!webgl || !motionOn) return;
   const start = () => import('./scene.js').then(m => m.mount(host)).catch(err => console.warn('scene: не запустилась', err));
   if (!('IntersectionObserver' in window)) { start(); return; }
   const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '100% 0px' });

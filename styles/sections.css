@@ -468,19 +468,23 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   .hero__stats .hero__stat-mark { width: var(--hero-stat-compact-mark-size); height: var(--hero-stat-compact-mark-size); }
 }
 @media (max-width: 768px) {
+  html, body { scroll-behavior: auto !important; }
+  html *, html *::before, html *::after {
+    animation: none !important;
+    transition: none !important;
+  }
   .hero.is-sequenced { min-block-size: 0; }
   .hero__screen { position: relative; }
   .hero:not(.is-sequenced) .hero__frame {
-    position: sticky;
-    inset-block-start: 0;
-    grid-area: 1 / 1 / 4 / 2;
-    align-self: start;
-    block-size: 100dvh;
-    z-index: -2;
+    grid-area: 1 / 1;
+    block-size: 100%;
   }
-  .hero:not(.is-sequenced) .hero__screen::after {
-    background: color-mix(in srgb, var(--color-bg-dark) 76%, transparent);
+  .hero:not(.is-sequenced) .hero__scroll-cue--focus {
+    display: block;
+    grid-area: 3 / 1;
+    margin-block-end: var(--space-16);
   }
+  .hero:not(.is-sequenced) .hero__focus { padding-block-end: var(--space-64); }
   .hero__content {
     display: grid;
     align-content: space-between;
@@ -638,6 +642,12 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   .skills-section__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .skills-card { padding: var(--skills-card-padding); }
   .skills-card h3 { font: var(--skills-card-title-type); }
+}
+@media (max-width: 768px) {
+  html .career:not(.is-interactive) .career__track { scroll-snap-type: none; }
+  .career__stage.is-mobile-arrived .career__card {
+    animation: portrait-arrive var(--career-motion-duration) var(--ease-out) both !important;
+  }
 }
 @media (max-width: 768px) {
   .skills-section__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,6 +1,6 @@
 import { expertiseTyping, initCaseStoryTyping } from './motion.js?v=23';
 import { initDotCursor } from './cursor.js';
-import { playPortfolioLottie } from './portfolio-lottie.js';
+import { playPortfolioLottie } from './portfolio-lottie.js?v=mobile-motion';
 
 const menu = document.getElementById('site-menu');
 const menuToggle = document.querySelector('[aria-controls="site-menu"]');
@@ -8,9 +8,10 @@ const progress = document.querySelector('.scroll-progress');
 const mark = document.querySelector('.case-mark');
 const rotationDistance = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-mark-scroll-distance'));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const motionOn = !reducedMotion.matches && !new URLSearchParams(location.search).has('static');
+const motionOn = !matchMedia('(max-width: 768px)').matches && !reducedMotion.matches &&
+  !new URLSearchParams(location.search).has('static');
 if (motionOn) initDotCursor();
-playPortfolioLottie();
+playPortfolioLottie(document, { autoplay: motionOn });
 
 const caseTitle = document.getElementById('case-title');
 const shortProjectTitle = title => title?.split(/\s*[—–]\s*|\s+-\s+/u, 1)[0].trim();
@@ -164,7 +165,7 @@ const updateProgress = () => {
   progress.style.setProperty('--scroll-progress-value', value);
   progress.setAttribute('aria-valuenow', Math.round(value * 100));
   progress.classList.toggle('is-visible', value > 0);
-  mark.style.setProperty('--case-mark-rotation', `${reducedMotion.matches ? 0 : page.scrollTop / rotationDistance}turn`);
+  mark.style.setProperty('--case-mark-rotation', `${motionOn && !reducedMotion.matches ? page.scrollTop / rotationDistance : 0}turn`);
 };
 window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress, { passive: true });
