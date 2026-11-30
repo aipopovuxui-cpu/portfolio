@@ -3106,7 +3106,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-components\",2]": {
             "attrs": {
-              "src": "assets/uploads/a18ace1d1d5c69503cd0a94bb457c4fba313649891e35e139b3072b66f15c84c.jpg",
+              "src": "assets/uploads/00f4fed128c0b6b9d5ec97a7fd6e1675b8354bcc402814419858e441931951c9.jpg",
               "width": "2128",
               "height": "1500"
             },
