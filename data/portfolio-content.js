@@ -3187,9 +3187,9 @@ window.PORTFOLIO_CONTENT = {
               "border-radius": "20px"
             },
             "attrs": {
-              "src": "assets/uploads/bc62c9e7b6690279f69796bea322a719fde7111add47d67f4c252dceb728f1bb.jpg",
+              "src": "assets/uploads/c05fbaf168779913fb2fa70ca12edbc3cb4a4923cb45ebebdf1b15d8017d8c75.jpg",
               "width": "2128",
-              "height": "1160"
+              "height": "1500"
             }
           },
           "[\"radar-components\",2]": {
