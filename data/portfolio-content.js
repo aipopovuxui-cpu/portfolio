@@ -2902,7 +2902,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-d783af2d-2127-452b-b46f-2397effd1b1f\",1]": {
             "attrs": {
-              "background": "assets/uploads/c54c1eb0daf12e95232be303599d4226bc4a3641beb71d0a2779f92749c775cf.png"
+              "background": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg"
             },
             "style": {
               "height": "auto",
