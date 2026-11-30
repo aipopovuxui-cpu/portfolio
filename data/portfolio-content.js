@@ -247,7 +247,8 @@ window.PORTFOLIO_CONTENT = {
         "projectHidden": true
       },
       "[\"portfolio-d783af2d-2127-452b-b46f-2397effd1b1f\"]": {
-        "projectHidden": true
+        "projectHidden": true,
+        "removed": true
       },
       "[\"portfolio-d783af2d-2127-452b-b46f-2397effd1b1f\",0,0]": {
         "text": {
