@@ -300,7 +300,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,0]": {
         "text": {
-          "0": "Enterprise Design System"
+          "0": "Enterprise"
         }
       },
       "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,1]": {
@@ -346,7 +346,7 @@ window.PORTFOLIO_CONTENT = {
       "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\"]": {},
       "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,0]": {
         "text": {
-          "0": "Enterprise Design System"
+          "0": "Enterprise"
         }
       },
       "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,1]": {
@@ -397,6 +397,21 @@ window.PORTFOLIO_CONTENT = {
       "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,4]": {
         "attrs": {
           "href": "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html"
+        }
+      },
+      "[\"portfolio-e3ff491e-0ba6-4e74-9ec9-ae3168d6321c\"]": {
+        "text": {
+          "0": "B2C"
+        }
+      },
+      "[\"portfolio-68b4bfaa-e97c-4abd-83de-f3128cfde856\"]": {
+        "text": {
+          "0": "ATM"
+        }
+      },
+      "[\"portfolio-7bd02b82-d07f-45cb-ae26-0bb6a815c53e\"]": {
+        "text": {
+          "0": "SaaS"
         }
       }
     },
@@ -3445,6 +3460,39 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-e3ff491e-0ba6-4e74-9ec9-ae3168d6321c",
+      "page": "index.html",
+      "anchor": "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,0]",
+      "position": "after",
+      "html": "\u003cp class=\"showcase__tag\" lang=\"en\">Enterprise\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-68b4bfaa-e97c-4abd-83de-f3128cfde856",
+      "page": "index.html",
+      "anchor": "[\"portfolio-e3ff491e-0ba6-4e74-9ec9-ae3168d6321c\"]",
+      "position": "after",
+      "html": "\u003cp class=\"showcase__tag portfolio-copy portfolio-added\" lang=\"en\" id=\"portfolio-e3ff491e-0ba6-4e74-9ec9-ae3168d6321c\">B2C\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-7bd02b82-d07f-45cb-ae26-0bb6a815c53e",
+      "page": "index.html",
+      "anchor": "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,0]",
+      "position": "after",
+      "html": "\u003cp class=\"showcase__tag\" lang=\"en\">Enterprise\u003c/p>",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -3862,7 +3910,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,0]": {
             "style": {
-              "width": "220px"
+              "width": "110px"
             }
           },
           "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",0,2]": {
@@ -3882,7 +3930,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,0]": {
             "style": {
-              "width": "220px"
+              "width": "110px"
             }
           },
           "[\"portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3\",0,2]": {
@@ -3898,6 +3946,24 @@ window.PORTFOLIO_CONTENT = {
               "height": "auto",
               "max-height": "none",
               "aspect-ratio": "2128 / 1500"
+            }
+          },
+          "[\"portfolio-e3ff491e-0ba6-4e74-9ec9-ae3168d6321c\"]": {
+            "style": {
+              "width": "58px",
+              "translate": "10px 0px"
+            }
+          },
+          "[\"portfolio-68b4bfaa-e97c-4abd-83de-f3128cfde856\"]": {
+            "style": {
+              "width": "58px",
+              "translate": "20px 0px"
+            }
+          },
+          "[\"portfolio-7bd02b82-d07f-45cb-ae26-0bb6a815c53e\"]": {
+            "style": {
+              "width": "72px",
+              "translate": "10px 0px"
             }
           }
         },
