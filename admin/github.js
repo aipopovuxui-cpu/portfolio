@@ -5,7 +5,7 @@
   const dataPath = 'data/portfolio-content.js';
   const assignment = 'window.PORTFOLIO_CONTENT = ';
   const siteRoot = new URL('/portfolio/', location.origin);
-  const pages = ['index.html', 'eis-sob.html', 'case-2.html', 'case-3.html', 'case-4.html', 'case-5.html'];
+  const pages = ['index.html', 'eis-sob.html', 'case-2.html', 'case-3.html', 'case-4.html', 'case-5.html', 'case-6.html'];
   const assets = new Map();
   let token, draft, database;
 

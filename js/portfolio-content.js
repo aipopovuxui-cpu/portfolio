@@ -1,7 +1,7 @@
 /* Редакторские правки применяются до запуска анимаций сайта. */
 (() => {
   const script = document.currentScript;
-  const pages = ['index.html', 'eis-sob.html', 'case-2.html', 'case-3.html', 'case-4.html', 'case-5.html'];
+  const pages = ['index.html', 'eis-sob.html', 'case-2.html', 'case-3.html', 'case-4.html', 'case-5.html', 'case-6.html'];
   const allowedStyles = new Set([
     'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-align', 'font-style', 'text-decoration-line',
     'color', 'background-color', 'border-color', 'border-width', 'border-style', 'border-radius',

@@ -1,5 +1,5 @@
 (() => {
-  const { address, apply, canLink, caseBlocks, children, mainSections, pages, readRecommendation, resolve, showRecommendation, textSlots, url } = window.PortfolioEditor;
+  const { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, readRecommendation, resolve, showRecommendation, textSlots, url } = window.PortfolioEditor;
   const element = id => document.getElementById(id);
   const frame = element('preview');
   const stage = element('preview-stage');
@@ -618,6 +618,7 @@
     if (!scrollToSelection) previewScroll = frame.contentDocument?.scrollingElement?.scrollTop || 0;
     const doc = parse(sources.get(page));
     apply(doc, page, content, device);
+    if (page === 'index.html') refreshPages(page, doc);
     const panel = doc.querySelector('.proof__panel');
     if (panel) showRecommendation(panel, readRecommendation(panel), content.recommendations, mode === 'recommendations' ? recommendation : 0);
     doc.querySelectorAll('video[data-src], video source[data-src]').forEach(node => {
@@ -1958,16 +1959,39 @@
     status();
   }
 
-  function refreshPages(active = page) {
+  function refreshPages(active = page, homepage) {
     const picker = element('page-select');
-    [...picker.options].filter(option => option.dataset.added).forEach(option => option.remove());
-    for (const [name, project] of Object.entries(content.cases || {})) {
-      const option = make('option', project.title);
-      option.value = name;
-      option.dataset.added = 'true';
-      picker.append(option);
+    const defaults = ['Главная', 'ЕИС СОБ', 'АВТОТЕХНОЛОГ', 'FINANCE', 'CARGO PLUS', 'RADAR', 'PRISM'];
+    if (!homepage && sources.has('index.html')) {
+      homepage = parse(sources.get('index.html'));
+      apply(homepage, 'index.html', content, device);
     }
-    if ([...picker.options].some(option => option.value === active)) picker.value = active;
+    const byPage = new Map();
+    const base = new URL('index.html', siteRoot);
+    for (const card of homepage?.querySelectorAll('#section-4 .showcase__card') || []) {
+      const destination = projectDestination(card, base, content);
+      if (!destination || card.hasAttribute('data-portfolio-removed')) continue;
+      const file = destination.pathname.split('/').pop();
+      const entry = byPage.get(file) || { hidden: true, label: '' };
+      const hidden = card.hidden || card.hasAttribute('data-portfolio-project-hidden');
+      if (entry.hidden && (!entry.label || !hidden)) {
+        entry.label = card.querySelector('.showcase__case-title')?.textContent.split(/\s*[—–]\s*|\s+-\s+/u, 1)[0].trim();
+      }
+      entry.hidden &&= hidden;
+      byPage.set(file, entry);
+    }
+    const files = [...pages, ...Object.keys(content.cases || {})];
+    picker.replaceChildren(...files.map((file, index) => {
+      const entry = byPage.get(file);
+      const hidden = entry?.hidden ?? (content.hiddenProjects?.[file] === true);
+      const defaultLabel = defaults[index] || content.cases[file]?.title || file;
+      const label = entry?.label && !entry.label.startsWith(`${defaultLabel}.`) ? entry.label : defaultLabel;
+      const option = make('option', hidden ? `👁̸ ${label}` : label);
+      option.value = file;
+      if (hidden) option.setAttribute('aria-label', `${label}, скрыт на сайте`);
+      return option;
+    }));
+    picker.value = files.includes(active) ? active : files[0];
     element('edit-case').hidden = !Object.hasOwn(content.cases || {}, picker.value);
   }
 
@@ -2100,7 +2124,8 @@
     history.length = 0;
     undoInput = null;
     saved = JSON.stringify(content);
-    const stylesheet = await downloadSource('styles/tokens.css');
+    const [stylesheet, homepage] = await Promise.all([downloadSource('styles/tokens.css'), downloadSource('index.html')]);
+    sources.set('index.html', homepage);
     tokens = new Map([...stylesheet.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;\n]+);/gm)]
       .filter(([, , value]) => !value.includes('url(')).map(([, name, value]) => [name, value]));
     loggedIn(true);

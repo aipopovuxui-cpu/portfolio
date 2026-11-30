@@ -23,7 +23,7 @@ async function loadProjectOptions(content) {
   const { apply, projectDestination, resolve } = window.PortfolioEditor;
   const builtInNames = new Map([
     ['eis-sob.html', 'ЕИС СОБ'], ['case-2.html', 'АВТОТЕХНОЛОГ'], ['case-3.html', 'FINANCE'],
-    ['case-4.html', 'CARGO PLUS'], ['case-5.html', 'RADAR'],
+    ['case-4.html', 'CARGO PLUS'], ['case-5.html', 'RADAR'], ['case-6.html', 'PRISM'],
   ]);
   const heading = card => card.querySelector('.showcase__case-title')?.textContent.trim();
   const selector = '#section-4 .showcase__card';
