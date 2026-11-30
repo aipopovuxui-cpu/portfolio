@@ -345,6 +345,9 @@
     };
   }
 
+  const projectMedia = (element, page) => Boolean(element?.closest(page === 'index.html' ? '#section-4 .showcase__card' : '.case-layout'));
+  const mediaAttributes = ['src', 'poster', 'background', 'width', 'height'];
+
   function bindVariants(doc, page, variants, preview) {
     if (!variants) return;
     const targets = new Map();
@@ -360,6 +363,14 @@
       for (const [key, edit] of Object.entries(profile.edits?.[page] || {})) register(resolve(doc, key), edit);
     }
     const bindings = [...targets].map(([element, profiles]) => {
+      if (projectMedia(element, page)) {
+        const attrs = { ...profiles.mobile?.attrs };
+        for (const name of mediaAttributes) {
+          delete attrs[name];
+          if (Object.hasOwn(profiles.desktop?.attrs || {}, name)) attrs[name] = profiles.desktop.attrs[name];
+        }
+        profiles.mobile = { ...profiles.mobile, attrs };
+      }
       const rules = {};
       const baseline = new Map();
       for (const [device, edit] of Object.entries(profiles)) {
@@ -664,7 +675,7 @@
     return destination;
   }
 
-  window.PortfolioEditor = { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, readRecommendation, resolve, showRecommendation, textSlots, url };
+  window.PortfolioEditor = { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, projectMedia, readRecommendation, resolve, showRecommendation, textSlots, url };
   if (script?.hasAttribute('data-apply')) {
     const name = location.pathname.split('/').at(-1);
     const content = window.PORTFOLIO_CONTENT || {};

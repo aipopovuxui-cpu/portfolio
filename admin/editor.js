@@ -1,5 +1,5 @@
 (() => {
-  const { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, readRecommendation, resolve, showRecommendation, textSlots, url } = window.PortfolioEditor;
+  const { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, projectMedia, readRecommendation, resolve, showRecommendation, textSlots, url } = window.PortfolioEditor;
   const element = id => document.getElementById(id);
   const frame = element('preview');
   const stage = element('preview-stage');
@@ -391,10 +391,11 @@
   }
 
   async function replaceUploadedImage(media, dimensions, { key, kind, fullWidth, targetPage, targetDevice }) {
+    const mediaDevice = projectMedia(resolve(baseTree, key), targetPage) ? 'desktop' : targetDevice;
     const sizing = ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'aspect-ratio', 'object-fit', 'object-position'];
     const applyReplacement = draft => {
       const variants = draft.variants ||= {};
-      const variant = variants[targetDevice] ||= { edits: {}, tokens: {} };
+      const variant = variants[mediaDevice] ||= { edits: {}, tokens: {} };
       const edits = variant.edits[targetPage] ||= {};
       const edit = edits[key] ||= {};
       const attrs = edit.attrs ||= {};
@@ -1112,7 +1113,9 @@
   }
 
   function updateEdit(group, name, value, targetPage = page, key = chosen, targetDevice = device, remember = true) {
-    const scoped = group === 'style' || (group === 'attrs' && ['background', 'src', 'poster', 'width', 'height'].includes(name));
+    const media = group === 'attrs' && ['background', 'src', 'poster', 'width', 'height'].includes(name);
+    const scoped = group === 'style' || media;
+    if (media && projectMedia(resolve(baseTree, key), targetPage)) targetDevice = 'desktop';
     let store = scoped ? profile(targetDevice)?.edits : content.edits;
     if (store?.[targetPage]?.[key]?.[group]?.[name] === value) return;
     if (remember) record(true);
@@ -1378,6 +1381,9 @@
   function linkField(parent, label, name, original, existing, key, accept) {
     const targetPage = page;
     const targetDevice = device;
+    if (accept && projectMedia(resolve(baseTree, key), targetPage)) {
+      existing = content.variants?.desktop?.edits?.[targetPage]?.[key]?.attrs?.[name] ?? content.edits?.[targetPage]?.[key]?.attrs?.[name];
+    }
     const sizedImage = name === 'src' && caseImage(resolve(baseTree, key));
     const publishImageURL = accept === 'image/*' && window.PortfolioGitHub;
     const setter = (value, dimensions) => {
