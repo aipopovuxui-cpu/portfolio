@@ -3226,9 +3226,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-integration\",2]": {
             "attrs": {
-              "src": "assets/uploads/a696de182a857a3874e0f163f0ea4b37dc0d3ed3a9f8a243bab66592d223382a.jpg",
+              "src": "assets/uploads/d07db3ef5e020b268a075d1418e89344cea5bc0ab4cf453937caa7b30c3ec0aa.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "2032"
             },
             "style": {
               "border-radius": "20px"
