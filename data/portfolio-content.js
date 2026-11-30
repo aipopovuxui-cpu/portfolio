@@ -2449,6 +2449,17 @@ window.PORTFOLIO_CONTENT = {
       "layout": {
         "order": "0"
       }
+    },
+    {
+      "type": "copy",
+      "id": "portfolio-8a090cab-69fa-413a-b8be-13cfe811663c",
+      "page": "case-4.html",
+      "anchor": "[\"radar-result\",2]",
+      "position": "below",
+      "html": "\u003cimg data-portfolio-src=\"assets/img/projects/radar/result.webp\" width=\"1920\" height=\"1080\" loading=\"lazy\" alt=\"Фрагменты готовой документации Radar Design System по компонентам\" src=\"assets/img/projects/radar/result.webp\" data-portfolio-address=\"[&quot;radar-result&quot;,2]\" style=\"margin-block: 0px !important; translate: none !important;\">",
+      "layout": {
+        "order": "0"
+      }
     }
   ],
   "tokens": {},
@@ -3211,9 +3222,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-result\",2]": {
             "attrs": {
-              "src": "assets/uploads/4ea26f1410c1ac4aab279a2f12eb14b136ac2aff96675545ae093970afd3c6a3.jpg",
+              "src": "assets/uploads/a0fd0a214a417237d3512be7bce6ca4521633077a445b154cba2d8e067f9edbe.jpg",
               "width": "2128",
-              "height": "2334"
+              "height": "1500"
             },
             "style": {
               "border-radius": "20px"
@@ -3256,6 +3267,16 @@ window.PORTFOLIO_CONTENT = {
               "src": "assets/uploads/b606a6d7fefb1b2e8be2fbecac2fe4d0a366e2ee8a9a9439cb9f5c6ff1bcad24.jpg",
               "width": "2128",
               "height": "1500"
+            },
+            "style": {
+              "border-radius": "20px"
+            }
+          },
+          "[\"portfolio-8a090cab-69fa-413a-b8be-13cfe811663c\"]": {
+            "attrs": {
+              "src": "assets/uploads/4ea26f1410c1ac4aab279a2f12eb14b136ac2aff96675545ae093970afd3c6a3.jpg",
+              "width": "2128",
+              "height": "2334"
             },
             "style": {
               "border-radius": "20px"
@@ -3561,7 +3582,8 @@ window.PORTFOLIO_CONTENT = {
           "[\"radar-result\",1]",
           "[\"portfolio-f79463d485e0940511356d59d9d97db8\"]",
           "[\"portfolio-d282da95112e41d3ec19b848d847de9d\"]",
-          "[\"radar-result\",2]"
+          "[\"radar-result\",2]",
+          "[\"portfolio-8a090cab-69fa-413a-b8be-13cfe811663c\"]"
         ],
         "gap": 40
       },
