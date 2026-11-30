@@ -13,19 +13,57 @@ if (motionOn) initDotCursor();
 playPortfolioLottie();
 
 const caseTitle = document.getElementById('case-title');
-if (caseTitle) {
-  const content = window.PORTFOLIO_CONTENT;
-  const projects = [
-    ['eis-sob.html', 'ЕИС СОБ'],
-    ['case-2.html', 'АВТОТЕХНОЛОГ'],
-    ['case-3.html', 'FINANCE'],
-    ['case-4.html', 'CARGO PLUS'],
-    ['case-5.html', 'RADAR'],
-  ];
-  for (const [file, project] of Object.entries(content?.cases || {})) {
-    if (/^case-[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(file)) projects.push([file, project.title]);
+async function loadProjectOptions(content) {
+  const homepage = new URL('index.html', location.href);
+  const response = await fetch(homepage, { cache: 'no-cache' });
+  if (!response.ok) throw new Error('Не удалось загрузить список проектов.');
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(await response.text(), 'text/html');
+  const { apply, projectDestination, resolve } = window.PortfolioEditor;
+  const builtInNames = new Map([
+    ['eis-sob.html', 'ЕИС СОБ'], ['case-2.html', 'АВТОТЕХНОЛОГ'], ['case-3.html', 'FINANCE'],
+    ['case-4.html', 'CARGO PLUS'], ['case-5.html', 'RADAR'],
+  ]);
+  const heading = card => card.querySelector('.showcase__case-title')?.textContent.trim();
+  const selector = '#section-4 .showcase__card';
+  const originalHeadings = new Map([...doc.querySelectorAll(selector)].map(card => [card.id, heading(card)]));
+  const copies = new Map((content.blocks || []).filter(block => block.type === 'copy').map(block => [block.id, block]));
+  const copyCounts = new Map();
+  const copyNumbers = new Map();
+  apply(doc, 'index.html', content);
+  for (const id of copies.keys()) {
+    const card = doc.getElementById(id);
+    const href = card?.matches(selector) && projectDestination(card, homepage, content);
+    if (!href) continue;
+    const file = href.pathname.split('/').pop();
+    const number = (copyCounts.get(file) || 0) + 1;
+    copyCounts.set(file, number);
+    copyNumbers.set(id, number);
   }
-  const current = location.pathname.split('/').pop();
+  return [...doc.querySelectorAll(selector)].flatMap(card => {
+    const href = projectDestination(card, homepage, content);
+    if (!href) return [];
+    const file = href.pathname.split('/').pop();
+    const title = heading(card);
+    const shortName = builtInNames.get(file);
+    let label = title === originalHeadings.get(card.id) && shortName ? shortName : title;
+    const copy = copies.get(card.id);
+    if (copy) {
+      const initial = heading(parser.parseFromString(copy.html, 'text/html'));
+      if (title === initial) {
+        const source = resolve(doc, copy.anchor);
+        const sourceHeading = source && heading(source);
+        const name = source && shortName && originalHeadings.get(source.id) === sourceHeading ? shortName : initial;
+        label = `${name || shortName || file} копия ${copyNumbers.get(card.id)}`;
+      }
+    }
+    if (card.hidden || card.hasAttribute('data-portfolio-project-hidden')) return [];
+    return [{ id: card.id, href, label: label || shortName || file, isCopy: Boolean(copy) }];
+  });
+}
+
+if (caseTitle) {
+  const content = window.PORTFOLIO_CONTENT || {};
   const picker = document.createElement('div');
   picker.className = 'case-picker';
   const button = document.createElement('button');
@@ -41,13 +79,6 @@ if (caseTitle) {
   list.className = 'case-picker__list';
   list.setAttribute('aria-label', 'Выбрать проект');
   list.hidden = true;
-  for (const [file, name] of projects) {
-    const link = document.createElement('a');
-    link.href = file;
-    link.textContent = file === current ? button.textContent : content?.edits?.[file]?.['["case-title"]']?.text?.[0]?.trim() || name;
-    if (file === current) link.setAttribute('aria-current', 'page');
-    list.append(link);
-  }
   caseTitle.before(picker);
   caseTitle.replaceChildren(button);
   picker.append(caseTitle, list);
@@ -56,7 +87,28 @@ if (caseTitle) {
     list.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
   };
-  button.addEventListener('click', () => setOpen(list.hidden));
+  let loading;
+  const prepareOptions = () => loading ||= loadProjectOptions(content).then(projects => {
+    const requested = new URLSearchParams(location.search).get('project');
+    const matching = projects.filter(project => project.href.pathname === location.pathname);
+    const active = requested ? matching.find(project => project.id === requested) :
+      matching.find(project => !project.isCopy) || matching[0];
+    for (const project of projects) {
+      const link = document.createElement('a');
+      link.href = project.href.href;
+      link.textContent = project.label;
+      if (project === active) {
+        titleLabel.textContent = project.label;
+        link.setAttribute('aria-current', 'page');
+      }
+      list.append(link);
+    }
+  }).catch(() => { loading = undefined; });
+  void prepareOptions();
+  button.addEventListener('click', async () => {
+    await prepareOptions();
+    if (list.childElementCount) setOpen(list.hidden);
+  });
   picker.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !list.hidden) {
       event.preventDefault();
@@ -64,8 +116,11 @@ if (caseTitle) {
       button.focus();
     } else if (event.key === 'ArrowDown' && event.target === button) {
       event.preventDefault();
-      setOpen(true);
-      (list.querySelector('[aria-current]') || list.firstElementChild)?.focus();
+      void prepareOptions().then(() => {
+        if (!list.childElementCount || document.activeElement !== button) return;
+        setOpen(true);
+        (list.querySelector('[aria-current]') || list.firstElementChild)?.focus();
+      });
     }
   });
   document.addEventListener('click', event => {

@@ -652,11 +652,30 @@
     }
   }
 
-  window.PortfolioEditor = { address, apply, canLink, caseBlocks, children, mainSections, pages, readRecommendation, resolve, showRecommendation, textSlots, url };
+  function projectDestination(card, base, content) {
+    const href = card.querySelector('.showcase__button[href]')?.getAttribute('href');
+    if (!href || !card.id) return null;
+    let destination;
+    try { destination = new URL(href, base); } catch { return null; }
+    const file = destination.pathname.split('/').pop();
+    if (destination.origin !== base.origin || destination.pathname !== new URL(file, base).pathname ||
+        (!pages.slice(1).includes(file) && !Object.hasOwn(content.cases || {}, file))) return null;
+    destination.searchParams.set('project', card.id);
+    return destination;
+  }
+
+  window.PortfolioEditor = { address, apply, canLink, caseBlocks, children, mainSections, pages, projectDestination, readRecommendation, resolve, showRecommendation, textSlots, url };
   if (script?.hasAttribute('data-apply')) {
     const name = location.pathname.split('/').at(-1);
     const content = window.PORTFOLIO_CONTENT || {};
     const page = pages.includes(name) || Object.hasOwn(content.cases || {}, name) ? name : pages[0];
     apply(document, page, content);
+    if (page === 'index.html') {
+      const base = new URL('index.html', location.href);
+      for (const card of document.querySelectorAll('#section-4 .showcase__card')) {
+        const destination = projectDestination(card, base, content);
+        if (destination) card.querySelector('.showcase__button[href]').href = destination.href;
+      }
+    }
   }
 })();
