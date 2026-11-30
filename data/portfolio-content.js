@@ -2709,7 +2709,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"case-card-3\",1]": {
             "attrs": {
-              "background": "assets/uploads/9bcc978f00caf6936643a5e0fc79e3d993c5e3b759488a814bacc03be7d68f2e.jpg"
+              "background": "assets/uploads/fde0c7cbac81ef98f3e4895c23bb9f2a3b230fc32deccf188ce242ca80670077.jpg"
             },
             "style": {
               "height": "auto",
@@ -3012,7 +3012,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/9bcc978f00caf6936643a5e0fc79e3d993c5e3b759488a814bacc03be7d68f2e.jpg",
+              "src": "assets/uploads/fde0c7cbac81ef98f3e4895c23bb9f2a3b230fc32deccf188ce242ca80670077.jpg",
               "width": "2128",
               "height": "1500"
             }
