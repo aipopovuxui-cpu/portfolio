@@ -76,7 +76,7 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
   pointer-events: none;
 }
 .hero__waveform-media, .hero__waveform-media img { display: block; width: 100%; }
-.hero__waveform-media img { height: auto; filter: url("../assets/filters/remove-white.svg#remove-white"); }
+.hero__waveform-media img { height: auto; }
 .has-motion .hero__waveform:not(.is-entering):not(.has-arrived) .hero__waveform-media {
   opacity: 0;
 }

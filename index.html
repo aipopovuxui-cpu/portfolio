@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="styles/tokens.css?v=mobile-design-2">
   <link rel="stylesheet" href="styles/base.css?v=7">
   <link rel="stylesheet" href="styles/components.css?v=3">
-  <link rel="stylesheet" href="styles/sections.css?v=mobile-design">
+  <link rel="stylesheet" href="styles/sections.css?v=dialog-waveform">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -124,7 +124,12 @@
         <div id="projects-popup" class="patent-popup projects-popup" role="tooltip">
           <div class="patent-popup__card projects-popup__card"><p>МОИ<br>ПРОЕКТЫ</p><img src="assets/img/icons/arrow-up-right-svgrepo-com.svg" width="40" height="40" alt=""></div>
         </div>
-        <div class="hero__waveform" data-reveal="waveform-arrive"><span class="hero__waveform-media"><img src="assets/img/hero/pink-audio-waveform.gif" width="324" height="76" alt=""></span></div>
+        <div class="hero__waveform" data-reveal="waveform-arrive">
+          <picture class="hero__waveform-media">
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/hero/dialog-waveform-still.webp">
+            <img src="assets/img/hero/dialog-waveform.webp" width="324" height="76" alt="">
+          </picture>
+        </div>
         <div class="hero__chat" aria-label="Диалог Игоря с ассистентом">
           <ol class="hero__chat-messages">
             <li data-speaker="igor" aria-label="Игорь"><p>Привет. Начинаем работу. Твоя роль &mdash; мой Senior-партнер и эксперт. Правила общения: 1. Отвечай кратко, без воды и вступлений. 2. Всегда давай конкретику, структуру и решения. 3. Если не хватает контекста &mdash; задай уточняющий вопрос. 4. Без фраз вроде «Как ИИ, я не могу». Понял задачу?</p></li>
