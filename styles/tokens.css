@@ -320,7 +320,7 @@
   --hero-focus-copy-type: 300 18px/22px "Onest", Arial, sans-serif;
   --hero-focus-legend-type: 300 14px/20px "Onest", Arial, sans-serif;
   --hero-focus-swatch: 18px;
-  --hero-focus-start-width: 4.3%;
+  --hero-focus-start-width: 0%;
   --hero-focus-design: var(--hero-pink);
   --hero-focus-research: #7900bd;
   --hero-focus-documents: #2379f8;
