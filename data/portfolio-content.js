@@ -4367,9 +4367,9 @@ window.PORTFOLIO_CONTENT = {
         "case-copy-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3.html": {
           "[\"radar-audit\",2]": {
             "attrs": {
-              "src": "assets/uploads/01801c56c94ba318dca9b70b8236b48c091aca8c76b68fbccc7d45a0fc3cee35.jpg",
+              "src": "assets/uploads/444289af61771023a00c2fe06b748e04826dd9db637e90817ab6934150b22140.jpg",
               "width": "2128",
-              "height": "1500"
+              "height": "1194"
             },
             "style": {
               "border-radius": "20px"
