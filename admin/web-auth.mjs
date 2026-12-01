@@ -63,7 +63,7 @@ function allowedGitHubRequest(method, url) {
     if (new RegExp(`^/git/(?:blobs|commits)/${sha}$`).test(path) || path === '/git/ref/heads/main') {
       return !url.search;
     }
-    return /^\/contents\/(?:data\/portfolio-content\.js|index\.html|eis-sob\.html|case-[2-5]\.html)$/.test(path) &&
+    return /^\/contents\/(?:data\/portfolio-content\.js|index\.html|eis-sob\.html|case-[2-6]\.html)$/.test(path) &&
       new RegExp(`^\\?ref=(?:main|${sha})$`).test(url.search);
   }
   if (url.search) return false;
