@@ -2,6 +2,7 @@
   const authServer = location.origin === 'https://popovdesigner.ru'
     ? document.querySelector('meta[name="portfolio-auth-server"]')?.content
     : undefined;
+  const canSavePassword = Boolean(authServer && window.PasswordCredential && navigator.credentials?.store);
   const projectHost = location.hostname === 'aipopovuxui-cpu.github.io';
   if (!projectHost && !['popovdesigner.ru', 'www.popovdesigner.ru'].includes(location.hostname)) return;
 
@@ -191,7 +192,8 @@
   }
 
   async function login(credentials) {
-    token = authServer ? (await backend('/login', credentials)).session : credentials.password.trim();
+    const { username, password, rememberPassword } = credentials;
+    token = authServer ? (await backend('/login', { username, password })).session : password.trim();
     try {
       if (!authServer) {
         const remote = await github(repo);
@@ -204,6 +206,11 @@
       };
       await rebaseDraft(current);
       for (const [path, file] of Object.entries(draft.uploads)) cacheMedia(path, file);
+      if (canSavePassword && rememberPassword) {
+        void Promise.resolve()
+          .then(() => navigator.credentials.store(new PasswordCredential({ id: username, password })))
+          .catch(() => {});
+      }
       document.getElementById('login').elements.password.value = '';
       return { ok: true };
     } catch (failure) {
@@ -373,8 +380,18 @@
     },
   };
 
-  if (authServer) return;
   const form = document.getElementById('login');
+  if (authServer) {
+    if (canSavePassword) {
+      form.elements.rememberPassword.closest('label').hidden = false;
+      void navigator.credentials.get({ password: true, mediation: 'silent' }).then(credential => {
+        const { username, password } = form.elements;
+        if (credential?.type === 'password' && credential.id === username.value && !password.value &&
+            !document.getElementById('sign-in').hidden) password.value = credential.password;
+      }).catch(() => {});
+    }
+    return;
+  }
   form.elements.username.disabled = true;
   form.elements.username.closest('label').hidden = true;
   const input = form.elements.password;
