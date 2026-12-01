@@ -1,4 +1,7 @@
 (() => {
+  const authServer = location.origin === 'https://popovdesigner.ru'
+    ? document.querySelector('meta[name="portfolio-auth-server"]')?.content
+    : undefined;
   const projectHost = location.hostname === 'aipopovuxui-cpu.github.io';
   if (!projectHost && !['popovdesigner.ru', 'www.popovdesigner.ru'].includes(location.hostname)) return;
 
@@ -37,15 +40,27 @@
     });
   }
 
+  async function backend(path, body, session) {
+    const response = await fetch(new URL(path, authServer), {
+      method: 'POST', cache: 'no-store', redirect: 'error',
+      headers: session ? { Authorization: 'Bearer ' + session } : { 'Content-Type': 'application/json' },
+      ...(body && { body: JSON.stringify(body) }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw error(result.message, response.status);
+    return result;
+  }
+
   async function github(path, method = 'GET', body) {
-    const response = await fetch('https://api.github.com' + path, {
+    const endpoint = authServer ? new URL('/github' + path, authServer) : 'https://api.github.com' + path;
+    const response = await fetch(endpoint, {
       method, cache: 'no-store', redirect: 'error',
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
       ...(body ? { body: new Blob([JSON.stringify(body)], { type: 'application/json' }) } : {}),
     });
     const data = await response.json();
     if (!response.ok) {
-      const message = response.status === 401 ? 'Проверьте токен GitHub.' :
+      const message = response.status === 401 ? (authServer ? 'Сеанс истёк. Войдите снова.' : 'Проверьте токен GitHub.') :
         response.status === 403 ? 'GitHub отклонил запись. Проверьте право Contents: Read and write для portfolio.' :
         data.message || 'Запрос GitHub не выполнен.';
       throw error(message, response.status);
@@ -176,10 +191,12 @@
   }
 
   async function login(credentials) {
-    token = credentials.password.trim();
+    token = authServer ? (await backend('/login', credentials)).session : credentials.password.trim();
     try {
-      const remote = await github(repo);
-      if (!remote.permissions?.push) throw error('Нужен доступ на запись в репозиторий portfolio.', 403);
+      if (!authServer) {
+        const remote = await github(repo);
+        if (!remote.permissions?.push) throw error('Нужен доступ на запись в репозиторий portfolio.', 403);
+      }
       const current = await remoteData('main');
       database ||= await openDrafts();
       draft = await storage(false) || {
@@ -190,6 +207,7 @@
       document.getElementById('login').elements.password.value = '';
       return { ok: true };
     } catch (failure) {
+      if (authServer) await backend('/logout', null, token).catch(() => {});
       token = undefined;
       throw failure;
     }
@@ -327,8 +345,9 @@
     },
     async request(path, body) {
       if (path === 'login') return login(body);
-      if (!token || !draft) throw error('Войдите с токеном GitHub.', 401);
+      if (!token || !draft) throw error('Войдите в редактор.', 401);
       if (path === 'logout') {
+        if (authServer) await backend('/logout', null, token);
         for (const blob of assets.values()) URL.revokeObjectURL(blob);
         assets.clear();
         token = draft = undefined;
@@ -354,6 +373,7 @@
     },
   };
 
+  if (authServer) return;
   const form = document.getElementById('login');
   form.elements.username.disabled = true;
   form.elements.username.closest('label').hidden = true;
