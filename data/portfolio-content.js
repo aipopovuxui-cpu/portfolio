@@ -413,6 +413,11 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "SaaS"
         }
+      },
+      "[\"professional-experience\",0,1,2,1,0,2]": {
+        "text": {
+          "0": "Мировой разработчик программного обеспечения и поставщик IT-услуг"
+        }
       }
     },
     "case-2.html": {
@@ -1570,7 +1575,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"\",3,0,0,1,2,1,1]": {
         "text": {
-          "0": "EPAM"
+          "0": "EPAM Systems"
         }
       },
       "[\"\",3,0,0,1,2,4,0]": {
@@ -2160,7 +2165,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"\",3,0,0,1,2,1,1]": {
         "text": {
-          "0": "EPAM"
+          "0": "EPAM Systems"
         }
       },
       "[\"\",3,0,0,1,2,4,0]": {
