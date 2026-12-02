@@ -1233,6 +1233,11 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"portfolio-034cd0f0-9868-412f-b88d-969c63370cda\"]": {
         "removed": true
+      },
+      "[\"\",3,0,0,1,2,1,1]": {
+        "text": {
+          "0": "EPAM Systems"
+        }
       }
     },
     "case-4.html": {
