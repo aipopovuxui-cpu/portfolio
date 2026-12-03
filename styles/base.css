@@ -8,7 +8,7 @@ html {
 }
 body {
   min-height: 100dvh;
-  background: var(--color-bg-page);
+  background: var(--page-dot-grid) var(--color-bg-page);
   color: var(--color-fg);
   font-family: var(--font-text);
   font-size: var(--fs-body-m);

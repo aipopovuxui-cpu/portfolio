@@ -543,7 +543,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: var(--skills-card-gap);
-  background: var(--skills-surface);
+  background: var(--page-dot-grid) var(--skills-surface);
   color: var(--skills-ink);
   padding-block: var(--skills-padding-top) var(--skills-padding-bottom);
   padding-inline: var(--skills-inset-start) var(--skills-inset-end);
@@ -658,7 +658,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 
 /* 02 professional-experience */
 .career {
-  background: var(--skills-surface);
+  background: var(--page-dot-grid) var(--skills-surface);
   color: var(--skills-ink);
 }
 .career.is-interactive::after {
@@ -803,7 +803,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   column-gap: var(--design-values-column-gap);
   padding-block: var(--design-values-padding) max(var(--space-16), calc(var(--design-values-padding) - var(--design-values-bottom-trim)));
   padding-inline: var(--hero-design-inset) var(--section-inset-end);
-  background: var(--color-bg-page);
+  background: var(--page-dot-grid) var(--color-bg-page);
   color: var(--design-values-ink);
 }
 .design-values__title {
@@ -856,7 +856,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   column-gap: var(--proof-columns-gap);
   row-gap: var(--proof-heading-gap);
   padding: var(--proof-section-padding) var(--proof-end) var(--proof-bottom) var(--proof-start);
-  background: var(--skills-surface);
+  background: var(--page-dot-grid) var(--skills-surface);
   color: var(--skills-ink);
 }
 .proof__heading { font: var(--career-heading); letter-spacing: var(--skills-heading-tracking); }
@@ -990,7 +990,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 
 /* 03 section-2 */
 .experience {
-  background: var(--experience-surface);
+  background: var(--page-dot-grid) var(--experience-surface);
   color: var(--color-fg-on-dark);
   padding-block: var(--experience-padding-top) var(--experience-padding-bottom);
   padding-inline: var(--experience-inset-start) var(--experience-inset-end);
@@ -1147,7 +1147,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   padding-block: var(--tools-top) var(--tools-bottom);
   padding-inline: var(--hero-design-inset) var(--section-inset-end);
   color: var(--tools-ink);
-  background: var(--color-bg-page);
+  background: var(--page-dot-grid) var(--color-bg-page);
 }
 .tools__header {
   display: grid;
@@ -1223,7 +1223,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   --showcase-heading-top: var(--showcase-top);
   --showcase-flight: 0;
   padding-block-start: var(--showcase-intro-gap);
-  background: var(--color-bg-page);
+  background: var(--page-dot-grid) var(--color-bg-page);
   color: var(--showcase-ink);
 }
 .showcase__lead, .showcase__list { padding-inline: var(--showcase-inset) var(--section-inset-end); }
@@ -1237,7 +1237,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   position: sticky;
   inset-block-start: 0;
   min-block-size: 100svh;
-  background: var(--color-bg-page);
+  background: var(--page-dot-grid) var(--color-bg-page);
 }
 .showcase.is-animated .showcase__scroll-cue {
   display: block;
@@ -1516,7 +1516,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 }
 
 /* Страницы проектов */
-.case-page { background: var(--color-bg-page); color: var(--showcase-ink); }
+.case-page { background: var(--page-dot-grid) var(--color-bg-page); color: var(--showcase-ink); }
 .case-page .site-header { background: var(--color-bg-page); }
 .case-page > .scroll-progress { z-index: calc(var(--z-header) + 1); }
 .case-layout {
@@ -1752,7 +1752,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   position: relative;
   padding-block: var(--contacts-top) var(--hero-inset-bottom);
   padding-inline: var(--hero-design-inset) var(--hero-stats-inset);
-  background: var(--contacts-page);
+  background: var(--page-dot-grid) var(--contacts-page);
   color: var(--contacts-ink);
 }
 .contacts__marks {
