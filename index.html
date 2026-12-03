@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=tools-marquee">
+  <link rel="stylesheet" href="styles/tokens.css?v=footer-wire">
   <link rel="stylesheet" href="styles/base.css?v=page-dot-grid">
   <link rel="stylesheet" href="styles/components.css?v=header-pink-hover">
-  <link rel="stylesheet" href="styles/sections.css?v=tools-drag">
+  <link rel="stylesheet" href="styles/sections.css?v=footer-wire">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -592,11 +592,7 @@
         <span class="contacts__mark contacts__mark--deep" role="presentation"></span>
       </div>
       <div class="contacts__panel">
-        <p class="contacts__display" lang="en" data-reveal="expertise-type">
-          <span>Senior</span>
-          <span>Product</span>
-          <span><span class="contacts__accent">Ai</span>Designer</span>
-        </p>
+        <p class="contacts__display" lang="en" data-reveal="expertise-type"><span><span class="contacts__wire contacts__wire--senior">Senior</span></span><span><span class="contacts__wire contacts__wire--product">Product</span></span><span><span class="contacts__accent">Ai</span><span class="contacts__wire contacts__wire--designer">Designer</span></span></p>
         <div class="contacts__conversation" data-reveal="expertise-type">
           <p class="contacts__invitation">Давайте обсудим создание вашего следующего проекта</p>
           <div class="contacts__links">

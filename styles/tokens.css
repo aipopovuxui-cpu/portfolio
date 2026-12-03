@@ -379,6 +379,7 @@
   --contacts-profile-gap: 20px;
   --contacts-display-type: 700 clamp(40px, 8.35cqi, 140px)/clamp(30px, 4.47cqi, 75px) var(--font-hero-side);
   --contacts-display-type-narrow: 700 clamp(40px, 12vw, 96px)/.82 var(--font-hero-side);
+  --contacts-wire-height: 1.18em;
   --contacts-link-type: 400 20px/36px var(--font-hero-side);
   --contacts-link-tracking: -.4px;
   --contacts-invitation-type: 600 24px/26px var(--font-hero-side);
