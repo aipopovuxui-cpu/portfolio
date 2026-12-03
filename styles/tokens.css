@@ -363,7 +363,6 @@
   --contacts-mark-gray-mid: #dedede;
   --contacts-mark-gray-deep: #c4c4c4;
   --contacts-radius: 20px;
-  --contacts-edge: clamp(12px, 1vw, 20px);
   --contacts-padding: min(60px, 3.2vw);
   --contacts-display-offset: 9px;
   --contacts-first-line-gap: 29px;

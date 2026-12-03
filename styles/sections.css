@@ -1807,8 +1807,8 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 /* 08 section-5 */
 .contacts {
   position: relative;
-  padding-block: var(--contacts-top) var(--hero-inset-bottom);
-  padding-inline: var(--contacts-edge) var(--hero-design-inset);
+  padding-block: var(--contacts-top) calc(var(--hero-inset-bottom) / 2);
+  padding-inline: var(--showcase-inset) var(--section-inset-end);
   background: var(--page-dot-grid) var(--contacts-page);
   color: var(--contacts-ink);
 }
@@ -1920,11 +1920,10 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
   }
   .contacts__display { grid-column: 1 / -1; font: var(--contacts-display-type-narrow); }
   .contacts__display > span:nth-child(-n+2) { margin-block-end: 0; }
-  .contacts__navigation a:is(:hover, :focus-visible)::before { color: inherit; }
-.contacts__copyright { margin-block-start: 0; }
+  .contacts__copyright { margin-block-start: 0; }
 }
 @media (max-width: 768px) {
-  .contacts { padding-inline-start: var(--space-16); }
+  .contacts { padding-inline: var(--section-inset-end); }
   .contacts__marks { --contacts-mark-size: var(--contacts-mark-size-compact); }
 }
 @media (max-width: 360px) {
