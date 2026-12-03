@@ -160,6 +160,8 @@ menu.addEventListener('click', event => {
 menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
 const projectsIntro = document.getElementById('projects-intro');
 const projectsTop = () => Math.ceil(projectsIntro.getBoundingClientRect().top + window.scrollY);
+const contacts = document.getElementById('section-5');
+const contactsBottom = () => document.scrollingElement.scrollHeight;
 let sectionJumpTimer;
 const endSectionJump = () => {
   clearTimeout(sectionJumpTimer);
@@ -167,9 +169,14 @@ const endSectionJump = () => {
 };
 const scrollToSection = target => {
   const isProjectsIntro = target === projectsIntro;
+  const isContacts = target === contacts;
+  const nativeScroll = behavior => {
+    if (isContacts) window.scrollTo({ top: contactsBottom(), behavior });
+    else target.scrollIntoView({ behavior });
+  };
   if (!motionOn) {
     if (isProjectsIntro) target.closest('.showcase').classList.add('is-intro-landing');
-    target.scrollIntoView({ behavior: 'instant' });
+    nativeScroll('instant');
     return;
   }
   root.dataset.sectionJump = '';
@@ -178,10 +185,11 @@ const scrollToSection = target => {
   sectionJumpTimer = setTimeout(endSectionJump, 1600);
   if (lenis) {
     lenis.resize();
-    lenis.scrollTo(isProjectsIntro ? projectsTop() : target, {
+    const destination = isProjectsIntro ? projectsTop() : target;
+    lenis.scrollTo(isContacts ? contactsBottom() : destination, {
       duration: isProjectsIntro ? 1 : 1.2, force: true, onComplete: endSectionJump,
     });
-  } else target.scrollIntoView({ behavior: 'smooth' });
+  } else nativeScroll('smooth');
 };
 projectsCard.querySelector('a[aria-describedby="projects-popup"]')?.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -313,6 +321,20 @@ const landOnProjectsIntro = async lenis => {
   history.replaceState(history.state, '', '#projects-intro');
 };
 
+const landOnContacts = lenis => {
+  const position = () => {
+    lenis?.resize();
+    placePage(contactsBottom(), lenis);
+  };
+  const finish = () => {
+    history.replaceState(history.state, '', '#section-5');
+    requestAnimationFrame(position);
+  };
+  position();
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, { once: true });
+};
+
 root.dataset.siteBoot = 'preparing';
 document.fonts.ready.then(async () => {
   if (motionOn) {
@@ -329,6 +351,7 @@ document.fonts.ready.then(async () => {
   lazyScene();
   if (isStatic) showSection();
   if (root.dataset.siteLanding === 'projects') await landOnProjectsIntro(lenis);
+  else if (root.dataset.siteLanding === 'contacts') landOnContacts(lenis);
   else if (root.dataset.siteLanding === 'top') placePage(0, lenis);
   updateHeaderTheme();
   updateScrollProgress();

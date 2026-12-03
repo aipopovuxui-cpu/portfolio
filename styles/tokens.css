@@ -558,6 +558,7 @@
   --menu-toggle-top: 16px;
   --site-language-type: 300 16px/1 "Onest", Arial, sans-serif;
   --site-language-inactive: #747474;
+  --site-language-surface: #25262b;
   --menu-toggle-right: var(--hero-stats-inset);
   --menu-icon-duration: 250ms;
   --menu-hover-shadow: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)) drop-shadow(0 0 4px rgba(255, 255, 255, .25));

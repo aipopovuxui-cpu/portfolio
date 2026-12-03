@@ -151,12 +151,22 @@ html:has(.site-loader) {
 .site-language a { color: var(--site-language-inactive); text-decoration: none; }
 .site-language a[aria-current="true"] { color: var(--color-fg-on-dark); }
 .site-language a:not([aria-current]):is(:hover, :focus-visible) { color: var(--hero-pink); }
-.site-header.on-light .site-language {
-  min-block-size: var(--space-32);
-  margin-block-start: var(--space-8);
-  padding-inline: var(--space-12);
-  border-radius: var(--space-4);
-  background: var(--color-bg-dark);
+.site-language::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--space-8);
+  inset-inline: calc(-1 * var(--space-12));
+  border-radius: var(--space-8);
+  background: var(--site-language-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-150) var(--ease-out);
+}
+.site-header.on-light .site-language::before { opacity: 1; }
+.is-static .site-language::before { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .site-language::before { transition: none; }
 }
 @media (max-width: 768px) {
   .site-language { display: none; }
