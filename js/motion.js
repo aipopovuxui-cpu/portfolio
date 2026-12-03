@@ -850,6 +850,106 @@ const radarCover = cover => {
   window.addEventListener('resize', () => requestAnimationFrame(update), { passive: true });
 };
 
+const prismCover = cover => {
+  ready(cover);
+  const image = 'b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg';
+  if (!getComputedStyle(cover).backgroundImage.includes(image)) return;
+
+  const canvas = document.createElement('canvas');
+  // Half-size coordinates map directly to the 2128 × 1500 cover.
+  canvas.width = 1064;
+  canvas.height = 750;
+  canvas.className = 'prism-chart-loop';
+  canvas.setAttribute('aria-hidden', 'true');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  cover.append(canvas);
+
+  const center = [506, 351];
+  const contour = [[425, 322], [486, 313], [525, 245], [589, 283], [528, 350],
+    [555, 392], [512, 392], [463, 426], [446, 375]];
+  const outline = new Path2D();
+  outline.moveTo(...contour[0]);
+  contour.slice(1).forEach(point => outline.lineTo(...point));
+  outline.closePath();
+  const distances = [0];
+  contour.forEach(([x, y], index) => {
+    const [nextX, nextY] = contour[(index + 1) % contour.length];
+    distances.push(distances[index] + Math.hypot(nextX - x, nextY - y));
+  });
+  const perimeter = distances.at(-1);
+  const period = parseFloat(css('--prism-chart-period'));
+  const light = css('--prism-chart-light');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clear = () => context.clearRect(390, 230, 240, 235);
+  let inView = false;
+  let frame = null;
+  let previousTime;
+  let elapsed = 0;
+
+  const draw = time => {
+    elapsed += previousTime === undefined ? 0 : Math.min(time - previousTime, 50);
+    previousTime = time;
+    const phase = (elapsed % period) / period;
+    const head = phase * perimeter;
+    clear();
+
+    context.save();
+    context.clip(outline);
+    const radius = 12 + phase * 152;
+    const wave = context.createRadialGradient(...center, Math.max(0, radius - 36), ...center, radius);
+    wave.addColorStop(0, 'transparent');
+    wave.addColorStop(0.65, light);
+    wave.addColorStop(1, 'transparent');
+    context.globalAlpha = Math.sin(Math.PI * phase) * 0.26;
+    context.fillStyle = wave;
+    context.fill(outline);
+    context.restore();
+
+    context.strokeStyle = context.fillStyle = light;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    for (const [length, width, opacity] of [[74, 3.2, 0.24], [36, 1.65, 0.92]]) {
+      context.globalAlpha = opacity;
+      context.lineWidth = width;
+      context.setLineDash([length, perimeter - length]);
+      context.lineDashOffset = length - head;
+      context.stroke(outline);
+    }
+
+    contour.forEach(([x, y], index) => {
+      const gap = Math.abs(head - distances[index]);
+      const flash = Math.max(0, 1 - Math.min(gap, perimeter - gap) / 30) ** 2;
+      context.globalAlpha = flash * 0.9;
+      context.beginPath();
+      context.arc(x, y, 1.4 + flash * 1.5, 0, Math.PI * 2);
+      context.fill();
+    });
+    frame = requestAnimationFrame(draw);
+  };
+  const sync = () => {
+    if (inView && !reducedMotion.matches) {
+      if (frame === null) frame = requestAnimationFrame(draw);
+      return;
+    }
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    previousTime = undefined;
+    clear();
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    sync();
+  }, { threshold: 0.08 });
+  observer.observe(cover);
+  reducedMotion.addEventListener('change', sync);
+};
+
+export function initPrismCover() {
+  const prism = document.querySelector('#portfolio-14f25b94-1233-486c-90a1-a85376dd58c1 .showcase__media');
+  if (prism) prismCover(prism);
+}
+
 export const PRESETS = {
   'radar-cover': radarCover,
   'contacts-marks': el => { initContactMarks(el); ready(el); },

@@ -1418,6 +1418,17 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   82% { background-position: 19% 54%, 53% 47%, 90% 35%; }
 }
 
+.prism-chart-loop {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .prism-chart-loop { display: none; }
+}
 .finance-chart-loop {
   position: absolute;
   inset: 0;

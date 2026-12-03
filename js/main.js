@@ -1,7 +1,7 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart } from './motion.js?v=career-scroll';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover } from './motion.js?v=prism-cover';
 import { initDotCursor } from './cursor.js';
 
 const params = new URLSearchParams(location.search);
@@ -310,6 +310,7 @@ document.fonts.ready.then(async () => {
   } else {
     document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-ready'));
   }
+  if (!isStatic && !reduce) initPrismCover();
   initRecommendations(motionOn);
   lazyVideo();
   lazyScene();

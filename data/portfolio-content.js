@@ -1,6 +1,16 @@
 window.PORTFOLIO_CONTENT = {
   "edits": {
     "index.html": {
+      "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",1]": {
+        "attrs": {
+          "background": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg"
+        },
+        "style": {
+          "height": "auto",
+          "max-height": "none",
+          "aspect-ratio": "2128 / 1500"
+        }
+      },
       "[\"patent-popup\",0,1,2]": {
         "text": {
           "0": "В 2020 году получил авторский патент за проект ММБ для Сбербанка — сложную задачу на стыке системного дизайна и технологий. Патент подтвердил оригинальность подхода и работоспособность архитектуры и сценариев."
