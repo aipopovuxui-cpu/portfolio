@@ -4,11 +4,43 @@ export function initFinanceChart() {
   const cover = document.querySelector('#case-card-3 > .showcase__media');
   if (!cover) return;
 
-  // Coordinates follow the chart in each cover used by the desktop and mobile layouts.
+  const desktop = matchMedia('(min-width: 769px)');
+  if (!desktop.matches) return;
+  const revealCover = 'fde0c7cbac81ef98f3e4895c23bb9f2a3b230fc32deccf188ce242ca80670077.jpg';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mask = document.createElement('canvas');
+  mask.className = 'finance-chart-mask';
+  mask.setAttribute('aria-hidden', 'true');
+  mask.width = 884;
+  mask.height = 623;
+  let maskReady = false;
+  let inView = false;
+  const source = new Image();
+  source.onload = () => {
+    const context = mask.getContext('2d');
+    if (!context) return;
+    const region = { x: 255, y: 350, width: 399, height: 35 };
+    context.drawImage(source, 0, 0, mask.width, mask.height);
+    const pixels = context.getImageData(region.x, region.y, region.width, region.height);
+    context.clearRect(0, 0, mask.width, mask.height);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const [red, green, blue] = pixels.data.subarray(i, i + 3);
+      const colored = Math.max(red, green, blue) - Math.min(red, green, blue) > 10;
+      if (!colored) {
+        pixels.data[i + 3] = 0;
+        continue;
+      }
+      const y = Math.floor(i / 4 / region.width) + region.y;
+      const shade = y > 355 && y < 373 && green > red ? 246 : 255;
+      pixels.data.set([shade, shade, shade, 255], i);
+    }
+    context.putImageData(pixels, region.x, region.y);
+    maskReady = true;
+    syncCover();
+  };
+
+  // The earlier cover keeps its own chart coordinates.
   const charts = [
-    ['fde0c7cbac81ef98f3e4895c23bb9f2a3b230fc32deccf188ce242ca80670077.jpg', '0 0 884 623', [
-      'M258 354 L264 355 299 361 333 355 367 358 402 381 436 355 470 366 504 362 539 380 573 360 607 369 643 361 649 359',
-    ]],
     ['64fa1f8d749ca8e54c66479dd1462c916334701839a2ab4934e49bafca35ad0a.jpg', '0 0 884 673', [
       'M293 386 C310 381 317 375 326 380 S335 395 348 394 C365 393 365 373 371 352 S374 314 380 306 S399 297 402 305 S408 320 420 314 S429 297 435 279 S439 260 450 257 S465 260 468 267 S481 278 490 270 S501 244 514 239 L542 231',
       'M293 375 C312 370 319 367 333 371 S353 376 360 365 S370 338 381 339 S392 343 399 354 S420 363 425 355 S434 331 442 312 S462 302 472 301 S484 292 490 274 S503 236 508 226 S527 215 542 213',
@@ -19,6 +51,14 @@ export function initFinanceChart() {
   overlay.setAttribute('aria-hidden', 'true');
   let activeChart;
   const syncCover = () => {
+    const reveal = desktop.matches && !reducedMotion.matches && cover.style.backgroundImage.includes(revealCover);
+    if (reveal && !source.src) source.src = new URL('../assets/uploads/' + revealCover, import.meta.url).href;
+    if (reveal && maskReady) {
+      if (!mask.isConnected) cover.append(mask);
+      mask.classList.toggle('is-playing', inView);
+    } else {
+      mask.remove();
+    }
     const chart = charts.find(([filename]) => cover.style.backgroundImage.includes(filename));
     if (chart === activeChart) return;
     activeChart = chart;
@@ -37,7 +77,13 @@ export function initFinanceChart() {
   };
   syncCover();
   new MutationObserver(syncCover).observe(cover, { attributes: true, attributeFilter: ['style'] });
-  new IntersectionObserver(([entry]) => overlay.classList.toggle('is-playing', entry.isIntersecting)).observe(cover);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    mask.classList.toggle('is-playing', inView);
+    overlay.classList.toggle('is-playing', inView);
+  }).observe(cover);
+  desktop.addEventListener('change', syncCover);
+  reducedMotion.addEventListener('change', syncCover);
 }
 
 /* Реестр приёмов data-reveal. Каждый приём описан в docs/motion.md до того, как появился здесь.

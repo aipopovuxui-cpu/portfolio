@@ -379,6 +379,7 @@
   --showcase-ink: #2a2a2a;
   --finance-chart-duration: 5s;
   --finance-chart-highlight: #168dad;
+  --finance-chart-draw-period: 6s;
   --prism-chart-period: 6000ms;
   --prism-chart-light: #d3edff;
   --showcase-surface: #f2f2f2;

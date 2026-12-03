@@ -1436,6 +1436,23 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   block-size: 100%;
   pointer-events: none;
 }
+.finance-chart-mask {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  animation: finance-chart-draw var(--finance-chart-draw-period) var(--ease-out) infinite paused;
+}
+.finance-chart-mask.is-playing { animation-play-state: running; }
+@keyframes finance-chart-draw {
+  0%, 9%, 100% { clip-path: inset(0 0 0 28%); }
+  48%, 68% { clip-path: inset(0 0 0 75%); }
+}
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .finance-chart-mask { display: none; }
+}
 .finance-chart-loop path {
   fill: none;
   stroke: var(--finance-chart-highlight);
