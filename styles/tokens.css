@@ -317,6 +317,7 @@
   --hero-scroll-distance: 3000px;
   --hero-focus-swap-distance: 600px;
   --hero-focus-reveal-distance: 300px;
+  --hero-exit-drift: 100%;
   --hero-focus-chart-duration: 900ms;
   --hero-focus-chart-stagger: 100ms;
   --hero-focus-finish-buffer: 200ms;

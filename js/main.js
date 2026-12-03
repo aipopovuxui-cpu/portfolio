@@ -1,7 +1,7 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=tools-drag';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=menu-navigation';
 import { initDotCursor } from './cursor.js';
 
 const params = new URLSearchParams(location.search);
@@ -120,6 +120,7 @@ const closeMenu = () => {
   const finish = () => {
     if (!menu.open) return;
     clearTimeout(fallback);
+    panel.removeEventListener('transitionend', onTransitionEnd);
     menu.close();
     siteHeader.append(menuToggle);
     menu.classList.remove('is-closing');
@@ -127,12 +128,11 @@ const closeMenu = () => {
     menuToggle.setAttribute('aria-label', 'Открыть меню');
     menuToggle.focus({ preventScroll: true });
   };
-  if (!motionOn) { finish(); return; }
   const onTransitionEnd = event => {
     if (event.target !== panel || event.propertyName !== 'transform') return;
-    panel.removeEventListener('transitionend', onTransitionEnd);
     finish();
   };
+  if (!motionOn || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
   panel.addEventListener('transitionend', onTransitionEnd);
   fallback = setTimeout(finish, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--menu-slide-duration')) + 100);
 };
@@ -160,35 +160,42 @@ menu.addEventListener('click', event => {
 menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'false'));
 const projectsIntro = document.getElementById('projects-intro');
 const projectsTop = () => Math.ceil(projectsIntro.getBoundingClientRect().top + window.scrollY);
-let projectJumpTimer;
-const endProjectJump = () => {
-  clearTimeout(projectJumpTimer);
-  delete root.dataset.projectJump;
+let sectionJumpTimer;
+const endSectionJump = () => {
+  clearTimeout(sectionJumpTimer);
+  delete root.dataset.sectionJump;
 };
-const scrollToProjectsIntro = () => {
+const scrollToSection = target => {
+  const isProjectsIntro = target === projectsIntro;
   if (!motionOn) {
-    projectsIntro.closest('.showcase').classList.add('is-intro-landing');
-    window.scrollTo({ top: projectsTop(), behavior: 'instant' });
+    if (isProjectsIntro) target.closest('.showcase').classList.add('is-intro-landing');
+    target.scrollIntoView({ behavior: 'instant' });
     return;
   }
-  root.dataset.projectJump = '';
-  document.dispatchEvent(new Event('projects-navigation'));
-  clearTimeout(projectJumpTimer);
-  projectJumpTimer = setTimeout(endProjectJump, 1600);
+  root.dataset.sectionJump = '';
+  document.dispatchEvent(new Event('section-navigation'));
+  clearTimeout(sectionJumpTimer);
+  sectionJumpTimer = setTimeout(endSectionJump, 1600);
   if (lenis) {
     lenis.resize();
-    lenis.scrollTo(projectsTop(), { duration: 1, force: true, onComplete: endProjectJump });
-  } else window.scrollTo({ top: projectsTop(), behavior: 'smooth' });
+    lenis.scrollTo(isProjectsIntro ? projectsTop() : target, {
+      duration: isProjectsIntro ? 1 : 1.2, force: true, onComplete: endSectionJump,
+    });
+  } else target.scrollIntoView({ behavior: 'smooth' });
 };
 projectsCard.querySelector('a[aria-describedby="projects-popup"]')?.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  scrollToProjectsIntro();
+  scrollToSection(projectsIntro);
 });
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
-  if (link.hash === '#projects-intro') {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const internal = link.getAttribute('href').startsWith('#');
+  const target = internal && document.getElementById(link.hash.slice(1));
+  if (target) {
     event.preventDefault();
-    menu.addEventListener('close', scrollToProjectsIntro, { once: true });
+    if (menu.classList.contains('is-closing')) return;
+    menu.addEventListener('close', () => scrollToSection(target), { once: true });
   }
   closeMenu();
 }));
@@ -257,7 +264,7 @@ const smoothScroll = () => {
     gsap.ticker.lagSmoothing(0);
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    if (e.defaultPrevented) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const target = document.querySelector(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();

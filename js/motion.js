@@ -498,7 +498,7 @@ const frameSequence = (screen, lenis) => {
   const startFocusChart = (y = window.scrollY) => {
     if (!focusBars.length || screen.classList.contains('has-focus-fill')) return;
     screen.classList.add('has-focus-fill');
-    if (reducedMotion.matches || document.documentElement.hasAttribute('data-project-jump')) {
+    if (reducedMotion.matches || document.documentElement.hasAttribute('data-section-jump')) {
       finishFocusChart();
       return;
     }
@@ -526,7 +526,7 @@ const frameSequence = (screen, lenis) => {
     else if (entries.some(entry => entry.target === focusYears[focusYears.length - 1] && entry.intersectionRatio >= 0.5)) startFocusChart();
   }, { threshold: [0, 0.5] });
   if (focusBars.length) {
-    document.addEventListener('projects-navigation', () => {
+    document.addEventListener('section-navigation', () => {
       if (lockY !== null) finishFocusChart();
     });
     screen.classList.add('has-focus-motion');
@@ -598,6 +598,7 @@ const frameSequence = (screen, lenis) => {
     const afterSpecialization = offset - distance - swapDistance;
     const reveal = Math.min(1, Math.max(0, afterSpecialization / revealDistance));
     const exit = Math.min(1, Math.max(0, (offset - fillStart) / exitDistance));
+    screen.style.setProperty('--hero-exit-progress', exit);
     if (reveal === 0 || exit === 1) resetFocusChart();
     else if (reveal === 1 && lockY === null && !screen.classList.contains('has-focus-fill')) {
       if (exit === 0) startFocusChart();
@@ -662,6 +663,7 @@ const frameSequence = (screen, lenis) => {
       screen.classList.remove('has-scrolled', 'has-expertise', 'has-focus-exited');
       specialization.style.visibility = '';
       screen.style.removeProperty('--hero-focus-opacity');
+      screen.style.removeProperty('--hero-exit-progress');
       focusYears.forEach(year => focusObserver.observe(year));
       typeFocus(1);
       if (!image.hasAttribute('data-portfolio-still')) image.src = originalSource;

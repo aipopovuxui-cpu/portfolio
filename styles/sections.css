@@ -34,6 +34,11 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
 }
 .has-motion .hero__frame.is-entering { animation: hero-frame-approach var(--hero-frame-duration) var(--ease-out) both; }
 .has-motion .hero__frame.has-arrived { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .hero.is-sequenced .hero__frame {
+    translate: 0 calc(var(--hero-exit-progress, 0) * var(--hero-exit-drift));
+  }
+}
 @keyframes hero-frame-approach {
   to { opacity: 1; scale: 1; }
 }
