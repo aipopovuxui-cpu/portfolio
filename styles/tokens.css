@@ -163,12 +163,16 @@
   --tools-ink: #2a2a2a;
   --tools-surface: #f1f1f1;
   --tools-logo-gray: 64.7%;
+  --tools-wordmark-ink: #a4a4a4;
   --tools-claude-surface: #afafaf;
   --tools-jira-surface: #a5a5a5;
   --tools-top: clamp(100px, 8.8vw, 168px);
   --tools-bottom: clamp(0px, calc(12.2vw - 100px), 132px);
   --tools-header-gap: clamp(28px, 4.4vw, 84px);
   --tools-grid-gap: clamp(10px, 1.04vw, 20px);
+  --tools-caption-offset: 10px;
+  --tools-caption-space: 36px;
+  --tools-loop-period: 88s;
   --tools-tile-radius: 20px;
   --tools-description-width: 620px;
   --tools-icon: clamp(36px, 3.34vw, 64px);

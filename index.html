@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=page-dot-grid">
+  <link rel="stylesheet" href="styles/tokens.css?v=tools-marquee">
   <link rel="stylesheet" href="styles/base.css?v=page-dot-grid">
   <link rel="stylesheet" href="styles/components.css?v=header-pink-hover">
-  <link rel="stylesheet" href="styles/sections.css?v=page-dot-grid">
+  <link rel="stylesheet" href="styles/sections.css?v=tools-marquee">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -302,15 +302,25 @@
           <h3 id="tools-title" class="tools__title" data-reveal="expertise-type">Инструменты</h3>
           <p class="tools__description" data-reveal="expertise-type">Этими инструментами я пользуюсь ежедневно &mdash; они часть моей постоянной рабочей практики.</p>
         </div>
-        <ul class="tools__grid" data-reveal="expertise-cards">
-          <li class="tools__tile tools__tile--figma"><img src="assets/img/tools/figma.svg" width="24" height="24" alt="Figma"></li>
-          <li class="tools__tile tools__tile--openai"><img src="assets/img/tools/openai.svg" width="24" height="24" alt="ChatGPT"></li>
-          <li class="tools__tile"><span class="tools__badge tools__badge--claude"><img src="assets/img/tools/claude.svg" width="24" height="24" alt="Claude"></span></li>
-          <li class="tools__tile"><img src="assets/img/tools/gemini.svg" width="24" height="24" alt="Gemini"></li>
-          <li class="tools__tile tools__tile--deepseek"><img src="assets/img/tools/deepseek.svg" width="24" height="24" alt="DeepSeek"></li>
-          <li class="tools__tile"><img src="assets/img/tools/github.svg" width="24" height="24" alt="GitHub"></li>
-          <li class="tools__tile"><span class="tools__badge tools__badge--jira"><img src="assets/img/tools/jira.svg" width="24" height="24" alt="Jira"></span></li>
-        </ul>
+        <div class="tools__viewport">
+          <div class="tools__track">
+            <ul class="tools__grid" data-reveal="tools-marquee">
+              <li class="tools__tile tools__tile--figma"><img src="assets/img/tools/figma.svg" width="24" height="24" alt="Figma"><span class="tools__caption">Figma</span></li>
+              <li class="tools__tile tools__tile--openai"><img src="assets/img/tools/openai.svg" width="24" height="24" alt="ChatGPT"><span class="tools__caption">ChatGPT</span></li>
+              <li class="tools__tile"><span class="tools__badge tools__badge--claude"><img src="assets/img/tools/claude.svg" width="24" height="24" alt="Claude"></span><span class="tools__caption">Claude</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/gemini.svg" width="24" height="24" alt="Gemini"><span class="tools__caption">Gemini</span></li>
+              <li class="tools__tile tools__tile--deepseek"><img src="assets/img/tools/deepseek.svg" width="24" height="24" alt="DeepSeek"><span class="tools__caption">DeepSeek</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/github.svg" width="24" height="24" alt="GitHub"><span class="tools__caption">GitHub</span></li>
+              <li class="tools__tile"><span class="tools__badge tools__badge--jira"><img src="assets/img/tools/jira.svg" width="24" height="24" alt="Jira"></span><span class="tools__caption">Jira</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/notion.svg" width="24" height="24" alt="Notion"><span class="tools__caption">Notion</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/confluence.svg" width="24" height="24" alt="Confluence"><span class="tools__caption">Confluence</span></li>
+              <li class="tools__tile"><span class="tools__wordmark">Seedance</span><span class="tools__caption">Seedance</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/nanobanana.svg" width="24" height="24" alt="Nano Banana"><span class="tools__caption">Nano Banana</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/kimi.svg" width="24" height="24" alt="Kimi"><span class="tools__caption">Kimi</span></li>
+              <li class="tools__tile"><img src="assets/img/tools/tilda.ico" width="24" height="24" alt="Tilda"><span class="tools__caption">Tilda</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
       <section id="section-4" class="showcase" aria-labelledby="showcase-title" data-reveal="showcase-flight">
         <div id="projects-intro" class="showcase__runway">
@@ -619,6 +629,6 @@
   <script src="js/portfolio-content.js?v=mobile-parity" data-apply></script>
   <script src="data/site-en.js?v=1"></script>
   <script src="js/site-language.js?v=1"></script>
-  <script type="module" src="js/main.js?v=vtb-reader"></script>
+  <script type="module" src="js/main.js?v=tools-marquee"></script>
 </body>
 </html>

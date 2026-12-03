@@ -280,7 +280,7 @@ const expertiseType = el => {
   watchExpertiseThreshold(el, active => animate(active ? 1 : 0));
 };
 
-const expertiseCards = el => {
+const expertiseCards = (el, afterSchedule) => {
   const cards = Array.from(el.children, card => ({
     card,
     animate: Array.from(card.querySelectorAll('h3, p'), expertiseTyping),
@@ -298,7 +298,40 @@ const expertiseCards = el => {
         animate.forEach(run => run(active ? 1 : 0));
       }, stagger * index));
     });
+    if (typeof afterSchedule === 'function') afterSchedule(active, stagger);
   });
+};
+
+const toolsMarquee = grid => {
+  if (!matchMedia('(min-width: 769px)').matches) {
+    expertiseCards(grid);
+    return;
+  }
+  const viewport = grid.closest('.tools__viewport');
+  const track = grid.parentElement;
+  const copy = grid.cloneNode(true);
+  copy.removeAttribute('data-reveal');
+  copy.setAttribute('aria-hidden', 'true');
+  Array.from(copy.children).forEach(tile => tile.classList.add('is-visible'));
+  track.append(copy);
+  viewport.classList.add('is-marquee');
+
+  let startTimer;
+  expertiseCards(grid, (visible, stagger) => {
+    clearTimeout(startTimer);
+    if (!visible) {
+      viewport.classList.remove('is-ready');
+      return;
+    }
+    const columns = Number(getComputedStyle(grid).getPropertyValue('--tools-columns'));
+    const last = Math.min(columns, grid.children.length) - 1;
+    const settle = parseFloat(css('--skills-wave-duration'));
+    startTimer = setTimeout(() => viewport.classList.add('is-ready'), last * stagger + settle);
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    viewport.classList.toggle('is-in-view', entry.isIntersecting);
+  });
+  observer.observe(viewport);
 };
 
 export const initRecommendations = autoplay => {
@@ -1048,6 +1081,7 @@ export const PRESETS = {
   'frame-expertise': frameExpertise,
   'chat-loop': chatLoop,
   'clients-marquee': clientsMarquee,
+  'tools-marquee': el => toolsMarquee(el),
   'experience-hover': experienceHover,
   'fade': (el) => {
     gsap.set(el, { autoAlpha: 0, y: yPx() }); ready(el);
@@ -1203,7 +1237,7 @@ export const initMotion = (hasGsap, lenis) => {
       ready(el);
       return;
     }
-    if (hasGsap || name === 'contacts-marks' || fn === radarCover || fn === showcaseFlight || fn === careerTimeline || fn === brandHover || fn === brandScroll || fn === frameSequence || fn === frameApproach || fn === waveformArrive || fn === chatLoop || fn === clientsMarquee || fn === experienceHover || fn === expertiseType || fn === expertiseCards || fn === frameExpertise) fn(el, lenis);
+    if (hasGsap || name === 'contacts-marks' || fn === radarCover || fn === showcaseFlight || fn === careerTimeline || fn === brandHover || fn === brandScroll || fn === frameSequence || fn === frameApproach || fn === waveformArrive || fn === chatLoop || fn === clientsMarquee || fn === experienceHover || fn === expertiseType || fn === expertiseCards || name === 'tools-marquee' || fn === frameExpertise) fn(el, lenis);
     else ready(el);
   });
   if (hasGsap) ScrollTrigger.refresh();
