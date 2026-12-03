@@ -5,6 +5,8 @@ window.PORTFOLIO_ENGLISH = {
   "На первый экран": "Back to top",
   "Открыть меню": "Open menu",
   "Меню сайта": "Site menu",
+  "Меню": "Menu",
+  "Открыт для проектов": "Available for new projects",
   "Закрыть меню": "Close menu",
   "Разделы портфолио": "Portfolio sections",
   "Обо мне": "About",

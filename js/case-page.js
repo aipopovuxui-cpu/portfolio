@@ -146,12 +146,13 @@ if (motionOn) {
 
 menuToggle.addEventListener('click', () => {
   menu.showModal();
+  menu.querySelector('.site-menu__panel').getBoundingClientRect();
   menu.classList.add('is-visible');
   menuToggle.setAttribute('aria-expanded', 'true');
 });
 menu.querySelector('button').addEventListener('click', () => menu.close());
 menu.addEventListener('click', event => {
-  if (event.target === menu) menu.close();
+  if (event.target === menu || event.target.closest('a')) menu.close();
 });
 menu.addEventListener('close', () => {
   menu.classList.remove('is-visible');

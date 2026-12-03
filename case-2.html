@@ -6,9 +6,9 @@
   <title>Кейс 2 | Игорь Попов</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/loader/brand-mark.svg">
   <meta name="description" content="Кейс Игоря Попова о системе отчётности и контроля для службы безопасности Северстали">
-  <link rel="stylesheet" href="styles/tokens.css?v=page-dot-grid">
+  <link rel="stylesheet" href="styles/tokens.css?v=numbered-menu">
   <link rel="stylesheet" href="styles/base.css?v=page-dot-grid">
-  <link rel="stylesheet" href="styles/components.css?v=header-pink-hover">
+  <link rel="stylesheet" href="styles/components.css?v=numbered-menu">
   <link rel="stylesheet" href="styles/sections.css?v=page-dot-grid">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=15">
 </head>
@@ -23,14 +23,19 @@
   <dialog id="site-menu" class="site-menu" aria-label="Меню сайта">
     <button class="menu-toggle menu-toggle--nav is-open" type="button" aria-label="Закрыть меню"></button>
     <div class="site-menu__panel">
+      <p class="site-menu__title">Меню</p>
       <nav class="site-menu__links" aria-label="Разделы портфолио">
-        <a href="index.html#hero">Обо мне</a>
-        <a href="index.html#expertise">Экспертиза</a>
-        <a href="index.html#professional-experience">Опыт</a>
-        <a href="index.html#projects-intro">Мои проекты</a>
-        <a href="index.html#client-recommendations">Клиенты</a>
-        <a href="index.html#section-5">Контакты</a>
+        <a href="index.html#hero"><span class="site-menu__label">Обо мне</span></a>
+        <a href="index.html#expertise"><span class="site-menu__label">Экспертиза</span></a>
+        <a href="index.html#professional-experience"><span class="site-menu__label">Опыт</span></a>
+        <a href="index.html#projects-intro"><span class="site-menu__label">Проекты</span></a>
+        <a href="index.html#client-recommendations"><span class="site-menu__label">Клиенты</span></a>
+        <a href="index.html#section-5"><span class="site-menu__label">Контакты</span></a>
       </nav>
+      <div class="site-menu__footer">
+        <p class="site-menu__status">Открыт для проектов</p>
+        <a class="site-menu__telegram" href="https://t.me/+79533747780" target="_blank" rel="noopener">Telegram</a>
+      </div>
     </div>
   </dialog>
   <main class="case-layout">
@@ -110,8 +115,8 @@
   </main>
   <script src="data/portfolio-content.js?v=685302446224"></script>
   <script src="js/portfolio-content.js?v=mobile-parity" data-apply></script>
-  <script src="data/site-en.js?v=1"></script>
+  <script src="data/site-en.js?v=numbered-menu"></script>
   <script src="js/site-language.js?v=1"></script>
-  <script type="module" src="js/case-page.js?v=mobile-motion"></script>
+  <script type="module" src="js/case-page.js?v=numbered-menu"></script>
 </body>
 </html>

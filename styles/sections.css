@@ -1179,7 +1179,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   inline-size: max-content;
   animation: tools-loop var(--tools-loop-period) linear infinite paused;
 }
-.tools__viewport.is-marquee.is-ready.is-in-view:not(:hover, .is-dragging) .tools__track {
+.tools__viewport.is-marquee.is-ready.is-in-view:not(.is-dragging) .tools__track {
   animation-play-state: running;
 }
 @keyframes tools-loop {
@@ -1872,45 +1872,6 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
 .contacts__display > span:nth-child(2) { margin-block-end: min(var(--contacts-second-line-gap), 2.03cqi); }
 .contacts__display > span:last-child { padding-inline-start: var(--contacts-last-line-offset); }
 .contacts__accent { color: var(--contacts-accent); }
-.contacts__wire {
-  position: relative;
-  display: inline-block;
-  color: transparent;
-}
-.contacts__wire::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 50%;
-  block-size: var(--contacts-wire-height);
-  translate: 0 -50%;
-  background: var(--wire-art) center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-.contacts__wire--senior {
-  --wire-art: url("../assets/img/contacts/senior.svg?v=original-gray");
-  --wire-start: 0;
-  --wire-length: 6;
-}
-.contacts__wire--product {
-  --wire-art: url("../assets/img/contacts/product.svg?v=original-gray");
-  --wire-start: 6;
-  --wire-length: 7;
-}
-.contacts__wire--designer {
-  --wire-art: url("../assets/img/contacts/designer.svg?v=original-gray");
-  --wire-start: 15;
-  --wire-length: 8;
-}
-/* The footer's typing progress also covers the solid Ai between the wire words. */
-.contacts__display.is-typing .contacts__wire::after {
-  --wire-progress: clamp(0, (23 * var(--typing-progress) - var(--wire-start)) / var(--wire-length), 1);
-  clip-path: inset(0 calc(100% * (1 - var(--wire-progress))) 0 0);
-}
-@media (forced-colors: active) {
-  .contacts__wire { color: CanvasText; }
-  .contacts__wire::after { content: none; }
-}
 .contacts__links { display: grid; justify-items: start; gap: var(--space-8); }
 .contacts a:hover, .contacts a:focus-visible { text-decoration: underline; }
 .contacts__links a:is(:hover, :focus-visible) {
