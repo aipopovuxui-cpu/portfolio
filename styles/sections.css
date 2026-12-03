@@ -1888,17 +1888,17 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
   pointer-events: none;
 }
 .contacts__wire--senior {
-  --wire-art: url("../assets/img/contacts/senior.svg");
+  --wire-art: url("../assets/img/contacts/senior.svg?v=gray");
   --wire-start: 0;
   --wire-length: 6;
 }
 .contacts__wire--product {
-  --wire-art: url("../assets/img/contacts/product.svg");
+  --wire-art: url("../assets/img/contacts/product.svg?v=gray");
   --wire-start: 6;
   --wire-length: 7;
 }
 .contacts__wire--designer {
-  --wire-art: url("../assets/img/contacts/designer.svg");
+  --wire-art: url("../assets/img/contacts/designer.svg?v=gray");
   --wire-start: 15;
   --wire-length: 8;
 }
