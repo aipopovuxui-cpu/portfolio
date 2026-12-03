@@ -140,7 +140,7 @@ html:has(.site-loader) {
 .site-language {
   position: fixed;
   inset-block-start: var(--menu-toggle-top);
-  inset-inline-end: calc(var(--menu-toggle-right) + var(--space-48) + var(--space-16));
+  inset-inline-end: calc(var(--menu-toggle-right) + var(--space-48) + var(--space-16) + var(--space-20));
   z-index: var(--z-header);
   display: flex;
   align-items: center;
