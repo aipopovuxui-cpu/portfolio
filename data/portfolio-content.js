@@ -448,6 +448,11 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "35"
         }
+      },
+      "[\"hero\",0,1,1,2]": {
+        "text": {
+          "1": "с успешным опытом 13 лет в UX/UI,"
+        }
       }
     },
     "case-2.html": {
