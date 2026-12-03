@@ -315,12 +315,51 @@ const toolsMarquee = grid => {
   Array.from(copy.children).forEach(tile => tile.classList.add('is-visible'));
   track.append(copy);
   viewport.classList.add('is-marquee');
+  const header = viewport.previousElementSibling;
+  const measureInsets = () => {
+    const style = getComputedStyle(header);
+    viewport.style.setProperty('--tools-entry-start', style.paddingInlineStart);
+    viewport.style.setProperty('--tools-entry-end', style.paddingInlineEnd);
+  };
+  measureInsets();
+  new ResizeObserver(measureInsets).observe(header);
+
+  const loop = () => track.getAnimations().find(animation => animation.animationName === 'tools-loop');
+  let drag;
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !viewport.classList.contains('is-ready')) return;
+    const animation = loop();
+    const width = copy.offsetLeft - grid.offsetLeft;
+    const duration = animation?.effect.getComputedTiming().duration;
+    if (!(width > 0) || !(duration > 0)) return;
+    drag = {
+      pointer: event.pointerId, x: event.clientX, time: animation.currentTime || 0,
+      width, duration, animation,
+    };
+    event.preventDefault();
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add('is-dragging');
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (drag?.pointer !== event.pointerId) return;
+    const time = drag.time - (event.clientX - drag.x) / drag.width * drag.duration;
+    drag.animation.currentTime = (time % drag.duration + drag.duration) % drag.duration;
+  });
+  viewport.addEventListener('lostpointercapture', event => {
+    if (drag?.pointer !== event.pointerId) return;
+    drag = undefined;
+    viewport.classList.remove('is-dragging');
+  });
 
   let startTimer;
   expertiseCards(grid, (visible, stagger) => {
     clearTimeout(startTimer);
     if (!visible) {
       viewport.classList.remove('is-ready');
+      if (drag) viewport.releasePointerCapture(drag.pointer);
+      const animation = loop();
+      if (animation) animation.currentTime = 0;
+      Array.from(grid.children).forEach(tile => tile.classList.remove('is-visible'));
       return;
     }
     const columns = Number(getComputedStyle(grid).getPropertyValue('--tools-columns'));
