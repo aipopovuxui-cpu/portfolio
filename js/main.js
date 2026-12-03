@@ -1,7 +1,7 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover } from './motion.js?v=finance-draw';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=vtb-reader';
 import { initDotCursor } from './cursor.js';
 
 const params = new URLSearchParams(location.search);
@@ -16,6 +16,7 @@ const motionOn = !isStatic && !reduce && !mobile;
 if (motionOn) {
   initDotCursor();
   initFinanceChart();
+  if (!matchMedia('(max-width: 768px)').matches) initVtbReaderGlow();
 }
 const menu = document.querySelector('#site-menu');
 const menuToggle = document.querySelector('[aria-controls="site-menu"]');

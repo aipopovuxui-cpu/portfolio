@@ -380,6 +380,8 @@
   --finance-chart-duration: 5s;
   --finance-chart-highlight: #168dad;
   --finance-chart-draw-period: 6s;
+  --vtb-reader-period: 5.6s;
+  --vtb-reader-halo: 0 0 2px rgb(172 215 29 / 42%);
   --prism-chart-period: 6000ms;
   --prism-chart-light: #d3edff;
   --showcase-surface: #f2f2f2;

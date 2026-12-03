@@ -1,5 +1,42 @@
 import { initContactMarks } from './contacts-marks.js';
 
+export function initVtbReaderGlow() {
+  const cover = document.querySelector('#portfolio-bacc1966-5f5d-4d69-8a2a-7b7a2f3a92a3 .showcase__media');
+  const filename = '93f59458ed3827d4452e9d967f3fce9ee45855380b71f6b0ef6dfebf57257bbc.jpg';
+  if (!cover?.style.backgroundImage.includes(filename)) return;
+
+  const light = document.createElement('canvas');
+  light.className = 'vtb-reader-glow';
+  light.setAttribute('aria-hidden', 'true');
+  light.width = 884;
+  light.height = 623;
+  const context = light.getContext('2d');
+  if (!context) return;
+  const source = new Image();
+  source.onload = () => {
+    // Cover coordinates at 884 × 623, with the reflection below the ring excluded.
+    const region = { x: 382, y: 340, width: 37, height: 45 };
+    context.drawImage(source, 0, 0, light.width, light.height);
+    const { x, y, width, height } = region;
+    const pixels = context.getImageData(x, y, width, height);
+    context.clearRect(0, 0, light.width, light.height);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const red = pixels.data[i];
+      const green = pixels.data[i + 1];
+      const blue = pixels.data[i + 2];
+      const strength = Math.min(1, Math.max(0, (green - blue - 30) / 110));
+      pixels.data.set([red * 1.25, green * 1.25, blue * 1.16, strength * 255], i);
+    }
+    context.putImageData(pixels, x, y);
+    cover.append(light);
+    const observer = new IntersectionObserver(([entry]) => {
+      light.classList.toggle('is-playing', entry.isIntersecting);
+    });
+    observer.observe(cover);
+  };
+  source.src = new URL('../assets/uploads/' + filename, import.meta.url).href;
+}
+
 export function initFinanceChart() {
   const cover = document.querySelector('#case-card-3 > .showcase__media');
   if (!cover) return;
