@@ -83,8 +83,6 @@ p, li { text-wrap: pretty; }
 .contacts__display { font: var(--contacts-display-type); letter-spacing: normal; }
 .contacts__links { font: var(--contacts-link-type); letter-spacing: var(--contacts-link-tracking); }
 .contacts__invitation { font: var(--contacts-invitation-type); letter-spacing: normal; }
-.contacts__name { font: var(--contacts-name-type); letter-spacing: normal; }
-.contacts__details { font: var(--contacts-details-type); letter-spacing: normal; }
 .showcase__title { font: var(--showcase-heading-type); letter-spacing: var(--showcase-heading-tracking); }
 .showcase:is(.is-animated, .is-intro-landing) .showcase__title {
   font-size: calc(var(--showcase-hero-size) + (var(--showcase-heading-size) - var(--showcase-hero-size)) * var(--showcase-flight));

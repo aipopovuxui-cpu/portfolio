@@ -1808,7 +1808,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 .contacts {
   position: relative;
   padding-block: var(--contacts-top) var(--hero-inset-bottom);
-  padding-inline: var(--hero-design-inset) var(--hero-stats-inset);
+  padding-inline: var(--contacts-edge) var(--hero-design-inset);
   background: var(--page-dot-grid) var(--contacts-page);
   color: var(--contacts-ink);
 }
@@ -1859,11 +1859,9 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
 .contacts__panel {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, calc(var(--section-right-column) - var(--showcase-inset) - var(--contacts-padding)))
-    minmax(0, min(20.1%, var(--contacts-conversation-width))) minmax(0, 1fr) var(--contacts-profile-width);
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--contacts-conversation-column)) minmax(0, var(--contacts-nav-column));
   align-items: start;
-  min-block-size: var(--contacts-panel-height);
-  padding: var(--contacts-padding);
+  padding: var(--contacts-padding) var(--contacts-padding) var(--contacts-bottom-padding);
   border-radius: var(--contacts-radius);
   background: var(--contacts-surface);
 }
@@ -1872,49 +1870,62 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
   color: var(--contacts-display-ink);
   white-space: nowrap;
 }
-.contacts__display > span, .contacts__details > * { display: block; }
+.contacts__display > span { display: block; }
 .contacts__display > span:first-child { margin-block-end: min(var(--contacts-first-line-gap), 1.73cqi); }
 .contacts__display > span:nth-child(2) { margin-block-end: min(var(--contacts-second-line-gap), 2.03cqi); }
 .contacts__display > span:last-child { padding-inline-start: var(--contacts-last-line-offset); }
 .contacts__accent { color: var(--contacts-accent); }
-.contacts__links { display: grid; justify-items: start; gap: var(--space-8); }
+.contacts__links { display: grid; justify-items: start; }
 .contacts a:hover, .contacts a:focus-visible { text-decoration: underline; }
 .contacts__links a:is(:hover, :focus-visible) {
   color: var(--hero-pink);
   text-decoration: none;
 }
-.contacts__conversation { margin-block-start: calc(-1 * var(--contacts-invitation-offset)); }
 .contacts__invitation {
   max-inline-size: var(--contacts-invitation-width);
-  margin-block-end: var(--contacts-invitation-gap);
+  margin-block-end: var(--space-8);
   color: var(--contacts-invitation-ink);
   text-wrap: wrap;
 }
-.contacts__profile { display: grid; justify-items: start; gap: var(--contacts-profile-gap); }
-.contacts__portrait {
-  width: var(--contacts-profile-width);
-  height: var(--contacts-portrait-height);
-  object-fit: cover;
-  border-radius: var(--contacts-radius);
+.contacts__navigation { counter-reset: footer-section; }
+.contacts__navigation a {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--contacts-number-gap);
+  counter-increment: footer-section;
 }
-@media (min-width: 1001px) {
-  .contacts { padding-inline-start: var(--showcase-inset); }
-  .contacts__panel > nav { justify-self: center; }
+.contacts__navigation a::before {
+  content: counter(footer-section, decimal-leading-zero) / "";
+  color: var(--contacts-meta-ink);
+  font: var(--contacts-meta-type);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+.contacts__copyright {
+  grid-column: 1 / -1;
+  margin-block-start: var(--contacts-divider-gap);
+  padding-block-start: var(--space-16);
+  border-block-start: var(--menu-border-width) solid var(--contacts-divider-ink);
+  color: var(--contacts-meta-ink);
+  font: var(--contacts-meta-type);
+  letter-spacing: normal;
 }
 @media (max-width: 1000px) {
   .contacts__panel {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-24);
-    padding: var(--space-24);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    gap: var(--space-24) var(--space-16);
+    padding: var(--space-24) var(--space-24) var(--contacts-bottom-padding);
   }
   .contacts__display { grid-column: 1 / -1; font: var(--contacts-display-type-narrow); }
   .contacts__display > span:nth-child(-n+2) { margin-block-end: 0; }
+  .contacts__copyright { margin-block-start: 0; }
 }
 @media (max-width: 768px) {
   .contacts { padding-inline-start: var(--space-16); }
   .contacts__marks { --contacts-mark-size: var(--contacts-mark-size-compact); }
 }
-@media (max-width: 560px) {
+@media (max-width: 360px) {
   .contacts__panel { grid-template-columns: minmax(0, 1fr); }
 }
 

@@ -184,6 +184,7 @@ window.PORTFOLIO_ENGLISH = {
   "Интерфейс платформы на ноутбуке": "Platform interface on a laptop",
   "Давайте обсудим создание вашего следующего проекта": "Let’s talk about your next project",
   "Разделы внизу страницы": "Footer navigation",
+  "© Игорь Попов, 2026": "© Igor Popov, 2026",
   "Проекты": "Projects",
   "Игорь Попов": "Igor Popov",
   "Санкт-Петербург": "Saint Petersburg",

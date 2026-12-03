@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=hero-exit">
-  <link rel="stylesheet" href="styles/base.css?v=page-dot-grid">
+  <link rel="stylesheet" href="styles/tokens.css?v=footer-layout">
+  <link rel="stylesheet" href="styles/base.css?v=footer-layout">
   <link rel="stylesheet" href="styles/components.css?v=numbered-menu">
-  <link rel="stylesheet" href="styles/sections.css?v=hero-exit">
+  <link rel="stylesheet" href="styles/sections.css?v=footer-layout">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -609,31 +609,23 @@
             <a href="mailto:aipopovuxui@gmail.com">Email</a>
           </div>
         </div>
-        <nav class="contacts__links" aria-label="Разделы внизу страницы" data-reveal="expertise-type">
+        <nav class="contacts__links contacts__navigation" aria-label="Разделы внизу страницы" data-reveal="expertise-type">
           <a href="#hero">Обо мне</a>
           <a href="#expertise">Экспертиза</a>
           <a href="#professional-experience">Опыт</a>
-          <a href="#section-4">Проекты</a>
+          <a href="#projects-intro">Проекты</a>
           <a href="#client-recommendations">Клиенты</a>
           <a href="#section-5">Контакты</a>
         </nav>
-        <div class="contacts__profile" data-reveal="expertise-type">
-          <img class="contacts__portrait" src="assets/img/hero/Igor%201.jpg" width="160" height="180" alt="" loading="lazy">
-          <p class="contacts__name">Игорь Попов</p>
-          <address class="contacts__details">
-            <span>Санкт-Петербург</span>
-            <a href="tel:+79533747780">+7 (953) 3747780</a>
-            <a href="mailto:aipopovuxui@gmail.com">aipopovuxui@gmail.com</a>
-          </address>
-        </div>
+        <p class="contacts__copyright">© Игорь Попов, 2026</p>
       </div>
     </section>
   </main>
 
   <script src="data/portfolio-content.js?v=685302446224"></script>
   <script src="js/portfolio-content.js?v=mobile-parity" data-apply></script>
-  <script src="data/site-en.js?v=numbered-menu"></script>
+  <script src="data/site-en.js?v=footer-layout"></script>
   <script src="js/site-language.js?v=1"></script>
-  <script type="module" src="js/main.js?v=menu-navigation"></script>
+  <script type="module" src="js/main.js?v=footer-layout"></script>
 </body>
 </html>

@@ -188,16 +188,21 @@ projectsCard.querySelector('a[aria-describedby="projects-popup"]')?.addEventList
   event.preventDefault();
   scrollToSection(projectsIntro);
 });
-menu.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
+document.querySelectorAll('.site-menu a, .contacts__navigation a').forEach(link => link.addEventListener('click', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const insideMenu = menu.contains(link);
   const internal = link.getAttribute('href').startsWith('#');
   const target = internal && document.getElementById(link.hash.slice(1));
   if (target) {
     event.preventDefault();
+    if (!insideMenu) {
+      scrollToSection(target);
+      return;
+    }
     if (menu.classList.contains('is-closing')) return;
     menu.addEventListener('close', () => scrollToSection(target), { once: true });
   }
-  closeMenu();
+  if (insideMenu) closeMenu();
 }));
 document.querySelectorAll('[data-project-open]').forEach(button => {
   const dialog = document.getElementById(button.dataset.projectOpen);
