@@ -317,7 +317,7 @@
   --hero-scroll-distance: 3000px;
   --hero-focus-swap-distance: 600px;
   --hero-focus-reveal-distance: 300px;
-  --hero-exit-drift: 100%;
+  --hero-exit-drift: 50%;
   --hero-focus-chart-duration: 900ms;
   --hero-focus-chart-stagger: 100ms;
   --hero-focus-finish-buffer: 200ms;
@@ -351,8 +351,7 @@
   --contacts-page: #fff;
   --contacts-surface: #f0f0f0;
   --contacts-ink: #2a2a2a;
-  --contacts-display-ink: #e7e7e7;
-  --contacts-invitation-ink: #c7c7c7;
+  --contacts-muted-ink: #c7c7c7;
   --contacts-accent: #ff0051;
   --contacts-top: 440px;
   --contacts-mark-size: clamp(42px, 7.7vw, 148px);
@@ -375,9 +374,8 @@
   --contacts-invitation-width: clamp(174px, 14vw, 266px);
   --contacts-divider-gap: clamp(44px, 4.1cqi, 72px);
   --contacts-divider-ink: #dcdcdc;
-  --contacts-meta-ink: #747474;
   --contacts-bottom-padding: clamp(16px, 1.3vw, 26px);
-  --contacts-number-gap: 3px;
+  --contacts-number-gap: 6px;
   --contacts-display-type: 700 clamp(40px, 8.35cqi, 140px)/clamp(30px, 4.47cqi, 75px) var(--font-hero-side);
   --contacts-display-type-narrow: 700 clamp(40px, 12vw, 96px)/.82 var(--font-hero-side);
   --contacts-link-type: 400 clamp(14px, 1.05vw, 20px)/clamp(28px, 2.4vw, 44px) var(--font-hero-side);
