@@ -1155,6 +1155,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   padding-inline: var(--hero-design-inset) var(--section-inset-end);
   color: var(--tools-ink);
 }
+#expertise + .tools { padding-block-start: calc(var(--expertise-tools-gap) - var(--skills-padding-bottom)); }
 .tools__header {
   display: grid;
   grid-template-columns: 3fr 2fr;
