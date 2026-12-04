@@ -1459,11 +1459,12 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 .showcase__media {
   position: relative;
   align-self: start;
+  inline-size: 100%;
   aspect-ratio: var(--showcase-media-ratio);
   overflow: clip;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: cover;
   border-radius: var(--showcase-radius);
 }
 .showcase__media img {
@@ -1471,7 +1472,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 .showcase__media--coral { background-color: var(--showcase-coral); }
 .showcase__media--lilac { background-color: var(--showcase-lilac); }
@@ -1528,7 +1529,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
+  object-fit: cover;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1546,7 +1547,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
+  object-fit: cover;
   pointer-events: none;
   opacity: 0;
   filter: drop-shadow(var(--vtb-reader-halo));
@@ -1565,7 +1566,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
+  object-fit: cover;
   pointer-events: none;
   animation: finance-chart-draw var(--finance-chart-draw-period) var(--ease-out) infinite paused;
 }

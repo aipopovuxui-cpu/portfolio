@@ -85,6 +85,7 @@ export function initFinanceChart() {
   ];
   const overlay = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   overlay.setAttribute('class', 'finance-chart-loop');
+  overlay.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   overlay.setAttribute('aria-hidden', 'true');
   let activeChart;
   const syncCover = () => {
