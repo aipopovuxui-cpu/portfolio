@@ -636,6 +636,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .has-motion .proof__tile.is-visible,
 .has-motion .proof__panel.is-visible,
 .career.is-interactive .career__stage.is-visible { opacity: 1; translate: 0 0; }
+.has-motion .tools__tile.is-visible { transition-duration: var(--tools-entry-duration); }
 .career.is-interactive .career__stage.is-visible { filter: blur(0); }
 @media (max-width: 1400px) {
   .skills-card { padding: var(--skills-card-padding-compact); }
@@ -1198,6 +1199,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   grid-auto-columns: calc((100cqw - var(--tools-entry-start) - var(--tools-entry-end) - (var(--tools-columns) - 1) * var(--tools-grid-gap)) / var(--tools-columns));
 }
 .tools__grid {
+  --skills-card-stagger: var(--tools-entry-stagger);
   --tools-columns: 7;
   display: grid;
   grid-template-columns: repeat(var(--tools-columns), minmax(0, 1fr));

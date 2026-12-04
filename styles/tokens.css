@@ -172,6 +172,8 @@
   --tools-grid-gap: clamp(10px, 1.04vw, 20px);
   --tools-caption-offset: 10px;
   --tools-caption-space: 36px;
+  --tools-entry-stagger: 120ms;
+  --tools-entry-duration: 240ms;
   --tools-loop-period: 88s;
   --tools-tile-radius: var(--skills-card-radius);
   --tools-description-width: 620px;

@@ -290,7 +290,9 @@ const expertiseCards = (el, afterSchedule) => {
   watchExpertiseThreshold(el, active => {
     timers.forEach(clearTimeout);
     timers = [];
-    const stagger = parseFloat(css('--skills-card-stagger'));
+    const stagger = parseFloat(active
+      ? getComputedStyle(el).getPropertyValue('--skills-card-stagger')
+      : css('--skills-card-stagger'));
     const order = active ? cards : [...cards].reverse();
     order.forEach(({ card, animate }, index) => {
       timers.push(setTimeout(() => {
@@ -364,7 +366,7 @@ const toolsMarquee = grid => {
     }
     const columns = Number(getComputedStyle(grid).getPropertyValue('--tools-columns'));
     const last = Math.min(columns, grid.children.length) - 1;
-    const settle = parseFloat(css('--skills-wave-duration'));
+    const settle = parseFloat(css('--tools-entry-duration'));
     startTimer = setTimeout(() => viewport.classList.add('is-ready'), last * stagger + settle);
   });
   const observer = new IntersectionObserver(([entry]) => {
