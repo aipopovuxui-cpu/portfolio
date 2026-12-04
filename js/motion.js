@@ -1173,9 +1173,10 @@ const afterLoader = start => {
 export const initIntroTyping = () => {
   afterLoader(() => {
     document.querySelector('.hero__stats').classList.add('rules-entered');
-    const portrait = document.querySelector('.hero__portrait');
-    portrait.classList.add('is-entering');
-    portrait.addEventListener('animationend', () => portrait.classList.remove('is-entering'), { once: true });
+    const intro = document.querySelector('.hero__intro');
+    const portrait = intro.querySelector('.hero__portrait');
+    intro.classList.add('is-entering');
+    portrait.addEventListener('animationend', () => intro.classList.remove('is-entering'), { once: true });
     document.querySelectorAll('.hero__stats > div').forEach(element => {
       element.classList.add('is-entering');
       element.addEventListener('animationend', () => {

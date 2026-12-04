@@ -180,8 +180,10 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
 .hero__stats div.is-entering {
   animation: portrait-arrive var(--portrait-duration) var(--ease-out) both;
 }
-.site-loader ~ main .hero__portrait { opacity: 0; }
-.hero__portrait.is-entering { animation: portrait-arrive var(--portrait-duration) var(--ease-out) both; }
+.site-loader ~ main .hero__intro :is(.hero__portrait, .hero__projects-button) { opacity: 0; }
+.hero__intro.is-entering :is(.hero__portrait, .hero__projects-button) {
+  animation: portrait-arrive var(--portrait-duration) var(--ease-out) both;
+}
 @keyframes portrait-arrive {
   from { opacity: 0; translate: 0 var(--space-32); }
   to { opacity: 1; translate: 0 0; }
@@ -501,7 +503,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     scale: 1;
     animation: none;
   }
-  .has-motion .hero .hero__portrait, .has-motion .hero .hero__stat-mark,
+  .has-motion .hero .hero__intro :is(.hero__portrait, .hero__projects-button), .has-motion .hero .hero__stat-mark,
   .has-motion .hero .hero__stats div:not(.has-arrived) {
     opacity: 1;
     animation: none;
