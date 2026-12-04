@@ -103,7 +103,7 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
-  min-block-size: var(--space-64);
+  min-block-size: var(--site-header-height);
   padding-inline: var(--hero-design-inset) var(--hero-stats-inset);
   font: var(--hero-copy);
   color: var(--color-fg-on-dark);
@@ -2004,7 +2004,6 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
   body:has(.hero) .site-header.on-light { background: var(--color-bg-page); }
   .site-header > a, .menu-toggle--nav { min-block-size: var(--mobile-touch-target); }
   .menu-toggle--nav {
-    inset-block-start: var(--space-8);
     inset-inline-end: var(--mobile-gutter);
     min-inline-size: var(--mobile-touch-target);
     justify-items: center;

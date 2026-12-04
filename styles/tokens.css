@@ -299,6 +299,7 @@
   --loader-layout-shift-x: -3.25vw;
   --loader-layout-shift-y: 19px;
   --loader-layout-scale: 1;
+  --site-header-height: var(--space-64);
   --header-logo-width: 117px;
   --header-logo-height: 36px;
   --header-logo-mark-size: 34px;
@@ -401,7 +402,7 @@
   --showcase-inset: clamp(16px, 2.66vw, 51px);
   --showcase-top: 105px;
   --showcase-intro-gap: 200px;
-  --showcase-heading-gap: 75px;
+  --showcase-heading-gap: 59px;
   --showcase-heading-height: 75px;
   --showcase-card-height: 700px;
   --showcase-card-gap: 40px;
@@ -564,7 +565,7 @@
   --menu-tracking: -0.48px;
   --menu-ink: var(--color-fg-on-dark);
   --menu-stroke: 2px;
-  --menu-toggle-top: 16px;
+  --menu-toggle-top: calc((var(--site-header-height) - var(--space-48)) / 2);
   --menu-toggle-right: var(--hero-stats-inset);
   --menu-icon-duration: 250ms;
   --menu-hover-shadow: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)) drop-shadow(0 0 4px rgba(255, 255, 255, .25));
@@ -681,7 +682,7 @@
     --mobile-section-title: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
     --mobile-display: clamp(2rem, 1rem + 7vw, 3.75rem);
     --mobile-card-gap: var(--space-16);
-    --mobile-header-height: calc(var(--mobile-touch-target) + 2 * var(--space-8));
+    --mobile-header-height: var(--site-header-height);
     --mobile-secondary-ink: #595959;
     --mobile-focus-outline: 2px;
     --hero-mobile-shade: linear-gradient(0deg, rgba(17,16,22,.94), rgba(17,16,22,.54) 55%, rgba(17,16,22,.34));
