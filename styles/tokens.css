@@ -133,7 +133,7 @@
   --career-heading-top: clamp(8px, .573vw, 11px);
   --career-heading-gap: clamp(24px, 3.646vw, 70px);
   --career-bottom: clamp(28px, 1.98vw, 38px);
-  --career-stage-radius: min(1.042vw, 20px);
+  --career-stage-radius: var(--radius-l);
   --career-card-radius: var(--career-stage-radius);
   --career-card-width: 15.18cqw;
   --career-card-height: 16.40cqw;
@@ -279,7 +279,7 @@
   /* Радиусы: почему такие – одна фраза в базе */
   --radius-s: 4px;
   --radius-m: 12px;
-  --radius-l: 20px;
+  --radius-l: 16px;
   --radius-pill: 999px;
 
   /* Движение: см. docs/motion.md */
@@ -362,7 +362,7 @@
   --contacts-mark-gray-light: #efefef;
   --contacts-mark-gray-mid: #dedede;
   --contacts-mark-gray-deep: #c4c4c4;
-  --contacts-radius: 20px;
+  --contacts-radius: var(--radius-l);
   --contacts-padding: min(60px, 3.2vw);
   --contacts-display-offset: 9px;
   --contacts-first-line-gap: 29px;
@@ -406,12 +406,12 @@
   --showcase-bottom: 140px;
   --showcase-padding: 40px;
   --showcase-radius: var(--skills-card-radius);
-  --showcase-control-radius: 8px;
+  --showcase-control-radius: var(--radius-l);
   --showcase-tag-width: 240px;
   --showcase-tag-height: 40px;
   --showcase-button-width: 220px;
   --showcase-button-height: 60px;
-  --showcase-button-radius: 10px;
+  --showcase-button-radius: var(--radius-l);
   --showcase-button-arrow-size: 20px;
   --showcase-button-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17m-7-7 7 7-7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --showcase-button-fill: #db0047;
@@ -469,7 +469,7 @@
   --case-sidebar-share: calc(341 / (341 + 1053 + 319));
   --case-results-width: 200px;
   --case-metric-height: 148px;
-  --case-metric-radius: 16px;
+  --case-metric-radius: var(--radius-l);
   --case-panel-surface: #f0f0f0;
   --case-divider: #d3d3d3;
   --case-mark-size: 66px;
@@ -568,7 +568,7 @@
   --menu-panel-top: 74px;
   --menu-panel-width: 370px;
   --menu-panel-padding: 26px 39px 24px 20px;
-  --menu-panel-radius: 20px;
+  --menu-panel-radius: var(--radius-l);
   --menu-panel-right-gap: 10px;
   --menu-row-height: 55px;
   --menu-row-inset: 19px;
@@ -606,7 +606,7 @@
   --patent-panel-padding-right: 47px;
   --patent-panel-column-gap: 50px;
   --patent-panel-content-lift: 7px;
-  --patent-panel-radius: 20px;
+  --patent-panel-radius: var(--radius-l);
   --patent-panel-surface: #ffffff;
   --patent-panel-ink: #2b2b2b;
   --patent-panel-title: 400 32px/38px var(--font-hero-side);
@@ -761,8 +761,6 @@
 @media (max-width: 1100px) {
   .career {
     --career-start: var(--space-16);
-    --career-stage-radius: var(--space-16);
-    --career-card-radius: var(--career-stage-radius);
     --career-card-width: min(274px, 76cqw);
     --career-card-height: 252px;
     --career-card-gap: var(--space-16);

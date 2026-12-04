@@ -1673,7 +1673,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   inline-size: 100%;
   background: var(--color-bg-page);
   border: var(--case-picker-border-width) solid var(--color-line);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-l);
 }
 .case-picker__toggle {
   display: flex;
@@ -2012,7 +2012,7 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
     align-items: center;
     min-block-size: var(--mobile-touch-target);
     padding: var(--space-8) var(--space-12);
-    border-radius: var(--radius-m);
+    border-radius: var(--menu-panel-radius);
     font: 500 var(--mobile-body)/1.4 var(--font-hero-side);
   }
   .site-menu__links a:is(:hover, :focus-visible, :active) {
@@ -2112,7 +2112,7 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
   }
   .showcase__metrics > div {
     padding: var(--space-12);
-    border-radius: var(--radius-m);
+    border-radius: var(--radius-l);
     background: var(--color-bg-page);
   }
   .showcase__metrics dd { line-height: 1.2; }
