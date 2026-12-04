@@ -99,10 +99,8 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
   display: block;
   font: var(--hero-copy);
 }
-body:has(> main > .hero) {
-  isolation: isolate;
-  background: var(--color-bg-page);
-}
+html:has(> body > main > .hero) { background: var(--color-bg-page); }
+body:has(> main > .hero) { background: transparent; }
 body:has(> main > .hero)::before {
   content: "";
   position: fixed;
