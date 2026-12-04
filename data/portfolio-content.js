@@ -453,6 +453,12 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "1": "с успешным опытом 13 лет в UX/UI,"
         }
+      },
+      "[\"professional-experience\",0,1,2,4,0,1]": {
+        "text": {
+          "0": "Новые",
+          "1": "Проекты"
+        }
       }
     },
     "case-2.html": {
@@ -3989,6 +3995,11 @@ window.PORTFOLIO_CONTENT = {
             "style": {
               "width": "72px",
               "translate": "10px 0px"
+            }
+          },
+          "[\"site-menu\",0,2,1]": {
+            "style": {
+              "font-weight": "600"
             }
           }
         },
