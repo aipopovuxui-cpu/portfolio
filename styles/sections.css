@@ -1622,8 +1622,23 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 }
 
 /* Страницы проектов */
-.case-page { background: var(--page-dot-grid) var(--color-bg-page); color: var(--showcase-ink); }
-.case-page .site-header { background: var(--color-bg-page); }
+.case-page {
+  isolation: isolate;
+  background: var(--color-bg-page);
+  color: var(--showcase-ink);
+}
+.case-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--page-dot-grid);
+  pointer-events: none;
+}
+.case-page .site-header {
+  background: var(--color-bg-page);
+  box-shadow: var(--case-header-shadow);
+}
 .case-page > .scroll-progress { z-index: calc(var(--z-header) + 1); }
 .case-layout {
   --case-sticky-height: calc(100dvh - var(--case-header-offset) - var(--case-column-gap) - var(--space-4));
