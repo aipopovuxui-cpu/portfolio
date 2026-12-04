@@ -82,7 +82,7 @@ window.addEventListener('scroll', updateScrollProgress, { passive: true });
 window.addEventListener('resize', updateScrollProgress, { passive: true });
 updateScrollProgress();
 const updateHeaderTheme = () => {
-  const headerBottom = siteHeader.offsetHeight;
+  const headerBottom = siteHeader.getBoundingClientRect().bottom;
   const onLight = [...lightHeaderSections].some(section => {
     const bounds = section.getBoundingClientRect();
     return bounds.top <= headerBottom && bounds.bottom > headerBottom;

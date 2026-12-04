@@ -111,7 +111,7 @@ body:has(> main > .hero)::before {
 }
 .site-header {
   position: fixed;
-  inset: 0 0 auto;
+  inset: var(--site-header-top) 0 auto;
   z-index: var(--z-header);
   min-block-size: var(--site-header-height);
   padding-inline: var(--hero-design-inset) var(--hero-stats-inset);
@@ -1990,7 +1990,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 }
 
 @media (max-width: 768px) {
-  html { scroll-padding-block-start: var(--mobile-header-height); }
+  html { scroll-padding-block-start: calc(var(--mobile-header-height) + var(--site-header-top)); }
 
   .site-header {
     min-block-size: var(--mobile-header-height);
@@ -2006,11 +2006,11 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   }
   .menu-toggle--nav::before, .menu-toggle--nav::after { justify-self: center; }
   .site-menu__panel {
-    inset-block-start: var(--mobile-header-height);
+    inset-block-start: calc(var(--mobile-header-height) + var(--site-header-top));
     inset-inline: var(--mobile-gutter);
     inline-size: auto;
     min-block-size: 0;
-    max-block-size: calc(100dvh - var(--mobile-header-height) - var(--mobile-gutter));
+    max-block-size: calc(100dvh - var(--mobile-header-height) - var(--site-header-top) - var(--mobile-gutter));
     padding: var(--space-8);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -2136,7 +2136,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   .case-layout {
     --case-inset: var(--mobile-gutter);
     --case-inset-end: var(--mobile-gutter);
-    --case-header-offset: calc(var(--mobile-header-height) + var(--space-16));
+    --case-header-offset: calc(var(--mobile-header-height) + var(--site-header-top) + var(--space-16));
     --case-rails-gap: var(--space-24);
     --case-column-gap: var(--space-20);
     --case-muted: var(--mobile-secondary-ink);

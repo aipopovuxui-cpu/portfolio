@@ -301,6 +301,7 @@
   --loader-layout-shift-x: -3.25vw;
   --loader-layout-shift-y: 19px;
   --loader-layout-scale: 1;
+  --site-header-top: 10px;
   --site-header-height: var(--space-64);
   --header-logo-width: 117px;
   --header-logo-height: 36px;
@@ -469,7 +470,7 @@
   --design-values-name-type: 400 clamp(24px, 2.25vw, 32px)/1.1875 var(--font-hero-side);
   --design-values-description-type: 400 18px/24px var(--font-hero-side);
   --case-page-background: #fcfcfc;
-  --case-header-offset: 85px;
+  --case-header-offset: calc(85px + var(--site-header-top));
   --case-header-shadow: 0 8px 40px rgb(0 0 0 / 8%);
   --case-inset: clamp(16px, 2.68vw, 51px);
   --case-inset-end: clamp(16px, 2.1vw, 40px);
@@ -570,11 +571,11 @@
   --menu-tracking: -0.48px;
   --menu-ink: var(--color-fg-on-dark);
   --menu-stroke: 2px;
-  --menu-toggle-top: calc((var(--site-header-height) - var(--space-48)) / 2);
+  --menu-toggle-top: calc(var(--site-header-top) + (var(--site-header-height) - var(--space-48)) / 2);
   --menu-toggle-right: var(--hero-stats-inset);
   --menu-icon-duration: 250ms;
   --menu-hover-shadow: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)) drop-shadow(0 0 4px rgba(255, 255, 255, .25));
-  --menu-panel-top: 74px;
+  --menu-panel-top: calc(74px + var(--site-header-top));
   --menu-panel-width: 370px;
   --menu-panel-padding: 26px 39px 24px 20px;
   --menu-panel-radius: var(--radius-l);
