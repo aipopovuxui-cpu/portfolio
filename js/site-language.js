@@ -22,15 +22,14 @@
     return value.match(/^\s*/u)[0] + english[key] + value.match(/\s*$/u)[0];
   };
 
-  const header = document.querySelector('.site-header');
-  const menu = header?.querySelector('.menu-toggle--nav');
-  if (menu) {
+  const panel = document.querySelector('.site-menu__panel');
+  if (panel) {
     const switcher = document.createElement('nav');
     switcher.className = 'site-language';
     switcher.setAttribute('aria-label', language === 'en' ? 'Language' : 'Язык');
     for (const [locale, title] of [['ru', 'RU'], ['en', 'ENG']]) {
       const link = document.createElement('a');
-      const destination = new URL(url);
+      const destination = new URL('./', url);
       destination.searchParams.set('lang', locale);
       link.href = destination.href;
       link.textContent = title;
@@ -38,9 +37,15 @@
       link.lang = locale;
       link.setAttribute('aria-label', locale === 'ru' ? 'Русский' : 'English');
       if (locale === language) link.setAttribute('aria-current', 'true');
+      if (switcher.childElementCount) {
+        const separator = document.createElement('span');
+        separator.textContent = '/';
+        separator.setAttribute('aria-hidden', 'true');
+        switcher.append(separator);
+      }
       switcher.append(link);
     }
-    menu.before(switcher);
+    panel.append(switcher);
   }
 
   if (language !== 'en') return;
