@@ -466,6 +466,7 @@
   --design-values-rule-width: 1px;
   --design-values-name-type: 400 clamp(24px, 2.25vw, 32px)/1.1875 var(--font-hero-side);
   --design-values-description-type: 400 18px/24px var(--font-hero-side);
+  --case-page-background: #fcfcfc;
   --case-header-offset: 85px;
   --case-header-shadow: 0 8px 40px rgb(0 0 0 / 8%);
   --case-inset: clamp(16px, 2.68vw, 51px);

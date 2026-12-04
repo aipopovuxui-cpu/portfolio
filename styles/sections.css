@@ -1634,17 +1634,8 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 
 /* Страницы проектов */
 .case-page {
-  isolation: isolate;
-  background: var(--color-bg-page);
+  background: var(--case-page-background);
   color: var(--showcase-ink);
-}
-.case-page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--page-dot-grid);
-  pointer-events: none;
 }
 .case-page .site-header {
   background: var(--color-bg-page);
