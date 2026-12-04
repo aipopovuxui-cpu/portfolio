@@ -558,7 +558,7 @@
   --menu-toggle-top: 16px;
   --site-language-type: 300 16px/1 "Onest", Arial, sans-serif;
   --site-language-inactive: #747474;
-  --site-language-surface: #25262b;
+  --site-language-surface: #36343B;
   --menu-toggle-right: var(--hero-stats-inset);
   --menu-icon-duration: 250ms;
   --menu-hover-shadow: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)) drop-shadow(0 0 4px rgba(255, 255, 255, .25));
@@ -571,7 +571,7 @@
   --menu-row-inset: 19px;
   --menu-number-width: 31px;
   --menu-muted-ink: #a6a6a6;
-  --menu-row-active: #383838;
+  --menu-row-active: #48464D;
   --menu-separator: #404040;
   --menu-border-width: 1px;
   --menu-reveal-offset: 12px;
@@ -585,7 +585,7 @@
   --menu-live-period: 3.6s;
   --menu-live-ring: 6px;
   --menu-live-ring-ink: rgb(74 222 128 / 55%);
-  --menu-panel-surface: #242424;
+  --menu-panel-surface: var(--site-language-surface);
   --menu-slide-duration: 350ms;
   --menu-backdrop-blur: 6px;
   --menu-backdrop-color: rgba(0, 0, 0, .6);
