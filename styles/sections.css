@@ -1359,6 +1359,9 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   border-radius: var(--showcase-radius);
   background: var(--showcase-surface);
 }
+@media (hover: hover) {
+  .showcase__card:hover { box-shadow: var(--case-header-shadow); }
+}
 .showcase.is-animated .showcase__card {
   transition: opacity var(--skills-card-duration) var(--ease-out),
     translate var(--skills-card-duration) var(--ease-out),
