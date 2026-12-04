@@ -1196,7 +1196,7 @@ export const initIntroTyping = () => {
     }, delay);
   });
   if (!window.CSS?.highlights || !window.Highlight) return;
-  const elements = document.querySelectorAll('.hero__title, .hero-greeting, .hero-bio, .hero__stats dt, .hero__stats > div:not(.hero__stat--projects) dd');
+  const elements = document.querySelectorAll('.hero__title, .hero-greeting, .hero-bio, .hero__stats dt, .hero__stats dd');
   const highlight = new Highlight();
   const groups = Array.from(elements, el => {
     el.classList.add('is-typing');
@@ -1245,7 +1245,7 @@ export const initIntroTyping = () => {
 };
 
 export const initStatCount = () => {
-  const stats = Array.from(document.querySelectorAll('.hero__stats > div:not(.hero__stat--projects) dd'), el => {
+  const stats = Array.from(document.querySelectorAll('.hero__stats dd'), el => {
     const label = el.textContent.trim();
     const value = parseInt(label, 10);
     const suffix = label.slice(String(value).length);

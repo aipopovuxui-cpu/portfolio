@@ -36,10 +36,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=project-card-layout">
+  <link rel="stylesheet" href="styles/tokens.css?v=hero-projects-button">
   <link rel="stylesheet" href="styles/base.css?v=footer-layout">
-  <link rel="stylesheet" href="styles/components.css?v=loader-progress">
-  <link rel="stylesheet" href="styles/sections.css?v=project-card-fit">
+  <link rel="stylesheet" href="styles/components.css?v=hero-projects-button">
+  <link rel="stylesheet" href="styles/sections.css?v=hero-projects-button">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -109,12 +109,12 @@
             <h2 class="hero-greeting">Привет!<br>Меня зовут Игорь</h2>
             <img class="hero__portrait" src="assets/img/hero/Igor%201.jpg" alt="Игорь" width="160" height="180">
             <p class="hero-bio">Я Senior Product Designer<br>с успешным опытом 12+ лет в UX/UI,<br>изучаю и практикую AI-driven Product Design</p>
+            <a class="showcase__button hero__projects-button" href="#projects-intro">Мои проекты</a>
           </div>
           <dl class="hero__stats">
             <div><dt>Лет в UX/UI<br>дизайне</dt><dd>12+</dd></div>
             <div><dt>Реализованных<br>проектов</dt><dd>35+</dd></div>
             <div class="hero__stat--featured"><dt>Успешных<br>запусков</dt><dd>100%</dd><img class="hero__stat-mark" src="assets/img/hero/l1.png" width="90" height="90" alt=""></div>
-            <div class="hero__stat--projects"><dt>МОИ<br>ПРОЕКТЫ</dt><dd><a href="#projects-intro" aria-label="Перейти к проектам" aria-describedby="projects-popup"><img src="assets/img/icons/arrow-up-right-svgrepo-com.svg" width="40" height="40" alt=""></a></dd></div>
             <div><dt>Дизайн<br>системы</dt><dd>2</dd></div>
             <div class="hero__stat--outlined" tabindex="0" role="link" aria-label="Открыть патент в полном размере" aria-describedby="patent-popup"><dt>Авторский патент</dt><dd>1</dd><img class="hero__patent-arrow" src="assets/img/icons/arrow-up-right-svgrepo-com.svg" width="40" height="40" alt=""></div>
           </dl>
@@ -129,9 +129,6 @@
             </div>
           </div>
           <div class="patent-popup__card"><span>1</span><p>Авторский<br>патент</p><img src="assets/img/icons/arrow-up-right-svgrepo-com.svg" width="40" height="40" alt=""></div>
-        </div>
-        <div id="projects-popup" class="patent-popup projects-popup" role="tooltip">
-          <div class="patent-popup__card projects-popup__card"><p>МОИ<br>ПРОЕКТЫ</p><img src="assets/img/icons/arrow-up-right-svgrepo-com.svg" width="40" height="40" alt=""></div>
         </div>
         <div class="hero__waveform" data-reveal="waveform-arrive">
           <picture class="hero__waveform-media">
@@ -261,6 +258,9 @@
             </div>
             <img class="showcase__scroll-cue" src="assets/img/hero/Scroll_Down.gif" width="20" height="32" alt="Прокрутите вниз">
           </div>
+        </div>
+        </div>
+        <div class="showcase__list">
           <article id="eis-project" class="showcase__card">
             <div class="showcase__copy">
               <p class="showcase__tag" lang="en">Internal Enterprise System</p>
@@ -275,9 +275,6 @@
             </div>
             <figure class="showcase__media"><img src="assets/img/projects/showcase-laptop.png" width="1448" height="1086" alt="Ноутбук с интерфейсом проекта"></figure>
           </article>
-        </div>
-        </div>
-        <div class="showcase__list">
           <article id="case-card-2" class="showcase__card">
             <div class="showcase__copy">
               <p class="showcase__tag" lang="en">Internal Enterprise System</p>
@@ -626,10 +623,10 @@
     </section>
   </main>
 
-  <script src="data/portfolio-content.js?v=project-card-layout"></script>
-  <script src="js/portfolio-content.js?v=mobile-parity" data-apply></script>
+  <script src="data/portfolio-content.js?v=hero-projects-button"></script>
+  <script src="js/portfolio-content.js?v=hero-projects-button" data-apply></script>
   <script src="data/site-en.js?v=loader-progress"></script>
   <script src="js/site-language.js?v=menu-language"></script>
-  <script type="module" src="js/main.js?v=project-card-fit"></script>
+  <script type="module" src="js/main.js?v=hero-projects-button"></script>
 </body>
 </html>

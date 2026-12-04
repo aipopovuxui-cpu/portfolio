@@ -636,13 +636,6 @@
           card.style.setProperty('display', 'none', 'important');
         }
       }
-      if (doc === document && script?.hasAttribute('data-apply')) {
-        const leadCard = doc.querySelector('#section-4 .showcase__lead .showcase__card');
-        if (leadCard?.hidden) {
-          const firstVisible = doc.querySelector('#section-4 .showcase__list .showcase__card:not([hidden])');
-          if (firstVisible) leadCard.before(firstVisible);
-        }
-      }
     }
     if (page === 'index.html' && content.sectionOrder?.length) {
       const sections = mainSections(doc);

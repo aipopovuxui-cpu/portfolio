@@ -407,6 +407,7 @@
   --showcase-card-height: 640px;
   --showcase-height-reduction: 60px;
   --showcase-card-gap: 40px;
+  --showcase-project-gap: 40px;
   --showcase-bottom: 140px;
   --showcase-padding: 40px;
   --showcase-radius: var(--skills-card-radius);
@@ -554,8 +555,8 @@
   --hero-stat-compact-mark-size: var(--space-48);
   --hero-stat-mark-inset: 20px;
   --hero-stat-mark-period: 12s;
-  --hero-intro-column-gap: 40px;
-  --hero-intro-copy-gap: 20px;
+  --hero-intro-gap: var(--space-24);
+  --hero-projects-button-width: 200px;
   --hero-card-gap: 24px;
   --hero-stats-columns: 3;
   --hero-card-pad: 20px;
@@ -749,8 +750,6 @@
     --hero-card-gap: var(--space-12);
     --hero-card-pad: var(--space-12);
     --hero-stat-mark-size: var(--space-48);
-    --hero-intro-column-gap: var(--space-12);
-    --hero-intro-copy-gap: var(--space-12);
     --expertise-width: calc(100% - var(--space-32));
     --expertise-inset: var(--space-16);
     --expertise-panel-offset: 0px;

@@ -3563,12 +3563,10 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"hero\",0,1,1,0]": {
             "style": {
-              "translate": "30px 0px"
             }
           },
           "[\"hero\",0,1,1,2]": {
             "style": {
-              "translate": "30px 0px"
             }
           },
           "[\"eis-project\",0,1]": {
@@ -3604,13 +3602,11 @@ window.PORTFOLIO_CONTENT = {
         "index.html": {
           "[\"hero\",0,1,1,0]": {
             "style": {
-              "translate": "-20px 0px",
               "font-weight": "400"
             }
           },
           "[\"hero\",0,1,1,2]": {
             "style": {
-              "translate": "-20px 0px"
             }
           },
           "[\"patent-popup\",0,1,2]": {

@@ -223,7 +223,6 @@ body:has(.patent-popup.is-visible) .site-header { filter: blur(var(--patent-back
 .patent-popup__card { position: absolute; inset-inline-start: var(--patent-card-x); inset-block-start: var(--patent-card-y); display: flex; flex-direction: column; justify-content: space-between; width: var(--hero-card-size); height: var(--hero-card-height); padding: var(--hero-card-pad); border: 1px solid var(--hero-card-outline); border-radius: var(--hero-card-radius); background: var(--hero-pink); color: var(--color-fg-on-dark); opacity: 0; transition: opacity var(--menu-slide-duration) var(--ease-out); }
 .patent-popup.is-visible .patent-popup__card { opacity: 1; }
 .patent-popup__card span { font: var(--hero-value); }
-.projects-popup__card p { margin-block-start: auto; }
 .patent-popup__card p { font: var(--hero-card-label); letter-spacing: var(--hero-card-tracking); }
 .patent-popup__card img { position: absolute; inset-block-start: var(--hero-card-pad); inset-inline-end: var(--hero-card-pad); width: var(--patent-arrow-size); height: var(--patent-arrow-size); }
 @media (max-width: 1100px) {

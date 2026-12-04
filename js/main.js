@@ -1,8 +1,8 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=project-card-fit';
-import { initDotCursor } from './cursor.js';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=hero-projects-button';
+import { initDotCursor } from './cursor.js?v=hero-projects-button';
 
 const params = new URLSearchParams(location.search);
 const root = document.documentElement;
@@ -23,8 +23,6 @@ const menuToggle = document.querySelector('[aria-controls="site-menu"]');
 const siteHeader = document.querySelector('.site-header');
 const patentCard = document.querySelector('.hero__stat--outlined');
 const patentPopup = document.querySelector('#patent-popup');
-const projectsCard = document.querySelector('.hero__stat--projects');
-const projectsPopup = document.querySelector('#projects-popup');
 const showPatent = () => {
   if (cardHoverLocked || window.scrollY > 0) return;
   const card = patentCard.getBoundingClientRect();
@@ -41,20 +39,6 @@ patentCard.addEventListener('blur', hidePatent);
 const openPatent = () => window.open('assets/img/hero/patent-document.png', '_blank', 'noopener');
 patentCard.addEventListener('click', openPatent);
 patentCard.addEventListener('keydown', event => { if (event.key === 'Enter') openPatent(); });
-const showProjects = () => {
-  if (cardHoverLocked || window.scrollY > 0) return;
-  const card = projectsCard.getBoundingClientRect();
-  const screen = projectsPopup.getBoundingClientRect();
-  projectsPopup.style.setProperty('--patent-card-x', `${card.left - screen.left}px`);
-  projectsPopup.style.setProperty('--patent-card-y', `${card.top - screen.top}px`);
-  projectsPopup.classList.add('is-visible');
-};
-const hideProjects = () => projectsPopup.classList.remove('is-visible');
-projectsCard.addEventListener('pointerenter', showProjects);
-projectsCard.addEventListener('pointerleave', hideProjects);
-projectsCard.addEventListener('focusin', showProjects);
-projectsCard.addEventListener('focusout', hideProjects);
-projectsCard.addEventListener('click', hideProjects);
 let cardHoverLocked = window.scrollY > 0;
 document.documentElement.classList.toggle('is-scroll-hover-locked', cardHoverLocked);
 let scrollIdleTimer;
@@ -66,13 +50,11 @@ const unlockCardHover = () => {
   document.documentElement.classList.remove('is-scroll-hover-locked');
   const hovered = Number.isFinite(pointerX) ? document.elementFromPoint(pointerX, pointerY) : null;
   if (patentCard.contains(hovered) || patentCard.matches(':focus-visible')) showPatent();
-  else if (projectsCard.contains(hovered) || projectsCard.querySelector(':focus-visible')) showProjects();
 };
 const lockCardHover = () => {
   cardHoverLocked = true;
   document.documentElement.classList.add('is-scroll-hover-locked');
   hidePatent();
-  hideProjects();
   clearTimeout(scrollIdleTimer);
   scrollIdleTimer = setTimeout(unlockCardHover, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--card-hover-scroll-idle')));
 };
@@ -191,7 +173,7 @@ const scrollToSection = target => {
     });
   } else nativeScroll('smooth');
 };
-projectsCard.querySelector('a[aria-describedby="projects-popup"]')?.addEventListener('click', event => {
+document.querySelector('.hero__projects-button')?.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   scrollToSection(projectsIntro);
