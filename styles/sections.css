@@ -1359,6 +1359,18 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   border-radius: var(--showcase-radius);
   background: var(--showcase-surface);
 }
+.showcase.is-stacked .showcase__lead { min-block-size: 0; }
+.showcase.is-stacked .showcase__list .showcase__card {
+  position: sticky;
+  inset-block-start: min(
+    calc(var(--site-header-height) + var(--showcase-stack-inset) + var(--showcase-stack-index) * var(--showcase-stack-step)),
+    calc(100dvh - var(--showcase-stack-height) - var(--showcase-stack-inset))
+  );
+  outline: var(--menu-border-width) solid var(--color-line);
+  outline-offset: calc(-1 * var(--menu-border-width));
+  transition: none;
+}
+.showcase.is-stacked .showcase__list .showcase__card:has(:focus-visible) { z-index: 1; }
 .showcase.is-animated .showcase__card {
   transition: opacity var(--skills-card-duration) var(--ease-out),
     translate var(--skills-card-duration) var(--ease-out),

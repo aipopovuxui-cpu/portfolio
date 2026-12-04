@@ -944,9 +944,42 @@ const careerTimeline = (el, lenis) => {
   ready(el);
 };
 
+const showcaseStack = (section, cards) => {
+  const breakpoint = matchMedia('(min-width: 1001px)');
+  const list = section.querySelector('.showcase__list');
+  const lead = section.querySelector('.showcase__lead');
+  const first = lead.querySelector('.showcase__card:not([hidden])');
+  const slot = first ? document.createComment('project lead') : null;
+  if (first) first.before(slot);
+
+  const updateHeight = card => card.style.setProperty('--showcase-stack-height', `${card.offsetHeight}px`);
+  const resizeObserver = new ResizeObserver(entries => {
+    entries.forEach(({ target }) => updateHeight(target));
+  });
+  const update = () => {
+    if (breakpoint.matches) {
+      if (first) list.prepend(first);
+      section.classList.add('is-stacked');
+      cards.forEach((card, index) => {
+        card.style.setProperty('--showcase-stack-index', index);
+        updateHeight(card);
+        resizeObserver.observe(card);
+      });
+    } else {
+      section.classList.remove('is-stacked');
+      if (first) slot.after(first);
+      resizeObserver.disconnect();
+    }
+  };
+  breakpoint.addEventListener('change', update);
+  update();
+  return breakpoint;
+};
+
 const showcaseFlight = el => {
   const runway = el.querySelector('.showcase__runway');
-  const cards = [...el.querySelectorAll('.showcase__card')];
+  const cards = [...el.querySelectorAll('.showcase__card:not([hidden])')];
+  const stack = showcaseStack(el, cards);
   const hold = parseFloat(css('--showcase-scroll-hold'));
   const distance = parseFloat(css('--showcase-scroll-flight'));
   let cardsReady = false;
@@ -957,11 +990,11 @@ const showcaseFlight = el => {
     let inView = false;
     let visible = false;
     const sync = () => {
-      const next = cardsReady && inView;
+      const next = cardsReady && (stack.matches || inView);
       if (next === visible) return;
       visible = next;
       card.classList.toggle('is-visible', visible);
-      text.forEach(type => type(visible ? 1 : 0));
+      text.forEach(type => type(visible ? 1 : 0, stack.matches));
     };
     watchExpertiseThreshold(card, active => {
       inView = active;
@@ -970,6 +1003,7 @@ const showcaseFlight = el => {
     return sync;
   });
 
+  stack.addEventListener('change', () => updateCards.forEach(sync => sync()));
   el.classList.add('is-animated');
   ready(el);
   const update = () => {

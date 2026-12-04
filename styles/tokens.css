@@ -406,6 +406,8 @@
   --showcase-heading-height: 75px;
   --showcase-card-height: 700px;
   --showcase-card-gap: 40px;
+  --showcase-stack-step: var(--space-24);
+  --showcase-stack-inset: var(--space-24);
   --showcase-bottom: 140px;
   --showcase-padding: 40px;
   --showcase-radius: var(--skills-card-radius);
