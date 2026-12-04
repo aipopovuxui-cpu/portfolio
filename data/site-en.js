@@ -1,4 +1,5 @@
 window.PORTFOLIO_ENGLISH = {
+  "Прогресс заставки": "Intro progress",
   "Кейс 2 | Игорь Попов": "Case Study 2 | Igor Popov",
   "Кейс Игоря Попова о системе отчётности и контроля для службы безопасности Северстали": "Igor Popov’s case study on the reporting and monitoring system for Severstal’s security team",
   "Прогресс прокрутки": "Skip to content",
