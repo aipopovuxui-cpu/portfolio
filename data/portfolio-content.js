@@ -3586,16 +3586,6 @@ window.PORTFOLIO_CONTENT = {
               "translate": "-3px 1px"
             }
           },
-          "[\"eis-project\"]": {
-            "style": {
-              "border-radius": "8px"
-            }
-          },
-          "[\"eis-project\",1,0]": {
-            "style": {
-              "border-radius": "8px"
-            }
-          },
           "[\"portfolio-c2ee3ab1-a1bf-44b1-b71c-c7c137145482\"]": {
             "style": {
               "translate": "-3px 1px"

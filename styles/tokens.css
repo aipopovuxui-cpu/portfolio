@@ -105,7 +105,7 @@
   --skills-card-height: 380px;
   --skills-card-padding: 30px;
   --skills-card-padding-compact: var(--space-24);
-  --skills-card-radius: 20px;
+  --skills-card-radius: var(--radius-l);
   --skills-card-top-space: 202px;
   --skills-card-title-row: 38px;
   --skills-card-copy-gap: 20px;
@@ -173,7 +173,7 @@
   --tools-caption-offset: 10px;
   --tools-caption-space: 36px;
   --tools-loop-period: 88s;
-  --tools-tile-radius: 20px;
+  --tools-tile-radius: var(--skills-card-radius);
   --tools-description-width: 620px;
   --tools-icon: clamp(36px, 3.34vw, 64px);
   --tools-icon-figma: clamp(42px, 4.06vw, 78px);
@@ -185,7 +185,7 @@
   --proof-columns-gap: min(7.23958vw, 139px);
   --proof-heading-gap: clamp(24px, 4.375vw, 84px);
   --proof-logo-gap: clamp(8px, 1.04167vw, 20px);
-  --proof-radius: clamp(10px, 1.04167vw, 20px);
+  --proof-radius: var(--skills-card-radius);
   --proof-logo-muted: 55.68627%; /* #8E8E8E после инверсии чёрного */
   --proof-panel-top: clamp(24px, 2.60417vw, 50px);
   --proof-panel-start: clamp(20px, 4.0625vw, 78px);
@@ -405,7 +405,7 @@
   --showcase-card-gap: 40px;
   --showcase-bottom: 140px;
   --showcase-padding: 40px;
-  --showcase-radius: 20px;
+  --showcase-radius: var(--skills-card-radius);
   --showcase-control-radius: 8px;
   --showcase-tag-width: 240px;
   --showcase-tag-height: 40px;
@@ -553,7 +553,7 @@
   --hero-card-gap: 24px;
   --hero-stats-columns: 3;
   --hero-card-pad: 20px;
-  --hero-card-radius: 20px;
+  --hero-card-radius: var(--skills-card-radius);
   --hero-design-inset: 2.6%;
   --hero-stats-inset: var(--section-inset-end);
   --menu-type: 500 24px/1.2 var(--font-hero-side);
@@ -742,7 +742,6 @@
     --hero-portrait-mobile-height: 126px;
     --hero-card-gap: var(--space-12);
     --hero-card-pad: var(--space-12);
-    --hero-card-radius: var(--space-12);
     --hero-stat-mark-size: var(--space-48);
     --hero-intro-column-gap: var(--space-12);
     --hero-intro-copy-gap: var(--space-12);

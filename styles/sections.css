@@ -1047,6 +1047,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   display: grid;
   place-items: center;
   background: var(--experience-tile);
+  border-radius: var(--skills-card-radius);
 }
 .clients__item img { width: auto; height: auto; max-width: calc(100% - var(--space-16)); max-height: calc(100% - var(--space-16)); }
 .clients__item--epam img { width: var(--client-epam-width); }
@@ -1462,7 +1463,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
-  mask: url("../assets/img/projects/showcase-mask.svg") center / 100% 100% no-repeat;
+  border-radius: var(--showcase-radius);
 }
 .showcase__media img {
   position: absolute;
@@ -1783,7 +1784,6 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 .case-story__intro:not(:has(> :not([hidden]))) { display: none; }
 .case-story__intro h2 { text-wrap: wrap; }
 .case-photo { display: grid; gap: var(--case-column-gap); border-radius: var(--showcase-radius); }
-.case-photo img { border-radius: inherit; }
 .case-story :is(img, picture, figure:has(img), .case-story__placeholder[style*="background-image"]) {
   inline-size: 100%;
   min-inline-size: 0;
@@ -1799,6 +1799,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 .case-story img {
   display: block;
   object-fit: contain;
+  border-radius: var(--showcase-radius);
 }
 .case-story [data-portfolio-copy-row]:has(img) { flex-direction: column; align-items: stretch; }
 .case-story__placeholder {
