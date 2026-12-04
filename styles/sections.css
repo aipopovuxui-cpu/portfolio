@@ -99,6 +99,18 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
   display: block;
   font: var(--hero-copy);
 }
+body:has(> main > .hero) {
+  isolation: isolate;
+  background: var(--color-bg-page);
+}
+body:has(> main > .hero)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--page-dot-grid);
+  pointer-events: none;
+}
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -542,7 +554,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: var(--skills-card-gap);
-  background: var(--page-dot-grid) var(--skills-surface);
   color: var(--skills-ink);
   padding-block: var(--skills-padding-top) var(--skills-padding-bottom);
   padding-inline: var(--skills-inset-start) var(--skills-inset-end);
@@ -658,7 +669,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 
 /* 02 professional-experience */
 .career {
-  background: var(--page-dot-grid) var(--skills-surface);
   color: var(--skills-ink);
 }
 .career.is-interactive::after {
@@ -803,7 +813,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   column-gap: var(--design-values-column-gap);
   padding-block: var(--design-values-padding) max(var(--space-16), calc(var(--design-values-padding) - var(--design-values-bottom-trim)));
   padding-inline: var(--hero-design-inset) var(--section-inset-end);
-  background: var(--page-dot-grid) var(--color-bg-page);
   color: var(--design-values-ink);
 }
 .design-values__title {
@@ -856,7 +865,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   column-gap: var(--proof-columns-gap);
   row-gap: var(--proof-heading-gap);
   padding: var(--proof-section-padding) var(--proof-end) var(--proof-bottom) var(--proof-start);
-  background: var(--page-dot-grid) var(--skills-surface);
   color: var(--skills-ink);
 }
 .proof__heading { font: var(--career-heading); letter-spacing: var(--skills-heading-tracking); }
@@ -990,7 +998,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 
 /* 03 section-2 */
 .experience {
-  background: var(--page-dot-grid) var(--experience-surface);
+  background: var(--experience-surface);
   color: var(--color-fg-on-dark);
   padding-block: var(--experience-padding-top) var(--experience-padding-bottom);
   padding-inline: var(--experience-inset-start) var(--experience-inset-end);
@@ -1148,7 +1156,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   padding-block: var(--tools-top) var(--tools-bottom);
   padding-inline: var(--hero-design-inset) var(--section-inset-end);
   color: var(--tools-ink);
-  background: var(--page-dot-grid) var(--color-bg-page);
 }
 .tools__header {
   display: grid;
@@ -1277,7 +1284,6 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   --showcase-heading-top: var(--showcase-top);
   --showcase-flight: 0;
   padding-block-start: var(--showcase-intro-gap);
-  background: var(--page-dot-grid) var(--color-bg-page);
   color: var(--showcase-ink);
 }
 .showcase__lead, .showcase__list { padding-inline: var(--showcase-inset) var(--section-inset-end); }
@@ -1290,7 +1296,6 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 .showcase.is-animated .showcase__lead {
   position: sticky;
   inset-block-start: 0;
-  background: var(--page-dot-grid) var(--color-bg-page);
 }
 .showcase.is-animated .showcase__scroll-cue {
   display: block;
@@ -1859,7 +1864,6 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   position: relative;
   padding-block: var(--contacts-top) calc(var(--hero-inset-bottom) / 2);
   padding-inline: var(--showcase-inset) var(--section-inset-end);
-  background: var(--page-dot-grid) var(--contacts-page);
   color: var(--contacts-ink);
 }
 .contacts__marks {
