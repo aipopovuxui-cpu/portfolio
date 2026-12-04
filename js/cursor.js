@@ -27,9 +27,6 @@ export const initDotCursor = () => {
     point.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     cursor.classList.add('is-visible');
     cursor.classList.toggle('is-hovered', Boolean(event.target.closest('a, button, [role="link"], input, textarea, select')));
-    const onCard = event.target.closest('.hero__stat--outlined:hover');
-    const onPink = event.target.closest('.hero__stat--featured, .expertise-chip--ai, .skills-card--ai') || (onCard && !document.documentElement.classList.contains('is-scroll-hover-locked'));
-    cursor.classList.toggle('is-on-pink', Boolean(onPink));
     if (!frame) frame = requestAnimationFrame(draw);
   }, { passive: true });
   document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));

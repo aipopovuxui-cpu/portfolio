@@ -1178,9 +1178,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   clip-path: inset(0 var(--tools-entry-end) 0 var(--tools-entry-start));
 }
 .tools__viewport.is-marquee.is-ready { cursor: grab; }
-.tools__viewport.is-marquee.is-dragging,
-html.has-dot-cursor:has(.tools__viewport.is-dragging) body { cursor: grabbing; }
-html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cursor { visibility: hidden; }
+.tools__viewport.is-marquee.is-dragging { cursor: grabbing; }
 .tools__viewport.is-marquee .tools__track {
   display: flex;
   gap: var(--tools-grid-gap);
@@ -1909,7 +1907,6 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 }
 .contacts__marks.is-running .contacts__mark { pointer-events: auto; cursor: grab; touch-action: none; }
 .contacts__marks .contacts__mark.is-grabbed { z-index: 1; cursor: grabbing; }
-html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibility: hidden; }
 .contacts__panel {
   container-type: inline-size;
   display: grid;

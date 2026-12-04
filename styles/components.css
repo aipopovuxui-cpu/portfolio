@@ -157,14 +157,15 @@ html:has(.site-loader) {
 html:has(.site-menu[open]) { overflow-y: hidden; }
 body, a, button, .clients__viewport { cursor: var(--cursor-icon); }
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.has-dot-cursor body, html.has-dot-cursor a, html.has-dot-cursor button, html.has-dot-cursor .clients__viewport, html.has-dot-cursor .hero__stat--outlined { cursor: none; }
-  html.has-dot-cursor .site-menu, html.has-dot-cursor .site-menu a, html.has-dot-cursor .site-menu button { cursor: none; }
-  .dot-cursor { position: fixed; inset: 0 auto auto 0; z-index: var(--z-cursor); pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity var(--cursor-transition) var(--ease-out); }
+  html.has-dot-cursor:has(.dot-cursor.is-visible)
+    :is(body, a, button, .clients__viewport, .hero__stat--outlined, .site-menu, .tools__viewport, .contacts__mark) {
+    cursor: none;
+  }
+  .dot-cursor { position: fixed; inset: 0 auto auto 0; z-index: var(--z-cursor); pointer-events: none; opacity: 0; transition: opacity var(--cursor-transition) var(--ease-out); }
   .dot-cursor.is-visible { opacity: 1; }
-  .dot-cursor.is-on-pink { mix-blend-mode: normal; }
   .dot-cursor__point, .dot-cursor__ring { position: absolute; inset: 0 auto auto 0; border-radius: 50%; translate: -50% -50%; }
-  .dot-cursor__point { width: var(--cursor-dot-size); height: var(--cursor-dot-size); background: var(--cursor-color); }
-  .dot-cursor__ring { width: var(--cursor-ring-size); height: var(--cursor-ring-size); border: var(--cursor-ring-border) solid var(--cursor-color); transition: width var(--cursor-transition) var(--ease-out), height var(--cursor-transition) var(--ease-out); }
+  .dot-cursor__point { width: var(--cursor-dot-size); height: var(--cursor-dot-size); background: var(--cursor-color); box-shadow: var(--cursor-outline); }
+  .dot-cursor__ring { width: var(--cursor-ring-size); height: var(--cursor-ring-size); border: var(--cursor-ring-border) solid var(--cursor-color); box-shadow: var(--cursor-outline), inset var(--cursor-outline); transition: width var(--cursor-transition) var(--ease-out), height var(--cursor-transition) var(--ease-out); }
   .dot-cursor.is-hovered .dot-cursor__ring { width: var(--cursor-ring-hover-size); height: var(--cursor-ring-hover-size); }
 }
 .site-menu {

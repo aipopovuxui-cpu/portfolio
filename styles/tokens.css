@@ -66,6 +66,7 @@
   --cursor-ring-hover-size: 48px;
   --cursor-ring-border: 1px;
   --cursor-color: #ffffff;
+  --cursor-outline: 0 0 0 var(--cursor-ring-border) #171717;
   --cursor-follow: .18;
   --cursor-transition: 180ms;
   --z-cursor: 100;
