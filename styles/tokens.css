@@ -401,7 +401,7 @@
   --showcase-gray: #c4c4c4;
   --showcase-inset: clamp(16px, 2.66vw, 51px);
   --showcase-top: 105px;
-  --showcase-intro-gap: 200px;
+  --showcase-intro-gap: 100px;
   --showcase-heading-gap: 59px;
   --showcase-heading-height: 75px;
   --showcase-card-height: 700px;
