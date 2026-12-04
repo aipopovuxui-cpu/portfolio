@@ -3562,12 +3562,10 @@ window.PORTFOLIO_CONTENT = {
             }
           },
           "[\"hero\",0,1,1,0]": {
-            "style": {
-            }
+            "style": {}
           },
           "[\"hero\",0,1,1,2]": {
-            "style": {
-            }
+            "style": {}
           },
           "[\"eis-project\",0,1]": {
             "style": {
@@ -3606,8 +3604,7 @@ window.PORTFOLIO_CONTENT = {
             }
           },
           "[\"hero\",0,1,1,2]": {
-            "style": {
-            }
+            "style": {}
           },
           "[\"patent-popup\",0,1,2]": {
             "style": {
@@ -3937,7 +3934,7 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"portfolio-14f25b94-1233-486c-90a1-a85376dd58c1\",1]": {
             "attrs": {
-              "background": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg"
+              "background": "assets/uploads/f507404b60832a8fb488fa09a557e84641aa395f3e8f9d6fcfe9d5e26b62fa18.jpg"
             },
             "style": {
               "height": "auto",
@@ -4536,9 +4533,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"radar-cover\",0]": {
             "attrs": {
-              "src": "assets/uploads/b8018e22cbc4c2638ece00fc47e0b18a96666f9918de3b91fe409def22d68dde.jpg",
-              "width": "2128",
-              "height": "1500"
+              "src": "assets/uploads/f507404b60832a8fb488fa09a557e84641aa395f3e8f9d6fcfe9d5e26b62fa18.jpg",
+              "width": "3840",
+              "height": "2707"
             }
           },
           "[\"portfolio-8eb9de55-536f-4d69-b9c0-2c14d9bb8078\"]": {
