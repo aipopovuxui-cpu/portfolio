@@ -1374,12 +1374,10 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   min-inline-size: 0;
   max-inline-size: var(--showcase-copy-width);
 }
-.showcase__tag, .showcase__button {
+.showcase__tag {
   display: grid;
   place-items: center;
   border-radius: var(--showcase-control-radius);
-}
-.showcase__tag {
   inline-size: min(100%, var(--showcase-tag-width));
   min-block-size: var(--showcase-tag-height);
   background: var(--color-bg-page);
@@ -1400,13 +1398,61 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 }
 .showcase__metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--showcase-metric-gap); }
 .showcase__button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--showcase-button-arrow-size);
+  align-items: center;
+  gap: var(--space-16);
   inline-size: min(100%, var(--showcase-button-width));
   min-block-size: var(--showcase-button-height);
+  padding: var(--space-8) var(--space-20);
+  border-radius: var(--showcase-button-radius);
   background: var(--showcase-button);
   color: var(--color-fg-on-dark);
+  text-align: center;
+  overflow: clip;
 }
-.showcase__button:is(:hover, :focus-visible) {
-  background: var(--hero-pink);
+.showcase__button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--showcase-button-fill);
+  clip-path: inset(0 0 0 100% round var(--showcase-button-radius));
+  transition: clip-path var(--showcase-button-fill-duration) var(--ease-out);
+}
+.showcase__button::after {
+  content: "";
+  inline-size: var(--showcase-button-arrow-size);
+  block-size: var(--showcase-button-arrow-size);
+  background: currentColor;
+  mask: var(--showcase-button-arrow) center / contain no-repeat;
+}
+.showcase__button:is(:focus-visible, :active)::before {
+  clip-path: inset(0 0 0 0 round var(--showcase-button-radius));
+}
+.showcase__button:focus-visible::after {
+  animation: project-details-arrow var(--showcase-button-arrow-duration) var(--ease-out);
+}
+@media (hover: hover) {
+  .showcase__button:hover::before {
+    clip-path: inset(0 0 0 0 round var(--showcase-button-radius));
+  }
+  .showcase__button:hover::after {
+    animation: project-details-arrow var(--showcase-button-arrow-duration) var(--ease-out);
+  }
+}
+@keyframes project-details-arrow {
+  45% { translate: 125% 0; opacity: 0; }
+  46% { translate: -125% 0; opacity: 0; }
+}
+.is-static .showcase__button::before { transition: none; }
+.is-static .showcase__button::after { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .showcase__button::before { transition: none; }
+  .showcase__button::after { animation: none; }
 }
 .showcase__media {
   position: relative;
