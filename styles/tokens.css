@@ -167,7 +167,7 @@
   --tools-wordmark-ink: #a4a4a4;
   --tools-claude-surface: #afafaf;
   --tools-jira-surface: #a5a5a5;
-  --expertise-tools-gap: 240px;
+  --section-transition-gap: 240px;
   --tools-top: clamp(100px, 8.8vw, 168px);
   --tools-bottom: clamp(0px, calc(12.2vw - 100px), 132px);
   --tools-header-gap: clamp(28px, 4.4vw, 84px);
