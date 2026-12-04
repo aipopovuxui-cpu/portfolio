@@ -2017,7 +2017,7 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
   }
   .site-menu__links a:is(:hover, :focus-visible, :active) {
     padding-inline-start: var(--space-12);
-    background: var(--case-panel-surface);
+    background: var(--menu-row-active);
   }
   .site-menu__links a::before { display: none; }
 
