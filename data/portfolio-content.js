@@ -7,7 +7,6 @@ window.PORTFOLIO_CONTENT = {
         },
         "style": {
           "height": "auto",
-          "max-height": "none",
           "aspect-ratio": "2128 / 1500"
         }
       },
@@ -3748,7 +3747,6 @@ window.PORTFOLIO_CONTENT = {
             },
             "style": {
               "height": "auto",
-              "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
           },
@@ -3758,7 +3756,6 @@ window.PORTFOLIO_CONTENT = {
             },
             "style": {
               "height": "auto",
-              "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
           },
@@ -3768,7 +3765,6 @@ window.PORTFOLIO_CONTENT = {
             },
             "style": {
               "height": "auto",
-              "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
           },
@@ -3930,7 +3926,6 @@ window.PORTFOLIO_CONTENT = {
             },
             "style": {
               "height": "auto",
-              "max-height": "none",
               "aspect-ratio": "1672 / 1720"
             }
           },
@@ -3950,7 +3945,6 @@ window.PORTFOLIO_CONTENT = {
             },
             "style": {
               "height": "auto",
-              "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
           },
@@ -3970,7 +3964,6 @@ window.PORTFOLIO_CONTENT = {
             },
             "style": {
               "height": "auto",
-              "max-height": "none",
               "aspect-ratio": "2128 / 1500"
             }
           },

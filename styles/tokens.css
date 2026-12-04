@@ -404,14 +404,13 @@
   --showcase-intro-gap: 100px;
   --showcase-heading-gap: 59px;
   --showcase-heading-height: 75px;
-  --showcase-card-height: 700px;
+  --showcase-card-height: 640px;
+  --showcase-height-reduction: 60px;
   --showcase-card-gap: 40px;
-  --showcase-stack-step: var(--space-24);
-  --showcase-stack-inset: var(--space-24);
   --showcase-bottom: 140px;
   --showcase-padding: 40px;
   --showcase-radius: var(--skills-card-radius);
-  --showcase-control-radius: var(--radius-l);
+  --showcase-control-radius: var(--space-8);
   --showcase-tag-width: 240px;
   --showcase-tag-height: 40px;
   --showcase-button-width: 220px;

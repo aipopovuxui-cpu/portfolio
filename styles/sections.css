@@ -1359,18 +1359,6 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   border-radius: var(--showcase-radius);
   background: var(--showcase-surface);
 }
-.showcase.is-stacked .showcase__lead { min-block-size: 0; }
-.showcase.is-stacked .showcase__list .showcase__card {
-  position: sticky;
-  inset-block-start: min(
-    calc(var(--site-header-height) + var(--showcase-stack-inset) + var(--showcase-stack-index) * var(--showcase-stack-step)),
-    calc(100dvh - var(--showcase-stack-height) - var(--showcase-stack-inset))
-  );
-  outline: var(--menu-border-width) solid var(--color-line);
-  outline-offset: calc(-1 * var(--menu-border-width));
-  transition: none;
-}
-.showcase.is-stacked .showcase__list .showcase__card:has(:focus-visible) { z-index: 1; }
 .showcase.is-animated .showcase__card {
   transition: opacity var(--skills-card-duration) var(--ease-out),
     translate var(--skills-card-duration) var(--ease-out),
@@ -1607,6 +1595,7 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
   .finance-chart-loop { display: none; }
 }
 @media (min-width: 1001px) {
+  .showcase__media { max-block-size: calc(var(--showcase-card-height) - 2 * var(--showcase-padding)); }
   .design-values, .proof {
     padding-inline-start: var(--showcase-inset);
   }
@@ -1622,9 +1611,12 @@ html:has(.tools__viewport.is-marquee.is-ready:is(:hover, .is-dragging)) .dot-cur
 }
 @media (max-width: 1000px) {
   .showcase { --showcase-heading-top: var(--space-64); }
-  .showcase__card { grid-template-columns: minmax(0, 1fr); min-block-size: 0; padding: var(--space-24); }
+  .showcase__card { container-type: inline-size; grid-template-columns: minmax(0, 1fr); min-block-size: 0; padding: var(--space-24); }
   .showcase__metrics { gap: var(--space-16); }
-  .showcase__media { grid-row: 1; }
+  .showcase__media {
+    grid-row: 1;
+    max-block-size: max(var(--space-64), calc(100cqw / (var(--showcase-media-ratio)) - var(--showcase-height-reduction)));
+  }
   .showcase__mark { --showcase-mark-small: var(--showcase-mark-compact); }
 }
 @media (max-width: 500px) {
