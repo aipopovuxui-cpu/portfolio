@@ -93,7 +93,7 @@
   --skills-inset-start: var(--hero-design-inset);
   --skills-inset-end: var(--section-inset-end);
   --skills-padding-top: 240px;
-  --skills-padding-bottom: 240px;
+  --skills-padding-bottom: 90px;
   --skills-heading-type: 400 64px/75px "Onest", Arial, sans-serif;
   --skills-heading-tracking: -1.28px;
   --skills-lead-type: 400 20px/26px "Onest", Arial, sans-serif;
