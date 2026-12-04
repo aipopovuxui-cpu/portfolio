@@ -419,7 +419,7 @@
   --showcase-tag-height: 40px;
   --showcase-button-width: 220px;
   --showcase-button-height: 60px;
-  --showcase-button-radius: var(--radius-l);
+  --button-radius: var(--space-8);
   --showcase-button-arrow-size: 20px;
   --showcase-button-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17m-7-7 7 7-7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --showcase-button-fill: #db0047;

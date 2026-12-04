@@ -1411,7 +1411,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   inline-size: min(100%, var(--showcase-button-width));
   min-block-size: var(--showcase-button-height);
   padding: var(--space-8) var(--space-20);
-  border-radius: var(--showcase-button-radius);
+  border-radius: var(--button-radius);
   background: var(--showcase-button);
   color: var(--color-fg-on-dark);
   text-align: center;
@@ -1424,7 +1424,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   inset: 0;
   border-radius: inherit;
   background: var(--showcase-button-fill);
-  clip-path: inset(0 0 0 100% round var(--showcase-button-radius));
+  clip-path: inset(0 0 0 100% round var(--button-radius));
   transition: clip-path var(--showcase-button-fill-duration) var(--ease-out);
 }
 .showcase__button::after {
@@ -1435,14 +1435,14 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   mask: var(--showcase-button-arrow) center / contain no-repeat;
 }
 .showcase__button:is(:focus-visible, :active)::before {
-  clip-path: inset(0 0 0 0 round var(--showcase-button-radius));
+  clip-path: inset(0 0 0 0 round var(--button-radius));
 }
 .showcase__button:focus-visible::after {
   animation: project-details-arrow var(--showcase-button-arrow-duration) var(--ease-out);
 }
 @media (hover: hover) {
   .showcase__button:hover::before {
-    clip-path: inset(0 0 0 0 round var(--showcase-button-radius));
+    clip-path: inset(0 0 0 0 round var(--button-radius));
   }
   .showcase__button:hover::after {
     animation: project-details-arrow var(--showcase-button-arrow-duration) var(--ease-out);
@@ -1689,6 +1689,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   border: var(--case-picker-border-width) solid var(--color-line);
   border-radius: var(--radius-l);
 }
+.case-picker__toggle, .case-title--picker:not(:has(.case-picker__toggle)) { border-radius: var(--button-radius); }
 .case-picker__toggle {
   display: flex;
   align-items: center;
