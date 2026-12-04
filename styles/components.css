@@ -172,7 +172,6 @@ html:has(.site-loader) {
   .site-language { display: none; }
 }
 .menu-toggle--nav:hover, .menu-toggle--nav:focus-visible { filter: var(--menu-hover-shadow); }
-.site-header .menu-toggle--nav:is(:hover, :focus-visible) { color: var(--hero-pink); }
 .menu-toggle--nav::before, .menu-toggle--nav::after {
   grid-area: 1 / 1;
   width: var(--space-32);
@@ -267,6 +266,7 @@ body:has(.patent-popup.is-visible) .site-header { filter: blur(var(--patent-back
 }
 .site-menu__title {
   margin: 0 0 var(--space-8) var(--menu-row-inset);
+  color: var(--menu-muted-ink);
   font: var(--menu-small-type);
 }
 .site-menu__links {
@@ -304,7 +304,6 @@ body:has(.patent-popup.is-visible) .site-header { filter: blur(var(--patent-back
   block-size: var(--menu-row-height);
   padding-inline: var(--menu-row-inset);
   border-radius: var(--menu-panel-radius);
-  transition: color var(--dur-150) var(--ease-out);
 }
 .site-menu__links a:nth-of-type(2) { --menu-row: 1; }
 .site-menu__links a:nth-of-type(3) { --menu-row: 2; }
@@ -320,15 +319,12 @@ body:has(.patent-popup.is-visible) .site-header { filter: blur(var(--patent-back
 }
 .site-menu__links a::before {
   content: counter(menu-item, decimal-leading-zero) / "";
-  color: var(--menu-number-ink);
+  color: var(--menu-muted-ink);
   font: var(--menu-small-type);
   font-variant-numeric: tabular-nums;
-  transition: color var(--dur-150) var(--ease-out);
 }
 .site-menu__label { transition: translate var(--dur-300) var(--menu-bounce-ease); }
-.site-menu__links a:is(:hover, :focus-visible),
-.site-menu__links a:is(:hover, :focus-visible)::before,
-.site-menu__telegram:is(:hover, :focus-visible) { color: var(--hero-pink); }
+.site-menu__telegram:is(:hover, :focus-visible) { color: var(--menu-ink); }
 .site-menu__links a:is(:hover, :focus-visible) .site-menu__label { translate: var(--menu-title-shift) 0; }
 .site-menu__footer {
   display: flex;
@@ -339,6 +335,7 @@ body:has(.patent-popup.is-visible) .site-header { filter: blur(var(--patent-back
   margin: var(--space-16) 0 0 var(--menu-row-inset);
   padding-block-start: var(--space-20);
   border-block-start: var(--menu-border-width) solid var(--menu-separator);
+  color: var(--menu-muted-ink);
   font: var(--menu-small-type);
 }
 .site-menu__status {
