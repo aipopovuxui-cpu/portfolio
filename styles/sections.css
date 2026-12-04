@@ -103,15 +103,15 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
-  padding: var(--hero-inset);
+  min-block-size: var(--space-64);
   padding-inline: var(--hero-design-inset) var(--hero-stats-inset);
-  padding-block-end: 0;
   font: var(--hero-copy);
   color: var(--color-fg-on-dark);
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: center;
 }
+.site-header > a { display: flex; align-items: center; }
 .site-header.on-light { color: var(--skills-ink); }
 .hero__title {
   position: absolute;
@@ -497,7 +497,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     padding: var(--space-96) var(--space-16) var(--space-24);
   }
   body:has(.hero) .site-header:not(.on-light) {
-    padding-block-end: var(--space-12);
     background: var(--color-bg-dark);
   }
   .hero .hero__chat, .hero .hero__waveform, .hero.is-sequenced .hero__scroll-cue {
@@ -2002,10 +2001,8 @@ html:has(.contacts__marks.is-running .contacts__mark:hover) .dot-cursor { visibi
     align-items: center;
     padding: var(--space-8) var(--mobile-gutter);
   }
-  body:has(.hero) .site-header:not(.on-light) { padding-block-end: var(--space-8); }
   body:has(.hero) .site-header.on-light { background: var(--color-bg-page); }
   .site-header > a, .menu-toggle--nav { min-block-size: var(--mobile-touch-target); }
-  .site-header > a { display: flex; align-items: center; }
   .menu-toggle--nav {
     inset-block-start: var(--space-8);
     inset-inline-end: var(--mobile-gutter);
