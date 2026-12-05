@@ -3986,6 +3986,34 @@ window.PORTFOLIO_CONTENT = {
           "[\"hero\",0,1,1,1]": {
             "attrs": {
               "src": "assets/uploads/c5d3c11fa63f4764fde62dd481e2e44e071fc268ad49100d256c58d6c7455461.jpg"
+            },
+            "style": {
+              "border-radius": "8px"
+            }
+          },
+          "[\"hero\",0,1,2,0]": {
+            "style": {
+              "border-radius": "8px"
+            }
+          },
+          "[\"hero\",0,1,2,1]": {
+            "style": {
+              "border-radius": "8px"
+            }
+          },
+          "[\"hero\",0,1,2,2]": {
+            "style": {
+              "border-radius": "8px"
+            }
+          },
+          "[\"hero\",0,1,2,3]": {
+            "style": {
+              "border-radius": "8px"
+            }
+          },
+          "[\"hero\",0,1,2,4]": {
+            "style": {
+              "border-radius": "8px"
             }
           }
         },
