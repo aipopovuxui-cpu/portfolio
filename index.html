@@ -36,10 +36,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=hero-title-arrival">
+  <link rel="stylesheet" href="styles/tokens.css?v=hero-bottom-alignment">
   <link rel="stylesheet" href="styles/base.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/components.css?v=cursor-inversion">
-  <link rel="stylesheet" href="styles/sections.css?v=hero-title-arrival">
+  <link rel="stylesheet" href="styles/sections.css?v=hero-bottom-alignment">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -102,15 +102,12 @@
       <div class="hero__screen" data-reveal="frame-sequence" data-frame-count="90" data-expertise-frame="34">
         <img class="hero__frame" data-reveal="frame-approach" data-expertise-still="assets/img/hero/dialog-specialization.jpg" data-final-frame="assets/img/hero/dialog-final.jpg" src="https://raw.githubusercontent.com/aipopovuxui-cpu/ui/06da657cb4cadb976e70baa6924a7b380da10fae/1.jpg" alt="" width="1920" height="1080" fetchpriority="high">
         <div class="hero__content">
-          <h1 id="hero-title" class="hero__title hero-display" lang="en">
-            <span>Senior</span>
-            <span>Product</span>
-            <span>Designer</span>
-            <span class="hero__title-focus">Ai Focus</span>
+          <h1 id="hero-title" class="hero__title hero-display" lang="en" aria-label="Senior Product Ai Designer">
+            <span class="hero-senior">Senior</span> <span>Product</span> <span><small class="hero__title-ai"><span>Ai</span></small><span class="hero__title-designer">Designer</span></span>
           </h1>
           <div class="hero__intro">
             <h2 class="hero-greeting">Привет!<br>Меня зовут Игорь</h2>
-            <picture style="display: contents">
+            <picture class="hero__portrait-slot">
               <source media="(prefers-reduced-motion: no-preference)" srcset="assets/img/hero/igor-typing-hand-clear-6s.webp" type="image/webp">
               <img class="hero__portrait" src="assets/img/hero/Igor%201.jpg" alt="Игорь" width="160" height="180">
             </picture>
@@ -638,6 +635,6 @@
   <script src="js/portfolio-content.js?v=hero-projects-button" data-apply></script>
   <script src="data/site-en.js?v=hero-availability"></script>
   <script src="js/site-language.js?v=menu-language"></script>
-  <script type="module" src="js/main.js?v=hero-title-arrival"></script>
+  <script type="module" src="js/main.js?v=header-offset-10"></script>
 </body>
 </html>

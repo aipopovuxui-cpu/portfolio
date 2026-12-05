@@ -1170,11 +1170,6 @@ const afterLoader = start => {
   }
 };
 
-export const initHeroTitle = () => {
-  const title = document.querySelector('.hero__title');
-  if (title) afterLoader(() => title.classList.add('is-entering'));
-};
-
 export const initIntroTyping = () => {
   afterLoader(() => {
     document.querySelector('.hero__stats').classList.add('rules-entered');
@@ -1190,15 +1185,26 @@ export const initIntroTyping = () => {
       }, { once: true });
     });
   });
+  afterLoader(async () => {
+    await document.fonts.ready;
+    const ai = document.querySelector('.hero__title-ai');
+    const width = Math.ceil(ai.querySelector('span').getBoundingClientRect().width);
+    ai.style.setProperty('--hero-ai-width', `${width}px`);
+    const delay = parseFloat(css('--hero-typing-duration')) + parseFloat(css('--hero-ai-delay'));
+    setTimeout(() => {
+      ai.classList.add('is-flying');
+      setTimeout(() => ai.classList.add('is-impact'), parseFloat(css('--hero-ai-flight-duration')));
+    }, delay);
+  });
   if (!window.CSS?.highlights || !window.Highlight) return;
-  const elements = document.querySelectorAll('.hero-greeting, .hero-bio, .hero__stats dt, .hero__stats dd');
+  const elements = document.querySelectorAll('.hero__title, .hero-greeting, .hero-bio, .hero__stats dt, .hero__stats dd');
   const highlight = new Highlight();
   const groups = Array.from(elements, el => {
     el.classList.add('is-typing');
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) {
-      if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
+      if (walker.currentNode.textContent.trim() && !walker.currentNode.parentElement.closest('.hero__title-ai')) nodes.push(walker.currentNode);
     }
     const range = new Range();
     range.selectNodeContents(el);
