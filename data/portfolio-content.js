@@ -4024,6 +4024,11 @@ window.PORTFOLIO_CONTENT = {
               "width": "180px",
               "font-weight": "200"
             }
+          },
+          "[\"hero\",0,1,2,1,1]": {
+            "style": {
+              "letter-spacing": "-6px"
+            }
           }
         },
         "eis-sob.html": {
