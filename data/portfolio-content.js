@@ -3606,7 +3606,9 @@ window.PORTFOLIO_CONTENT = {
           },
           "[\"hero\",0,1,1,2]": {
             "style": {
-              "font-weight": "200"
+              "line-height": "1.2",
+              "font-size": "18px",
+              "font-weight": "300"
             }
           },
           "[\"patent-popup\",0,1,2]": {
