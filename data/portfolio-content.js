@@ -3982,6 +3982,11 @@ window.PORTFOLIO_CONTENT = {
             "style": {
               "font-weight": "600"
             }
+          },
+          "[\"hero\",0,1,1,1]": {
+            "attrs": {
+              "src": "assets/uploads/c5d3c11fa63f4764fde62dd481e2e44e071fc268ad49100d256c58d6c7455461.jpg"
+            }
           }
         },
         "eis-sob.html": {
