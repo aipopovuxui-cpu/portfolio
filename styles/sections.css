@@ -81,7 +81,7 @@ html.is-focus-scroll-locked { overflow-y: hidden; }
   pointer-events: none;
 }
 .hero__waveform-media, .hero__waveform-media img { display: block; width: 100%; }
-.hero__waveform-media img { height: auto; }
+.hero__waveform-media img { height: auto; filter: brightness(0) invert(1); opacity: .6; }
 .has-motion .hero__waveform:not(.is-entering):not(.has-arrived) .hero__waveform-media {
   opacity: 0;
 }
