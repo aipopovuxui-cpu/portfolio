@@ -450,7 +450,8 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"hero\",0,1,1,2]": {
         "text": {
-          "1": "с успешным опытом 13 лет в UX/UI,"
+          "1": "с опытом 13 лет в UX/UI, ",
+          "2": "изучаю и практикую AI Design"
         }
       },
       "[\"professional-experience\",0,1,2,4,0,1]": {
@@ -3604,7 +3605,9 @@ window.PORTFOLIO_CONTENT = {
             }
           },
           "[\"hero\",0,1,1,2]": {
-            "style": {}
+            "style": {
+              "font-weight": "200"
+            }
           },
           "[\"patent-popup\",0,1,2]": {
             "style": {
@@ -4014,6 +4017,15 @@ window.PORTFOLIO_CONTENT = {
           "[\"hero\",0,1,2,4]": {
             "style": {
               "border-radius": "8px"
+            }
+          },
+          "[\"hero\",0,1,1,3]": {
+            "style": {
+              "font-size": "16px",
+              "height": "40px",
+              "min-height": "46px",
+              "width": "180px",
+              "font-weight": "200"
             }
           }
         },
