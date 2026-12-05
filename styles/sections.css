@@ -186,6 +186,28 @@ body:has(> main > .hero)::before {
 .hero__portrait { grid-column: 1; grid-row: 2 / 4; width: var(--hero-card-size); height: var(--hero-card-height); object-fit: cover; border-radius: var(--hero-card-radius); }
 .hero__intro .hero-bio { grid-column: 2; grid-row: 2; align-self: end; }
 .hero__intro .hero__projects-button { grid-column: 2; grid-row: 3; inline-size: min(100%, var(--hero-projects-button-width)); }
+.hero__availability { display: none; }
+@media (min-width: 1101px) {
+  .hero__intro { grid-template-rows: auto minmax(min-content, 1fr) auto auto; }
+  .hero__intro .hero__portrait { grid-row: 2 / 5; }
+  .hero__intro .hero__projects-button { grid-row: 4; }
+  .hero__availability {
+    grid-area: 3 / 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--color-fg-muted-on-dark);
+    font: var(--hero-card-label);
+  }
+  .hero__availability .site-menu__status::after { content: "/"; }
+  .hero__availability a { font-weight: 600; }
+  .has-motion .hero__availability a { transition: color var(--dur-150) var(--ease-out); }
+  .hero__availability a:is(:hover, :focus-visible) { color: var(--color-fg-on-dark); }
+  .has-motion .hero__availability .site-menu__status::before {
+    animation: menu-live-pulse var(--menu-live-period) ease-in-out infinite;
+  }
+}
 .has-motion .hero__stats div:not(.is-entering):not(.has-arrived) { opacity: 0; }
 .hero__stats div.is-entering {
   animation: portrait-arrive var(--portrait-duration) var(--ease-out) both;

@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="styles/tokens.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/base.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/components.css?v=cursor-inversion">
-  <link rel="stylesheet" href="styles/sections.css?v=hero-stats-desktop">
+  <link rel="stylesheet" href="styles/sections.css?v=hero-availability">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -109,6 +109,10 @@
             <h2 class="hero-greeting">Привет!<br>Меня зовут Игорь</h2>
             <img class="hero__portrait" src="assets/img/hero/Igor%201.jpg" alt="Игорь" width="160" height="180">
             <p class="hero-bio">Я Senior Product Designer<br>с успешным опытом 12+ лет в UX/UI,<br>изучаю и практикую AI-driven Product Design</p>
+            <p class="hero__availability">
+              <span class="site-menu__status">Открыт для новых проектов</span>
+              <a href="https://t.me/+79533747780" target="_blank" rel="noopener">Telegram</a>
+            </p>
             <a class="showcase__button hero__projects-button" href="#projects-intro">Мои проекты</a>
           </div>
           <dl class="hero__stats hero__stats--four-on-desktop">
@@ -626,7 +630,7 @@
 
   <script src="data/portfolio-content.js?v=a06712318285"></script>
   <script src="js/portfolio-content.js?v=hero-projects-button" data-apply></script>
-  <script src="data/site-en.js?v=loader-progress"></script>
+  <script src="data/site-en.js?v=hero-availability"></script>
   <script src="js/site-language.js?v=menu-language"></script>
   <script type="module" src="js/main.js?v=header-offset-10"></script>
 </body>

@@ -8,6 +8,7 @@ window.PORTFOLIO_ENGLISH = {
   "Меню сайта": "Site menu",
   "Меню": "Menu",
   "Открыт для проектов": "Available for new projects",
+  "Открыт для новых проектов": "Available for new projects",
   "Закрыть меню": "Close menu",
   "Разделы портфолио": "Portfolio sections",
   "Обо мне": "About",
