@@ -190,15 +190,19 @@ body:has(> main > .hero)::before {
 @media (min-width: 1101px) {
   .hero__intro { grid-template-rows: auto minmax(min-content, 1fr) auto auto; }
   .hero__intro .hero__portrait { grid-row: 2 / 5; }
-  .hero__intro .hero__projects-button { grid-row: 4; }
+  .hero__intro .hero__projects-button {
+    grid-row: 4;
+    min-block-size: var(--hero-projects-button-height);
+    font: var(--hero-card-label);
+  }
   .hero__availability {
     grid-area: 3 / 2;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-8);
     color: var(--color-fg-muted-on-dark);
-    font: var(--hero-card-label);
+    font: var(--menu-small-type);
+    white-space: nowrap;
   }
   .hero__availability .site-menu__status::after { content: "/"; }
   .hero__availability a { font-weight: 600; }
