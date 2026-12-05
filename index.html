@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="styles/tokens.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/base.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/components.css?v=cursor-inversion">
-  <link rel="stylesheet" href="styles/sections.css?v=buttons-radius-8">
+  <link rel="stylesheet" href="styles/sections.css?v=hero-stats-desktop">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -111,11 +111,12 @@
             <p class="hero-bio">Я Senior Product Designer<br>с успешным опытом 12+ лет в UX/UI,<br>изучаю и практикую AI-driven Product Design</p>
             <a class="showcase__button hero__projects-button" href="#projects-intro">Мои проекты</a>
           </div>
-          <dl class="hero__stats">
-            <div><dt>Лет в UX/UI<br>дизайне</dt><dd>12+</dd></div>
-            <div><dt>Реализованных<br>проектов</dt><dd>35+</dd></div>
-            <div class="hero__stat--featured"><dt>Успешных<br>запусков</dt><dd>100%</dd><img class="hero__stat-mark" src="assets/img/hero/l1.png" width="90" height="90" alt=""></div>
-            <div><dt>Дизайн<br>системы</dt><dd>2</dd></div>
+          <dl class="hero__stats hero__stats--four-on-desktop">
+            <div class="hero__stat--compact-only"><dt>Лет в UX/UI<br>дизайне</dt><dd>12+</dd></div>
+            <div class="hero__stat--featured hero__stat--desktop-years"><dt>Лет в UX/UI<br>дизайне</dt><dd>13</dd><img class="hero__stat-mark" src="assets/img/hero/l1.png" width="90" height="90" alt=""></div>
+            <div class="hero__stat--projects"><dt>Реализованных<br>проектов</dt><dd>35+</dd></div>
+            <div class="hero__stat--featured hero__stat--compact-only"><dt>Успешных<br>запусков</dt><dd>100%</dd><img class="hero__stat-mark" src="assets/img/hero/l1.png" width="90" height="90" alt=""></div>
+            <div class="hero__stat--systems"><dt>Дизайн<br>системы</dt><dd>2</dd></div>
             <div class="hero__stat--outlined" tabindex="0" role="link" aria-label="Открыть патент в полном размере" aria-describedby="patent-popup"><dt>Авторский патент</dt><dd>1</dd><img class="hero__patent-arrow" src="assets/img/icons/arrow-up-right-svgrepo-com.svg" width="40" height="40" alt=""></div>
           </dl>
         </div>
