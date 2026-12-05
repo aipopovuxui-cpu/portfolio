@@ -287,6 +287,12 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .hero-stat-digit { display: block; height: 1lh; overflow: hidden; }
 .hero-stat-digit-strip, .hero-stat-digit-strip > span { display: block; }
 .hero-stat-digit-strip > span { height: 1lh; text-align: center; }
+.hero__stat--desktop-years dd { --years-digit-tracking: -.2em; }
+.hero__stat--desktop-years dd:not(:has(.hero-stat-reels)) {
+  letter-spacing: var(--years-digit-tracking);
+  padding-inline-end: calc(-1 * var(--years-digit-tracking));
+}
+.hero__stat--desktop-years .hero-stat-digit + .hero-stat-digit { margin-inline-start: var(--years-digit-tracking); }
 .hero__stats dt { text-align: start; font: var(--hero-card-label); letter-spacing: var(--hero-card-tracking); }
 .hero__chat {
   display: none;
