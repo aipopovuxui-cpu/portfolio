@@ -65,7 +65,7 @@ html:has(.site-loader) {
   rotate: 90deg;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-loader__brand, .site-loader__divider-slot, .site-loader__role {
+  .site-loader__brand, .site-loader__divider-slot {
     animation: loader-reveal var(--dur-300) var(--ease-sharp) both;
   }
   .site-loader__mark {
@@ -80,8 +80,10 @@ html:has(.site-loader) {
 @keyframes loader-mark-turn {
   to { transform: rotate(1turn); }
 }
-.site-loader__role {
-  font: var(--loader-role-type);
+.site-loader__percentage {
+  font: var(--loader-percentage-type);
+  font-variant-numeric: tabular-nums;
+  inline-size: 4ch;
   white-space: nowrap;
 }
 .site-loader.is-leaving { transform: translateY(-100%); }

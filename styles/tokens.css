@@ -297,8 +297,8 @@
   --loader-name-type: 600 34px/30px "Onest", Arial, sans-serif;
   --loader-layout-gap: 46px;
   --loader-divider-height: 98px;
-  --loader-role-type: 400 20px/19px "Onest", Arial, sans-serif;
-  --loader-layout-shift-x: -3.25vw;
+  --loader-percentage-type: 300 46px/1 "Onest", Arial, sans-serif;
+  --loader-layout-shift-x: 0px;
   --loader-layout-shift-y: 19px;
   --loader-layout-scale: 1;
   --site-header-top: 10px;

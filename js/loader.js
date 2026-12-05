@@ -15,17 +15,14 @@
       language = 'ru';
     }
   }
-  if (language === 'en') {
-    const layout = loader.querySelector('.site-loader__layout');
-    layout.lang = 'en';
-    layout.setAttribute('aria-label', "Igor Popov, Let's work together");
-    layout.querySelector('.site-loader__role').replaceChildren(
-      "Let's", document.createElement('br'), 'work', document.createElement('br'), 'together',
-    );
-  }
   const progressBar = loader.querySelector('.site-loader__progress');
+  const percentage = loader.querySelector('.site-loader__percentage');
+  if (language === 'en') {
+    progressBar.lang = 'en';
+    progressBar.setAttribute('aria-label', 'Loading progress');
+  }
   document.body.append(loader);
-  const startedAt = performance.now();
+  let startedAt;
   const holdDuration = 3000;
 
   const finish = () => {
@@ -35,20 +32,24 @@
   };
 
   const updateProgress = now => {
+    startedAt ??= now;
     const progress = Math.min(1, (now - startedAt) / holdDuration);
     progressBar.style.setProperty('--scroll-progress-value', progress);
     const value = String(Math.floor(progress * 100));
     if (progressBar.getAttribute('aria-valuenow') !== value) {
       progressBar.setAttribute('aria-valuenow', value);
+      percentage.textContent = `${value}%`;
     }
     if (progress < 1) {
       requestAnimationFrame(updateProgress);
       return;
     }
-    loader.classList.add('is-leaving');
-    document.dispatchEvent(new Event('loader-leaving'));
-    loader.addEventListener('transitionend', finish, { once: true });
-    setTimeout(finish, 1200);
+    setTimeout(() => {
+      loader.classList.add('is-leaving');
+      document.dispatchEvent(new Event('loader-leaving'));
+      loader.addEventListener('transitionend', finish, { once: true });
+      setTimeout(finish, 1200);
+    }, 180);
   };
   requestAnimationFrame(updateProgress);
 })();
