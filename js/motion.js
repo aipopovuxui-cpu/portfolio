@@ -1197,7 +1197,7 @@ export const initIntroTyping = () => {
     }, delay);
   });
   if (!window.CSS?.highlights || !window.Highlight) return;
-  const elements = document.querySelectorAll('.hero__title, .hero-greeting, .hero-bio, .hero__stats dt, .hero__stats dd');
+  const elements = document.querySelectorAll('.hero__title, .hero-greeting, .hero-bio, .hero__stats dt');
   const highlight = new Highlight();
   const groups = Array.from(elements, el => {
     el.classList.add('is-typing');
@@ -1225,11 +1225,6 @@ export const initIntroTyping = () => {
       }
       document.documentElement.style.setProperty('--typing-progress', progress);
       for (const { el, nodes, range } of groups) {
-        // The counters replace their text as their values increase.
-        if (el.tagName === 'DD') {
-          nodes[0] = el.firstChild;
-          range.setEnd(nodes[0], nodes[0].length);
-        }
         let visible = Math.ceil(nodes.reduce((sum, node) => sum + node.length, 0) * progress);
         for (const node of nodes) {
           if (visible <= node.length) {
@@ -1246,28 +1241,70 @@ export const initIntroTyping = () => {
 };
 
 export const initStatCount = () => {
-  const stats = Array.from(document.querySelectorAll('.hero__stats dd'), el => {
-    const label = el.textContent.trim();
-    const value = parseInt(label, 10);
-    const suffix = label.slice(String(value).length);
-    el.textContent = '0' + suffix;
-    return { el, value, suffix };
-  });
-  if (!stats.length) return;
+  const panel = document.querySelector('.hero__stats');
+  if (!panel || !Element.prototype.animate) return;
 
   const start = () => {
-    const started = performance.now();
-    const draw = now => {
-      const progress = Math.min(1, Math.max(0, (now - started) / 2000));
-      for (const { el, value, suffix } of stats) {
-        const text = Math.floor(value * progress) + suffix;
-        if (el.textContent !== text) el.textContent = text;
+    const reels = [];
+    const steps = 10;
+    const values = [];
+    for (const element of panel.querySelectorAll('dd')) {
+      const label = element.textContent.trim();
+      const match = /^(\d+)([+%]?)$/.exec(label);
+      if (!match) continue;
+      const [, digits, suffix] = match;
+      const accessible = document.createElement('span');
+      accessible.className = 'visually-hidden';
+      accessible.textContent = label;
+      const visual = document.createElement('span');
+      visual.className = 'hero-stat-reels';
+      visual.setAttribute('aria-hidden', 'true');
+      for (const digit of digits) {
+        const viewport = document.createElement('span');
+        viewport.className = 'hero-stat-digit';
+        const strip = document.createElement('span');
+        strip.className = 'hero-stat-digit-strip';
+        for (let step = 0; step <= steps; step++) {
+          const number = document.createElement('span');
+          number.textContent = String((Number(digit) + 10 - steps + step) % 10);
+          strip.append(number);
+        }
+        viewport.append(strip);
+        visual.append(viewport);
+        reels.push(strip);
       }
-      if (progress < 1) requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
+      visual.append(suffix);
+      element.replaceChildren(accessible, visual);
+      values.push({ element, visual, label });
+    }
+    const startTime = document.timeline.currentTime;
+    const animations = reels.map(strip => {
+      const animation = strip.animate(
+        [{ translate: '0 0' }, { translate: `0 ${-100 * steps / (steps + 1)}%` }],
+        { duration: 1800, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'both' }
+      );
+      if (startTime !== null) animation.startTime = startTime;
+      return animation;
+    });
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      for (const { element, visual, label } of values) {
+        if (visual.parentNode === element) element.textContent = label;
+      }
+    });
   };
-  afterLoader(start);
+
+  afterLoader(() => {
+    if (!matchMedia('(max-width: 768px)').matches || !('IntersectionObserver' in window)) {
+      start();
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      start();
+    }, { threshold: .12 });
+    observer.observe(panel);
+  });
 };
 
 export const initMotion = (hasGsap, lenis) => {

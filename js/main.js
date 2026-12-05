@@ -1,7 +1,7 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=hero-intro-arrival';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=hero-stat-reels';
 import { initDotCursor } from './cursor.js?v=cursor-contrast';
 
 const params = new URLSearchParams(location.search);
@@ -203,10 +203,8 @@ document.querySelectorAll('.project-dialog').forEach(dialog => {
   dialog.querySelector('.project-dialog__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 });
-if (motionOn) {
-  initStatCount();
-  initIntroTyping();
-}
+if (!isStatic && !reduce) initStatCount();
+if (motionOn) initIntroTyping();
 
 if (mobile && !isStatic && !reduce) {
   const career = document.querySelector('.career__stage');
