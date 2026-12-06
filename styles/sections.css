@@ -722,25 +722,24 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   }
   .has-skills-story :is(.skills-section__title, .skills-section__lead, .skills-card, .skills-story__portrait, .skills-story__lines) { position: absolute; }
   .has-skills-story :is(.skills-section__title, .skills-section__lead) {
-    inset-block-start: max(calc(var(--site-header-top) + var(--site-header-height)), calc(14% - var(--skills-story-header-lift)));
     opacity: var(--skills-story-intro, 0);
     filter: blur(calc((1 - var(--typing-progress, 1)) * var(--space-8)));
     translate: 0 calc((1 - var(--skills-story-intro, 0)) * var(--space-16));
     z-index: 1;
   }
   .has-skills-story .skills-section__title {
-    inset-inline-start: var(--hero-design-inset);
+    inset-block-start: max(calc(var(--site-header-top) + var(--site-header-height)), calc(14% - var(--skills-story-header-lift)));
+    inset-inline: 0;
+    text-align: center;
     font: var(--career-heading);
     letter-spacing: var(--career-tracking);
   }
   .has-skills-story .skills-section__lead {
-    /* The Tools header uses the right track of a 3fr / 2fr grid. */
-    --skills-story-lead-column: calc((100% - var(--hero-design-inset) - var(--section-inset-end) - var(--tools-grid-gap)) * .4);
-    inset-inline-start: calc(100% - var(--section-inset-end) - var(--skills-story-lead-column));
-    inline-size: min(var(--skills-story-lead-column), var(--tools-description-width));
+    inset-block-end: 27.2%;
     max-inline-size: none;
-    font: var(--skills-lead-type);
-    letter-spacing: var(--skills-lead-tracking);
+    text-wrap: wrap;
+    font: var(--skills-card-description-type);
+    letter-spacing: var(--skills-story-lead-tracking);
   }
   .has-skills-story .skills-section__cards { display: contents; }
   .has-skills-story .skills-card {
@@ -766,7 +765,11 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   .has-skills-story .skills-card:nth-child(2) { --skills-story-card-top: 43.7%; }
   .has-skills-story .skills-card:nth-child(3) { --skills-story-card-top: 60.2%; }
   .has-skills-story .skills-card:nth-child(4) { --skills-story-card-top: 76.7%; }
-  .has-skills-story .skills-card--ai { --skills-story-card-top: 42.5%; inset-inline-start: 70%; }
+  .has-skills-story .skills-card--ai { --skills-story-card-top: 42.5%; }
+  .has-skills-story :is(.skills-section__lead, .skills-card--ai) {
+    inset-inline-start: 70%;
+    inline-size: max(18%, var(--skills-story-ai-min-width));
+  }
   .has-skills-story .skills-card h3 {
     white-space: normal;
     overflow-wrap: anywhere;
