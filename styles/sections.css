@@ -66,7 +66,7 @@
 }
 .hero__screen.has-specialization-cue:not(.has-specialization-exited) .hero__scroll-cue--specialization {
   visibility: visible;
-  opacity: calc(.5 * var(--hero-specialization-opacity, 1));
+  opacity: calc(.5 * (1 - var(--hero-specialization-return, 0)));
 }
 .hero__waveform {
   grid-area: 1 / 1;
@@ -411,10 +411,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .expertise-chip--ai { width: var(--expertise-chip-ai-width); background: var(--hero-pink); }
 .expertise-copy { max-width: var(--expertise-copy-width); margin-block-start: var(--expertise-block-gap); }
 .expertise-copy p + p { margin-block-start: var(--expertise-paragraph-gap); }
-.hero.is-sequenced .hero__expertise {
-  opacity: var(--hero-specialization-opacity, 1);
-  filter: blur(var(--hero-specialization-blur, 0));
-}
 .has-motion .hero.is-sequenced .hero__expertise :is(.expertise-lead, .expertise-copy, .expertise-chip) {
   visibility: hidden;
   opacity: 0;
@@ -429,10 +425,13 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .has-motion .hero.is-sequenced .has-specialization-text .expertise-copy,
 .has-motion .hero.is-sequenced .hero__expertise .expertise-chip.is-visible {
   visibility: visible;
-  opacity: 1;
-  translate: 0 0;
-  filter: blur(0);
+  opacity: calc(1 - var(--hero-specialization-return, 0));
+  translate: 0 calc(var(--hero-specialization-return, 0) * var(--space-16));
+  filter: blur(calc(var(--hero-specialization-return, 0) * var(--space-16)));
   transition-timing-function: var(--ease-out);
+}
+.has-motion .hero.is-sequenced .hero__screen.is-specialization-returning :is(.expertise-lead, .expertise-copy, .expertise-chip, .hero__scroll-cue--specialization) {
+  transition-duration: 0s;
 }
 .expertise-portrait { display: none; }
 @media (min-width: 1101px) {

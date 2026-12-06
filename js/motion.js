@@ -549,6 +549,7 @@ const frameSequence = screen => {
   let inFlight = 0;
   let updatePending = false;
   let previousOffset = 0;
+  let previousScrollY = window.scrollY;
   let direction = 1;
   let portraitProgress = 0;
   let travelStart = { offset: 0, progress: 0 };
@@ -600,29 +601,34 @@ const frameSequence = screen => {
     target = 1 + Math.round(progress * (total - 1));
     screen.style.setProperty('--hero-expertise-shade-opacity', Math.max(0, 1 - (target - expertiseFrame) / 16));
     const exit = Math.min(1, Math.max(0, (offset - exitStart) / exitDistance));
-    const exitFog = Math.max(0, (exit - 0.45) / 0.55);
     screen.style.setProperty('--hero-exit-progress', exit);
-    screen.style.setProperty('--hero-specialization-opacity', 1 - exitFog);
-    screen.style.setProperty('--hero-specialization-blur', `calc(${exitFog} * var(--space-16))`);
     screen.classList.toggle('has-specialization-exited', exit === 1);
-    if (offset !== previousOffset) {
-      const nextDirection = offset < previousOffset ? -1 : 1;
+    const scrollY = window.scrollY;
+    if (Math.abs(scrollY - previousScrollY) >= 1) {
+      const nextDirection = scrollY < previousScrollY ? -1 : 1;
       if (nextDirection !== direction) {
         direction = nextDirection;
         travelStart = { offset: Math.min(previousOffset, exitStart), progress: portraitProgress };
         travelEnd = direction < 0 ? 0 : Math.max(arrivalOffset, Math.min(exitStart, travelStart.offset + holdDistance));
       }
-      previousOffset = offset;
+      previousScrollY = scrollY;
     }
+    previousOffset = offset;
     const travelDistance = travelEnd - travelStart.offset;
     const portion = travelDistance ? Math.min(1, Math.max(0, (offset - travelStart.offset) / travelDistance)) : 1;
     const travel = direction < 0 ? portion : portion * portion * (3 - 2 * portion);
     portraitProgress = travelStart.progress + ((direction < 0 ? 0 : 1) - travelStart.progress) * travel;
     portrait?.update(portraitProgress);
     const usesPortrait = portrait?.desktop.matches;
-    const expertiseActive = direction > 0 && target >= expertiseFrame + (usesPortrait ? 3 : 0)
+    const wasActive = screen.classList.contains('has-expertise');
+    const returning = direction < 0 && offset < exitStart;
+    const returnFog = returning ? Math.min(1, Math.max(0, (travelStart.offset - offset) / holdDistance)) : 0;
+    screen.style.setProperty('--hero-specialization-return', returnFog);
+    screen.classList.toggle('is-specialization-returning', returning);
+    const hasArrived = target >= expertiseFrame + (usesPortrait ? 3 : 0)
       && (!usesPortrait || portraitProgress === 1);
-    if (screen.classList.contains('has-expertise') !== expertiseActive) {
+    const expertiseActive = offset >= exitStart || (returning ? wasActive && returnFog < 1 : hasArrived);
+    if (wasActive !== expertiseActive) {
       screen.classList.toggle('has-expertise', expertiseActive);
       screen.dispatchEvent(new Event('frame-expertise-change'));
     }
@@ -659,15 +665,15 @@ const frameSequence = screen => {
   const switchMode = () => {
     section.classList.toggle('is-sequenced', !mobile.matches);
     if (mobile.matches) {
-      screen.classList.remove('has-scrolled', 'has-expertise', 'has-specialization-exited');
+      screen.classList.remove('has-scrolled', 'has-expertise', 'has-specialization-exited', 'is-specialization-returning');
       previousOffset = 0;
+      previousScrollY = window.scrollY;
       direction = 1;
       portraitProgress = 0;
       travelStart = { offset: 0, progress: 0 };
       travelEnd = arrivalOffset;
       screen.style.removeProperty('--hero-exit-progress');
-      screen.style.removeProperty('--hero-specialization-opacity');
-      screen.style.removeProperty('--hero-specialization-blur');
+      screen.style.removeProperty('--hero-specialization-return');
       screen.dispatchEvent(new Event('frame-expertise-change'));
       if (!image.hasAttribute('data-portfolio-still')) image.src = originalSource;
       return;

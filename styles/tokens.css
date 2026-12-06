@@ -580,13 +580,13 @@
   --menu-panel-top: calc(74px + var(--site-header-top));
   --menu-panel-width: 370px;
   --menu-panel-padding: 26px 39px 24px 20px;
-  --menu-panel-radius: var(--radius-l);
+  --menu-panel-radius: var(--space-8);
   --menu-panel-right-gap: 10px;
   --menu-row-height: 55px;
   --menu-row-inset: 19px;
   --menu-number-width: 31px;
   --menu-muted-ink: #a6a6a6;
-  --menu-row-active: #48464D;
+  --menu-row-active: #1c1c1c;
   --menu-separator: #404040;
   --menu-border-width: 1px;
   --menu-reveal-offset: 12px;
