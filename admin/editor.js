@@ -645,6 +645,11 @@
     doc.head.prepend(base);
     doc.documentElement.dataset.editorPage = page;
     doc.documentElement.dataset.editorDevice = device;
+    if (device === 'desktop') {
+      const expertise = doc.querySelector('#expertise');
+      expertise?.classList.add('has-skills-story', 'is-story-preview');
+      expertise?.querySelector('.skills-story__portrait')?.classList.add('is-front-facing');
+    }
     const guide = doc.createElement('style');
     guide.textContent = '[data-editor-selected]{outline:2px solid #ff0051;outline-offset:-2px} ' +
       'html,body{cursor:auto!important} dialog[data-editor-open]{position:fixed;inset:10% 5% auto;z-index:9999;visibility:visible;opacity:1} ' +

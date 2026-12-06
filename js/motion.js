@@ -296,7 +296,6 @@ const expertiseStory = stage => {
   const flashLayer = document.createElement('span');
   flashLayer.className = 'skills-story__flash';
   portrait.append(flashLayer);
-  front.src = front.dataset.motionSrc;
   const textGroups = cards.map(card => [...card.querySelectorAll('h3, p')].map(el => expertiseTyping(el)));
   textGroups[0].push(...[...stage.querySelectorAll('.skills-section__title, .skills-section__lead')].map(el => expertiseTyping(el)));
   const typing = cards.map(() => false);
@@ -341,7 +340,8 @@ const expertiseStory = stage => {
     const step = clamp(-top / travel) * 10.45;
     stage.classList.toggle('has-moving-lines', step > 3.5 && top > -travel - height);
     const leaving = clamp((-top - travel) / (height * .08));
-    stage.style.setProperty('--skills-story-cue', .45 * ease((step - 8.35) / .25) * (1 - ease(leaving)));
+    const cue = section.classList.contains('has-expertise-menu-entry') ? 1 : ease((step - 8.35) / .25);
+    stage.style.setProperty('--skills-story-cue', .45 * cue * (1 - ease(leaving)));
     if (step === lastStep) return;
     lastStep = step;
 

@@ -94,6 +94,8 @@
   --skills-story-dash-speed: 1.15s;
   --skills-portrait-shadow: 0 28px 72px 12px;
   --skills-story-title-offset: 10px;
+  --skills-story-compact-description: 400 clamp(12px, 1.8dvh, 14px)/1.15 var(--font-hero-side);
+  --skills-story-compact-title: 400 clamp(16px, 2.7dvh, 20px)/1.15 var(--font-hero-side);
   --skills-portrait-radius: 8px;
   --skills-story-description: 400 clamp(13px, 1.8dvh, 16px)/1.2 var(--font-hero-side);
   --skills-story-heading: 400 clamp(36px, 3.65vw, 72px)/1 var(--font-hero-side);
