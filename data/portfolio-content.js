@@ -445,7 +445,7 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"hero\",0,1,1,2]": {
         "text": {
-          "1": "с опытом 13 лет в UX/UI, ",
+          "1": "с опытом 12+ лет в UX/UI, ",
           "2": "изучаю и практикую AI Design"
         }
       },
@@ -462,6 +462,11 @@ window.PORTFOLIO_CONTENT = {
       },
       "[\"hero-specialization\",1,2,0]": {
         "removed": true
+      },
+      "[\"hero\",0,1,2,1,1]": {
+        "text": {
+          "0": "12+"
+        }
       }
     },
     "case-2.html": {
