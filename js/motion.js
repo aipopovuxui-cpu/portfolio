@@ -537,6 +537,18 @@ const frameSequence = screen => {
   const portrait = specializationPortrait(screen, specialization);
   const fadeDistance = parseFloat(css('--hero-fade-distance'));
   const sideBlocks = screen.querySelectorAll('.hero__intro, .hero__stats');
+  const scrollItems = [...screen.querySelectorAll('.hero__intro > :is(.hero-greeting, .hero-bio, .hero__projects-button), .hero__stats > div')];
+  const fastest = parseFloat(css('--hero-scroll-item-fast'));
+  const slowest = parseFloat(css('--hero-scroll-item-slow'));
+  const timings = scrollItems.map((_, index) => fastest + (slowest - fastest) * index / Math.max(1, scrollItems.length - 1));
+  for (let index = timings.length - 1; index > 0; index--) {
+    const pick = Math.floor(Math.random() * (index + 1));
+    [timings[index], timings[pick]] = [timings[pick], timings[index]];
+  }
+  scrollItems.forEach((element, index) => {
+    element.classList.add('hero-scroll-item');
+    element.style.setProperty('--hero-item-duration', timings[index]);
+  });
   const stats = screen.querySelector('.hero__stats');
   const chat = screen.querySelector('.hero__chat');
   const loaded = new Set([1]);
@@ -599,6 +611,7 @@ const frameSequence = screen => {
     screen.classList.toggle('has-scrolled', offset > 0);
     screen.style.setProperty('--hero-opacity', Math.max(0, 1 - offset / fadeDistance));
     screen.style.setProperty('--hero-side-progress', Math.min(1, offset / window.innerHeight));
+    screen.style.setProperty('--hero-item-scroll', Math.min(1, offset / Math.min(window.innerHeight, arrivalOffset)));
     const progress = Math.min(1, offset / distance);
     target = 1 + Math.round(progress * (total - 1));
     screen.style.setProperty('--hero-expertise-shade-opacity', Math.max(0, 1 - (target - expertiseFrame) / 16));
