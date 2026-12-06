@@ -680,7 +680,19 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .has-motion .proof__tile.is-visible,
 .has-motion .proof__panel.is-visible,
 .career.is-interactive .career__stage.is-visible { opacity: 1; translate: 0 0; }
-.skills-story__portrait, .skills-story__lines { display: none; }
+.skills-story__portrait, .skills-story__lines, .skills-story__transfer { display: none; }
+.skills-story__transfer.is-visible {
+  display: block;
+  position: fixed;
+  z-index: var(--z-content);
+  max-inline-size: none;
+  translate: 0 -50%;
+  object-fit: cover;
+  border-radius: var(--hero-card-radius);
+  pointer-events: none;
+}
+.hero__screen.has-portrait-journey .expertise-portrait.is-transferring,
+.has-skills-story .skills-story__portrait.is-awaiting-transfer { visibility: hidden; }
 .has-skills-story .skills-card { opacity: 1; translate: none; }
 @media (min-width: 1101px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .has-skills-story { min-block-size: calc(100dvh + var(--skills-story-runway)); }
