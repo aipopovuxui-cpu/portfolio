@@ -728,7 +728,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     z-index: 1;
   }
   .has-skills-story .skills-section__title {
-    inset-block-start: max(calc(var(--site-header-top) + var(--site-header-height)), calc(14% - var(--skills-story-header-lift)));
+    inset-block-start: calc(max(calc(var(--site-header-top) + var(--site-header-height)), calc(14% - var(--skills-story-header-lift))) + var(--space-20));
     inset-inline: 0;
     text-align: center;
     font: var(--career-heading);
