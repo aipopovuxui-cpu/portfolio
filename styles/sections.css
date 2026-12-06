@@ -1673,10 +1673,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   background: var(--case-page-background);
   color: var(--showcase-ink);
 }
-.case-page .site-header {
-  background: var(--color-bg-page);
-  box-shadow: var(--case-header-shadow);
-}
 .case-page > .scroll-progress { z-index: calc(var(--z-header) + 1); }
 .case-layout {
   --case-sticky-height: calc(100dvh - var(--case-header-offset) - var(--case-column-gap) - var(--space-4));
