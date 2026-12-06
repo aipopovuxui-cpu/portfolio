@@ -175,8 +175,15 @@ body:has(> main > .hero)::before {
     translate: none;
     opacity: 1;
   }
-  .hero.is-sequenced .hero-scroll-item {
-    --hero-item-progress: min(1, var(--hero-item-scroll, 0) / var(--hero-item-duration));
+  .hero-greeting { --hero-item-duration: .96; }
+  .hero-bio { --hero-item-duration: .54; }
+  .hero__projects-button { --hero-item-duration: .78; }
+  .hero__stat--desktop-years { --hero-item-duration: .60; }
+  .hero__stat--projects { --hero-item-duration: .72; }
+  .hero__stat--systems { --hero-item-duration: .84; }
+  .hero__stat--outlined { --hero-item-duration: .90; }
+  .hero.is-sequenced :is(.hero__intro > :is(.hero-greeting, .hero-bio, .hero__projects-button), .hero__stats > div) {
+    --hero-item-progress: min(1, var(--hero-item-scroll, 0) / var(--hero-item-duration, 1));
     --hero-item-alpha: calc(1 - var(--hero-item-progress));
     transform: translateY(calc(var(--hero-item-progress) * var(--hero-side-shift, 0px)));
     opacity: var(--hero-item-alpha);
@@ -423,26 +430,23 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .expertise-chip--ai { width: var(--expertise-chip-ai-width); background: var(--hero-pink); }
 .expertise-copy { max-width: var(--expertise-copy-width); margin-block-start: var(--expertise-block-gap); }
 .expertise-copy p + p { margin-block-start: var(--expertise-paragraph-gap); }
-.has-motion .hero.is-sequenced .hero__expertise :is(.expertise-lead, .expertise-copy, .expertise-chip) {
+.has-motion .hero.is-sequenced .hero__expertise :is(.expertise-lead, .expertise-copy > p, .expertise-chip) {
   visibility: hidden;
   opacity: 0;
-  translate: 0 var(--space-16);
+  transform: translateY(var(--space-32));
   filter: blur(var(--space-16));
-  transition-property: opacity, translate, filter, visibility;
+  transition-property: opacity, transform, filter, visibility;
   transition-duration: var(--expertise-duration);
   transition-timing-function: var(--ease-out);
 }
-.has-motion .hero.is-sequenced .hero__expertise .expertise-chip { translate: 0 var(--skills-entrance-shift); }
-.has-motion .hero.is-sequenced .has-specialization-text .expertise-lead,
-.has-motion .hero.is-sequenced .has-specialization-text .expertise-copy,
-.has-motion .hero.is-sequenced .hero__expertise .expertise-chip.is-visible {
+.has-motion .hero.is-sequenced .hero__expertise :is(.expertise-lead, .expertise-copy > p, .expertise-chip).is-visible {
+  --hero-specialization-item-return: clamp(0, (var(--hero-specialization-return, 0) - var(--hero-specialization-exit-delay, 0)) / var(--hero-specialization-exit-window), 1);
   visibility: visible;
-  opacity: calc(1 - var(--hero-specialization-return, 0));
-  translate: 0 calc(var(--hero-specialization-return, 0) * var(--space-32));
-  filter: blur(calc(var(--hero-specialization-return, 0) * var(--space-16)));
-  transition-timing-function: var(--ease-out);
+  opacity: calc(1 - var(--hero-specialization-item-return));
+  transform: translateY(calc(var(--hero-specialization-item-return) * var(--space-32)));
+  filter: blur(calc(var(--hero-specialization-item-return) * var(--space-16)));
 }
-.has-motion .hero.is-sequenced .hero__screen.is-specialization-returning :is(.expertise-lead, .expertise-copy, .expertise-chip, .hero__scroll-cue--specialization) {
+.has-motion .hero.is-sequenced .hero__screen.is-specialization-returning :is(.expertise-lead, .expertise-copy > p, .expertise-chip, .hero__scroll-cue--specialization) {
   transition-duration: 0s;
 }
 .expertise-portrait { display: none; }

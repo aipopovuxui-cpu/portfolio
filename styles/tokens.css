@@ -322,9 +322,8 @@
   --dur-900: 900ms;
   --reveal-y: 24px;
   --hero-scroll-distance: 3000px;
-  --hero-scroll-item-fast: .48;
-  --hero-scroll-item-slow: .96;
   --hero-specialization-hold-distance: 300px;
+  --hero-specialization-exit-window: .8;
   --hero-exit-drift: 50%;
   --hero-focus-chart-duration: 900ms;
   --hero-focus-chart-stagger: 100ms;

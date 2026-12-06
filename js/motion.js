@@ -431,8 +431,8 @@ export const initRecommendations = autoplay => {
 
 const frameExpertise = el => {
   const screen = el.closest('.hero__screen');
-  const text = Array.from(el.querySelectorAll('.expertise-lead, .expertise-copy p'), expertiseTyping);
-  const chips = Array.from(el.querySelectorAll('.expertise-chip'), chip => ({ chip, type: expertiseTyping(chip) }));
+  const elements = [...el.querySelectorAll('.expertise-lead, .expertise-copy > p'), ...el.querySelectorAll('.expertise-chip')];
+  const parts = elements.map(element => ({ element, type: expertiseTyping(element) }));
   let active = false;
   let timers = [];
   const update = () => {
@@ -443,24 +443,26 @@ const frameExpertise = el => {
     timers = [];
     screen.classList.remove('has-specialization-cue');
     screen.classList.toggle('has-specialization-text', next);
-    text.forEach(type => type(next ? 1 : 0));
     if (!next) {
-      chips.forEach(({ chip, type }) => {
-        chip.classList.remove('is-visible');
+      parts.forEach(({ element, type }) => {
+        element.classList.remove('is-visible');
         type(0);
       });
       return;
     }
     const stagger = parseFloat(css('--hero-expertise-chip-stagger'));
-    chips.forEach(({ chip, type }, index) => {
+    const visibleParts = parts.filter(({ element }) => element.getClientRects().length);
+    const lastIndex = Math.max(0, visibleParts.length - 1);
+    const exitStagger = 1 - parseFloat(css('--hero-specialization-exit-window'));
+    visibleParts.forEach(({ element, type }, index) => {
+      element.style.setProperty('--hero-specialization-exit-delay', lastIndex ? exitStagger * (1 - index / lastIndex) : 0);
       timers.push(setTimeout(() => {
-        chip.classList.add('is-visible');
+        element.classList.add('is-visible');
         type(1);
       }, stagger * index));
     });
     const revealTime = Math.max(parseFloat(css('--expertise-duration')) * 1000, parseFloat(css('--skills-type-duration')));
-    const lastChipDelay = Math.max(0, chips.length - 1) * stagger;
-    timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), revealTime + lastChipDelay));
+    timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), revealTime + lastIndex * stagger));
   };
   ready(el);
   screen.addEventListener('frame-expertise-change', update);
@@ -537,18 +539,6 @@ const frameSequence = screen => {
   const portrait = specializationPortrait(screen, specialization);
   const fadeDistance = parseFloat(css('--hero-fade-distance'));
   const sideBlocks = screen.querySelectorAll('.hero__intro, .hero__stats');
-  const scrollItems = [...screen.querySelectorAll('.hero__intro > :is(.hero-greeting, .hero-bio, .hero__projects-button), .hero__stats > div')];
-  const fastest = parseFloat(css('--hero-scroll-item-fast'));
-  const slowest = parseFloat(css('--hero-scroll-item-slow'));
-  const timings = scrollItems.map((_, index) => fastest + (slowest - fastest) * index / Math.max(1, scrollItems.length - 1));
-  for (let index = timings.length - 1; index > 0; index--) {
-    const pick = Math.floor(Math.random() * (index + 1));
-    [timings[index], timings[pick]] = [timings[pick], timings[index]];
-  }
-  scrollItems.forEach((element, index) => {
-    element.classList.add('hero-scroll-item');
-    element.style.setProperty('--hero-item-duration', timings[index]);
-  });
   const stats = screen.querySelector('.hero__stats');
   const chat = screen.querySelector('.hero__chat');
   const loaded = new Set([1]);
