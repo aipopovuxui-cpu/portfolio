@@ -1247,7 +1247,6 @@ export const initStatCount = () => {
   const start = () => {
     const reels = [];
     const steps = 10;
-    const values = [];
     for (const element of panel.querySelectorAll('dd')) {
       const label = element.textContent.trim();
       const match = /^(\d+)([+%]?)$/.exec(label);
@@ -1275,7 +1274,6 @@ export const initStatCount = () => {
       }
       visual.append(suffix);
       element.replaceChildren(accessible, visual);
-      values.push({ element, visual, label });
     }
     const startTime = document.timeline.currentTime;
     const animations = reels.map(strip => {
@@ -1287,9 +1285,8 @@ export const initStatCount = () => {
       return animation;
     });
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-      for (const { element, visual, label } of values) {
-        if (visual.parentNode === element) element.textContent = label;
-      }
+      for (const strip of reels) strip.replaceWith(strip.lastElementChild);
+      for (const animation of animations) animation.cancel();
     });
   };
 

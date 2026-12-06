@@ -4025,11 +4025,6 @@ window.PORTFOLIO_CONTENT = {
               "font-weight": "200"
             }
           },
-          "[\"hero\",0,1,2,1,1]": {
-            "style": {
-              "letter-spacing": "-6px"
-            }
-          },
           "[\"hero\",0,1,1,1,1]": {
             "style": {
               "border-radius": "8px"
