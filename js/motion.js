@@ -442,9 +442,15 @@ const frameExpertise = el => {
     timers.forEach(clearTimeout);
     timers = [];
     screen.classList.remove('has-specialization-cue');
-    text.forEach(type => type(next ? 1 : 0));
     const order = next ? chips : [...chips].reverse();
     const stagger = parseFloat(css('--hero-expertise-chip-stagger'));
+    const lastChipDelay = Math.max(0, order.length - 1) * stagger;
+    const showText = () => {
+      screen.classList.toggle('has-specialization-text', next);
+      text.forEach(type => type(next ? 1 : 0));
+    };
+    if (next) showText();
+    else timers.push(setTimeout(showText, lastChipDelay));
     order.forEach(({ chip, type }, index) => {
       timers.push(setTimeout(() => {
         chip.classList.toggle('is-visible', next);
@@ -453,8 +459,7 @@ const frameExpertise = el => {
     });
     if (next) {
       const revealTime = Math.max(parseFloat(css('--expertise-duration')) * 1000, parseFloat(css('--skills-type-duration')));
-      const cueDelay = revealTime + Math.max(0, order.length - 1) * stagger;
-      timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), cueDelay));
+      timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), revealTime + lastChipDelay));
     }
   };
   ready(el);
