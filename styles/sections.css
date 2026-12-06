@@ -704,7 +704,6 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     padding: 0;
     overflow: clip;
     isolation: isolate;
-    background: var(--skills-surface);
   }
   .has-skills-story :is(.skills-section__title, .skills-section__lead, .skills-card, .skills-story__portrait, .skills-story__lines) { position: absolute; }
   .has-skills-story :is(.skills-section__title, .skills-section__lead) {
