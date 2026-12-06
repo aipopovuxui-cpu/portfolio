@@ -284,7 +284,7 @@ const expertiseType = el => {
 const expertiseStory = stage => {
   const section = stage.closest('#expertise');
   const cards = [...stage.querySelectorAll('.skills-card')];
-  const lines = [...stage.querySelectorAll('.skills-story__lines path')];
+  const lines = [...stage.querySelectorAll('.skills-story__line-reveal')];
   const motion = matchMedia('(min-width: 1101px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
   if (!motion.matches) return;
   section.classList.add('has-skills-story');
@@ -339,6 +339,7 @@ const expertiseStory = stage => {
 
     portrait.classList.toggle('is-awaiting-transfer', Boolean(origin && top > 0));
     const step = clamp(-top / travel) * 10.45;
+    stage.classList.toggle('has-moving-lines', step > 3.5 && top > -travel - height);
     const leaving = clamp((-top - travel) / (height * .08));
     stage.style.setProperty('--skills-story-cue', .45 * ease((step - 8.35) / .25) * (1 - ease(leaving)));
     if (step === lastStep) return;

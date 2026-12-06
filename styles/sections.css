@@ -797,14 +797,26 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     animation: loader-mark-turn var(--hero-stat-mark-period) linear infinite;
   }
   .has-skills-story .skills-card--ai::after { inset-inline-start: -8.3%; }
-  .skills-story__lines path {
+  .skills-story__line-reveal {
+    fill: none;
+    stroke: white;
+    stroke-width: 6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--skills-story-line, 0));
+  }
+  .skills-story__line {
     fill: none;
     stroke: var(--skills-story-line-color);
     stroke-width: 1;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - var(--skills-story-line, 0));
+    stroke-dasharray: var(--skills-story-dash) var(--skills-story-dash-gap);
+    vector-effect: non-scaling-stroke;
+    animation: skills-story-dash-travel var(--skills-story-dash-speed) linear infinite paused;
+  }
+  .has-moving-lines .skills-story__line { animation-play-state: running; }
+  @keyframes skills-story-dash-travel {
+    to { stroke-dashoffset: calc(-1 * (var(--skills-story-dash) + var(--skills-story-dash-gap))); }
   }
 }
 .has-motion .tools__tile.is-visible { transition-duration: var(--tools-entry-duration); }
