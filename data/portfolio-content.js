@@ -467,6 +467,11 @@ window.PORTFOLIO_CONTENT = {
         "text": {
           "0": "12+"
         }
+      },
+      "[\"hero-specialization\",1,0,0]": {
+        "text": {
+          "0": "Enterprise"
+        }
       }
     },
     "case-2.html": {
