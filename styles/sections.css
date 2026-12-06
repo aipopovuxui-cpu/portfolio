@@ -193,6 +193,12 @@ body:has(> main > .hero)::before {
 }
 @media (min-width: 1101px) {
   .hero__intro .hero__projects-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    padding: calc((var(--hero-projects-button-height) - var(--showcase-button-arrow-size)) / 2);
     min-block-size: var(--hero-projects-button-height);
     font: var(--hero-card-label);
   }

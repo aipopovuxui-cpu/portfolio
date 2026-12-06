@@ -4022,9 +4022,6 @@ window.PORTFOLIO_CONTENT = {
           "[\"hero\",0,1,1,3]": {
             "style": {
               "font-size": "16px",
-              "height": "40px",
-              "min-height": "46px",
-              "width": "180px",
               "font-weight": "200"
             }
           },
