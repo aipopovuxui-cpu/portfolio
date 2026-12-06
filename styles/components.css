@@ -228,9 +228,9 @@ body:has(.patent-popup.is-visible) .site-header { filter: blur(var(--patent-back
 .patent-popup__description { margin-block-start: var(--patent-description-gap); }
 .patent-popup__image { height: var(--patent-image-height); border: 1px solid var(--patent-image-border); box-shadow: var(--patent-image-shadow); overflow: hidden; }
 .patent-popup__image img { display: block; width: 100%; height: var(--patent-document-height); object-fit: fill; }
-.patent-popup__card { position: absolute; inset-inline-start: var(--patent-card-x); inset-block-start: var(--patent-card-y); display: flex; flex-direction: column; justify-content: space-between; width: var(--hero-card-size); height: var(--hero-card-height); padding: var(--hero-card-pad); border: 1px solid var(--hero-card-outline); border-radius: var(--hero-card-radius); background: var(--hero-pink); color: var(--color-fg-on-dark); opacity: 0; transition: opacity var(--menu-slide-duration) var(--ease-out); }
+.patent-popup__card { position: absolute; inset-inline-start: var(--patent-card-x); inset-block-start: var(--patent-card-y); display: flex; flex-direction: column; justify-content: space-between; width: var(--hero-card-size); height: var(--hero-card-height); padding: var(--hero-card-pad); border: 1px solid var(--hero-card-outline); border-radius: var(--button-radius); background: var(--hero-pink); color: var(--color-fg-on-dark); opacity: 0; transition: opacity var(--menu-slide-duration) var(--ease-out); }
 .patent-popup.is-visible .patent-popup__card { opacity: 1; }
-.patent-popup__card span { font: var(--hero-value); }
+.patent-popup__card > span { font: var(--hero-value); font-variant-numeric: tabular-nums; }
 .patent-popup__card p { font: var(--hero-card-label); letter-spacing: var(--hero-card-tracking); }
 .patent-popup__card img { position: absolute; inset-block-start: var(--hero-card-pad); inset-inline-end: var(--hero-card-pad); width: var(--patent-arrow-size); height: var(--patent-arrow-size); }
 @media (max-width: 1100px) {
