@@ -281,6 +281,50 @@ const expertiseType = el => {
   watchExpertiseThreshold(el, active => animate(active ? 1 : 0));
 };
 
+const expertiseStory = stage => {
+  const section = stage.closest('#expertise');
+  const cards = [...stage.querySelectorAll('.skills-card')];
+  const lines = [...stage.querySelectorAll('.skills-story__lines path')];
+  const motion = matchMedia('(min-width: 1101px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  if (!motion.matches) return;
+  section.classList.add('has-skills-story');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  };
+  let pending = false;
+  const draw = () => {
+    pending = false;
+    if (!motion.matches) return;
+    const travel = section.offsetHeight - stage.offsetHeight;
+    const step = clamp(-section.getBoundingClientRect().top / Math.max(1, travel)) * 8.45;
+    const center = ease((step - 1) / 2);
+    const zoomProgress = clamp(step - 3);
+    const zoom = zoomProgress ** 3 * (10 + zoomProgress * (-15 + 6 * zoomProgress));
+    stage.style.setProperty('--skills-story-y', `${-12 + 62 * ease(step)}%`);
+    stage.style.setProperty('--skills-story-x', `${8 + 42 * center}%`);
+    stage.style.setProperty('--skills-story-swap', ease((step - 2.15) / .85));
+    stage.style.setProperty('--skills-story-width', `${9.5 + 7.5 * zoom}%`);
+    stage.style.setProperty('--skills-story-height', `${20 + 18 * zoom}%`);
+    cards.forEach((card, index) => {
+      const progress = step - 3.5 - index;
+      const reveal = ease((progress - .55) / .4);
+      lines[index]?.style.setProperty('--skills-story-line', clamp(progress / .55));
+      card.style.setProperty('--skills-story-card', reveal);
+      if (!index) stage.style.setProperty('--skills-story-intro', reveal);
+    });
+  };
+  const schedule = () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(draw);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  draw();
+};
+
 const expertiseCards = (el, afterSchedule) => {
   const cards = Array.from(el.children, card => ({
     card,
@@ -1345,9 +1389,12 @@ export const initStatCount = ({ animate = true } = {}) => {
 };
 
 export const initMotion = (hasGsap, lenis) => {
+  const expertise = document.querySelector('#expertise > .skills-section');
+  if (expertise) expertiseStory(expertise);
   if (hasGsap) gsap.config({ nullTargetWarn: false });
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   document.querySelectorAll('[data-reveal]').forEach(el => {
+    if (el.closest('.has-skills-story .skills-section')) { ready(el); return; }
     const name = el.dataset.reveal;
     const fn = PRESETS[name];
     if (!fn) { console.warn(`motion: приёма "${name}" нет в реестре (docs/motion.md)`); ready(el); return; }
