@@ -722,14 +722,26 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   }
   .has-skills-story :is(.skills-section__title, .skills-section__lead, .skills-card, .skills-story__portrait, .skills-story__lines) { position: absolute; }
   .has-skills-story :is(.skills-section__title, .skills-section__lead) {
-    inset-block-start: 16%;
+    inset-block-start: 14%;
     opacity: var(--skills-story-intro, 0);
     filter: blur(calc((1 - var(--typing-progress, 1)) * var(--space-8)));
     translate: 0 calc((1 - var(--skills-story-intro, 0)) * var(--space-16));
     z-index: 1;
   }
-  .has-skills-story .skills-section__title { inset-inline-start: 39.8%; inset-block-start: calc(16% - var(--space-8)); font: var(--skills-story-heading); }
-  .has-skills-story .skills-section__lead { inset-inline-start: 70%; inline-size: 18%; font: var(--skills-card-description-type); }
+  .has-skills-story .skills-section__title {
+    inset-inline-start: var(--hero-design-inset);
+    font: var(--career-heading);
+    letter-spacing: var(--career-tracking);
+  }
+  .has-skills-story .skills-section__lead {
+    /* The Tools header uses the right track of a 3fr / 2fr grid. */
+    --skills-story-lead-column: calc((100% - var(--hero-design-inset) - var(--section-inset-end) - var(--tools-grid-gap)) * .4);
+    inset-inline-start: calc(100% - var(--section-inset-end) - var(--skills-story-lead-column));
+    inline-size: min(var(--skills-story-lead-column), var(--tools-description-width));
+    max-inline-size: none;
+    font: var(--skills-lead-type);
+    letter-spacing: var(--skills-lead-tracking);
+  }
   .has-skills-story .skills-section__cards { display: contents; }
   .has-skills-story .skills-card {
     display: flex;
@@ -750,10 +762,10 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     transition: none;
     z-index: 1;
   }
-  .has-skills-story .skills-card:nth-child(1) { --skills-story-card-top: 16%; }
-  .has-skills-story .skills-card:nth-child(2) { --skills-story-card-top: 32.5%; }
-  .has-skills-story .skills-card:nth-child(3) { --skills-story-card-top: 49%; }
-  .has-skills-story .skills-card:nth-child(4) { --skills-story-card-top: 65.5%; }
+  .has-skills-story .skills-card:nth-child(1) { --skills-story-card-top: 27.2%; }
+  .has-skills-story .skills-card:nth-child(2) { --skills-story-card-top: 43.7%; }
+  .has-skills-story .skills-card:nth-child(3) { --skills-story-card-top: 60.2%; }
+  .has-skills-story .skills-card:nth-child(4) { --skills-story-card-top: 76.7%; }
   .has-skills-story .skills-card--ai { --skills-story-card-top: 42.5%; inset-inline-start: 70%; }
   .has-skills-story .skills-card h3 {
     white-space: normal;

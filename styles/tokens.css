@@ -98,7 +98,6 @@
   --skills-story-compact-title: 400 clamp(16px, 2.7dvh, 20px)/1.15 var(--font-hero-side);
   --skills-portrait-radius: 8px;
   --skills-story-description: 400 clamp(13px, 1.8dvh, 16px)/1.2 var(--font-hero-side);
-  --skills-story-heading: 400 clamp(36px, 3.65vw, 72px)/1 var(--font-hero-side);
   --skills-surface: #ffffff;
   --skills-ink: #2a2a2a;
   --skills-card-surface: #f2f2f2;
