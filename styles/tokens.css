@@ -87,7 +87,8 @@
   --experience-text: 400 20px/28px var(--font-hero-side);
   --experience-note-size: 16px;
   --experience-note-leading: 20px;
-  --skills-story-runway: 150dvh;
+  --skills-story-runway: 300dvh;
+  --skills-portrait-radius: 8px;
   --skills-story-description: 400 clamp(13px, 1.8dvh, 16px)/1.2 var(--font-hero-side);
   --skills-story-heading: 400 clamp(36px, 3.65vw, 72px)/1 var(--font-hero-side);
   --skills-surface: #ffffff;

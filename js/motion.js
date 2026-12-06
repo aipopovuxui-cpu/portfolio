@@ -288,50 +288,57 @@ const expertiseStory = stage => {
   const motion = matchMedia('(min-width: 1101px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
   if (!motion.matches) return;
   section.classList.add('has-skills-story');
-  const hero = document.querySelector('#hero .hero__screen');
+
+  const source = document.querySelector('#hero .hero__portrait');
   const portrait = stage.querySelector('.skills-story__portrait');
-  const transfer = portrait.firstElementChild.cloneNode();
+  const image = portrait.firstElementChild;
+  const transfer = image.cloneNode();
   transfer.className = 'skills-story__transfer';
   transfer.loading = 'eager';
   document.body.append(transfer);
+
+  const syncSource = () => {
+    const url = source?.currentSrc || source?.src || image.src;
+    if (image.src !== url) image.src = url;
+    if (transfer.src !== url) transfer.src = url;
+  };
+  syncSource();
+  source?.addEventListener('load', syncSource);
+
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => {
     const t = clamp(value);
     return t * t * (3 - 2 * t);
   };
+  let origin, geometry;
   let pending = false;
+  let lastStep;
   const draw = () => {
     pending = false;
-    const origin = hero?.querySelector('.expertise-portrait');
     const top = section.getBoundingClientRect().top;
-    const screenHeight = stage.clientHeight;
-    const bounds = origin?.getBoundingClientRect();
-    const linked = Boolean(bounds?.width && bounds?.height);
-    const passing = motion.matches && linked && top > 0 && top < screenHeight;
-    transfer.classList.toggle('is-visible', passing);
-    origin?.classList.toggle('is-transferring', passing);
+    const { width, height, travel, left, startY, avatarWidth, avatarHeight } = geometry;
+    const passing = motion.matches && origin && top > 0 && top < height;
+    transfer.classList.toggle('is-visible', Boolean(passing));
+    origin?.classList.toggle('is-transferring', Boolean(passing));
     if (!motion.matches) return;
     if (passing) {
-      const progress = ease(1 - top / screenHeight);
-      const startY = origin.offsetTop + origin.offsetParent.offsetTop + bounds.height / 2;
-      if (transfer.src !== origin.src) transfer.src = origin.src;
-      transfer.style.left = `${bounds.left}px`;
-      transfer.style.top = `${startY + (screenHeight / 2 - startY) * progress}px`;
-      transfer.style.width = `${bounds.width}px`;
-      transfer.style.height = `${bounds.height}px`;
-      transfer.style.objectPosition = getComputedStyle(origin).objectPosition;
+      const progress = ease(1 - top / height);
+      transfer.style.setProperty('--skills-transfer-y', `${startY + (height / 2 - startY) * progress}px`);
     }
-    const travel = section.offsetHeight - stage.offsetHeight;
-    const step = clamp(-top / Math.max(1, travel)) * 8.45;
-    portrait.classList.toggle('is-awaiting-transfer', linked && top > 0);
-    const center = linked ? ease(step / 3) : ease((step - 1) / 2);
+
+    portrait.classList.toggle('is-awaiting-transfer', Boolean(origin && top > 0));
+    const step = clamp(-top / travel) * 8.45;
+    if (step === lastStep) return;
+    lastStep = step;
+
+    const center = ease(origin ? step / 3 : (step - 1) / 2);
     const zoomProgress = clamp(step - 3);
     const zoom = zoomProgress ** 3 * (10 + zoomProgress * (-15 + 6 * zoomProgress));
-    stage.style.setProperty('--skills-story-y', `${linked ? 50 : -12 + 62 * ease(step)}%`);
-    stage.style.setProperty('--skills-story-x', `${(linked ? (bounds.left + bounds.width / 2) / stage.clientWidth * 100 : 8) * (1 - center) + 50 * center}%`);
-    stage.style.setProperty('--skills-story-swap', ease((step - 2.15) / .85));
-    stage.style.setProperty('--skills-story-width', `${(linked ? bounds.width / stage.clientWidth * 100 : 9.5) * (1 - zoom) + 17 * zoom}%`);
-    stage.style.setProperty('--skills-story-height', `${(linked ? bounds.height / screenHeight * 100 : 20) * (1 - zoom) + 38 * zoom}%`);
+    const startX = left + avatarWidth / 2;
+    stage.style.setProperty('--skills-story-y', `${origin ? 50 : -12 + 62 * ease(step)}%`);
+    stage.style.setProperty('--skills-story-x', `${startX + (width / 2 - startX) * center}px`);
+    stage.style.setProperty('--skills-story-width', `${avatarWidth + (width * .17 - avatarWidth) * zoom}px`);
+    stage.style.setProperty('--skills-story-height', `${avatarHeight + (height * .38 - avatarHeight) * zoom}px`);
     cards.forEach((card, index) => {
       const progress = step - 3.5 - index;
       const reveal = ease((progress - .55) / .4);
@@ -345,10 +352,31 @@ const expertiseStory = stage => {
     pending = true;
     requestAnimationFrame(draw);
   };
+  const measure = () => {
+    const avatar = document.querySelector('#hero .expertise-portrait');
+    origin = avatar?.offsetWidth ? avatar : null;
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    geometry = {
+      width, height,
+      travel: Math.max(1, section.offsetHeight - height),
+      left: origin?.getBoundingClientRect().left ?? width * .0325,
+      startY: origin ? origin.offsetTop + origin.offsetParent.offsetTop + origin.offsetHeight / 2 : 0,
+      avatarWidth: origin?.offsetWidth ?? width * .095,
+      avatarHeight: origin?.offsetHeight ?? height * .2,
+    };
+    transfer.style.left = `${geometry.left}px`;
+    transfer.style.width = `${geometry.avatarWidth}px`;
+    transfer.style.height = `${geometry.avatarHeight}px`;
+    lastStep = undefined;
+    schedule();
+  };
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  motion.addEventListener('change', schedule);
-  draw();
+  window.addEventListener('resize', measure);
+  motion.addEventListener('change', measure);
+  const observer = new ResizeObserver(measure);
+  observer.observe(stage);
+  measure();
 };
 
 const expertiseCards = (el, afterSchedule) => {
@@ -572,7 +600,6 @@ const specializationPortrait = (screen, panel) => {
     portrait.style.inlineSize = `${source.offsetWidth}px`;
     portrait.style.blockSize = `${source.offsetHeight}px`;
     const sourceStyle = getComputedStyle(source);
-    portrait.style.borderRadius = sourceStyle.borderRadius;
     portrait.style.objectPosition = sourceStyle.objectPosition;
     const introRect = intro.getBoundingClientRect();
     const screenRect = screen.getBoundingClientRect();
