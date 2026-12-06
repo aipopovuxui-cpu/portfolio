@@ -186,6 +186,7 @@
   --tools-grid-gap: clamp(10px, 1.04vw, 20px);
   --tools-caption-offset: 10px;
   --tools-caption-space: 36px;
+  --tools-caption-line-height: 26px;
   --tools-entry-stagger: 120ms;
   --tools-entry-duration: 240ms;
   --tools-loop-period: 88s;
@@ -474,6 +475,7 @@
   --design-values-ink: #2a2a2a;
   --design-values-padding: clamp(96px, 9vw, 160px);
   --design-values-bottom-trim: 100px;
+  --design-values-bottom: max(var(--space-16), calc(var(--design-values-padding) - var(--design-values-bottom-trim)));
   --design-values-column-gap: clamp(48px, 7vw, 128px);
   --design-values-row-padding: clamp(24px, 2.35vw, 40px);
   --design-values-text-width: 65ch;
@@ -715,6 +717,7 @@
     --skills-padding-bottom: var(--space-64);
     --skills-heading-type: 400 40px/1.1 "Onest", Arial, sans-serif;
     --skills-lead-type: 400 18px/24px "Onest", Arial, sans-serif;
+    --tools-caption-line-height: 24px;
     --skills-heading-gap: var(--space-32);
     --skills-cards-gap-top: var(--space-64);
     --skills-card-padding: var(--space-24);

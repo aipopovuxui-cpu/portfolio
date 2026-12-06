@@ -1034,7 +1034,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
   column-gap: var(--design-values-column-gap);
-  padding-block: var(--design-values-padding) max(var(--space-16), calc(var(--design-values-padding) - var(--design-values-bottom-trim)));
+  padding-block: var(--design-values-padding) var(--design-values-bottom);
   padding-inline: var(--hero-design-inset) var(--section-inset-end);
   color: var(--design-values-ink);
 }
@@ -1387,6 +1387,22 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   color: var(--tools-ink);
 }
 #expertise + .tools { padding-block-start: calc(var(--section-transition-gap) - var(--skills-padding-bottom)); }
+.showcase + .tools {
+  padding-block-start: calc(var(--section-transition-gap) - var(--showcase-bottom));
+}
+.tools + .career {
+  --tools-caption-tail: max(0px, calc(var(--tools-caption-space) - var(--tools-caption-offset) - var(--tools-caption-line-height)));
+  margin-block-start: calc(var(--section-transition-gap) - var(--tools-bottom) - var(--career-heading-top) - var(--tools-caption-tail));
+}
+.design-values + .experience {
+  padding-block-start: calc(var(--section-transition-gap) - var(--design-values-bottom));
+}
+.experience + .projects {
+  padding-block-start: calc(var(--section-transition-gap) - var(--experience-padding-bottom));
+}
+.design-values + .projects {
+  padding-block-start: calc(var(--section-transition-gap) - var(--design-values-bottom));
+}
 .tools__header {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -1504,7 +1520,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 }
 @media (max-width: 500px) {
   .tools__grid { --tools-columns: 3; }
-  .tools__viewport { --tools-caption-space: var(--space-64); }
+  :is(.tools__viewport, .tools + .career) { --tools-caption-space: var(--space-64); }
 }
 
 /* Мои проекты */
@@ -2094,6 +2110,15 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   padding-inline: var(--showcase-inset) var(--section-inset-end);
   color: var(--contacts-ink);
 }
+.design-values ~ .contacts:not(.experience ~ .contacts, .projects ~ .contacts) {
+  --contacts-top: calc(var(--section-transition-gap) - var(--design-values-bottom));
+}
+.projects + .contacts {
+  --contacts-top: calc(var(--section-transition-gap) - var(--projects-padding-bottom));
+}
+.experience + .contacts {
+  --contacts-top: calc(var(--section-transition-gap) - var(--experience-padding-bottom));
+}
 .contacts__marks {
   position: absolute;
   inset-block-start: 0;
@@ -2308,8 +2333,8 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     --showcase-heading-height: var(--space-48);
     --showcase-heading-gap: 0;
     --showcase-card-gap: var(--space-20);
-    --showcase-bottom: var(--space-48);
   }
+  :is(.showcase, .showcase + .tools) { --showcase-bottom: var(--space-48); }
   .showcase:not(.is-intro-landing) .showcase__heading { block-size: auto; min-block-size: var(--showcase-heading-height); }
   .showcase:not(.is-intro-landing, .is-animated) .showcase__title {
     position: relative;
