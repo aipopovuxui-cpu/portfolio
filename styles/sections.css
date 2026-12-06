@@ -820,16 +820,21 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     opacity: 0;
     pointer-events: none;
   }
-  .has-skills-story .skills-story__cue {
+  body > .skills-story__cue {
     display: block;
-    position: absolute;
+    position: fixed;
     inset-inline-start: 50%;
     inset-block-end: var(--hero-cue-inset);
     margin: 0;
     translate: -50% 0;
     filter: brightness(0);
-    opacity: var(--skills-story-cue, 0);
+    visibility: hidden;
+    opacity: .45;
     transition: none;
+  }
+  body > .skills-story__cue.is-visible { visibility: visible; }
+  body:has(> .skills-story__cue.is-visible) :is(.hero__scroll-cue--specialization, .showcase__scroll-cue) {
+    visibility: hidden;
   }
   .has-skills-story .skills-story__lines { display: block; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .has-skills-story .skills-card::after {

@@ -1,7 +1,7 @@
 /* Запуск. Режимы: ?static – без анимаций, всё видно (для скриншотов); &to=<id> – показать секцию (headless не рисует прокрутку,
    поэтому страница сдвигается отрицательным margin); prefers-reduced-motion – как static, но Lenis тоже выключен.
    Движение – js/motion.js (описание приёмов в docs/motion.md), 3D – js/scene.js лениво (docs/scene.md). */
-import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=expertise-grid-1';
+import { initMotion, initStatCount, initIntroTyping, initRecommendations, initFinanceChart, initPrismCover, initVtbReaderGlow } from './motion.js?v=expertise-fixed-cue-1';
 import { initDotCursor } from './cursor.js?v=cursor-contrast';
 
 const params = new URLSearchParams(location.search);
@@ -150,7 +150,6 @@ const endSectionJump = () => {
   delete root.dataset.sectionJump;
 };
 const scrollToSection = target => {
-  document.getElementById('expertise')?.classList.toggle('has-expertise-menu-entry', target.id === 'expertise');
   const isProjectsIntro = target === projectsIntro;
   const isContacts = target === contacts;
   const nativeScroll = behavior => {

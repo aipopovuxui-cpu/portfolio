@@ -291,6 +291,7 @@ const expertiseStory = stage => {
 
   const source = document.querySelector('#hero .hero__portrait');
   const portrait = stage.querySelector('.skills-story__portrait');
+  const scrollCue = stage.querySelector('.skills-story__cue');
   const image = portrait.firstElementChild;
   const front = portrait.querySelector('img + img');
   const flashLayer = document.createElement('span');
@@ -304,7 +305,7 @@ const expertiseStory = stage => {
   const transfer = image.cloneNode();
   transfer.className = 'skills-story__transfer';
   transfer.loading = 'eager';
-  document.body.append(transfer);
+  document.body.append(transfer, scrollCue);
 
   const syncSource = () => {
     const url = source?.currentSrc || source?.src || image.src;
@@ -329,6 +330,7 @@ const expertiseStory = stage => {
     const passing = motion.matches && origin && top > 0 && top < height;
     transfer.classList.toggle('is-visible', Boolean(passing));
     origin?.classList.toggle('is-transferring', Boolean(passing));
+    scrollCue.classList.toggle('is-visible', motion.matches && top <= height - geometry.cueClearance && top + travel + height > 0);
     if (!motion.matches) return;
     if (passing) {
       const progress = ease(1 - top / height);
@@ -339,9 +341,6 @@ const expertiseStory = stage => {
     portrait.classList.toggle('is-awaiting-transfer', Boolean(origin && top > 0));
     const step = clamp(-top / travel) * 10.45;
     stage.classList.toggle('has-moving-lines', step > 3.5 && top > -travel - height);
-    const leaving = clamp((-top - travel) / (height * .08));
-    const cue = section.classList.contains('has-expertise-menu-entry') ? 1 : ease((step - 8.35) / .25);
-    stage.style.setProperty('--skills-story-cue', .45 * cue * (1 - ease(leaving)));
     if (step === lastStep) return;
     lastStep = step;
 
@@ -393,6 +392,7 @@ const expertiseStory = stage => {
     geometry = {
       width, height,
       travel: Math.max(1, section.offsetHeight - height),
+      cueClearance: parseFloat(getComputedStyle(scrollCue).insetBlockEnd) + scrollCue.offsetHeight,
       left: origin?.getBoundingClientRect().left ?? width * .0325,
       startY: origin ? origin.offsetTop + origin.offsetParent.offsetTop + origin.offsetHeight / 2 : 0,
       avatarWidth: origin?.offsetWidth ?? width * .095,
