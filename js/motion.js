@@ -323,15 +323,18 @@ const expertiseStory = stage => {
     if (!motion.matches) return;
     if (passing) {
       const progress = ease(1 - top / height);
+      transfer.style.setProperty('--skills-shadow-opacity', `${10 * progress}%`);
       transfer.style.setProperty('--skills-transfer-y', `${startY + (height / 2 - startY) * progress}px`);
     }
 
     portrait.classList.toggle('is-awaiting-transfer', Boolean(origin && top > 0));
-    const step = clamp(-top / travel) * 8.45;
+    const step = clamp(-top / travel) * 10.45;
     if (step === lastStep) return;
     lastStep = step;
 
     const center = ease(origin ? step / 3 : (step - 1) / 2);
+    stage.style.setProperty('--skills-story-portrait-inset', `${100 * (1 - ease((step - 3) / .75))}%`);
+    stage.style.setProperty('--skills-story-cue', .45 * ease((step - 8.35) / .25));
     const zoomProgress = clamp(step - 3);
     const zoom = zoomProgress ** 3 * (10 + zoomProgress * (-15 + 6 * zoomProgress));
     const startX = left + avatarWidth / 2;
