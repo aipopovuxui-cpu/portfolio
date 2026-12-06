@@ -1240,13 +1240,16 @@ export const initIntroTyping = () => {
   });
 };
 
-export const initStatCount = () => {
+export const initStatCount = ({ animate = true } = {}) => {
   const panel = document.querySelector('.hero__stats');
-  if (!panel || !Element.prototype.animate) return;
+  if (!panel) return;
 
+  const canAnimate = animate && typeof Element.prototype.animate === 'function';
   const start = () => {
     const reels = [];
-    const steps = 10;
+    const steps = canAnimate ? 10 : 0;
+    const context = document.createElement('canvas').getContext('2d');
+    if (context) context.textAlign = 'center';
     for (const element of panel.querySelectorAll('dd')) {
       const label = element.textContent.trim();
       const match = /^(\d+)([+%]?)$/.exec(label);
@@ -1258,6 +1261,17 @@ export const initStatCount = () => {
       const visual = document.createElement('span');
       visual.className = 'hero-stat-reels';
       visual.setAttribute('aria-hidden', 'true');
+      if (context && /^1\d$/.test(digits)) {
+        const { fontSize, fontWeight, fontFamily } = getComputedStyle(element);
+        context.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+        // Match the visible gap in 35 using the edges of the glyphs inside their fixed-width cells.
+        const first = context.measureText(digits[0]).actualBoundingBoxRight;
+        const second = context.measureText(digits[1]).actualBoundingBoxLeft;
+        const referenceFirst = context.measureText('3').actualBoundingBoxRight;
+        const referenceSecond = context.measureText('5').actualBoundingBoxLeft;
+        const adjustment = first + second - referenceFirst - referenceSecond;
+        if (Number.isFinite(adjustment)) visual.style.setProperty('--hero-stat-first-digit-spacing', `${adjustment}px`);
+      }
       for (const digit of digits) {
         const viewport = document.createElement('span');
         viewport.className = 'hero-stat-digit';
@@ -1268,13 +1282,14 @@ export const initStatCount = () => {
           number.textContent = String((Number(digit) + 10 - steps + step) % 10);
           strip.append(number);
         }
-        viewport.append(strip);
+        viewport.append(canAnimate ? strip : strip.firstElementChild);
         visual.append(viewport);
-        reels.push(strip);
+        if (canAnimate) reels.push(strip);
       }
       visual.append(suffix);
       element.replaceChildren(accessible, visual);
     }
+    if (!reels.length) return;
     const startTime = document.timeline.currentTime;
     const animations = reels.map(strip => {
       const animation = strip.animate(
@@ -1290,6 +1305,10 @@ export const initStatCount = () => {
     });
   };
 
+  if (!canAnimate) {
+    document.fonts.ready.then(start);
+    return;
+  }
   afterLoader(() => {
     if (!matchMedia('(max-width: 768px)').matches || !('IntersectionObserver' in window)) {
       start();

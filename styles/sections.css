@@ -291,6 +291,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .hero__stats dd { order: -1; font: var(--hero-value); font-variant-numeric: tabular-nums; }
 .hero-stat-reels { display: inline-flex; height: 1lh; letter-spacing: normal; }
 .hero-stat-digit { display: block; inline-size: 1ch; height: 1lh; overflow: hidden; text-align: center; }
+.hero-stat-digit:first-child { margin-inline-end: var(--hero-stat-first-digit-spacing, 0); }
 .hero-stat-digit-strip, .hero-stat-digit-strip > span { display: block; }
 .hero-stat-digit-strip > span { height: 1lh; text-align: center; }
 .hero__stats dt { text-align: start; font: var(--hero-card-label); letter-spacing: var(--hero-card-tracking); }
