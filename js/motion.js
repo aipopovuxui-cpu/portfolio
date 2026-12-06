@@ -292,6 +292,16 @@ const expertiseStory = stage => {
   const source = document.querySelector('#hero .hero__portrait');
   const portrait = stage.querySelector('.skills-story__portrait');
   const image = portrait.firstElementChild;
+  const front = portrait.querySelector('img + img');
+  const flashLayer = document.createElement('span');
+  flashLayer.className = 'skills-story__flash';
+  portrait.append(flashLayer);
+  front.src = front.dataset.motionSrc;
+  const textGroups = cards.map(card => [...card.querySelectorAll('h3, p')].map(el => expertiseTyping(el)));
+  textGroups[0].push(...[...stage.querySelectorAll('.skills-section__title, .skills-section__lead')].map(el => expertiseTyping(el)));
+  const typing = cards.map(() => false);
+  let frontFacing = false;
+  let flash;
   const transfer = image.cloneNode();
   transfer.className = 'skills-story__transfer';
   transfer.loading = 'eager';
@@ -329,12 +339,24 @@ const expertiseStory = stage => {
 
     portrait.classList.toggle('is-awaiting-transfer', Boolean(origin && top > 0));
     const step = clamp(-top / travel) * 10.45;
+    const leaving = clamp((-top - travel) / (height * .08));
+    stage.style.setProperty('--skills-story-cue', .45 * ease((step - 8.35) / .25) * (1 - ease(leaving)));
     if (step === lastStep) return;
     lastStep = step;
 
     const center = ease(origin ? step / 3 : (step - 1) / 2);
-    stage.style.setProperty('--skills-story-portrait-mix', ease((step - 3) / .85));
-    stage.style.setProperty('--skills-story-cue', .45 * ease((step - 8.35) / .25));
+    const showFront = step >= 3 && front.complete && front.naturalWidth > 0;
+    if (showFront !== frontFacing) {
+      frontFacing = showFront;
+      portrait.classList.toggle('is-front-facing', showFront);
+      flash?.cancel();
+      if (Math.abs(step - 3) < .35) {
+        flash = flashLayer.animate([{ opacity: .8 }, { opacity: 0 }], {
+          duration: 110,
+          easing: 'ease-out',
+        });
+      }
+    }
     const zoomProgress = clamp(step - 3);
     const zoom = zoomProgress ** 3 * (10 + zoomProgress * (-15 + 6 * zoomProgress));
     const startX = left + avatarWidth / 2;
@@ -347,7 +369,12 @@ const expertiseStory = stage => {
       const reveal = ease((progress - .55) / .4);
       lines[index]?.style.setProperty('--skills-story-line', clamp(progress / .55));
       card.style.setProperty('--skills-story-card', reveal);
-      const textReveal = ease((progress - .63) / .32);
+      const active = progress > .55;
+      if (active !== typing[index]) {
+        typing[index] = active;
+        textGroups[index].forEach(type => type(active ? 1 : 0));
+      }
+      const textReveal = ease((progress - .55) / .2);
       card.style.setProperty('--skills-story-text', textReveal);
       if (!index) stage.style.setProperty('--skills-story-intro', textReveal);
     });
@@ -378,7 +405,12 @@ const expertiseStory = stage => {
   };
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', measure);
-  motion.addEventListener('change', measure);
+  motion.addEventListener('change', () => {
+    typing.fill(!motion.matches);
+    textGroups.forEach(group => group.forEach(type => type(motion.matches ? 0 : 1, true)));
+    measure();
+  });
+  front.addEventListener('load', () => { lastStep = undefined; schedule(); });
   const observer = new ResizeObserver(measure);
   observer.observe(stage);
   measure();
