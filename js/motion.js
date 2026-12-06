@@ -281,7 +281,58 @@ const expertiseType = el => {
   watchExpertiseThreshold(el, active => animate(active ? 1 : 0));
 };
 
-const expertiseStory = stage => {
+const holdScrollExit = (lenis, bounds, ready, onExit = () => {}) => {
+  const gesturePause = 140;
+  let previousWheel = -Infinity;
+  let held = false;
+  let released = false;
+  const reset = () => {
+    held = released = false;
+    previousWheel = -Infinity;
+  };
+  document.addEventListener('section-navigation', reset);
+  const jump = top => {
+    if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+    else window.scrollTo({ top, behavior: 'instant' });
+  };
+
+  window.addEventListener('wheel', event => {
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) || document.querySelector('dialog[open]')) return;
+    if (event.deltaY < 0) {
+      reset();
+      return;
+    }
+    if (!event.deltaY || released || document.documentElement.hasAttribute('data-section-jump')) return;
+
+    const boundary = bounds();
+    if (!boundary) return;
+    const { start, end } = boundary;
+    const y = window.scrollY;
+    if (y > end + 2 || y < start - window.innerHeight) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+    const target = Math.max(y, lenis?.targetScroll ?? y);
+    const fresh = event.timeStamp - previousWheel > gesturePause;
+    previousWheel = event.timeStamp;
+    if (target + event.deltaY * unit < start && y < start - 2) return;
+
+    if (fresh && ready()) {
+      if (held) {
+        released = true;
+        onExit();
+        if (Math.abs(y - end) > 1) jump(end);
+        return;
+      }
+      held = true;
+    }
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (Math.abs(y - start) > 1 || Math.abs(target - start) > 1) jump(start);
+  }, { capture: true, passive: false });
+};
+
+const expertiseStory = (stage, lenis) => {
   const section = stage.closest('#expertise');
   const cards = [...stage.querySelectorAll('.skills-card')];
   const lines = [...stage.querySelectorAll('.skills-story__line-reveal')];
@@ -330,7 +381,7 @@ const expertiseStory = stage => {
     const passing = motion.matches && origin && top > 0 && top < height;
     transfer.classList.toggle('is-visible', Boolean(passing));
     origin?.classList.toggle('is-transferring', Boolean(passing));
-    scrollCue.classList.toggle('is-visible', motion.matches && top <= height - geometry.cueClearance && top + travel + height > 0);
+    scrollCue.classList.toggle('is-visible', motion.matches && top <= height - geometry.cueClearance && top + travel > .5);
     if (!motion.matches) return;
     if (passing) {
       const progress = ease(1 - top / height);
@@ -404,6 +455,13 @@ const expertiseStory = stage => {
     lastStep = undefined;
     schedule();
   };
+  holdScrollExit(lenis, () => {
+    if (!motion.matches) return null;
+    const start = window.scrollY + section.getBoundingClientRect().top;
+    const { travel } = geometry;
+    return { start: start + travel * 8.45 / 10.45, end: start + travel };
+  }, () => typing.every(Boolean) && !stage.querySelector('.is-typing'),
+  () => scrollCue.classList.remove('is-visible'));
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', measure);
   motion.addEventListener('change', () => {
@@ -659,7 +717,7 @@ const specializationPortrait = (screen, panel) => {
   };
 };
 
-const frameSequence = screen => {
+const frameSequence = (screen, lenis) => {
   const section = screen.closest('section');
   const image = screen.querySelector('.hero__frame');
   const total = Number(screen.dataset.frameCount);
@@ -825,6 +883,12 @@ const frameSequence = screen => {
     }
     measureBlocks();
   };
+  holdScrollExit(lenis, () => {
+    if (mobile.matches || !specialization) return null;
+    const end = window.scrollY + section.getBoundingClientRect().top + exitStart;
+    return { start: end, end };
+  }, () => screen.classList.contains('has-specialization-cue') &&
+    !specialization.querySelector('.is-visible.is-typing'));
   mobile.addEventListener('change', switchMode);
   switchMode();
 };
@@ -1481,7 +1545,7 @@ export const initStatCount = ({ animate = true } = {}) => {
 
 export const initMotion = (hasGsap, lenis) => {
   const expertise = document.querySelector('#expertise > .skills-section');
-  if (expertise) expertiseStory(expertise);
+  if (expertise) expertiseStory(expertise, lenis);
   if (hasGsap) gsap.config({ nullTargetWarn: false });
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   document.querySelectorAll('[data-reveal]').forEach(el => {
