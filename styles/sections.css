@@ -231,7 +231,10 @@ body:has(> main > .hero)::before {
 .hero__stats div.is-entering {
   animation: portrait-arrive var(--portrait-duration) var(--ease-out) both;
 }
-.site-loader ~ main .hero__intro :is(.hero__portrait, .hero__projects-button) { opacity: 0; }
+.site-loader ~ main .hero__intro:not(.is-entering, .has-intro-arrived) :is(.hero__portrait, .hero__projects-button),
+.has-motion .hero__intro:not(.is-entering, .has-intro-arrived) :is(.hero__portrait, .hero__projects-button) {
+  opacity: 0;
+}
 .hero__intro.is-entering :is(.hero__portrait, .hero__projects-button) {
   animation: portrait-arrive var(--portrait-duration) var(--ease-out) both;
 }

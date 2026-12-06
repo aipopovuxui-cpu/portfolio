@@ -1185,13 +1185,19 @@ const afterLoader = start => {
 };
 
 export const initIntroTyping = () => {
+  const revealPortrait = async (intro, portrait) => {
+    if (portrait.decode) await portrait.decode().catch(() => {});
+    intro.classList.add('is-entering');
+    const arrival = portrait.getAnimations().find(animation => animation.animationName === 'portrait-arrive');
+    await arrival?.finished.catch(() => {});
+    intro.classList.replace('is-entering', 'has-intro-arrived');
+  };
   afterLoader(() => {
     document.querySelector('.hero__stats').classList.add('rules-entered');
     const intro = document.querySelector('.hero__intro');
     const portrait = intro.querySelector('.hero__portrait');
     intro.closest('.hero__screen').classList.add('has-intro-text');
-    intro.classList.add('is-entering');
-    portrait.addEventListener('animationend', () => intro.classList.remove('is-entering'), { once: true });
+    revealPortrait(intro, portrait);
     document.querySelectorAll('.hero__stats > div').forEach(element => {
       element.classList.add('is-entering');
       element.addEventListener('animationend', () => {
