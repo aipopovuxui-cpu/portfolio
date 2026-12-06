@@ -441,6 +441,7 @@ const frameExpertise = el => {
     active = next;
     timers.forEach(clearTimeout);
     timers = [];
+    screen.classList.remove('has-specialization-cue');
     text.forEach(type => type(next ? 1 : 0));
     const order = next ? chips : [...chips].reverse();
     const stagger = parseFloat(css('--hero-expertise-chip-stagger'));
@@ -450,6 +451,11 @@ const frameExpertise = el => {
         type(next ? 1 : 0);
       }, stagger * index));
     });
+    if (next) {
+      const revealTime = Math.max(parseFloat(css('--expertise-duration')) * 1000, parseFloat(css('--skills-type-duration')));
+      const cueDelay = revealTime + Math.max(0, order.length - 1) * stagger;
+      timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), cueDelay));
+    }
   };
   ready(el);
   screen.addEventListener('frame-expertise-change', update);
@@ -511,19 +517,16 @@ const specializationPortrait = (screen, panel) => {
   };
 };
 
-const frameSequence = (screen, lenis) => {
+const frameSequence = screen => {
   const section = screen.closest('section');
   const image = screen.querySelector('.hero__frame');
   const total = Number(screen.dataset.frameCount);
   const expertiseFrame = Number(screen.dataset.expertiseFrame);
   const distance = parseFloat(css('--hero-scroll-distance'));
-  const swapDistance = parseFloat(css('--hero-focus-swap-distance'));
-  const revealDistance = parseFloat(css('--hero-focus-reveal-distance'));
-  const fillStart = distance + swapDistance + revealDistance;
+  const holdDistance = parseFloat(css('--hero-specialization-hold-distance'));
+  const exitStart = distance + holdDistance;
   const specialization = screen.querySelector('.hero__expertise');
   const portrait = specializationPortrait(screen, specialization);
-  const focusText = screen.querySelector('.hero__focus > .hero-focus-copy');
-  const typeFocus = focusText ? expertiseTyping(focusText, true) : () => {};
   const fadeDistance = parseFloat(css('--hero-fade-distance'));
   const sideBlocks = screen.querySelectorAll('.hero__intro, .hero__stats');
   const stats = screen.querySelector('.hero__stats');
@@ -533,69 +536,6 @@ const frameSequence = (screen, lenis) => {
   const finalSource = image.dataset.finalFrame;
   const expertiseSource = image.dataset.expertiseStill;
   const mobile = window.matchMedia('(max-width: 768px)');
-  const focusBars = screen.querySelectorAll('.hero-focus-bar');
-  const focusYears = screen.querySelectorAll('.hero-focus-year');
-  const visibleFocusYears = new Set();
-  const pendingBars = new Set();
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let lockY = null;
-  let chartTimer;
-  let lastOffset = 0;
-  const place = y => lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y);
-  const releaseFocusScroll = () => {
-    if (lockY === null) return;
-    lockY = null;
-    document.documentElement.classList.remove('is-focus-scroll-locked');
-    lenis?.start();
-  };
-  const finishFocusChart = () => {
-    clearTimeout(chartTimer);
-    pendingBars.clear();
-    screen.classList.add('has-focus-chart');
-    releaseFocusScroll();
-  };
-  const startFocusChart = (y = window.scrollY) => {
-    if (!focusBars.length || screen.classList.contains('has-focus-fill')) return;
-    screen.classList.add('has-focus-fill');
-    if (reducedMotion.matches || document.documentElement.hasAttribute('data-section-jump')) {
-      finishFocusChart();
-      return;
-    }
-    focusBars.forEach(bar => pendingBars.add(bar));
-    lockY = y;
-    lenis?.stop();
-    document.documentElement.classList.add('is-focus-scroll-locked');
-    if (Math.abs(window.scrollY - y) > 1) place(y);
-    const timeout = ['--hero-focus-chart-duration', '--hero-focus-chart-stagger', '--hero-focus-finish-buffer']
-      .reduce((sum, name) => sum + parseFloat(css(name)), 0);
-    chartTimer = setTimeout(finishFocusChart, timeout);
-  };
-  const resetFocusChart = () => {
-    clearTimeout(chartTimer);
-    pendingBars.clear();
-    releaseFocusScroll();
-    screen.classList.remove('has-focus-fill', 'has-focus-chart');
-  };
-  const focusObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visibleFocusYears.add(entry.target);
-      else visibleFocusYears.delete(entry.target);
-    }
-    if (!visibleFocusYears.size) resetFocusChart();
-    else if (entries.some(entry => entry.target === focusYears[focusYears.length - 1] && entry.intersectionRatio >= 0.5)) startFocusChart();
-  }, { threshold: [0, 0.5] });
-  if (focusBars.length) {
-    document.addEventListener('section-navigation', () => {
-      if (lockY !== null) finishFocusChart();
-    });
-    screen.classList.add('has-focus-motion');
-    focusBars.forEach(bar => bar.addEventListener('animationend', event => {
-      if (event.animationName === 'hero-focus-fill' && pendingBars.delete(bar) && !pendingBars.size) finishFocusChart();
-    }));
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches && pendingBars.size) finishFocusChart();
-    });
-  }
   const fixedImage = image.hasAttribute('data-portfolio-still') && !image.dataset.portfolioFrameSource;
   const queue = new Set(fixedImage ? [] : [expertiseFrame, total, ...Array.from({ length: total - 2 }, (_, i) => i + 2)]);
   let target = 1;
@@ -641,45 +581,19 @@ const frameSequence = (screen, lenis) => {
     if (mobile.matches) return;
     const sectionTop = section.getBoundingClientRect().top;
     const exitDistance = screen.offsetHeight;
-    let offset = Math.max(0, -sectionTop);
-    if (lastOffset < fillStart && offset >= fillStart && offset < fillStart + exitDistance) {
-      startFocusChart(window.scrollY + sectionTop + fillStart);
-      if (lockY !== null) offset = fillStart;
-    }
-    lastOffset = offset;
+    const offset = Math.max(0, -sectionTop);
     screen.classList.toggle('has-scrolled', offset > 0);
     screen.style.setProperty('--hero-opacity', Math.max(0, 1 - offset / fadeDistance));
     screen.style.setProperty('--hero-side-progress', Math.min(1, offset / window.innerHeight));
     const progress = Math.min(1, offset / distance);
     target = 1 + Math.round(progress * (total - 1));
     screen.style.setProperty('--hero-expertise-shade-opacity', Math.max(0, 1 - (target - expertiseFrame) / 16));
-    const swap = Math.min(1, Math.max(0, (offset - distance) / swapDistance));
-    const afterSpecialization = offset - distance - swapDistance;
-    const reveal = Math.min(1, Math.max(0, afterSpecialization / revealDistance));
-    const exit = Math.min(1, Math.max(0, (offset - fillStart) / exitDistance));
-    screen.style.setProperty('--hero-exit-progress', exit);
-    if (reveal === 0 || exit === 1) resetFocusChart();
-    else if (reveal === 1 && lockY === null && !screen.classList.contains('has-focus-fill')) {
-      if (exit === 0) startFocusChart();
-      else {
-        screen.classList.add('has-focus-fill');
-        finishFocusChart();
-      }
-    }
+    const exit = Math.min(1, Math.max(0, (offset - exitStart) / exitDistance));
     const exitFog = Math.max(0, (exit - 0.45) / 0.55);
-    const appear = 1 - (1 - reveal) ** 3;
-    screen.classList.toggle('has-focus-exited', exit === 1);
-    const shift = swap * swap * (3 - 2 * swap);
-    const fog = Math.max(0, (swap - 0.45) / 0.55);
-    screen.style.setProperty('--hero-specialization-y', `${-70 * shift}dvh`);
-    screen.style.setProperty('--hero-specialization-opacity', 1 - fog);
-    screen.style.setProperty('--hero-specialization-blur', `calc(${fog} * var(--space-16))`);
-    specialization.style.visibility = swap === 1 ? 'hidden' : '';
-    screen.style.setProperty('--hero-focus-visibility', reveal > 0 && exit < 1 ? 'visible' : 'hidden');
-    screen.style.setProperty('--hero-focus-opacity', appear * (1 - exitFog));
-    screen.style.setProperty('--hero-focus-y', `calc(${1 - appear} * var(--space-16))`);
-    screen.style.setProperty('--hero-focus-blur', `calc(${exitFog} * var(--space-16))`);
-    typeFocus(reveal);
+    screen.style.setProperty('--hero-exit-progress', exit);
+    screen.style.setProperty('--hero-specialization-opacity', 1 - exitFog);
+    screen.style.setProperty('--hero-specialization-blur', `calc(${exitFog} * var(--space-16))`);
+    screen.classList.toggle('has-specialization-exited', exit === 1);
     const portraitArrival = (expertiseFrame - 1) / (total - 1);
     portrait?.update(Math.min(1, progress / portraitArrival));
     const expertiseActive = target >= expertiseFrame + (portrait?.desktop.matches ? 3 : 0);
@@ -713,26 +627,21 @@ const frameSequence = (screen, lenis) => {
   window.addEventListener('resize', measureBlocks);
   ready(screen);
   window.addEventListener('scroll', () => {
-    if (lockY !== null && Math.abs(window.scrollY - lockY) > 1) place(lockY);
     if (mobile.matches || updatePending) return;
     updatePending = true;
     requestAnimationFrame(update);
   }, { passive: true });
   const switchMode = () => {
-    resetFocusChart();
     section.classList.toggle('is-sequenced', !mobile.matches);
     if (mobile.matches) {
-      screen.classList.remove('has-scrolled', 'has-expertise', 'has-focus-exited');
-      specialization.style.visibility = '';
-      screen.style.removeProperty('--hero-focus-opacity');
+      screen.classList.remove('has-scrolled', 'has-expertise', 'has-specialization-exited');
       screen.style.removeProperty('--hero-exit-progress');
-      focusYears.forEach(year => focusObserver.observe(year));
-      typeFocus(1);
+      screen.style.removeProperty('--hero-specialization-opacity');
+      screen.style.removeProperty('--hero-specialization-blur');
+      screen.dispatchEvent(new Event('frame-expertise-change'));
       if (!image.hasAttribute('data-portfolio-still')) image.src = originalSource;
       return;
     }
-    focusObserver.disconnect();
-    visibleFocusYears.clear();
     measureBlocks();
   };
   mobile.addEventListener('change', switchMode);
@@ -1234,6 +1143,7 @@ export const initIntroTyping = () => {
     document.querySelector('.hero__stats').classList.add('rules-entered');
     const intro = document.querySelector('.hero__intro');
     const portrait = intro.querySelector('.hero__portrait');
+    intro.closest('.hero__screen').classList.add('has-intro-text');
     intro.classList.add('is-entering');
     portrait.addEventListener('animationend', () => intro.classList.remove('is-entering'), { once: true });
     document.querySelectorAll('.hero__stats > div').forEach(element => {

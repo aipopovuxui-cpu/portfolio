@@ -321,8 +321,7 @@
   --dur-900: 900ms;
   --reveal-y: 24px;
   --hero-scroll-distance: 3000px;
-  --hero-focus-swap-distance: 600px;
-  --hero-focus-reveal-distance: 300px;
+  --hero-specialization-hold-distance: 300px;
   --hero-exit-drift: 50%;
   --hero-focus-chart-duration: 900ms;
   --hero-focus-chart-stagger: 100ms;
@@ -540,7 +539,7 @@
   --hero-chat-scroll-speed: .016;
   --hero-greeting: 300 32px/38px var(--font-hero-side);
   --hero-value: 300 40px/36px var(--font-hero-side);
-  --hero-bio-type: 300 20px/26px var(--font-hero-side);
+  --hero-bio-type: 300 18px/1.2 var(--font-hero-side);
   --hero-bio-tracking: -0.4px;
   --hero-greeting-tracking: -0.64px;
   --hero-title-tracking: -1.92px;

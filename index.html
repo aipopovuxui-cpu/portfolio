@@ -36,10 +36,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=loader-percentage">
+  <link rel="stylesheet" href="styles/tokens.css?v=hero-text-fog">
   <link rel="stylesheet" href="styles/base.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/components.css?v=loader-percentage">
-  <link rel="stylesheet" href="styles/sections.css?v=hero-specialization-portrait">
+  <link rel="stylesheet" href="styles/sections.css?v=hero-text-fog">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -224,7 +224,7 @@
           </ul>
         </aside>
         <img class="hero__scroll-cue" src="assets/img/hero/Scroll_Down.gif" width="20" height="32" alt="Прокрутите вниз">
-        <img class="hero__scroll-cue hero__scroll-cue--focus" src="assets/img/hero/Scroll_Down.gif" width="20" height="32" alt="">
+        <img class="hero__scroll-cue hero__scroll-cue--specialization" src="assets/img/hero/Scroll_Down.gif" width="20" height="32" alt="">
       </div>
     </section>
     <section id="expertise" aria-labelledby="skills-title">
@@ -635,6 +635,6 @@
   <script src="js/portfolio-content.js?v=hero-projects-button" data-apply></script>
   <script src="data/site-en.js?v=hero-availability"></script>
   <script src="js/site-language.js?v=menu-language"></script>
-  <script type="module" src="js/main.js?v=hero-specialization-portrait"></script>
+  <script type="module" src="js/main.js?v=hero-text-fog"></script>
 </body>
 </html>
