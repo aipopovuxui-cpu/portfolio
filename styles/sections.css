@@ -413,6 +413,47 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   translate: 0 var(--hero-specialization-y, 0);
   filter: blur(var(--hero-specialization-blur, 0));
 }
+.expertise-portrait { display: none; }
+@media (min-width: 1101px) {
+  .hero.is-sequenced .hero__screen .hero__expertise.has-specialization-portrait {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--hero-intro-gap);
+    width: calc(var(--hero-card-size) + var(--hero-intro-gap) + var(--expertise-copy-width));
+    opacity: var(--hero-specialization-opacity, 1);
+    translate: 0 var(--hero-specialization-y, 0);
+    transition: none;
+  }
+  .has-specialization-portrait .expertise-lead { grid-area: 1 / 1 / 2 / -1; }
+  .has-specialization-portrait .expertise-portrait {
+    grid-area: 2 / 1;
+    display: block;
+    visibility: hidden;
+    max-inline-size: none;
+    object-fit: cover;
+    translate: var(--specialization-portrait-x, 0) var(--specialization-portrait-y, 0);
+  }
+  .has-specialization-portrait .expertise-copy {
+    grid-area: 2 / 2;
+    align-self: end;
+    margin: 0;
+  }
+  .has-specialization-portrait .expertise-chips {
+    grid-area: 3 / 1 / 4 / -1;
+    margin: 0;
+  }
+  .hero__screen.has-portrait-journey .hero__intro .hero__portrait { visibility: hidden; }
+  .hero__screen.has-portrait-journey .expertise-portrait { visibility: visible; }
+  .has-specialization-portrait :is(.expertise-lead, .expertise-copy, .expertise-chips) {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--expertise-duration) var(--ease-out);
+  }
+  .has-expertise .has-specialization-portrait :is(.expertise-lead, .expertise-copy, .expertise-chips) {
+    visibility: visible;
+    opacity: 1;
+  }
+}
 .hero__focus {
   grid-area: 3 / 1;
   display: grid;

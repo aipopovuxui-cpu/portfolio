@@ -456,6 +456,61 @@ const frameExpertise = el => {
   update();
 };
 
+const specializationPortrait = (screen, panel) => {
+  const intro = screen.querySelector('.hero__intro');
+  const source = intro?.querySelector('.hero__portrait');
+  if (!source || !panel) return null;
+
+  const slot = source.closest('.hero__portrait-slot') || source;
+  const portrait = new Image();
+  portrait.className = 'expertise-portrait';
+  portrait.alt = '';
+  panel.append(portrait);
+  const desktop = matchMedia('(min-width: 1101px)');
+  let deltaX = 0;
+  let deltaY = 0;
+  let progress = 0;
+
+  const place = () => {
+    const remainder = 1 - progress * progress * (3 - 2 * progress);
+    portrait.style.setProperty('--specialization-portrait-x', `${deltaX * remainder}px`);
+    portrait.style.setProperty('--specialization-portrait-y', `${deltaY * remainder}px`);
+    screen.classList.toggle('has-portrait-journey', progress > 0);
+  };
+
+  const measure = () => {
+    panel.classList.toggle('has-specialization-portrait', desktop.matches);
+    if (!desktop.matches) {
+      screen.classList.remove('has-portrait-journey');
+      return;
+    }
+    const url = source.currentSrc || source.src;
+    if (portrait.src !== url) portrait.src = url;
+    portrait.style.inlineSize = `${source.offsetWidth}px`;
+    portrait.style.blockSize = `${source.offsetHeight}px`;
+    const sourceStyle = getComputedStyle(source);
+    portrait.style.borderRadius = sourceStyle.borderRadius;
+    portrait.style.objectPosition = sourceStyle.objectPosition;
+    const introRect = intro.getBoundingClientRect();
+    const screenRect = screen.getBoundingClientRect();
+    const introShift = parseFloat(getComputedStyle(intro).translate.split(' ')[1]) || 0;
+    deltaX = introRect.left - screenRect.left + slot.offsetLeft - panel.offsetLeft - portrait.offsetLeft;
+    deltaY = introRect.top - screenRect.top - introShift + slot.offsetTop - panel.offsetTop - portrait.offsetTop;
+    place();
+  };
+  source.addEventListener('load', measure);
+
+  return {
+    desktop,
+    measure,
+    update(nextProgress) {
+      if (!desktop.matches) return;
+      progress = nextProgress;
+      place();
+    },
+  };
+};
+
 const frameSequence = (screen, lenis) => {
   const section = screen.closest('section');
   const image = screen.querySelector('.hero__frame');
@@ -466,6 +521,7 @@ const frameSequence = (screen, lenis) => {
   const revealDistance = parseFloat(css('--hero-focus-reveal-distance'));
   const fillStart = distance + swapDistance + revealDistance;
   const specialization = screen.querySelector('.hero__expertise');
+  const portrait = specializationPortrait(screen, specialization);
   const focusText = screen.querySelector('.hero__focus > .hero-focus-copy');
   const typeFocus = focusText ? expertiseTyping(focusText, true) : () => {};
   const fadeDistance = parseFloat(css('--hero-fade-distance'));
@@ -624,7 +680,9 @@ const frameSequence = (screen, lenis) => {
     screen.style.setProperty('--hero-focus-y', `calc(${1 - appear} * var(--space-16))`);
     screen.style.setProperty('--hero-focus-blur', `calc(${exitFog} * var(--space-16))`);
     typeFocus(reveal);
-    const expertiseActive = target >= expertiseFrame;
+    const portraitArrival = (expertiseFrame - 1) / (total - 1);
+    portrait?.update(Math.min(1, progress / portraitArrival));
+    const expertiseActive = target >= expertiseFrame + (portrait?.desktop.matches ? 3 : 0);
     if (screen.classList.contains('has-expertise') !== expertiseActive) {
       screen.classList.toggle('has-expertise', expertiseActive);
       screen.dispatchEvent(new Event('frame-expertise-change'));
@@ -634,6 +692,7 @@ const frameSequence = (screen, lenis) => {
   };
 
   const measureBlocks = () => {
+    portrait?.measure();
     if (mobile.matches) return;
     for (const block of sideBlocks) {
       const center = block.offsetTop + block.offsetHeight / 2;
