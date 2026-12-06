@@ -442,25 +442,25 @@ const frameExpertise = el => {
     timers.forEach(clearTimeout);
     timers = [];
     screen.classList.remove('has-specialization-cue');
-    const order = next ? chips : [...chips].reverse();
+    screen.classList.toggle('has-specialization-text', next);
+    text.forEach(type => type(next ? 1 : 0));
+    if (!next) {
+      chips.forEach(({ chip, type }) => {
+        chip.classList.remove('is-visible');
+        type(0);
+      });
+      return;
+    }
     const stagger = parseFloat(css('--hero-expertise-chip-stagger'));
-    const lastChipDelay = Math.max(0, order.length - 1) * stagger;
-    const showText = () => {
-      screen.classList.toggle('has-specialization-text', next);
-      text.forEach(type => type(next ? 1 : 0));
-    };
-    if (next) showText();
-    else timers.push(setTimeout(showText, lastChipDelay));
-    order.forEach(({ chip, type }, index) => {
+    chips.forEach(({ chip, type }, index) => {
       timers.push(setTimeout(() => {
-        chip.classList.toggle('is-visible', next);
-        type(next ? 1 : 0);
+        chip.classList.add('is-visible');
+        type(1);
       }, stagger * index));
     });
-    if (next) {
-      const revealTime = Math.max(parseFloat(css('--expertise-duration')) * 1000, parseFloat(css('--skills-type-duration')));
-      timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), revealTime + lastChipDelay));
-    }
+    const revealTime = Math.max(parseFloat(css('--expertise-duration')) * 1000, parseFloat(css('--skills-type-duration')));
+    const lastChipDelay = Math.max(0, chips.length - 1) * stagger;
+    timers.push(setTimeout(() => screen.classList.add('has-specialization-cue'), revealTime + lastChipDelay));
   };
   ready(el);
   screen.addEventListener('frame-expertise-change', update);
@@ -483,7 +483,7 @@ const specializationPortrait = (screen, panel) => {
   let progress = 0;
 
   const place = () => {
-    const remainder = 1 - progress * progress * (3 - 2 * progress);
+    const remainder = 1 - progress;
     portrait.style.setProperty('--specialization-portrait-x', `${deltaX * remainder}px`);
     portrait.style.setProperty('--specialization-portrait-y', `${deltaY * remainder}px`);
     screen.classList.toggle('has-portrait-journey', progress > 0);
@@ -530,6 +530,7 @@ const frameSequence = screen => {
   const distance = parseFloat(css('--hero-scroll-distance'));
   const holdDistance = parseFloat(css('--hero-specialization-hold-distance'));
   const exitStart = distance + holdDistance;
+  const arrivalOffset = distance * (expertiseFrame - 1) / (total - 1);
   const specialization = screen.querySelector('.hero__expertise');
   const portrait = specializationPortrait(screen, specialization);
   const fadeDistance = parseFloat(css('--hero-fade-distance'));
@@ -547,6 +548,11 @@ const frameSequence = screen => {
   let rendered = 1;
   let inFlight = 0;
   let updatePending = false;
+  let previousOffset = 0;
+  let direction = 1;
+  let portraitProgress = 0;
+  let travelStart = { offset: 0, progress: 0 };
+  let travelEnd = arrivalOffset;
 
   const frameURL = number => {
     const local = number === total ? finalSource : number === expertiseFrame ? expertiseSource : '';
@@ -599,9 +605,23 @@ const frameSequence = screen => {
     screen.style.setProperty('--hero-specialization-opacity', 1 - exitFog);
     screen.style.setProperty('--hero-specialization-blur', `calc(${exitFog} * var(--space-16))`);
     screen.classList.toggle('has-specialization-exited', exit === 1);
-    const portraitArrival = (expertiseFrame - 1) / (total - 1);
-    portrait?.update(Math.min(1, progress / portraitArrival));
-    const expertiseActive = target >= expertiseFrame + (portrait?.desktop.matches ? 3 : 0);
+    if (offset !== previousOffset) {
+      const nextDirection = offset < previousOffset ? -1 : 1;
+      if (nextDirection !== direction) {
+        direction = nextDirection;
+        travelStart = { offset: Math.min(previousOffset, exitStart), progress: portraitProgress };
+        travelEnd = direction < 0 ? 0 : Math.max(arrivalOffset, Math.min(exitStart, travelStart.offset + holdDistance));
+      }
+      previousOffset = offset;
+    }
+    const travelDistance = travelEnd - travelStart.offset;
+    const portion = travelDistance ? Math.min(1, Math.max(0, (offset - travelStart.offset) / travelDistance)) : 1;
+    const travel = direction < 0 ? portion : portion * portion * (3 - 2 * portion);
+    portraitProgress = travelStart.progress + ((direction < 0 ? 0 : 1) - travelStart.progress) * travel;
+    portrait?.update(portraitProgress);
+    const usesPortrait = portrait?.desktop.matches;
+    const expertiseActive = direction > 0 && target >= expertiseFrame + (usesPortrait ? 3 : 0)
+      && (!usesPortrait || portraitProgress === 1);
     if (screen.classList.contains('has-expertise') !== expertiseActive) {
       screen.classList.toggle('has-expertise', expertiseActive);
       screen.dispatchEvent(new Event('frame-expertise-change'));
@@ -640,6 +660,11 @@ const frameSequence = screen => {
     section.classList.toggle('is-sequenced', !mobile.matches);
     if (mobile.matches) {
       screen.classList.remove('has-scrolled', 'has-expertise', 'has-specialization-exited');
+      previousOffset = 0;
+      direction = 1;
+      portraitProgress = 0;
+      travelStart = { offset: 0, progress: 0 };
+      travelEnd = arrivalOffset;
       screen.style.removeProperty('--hero-exit-progress');
       screen.style.removeProperty('--hero-specialization-opacity');
       screen.style.removeProperty('--hero-specialization-blur');

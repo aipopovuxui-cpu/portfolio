@@ -370,7 +370,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   pointer-events: none;
   background: var(--hero-expertise-shade);
   opacity: 0;
-  transition: opacity var(--expertise-duration) var(--expertise-exit-ease);
+  transition: opacity var(--expertise-duration) var(--ease-out);
 }
 .hero.is-sequenced .hero__screen.has-specialization-text::before {
   opacity: var(--hero-expertise-shade-opacity, 0);
@@ -417,7 +417,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   filter: blur(var(--space-16));
   transition-property: opacity, translate, filter, visibility;
   transition-duration: var(--expertise-duration);
-  transition-timing-function: var(--expertise-exit-ease);
+  transition-timing-function: var(--ease-out);
 }
 .has-motion .hero.is-sequenced .hero__expertise .expertise-chip { translate: 0 var(--skills-entrance-shift); }
 .has-motion .hero.is-sequenced .has-specialization-text .expertise-lead,

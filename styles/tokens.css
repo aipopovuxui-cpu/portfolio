@@ -671,7 +671,6 @@
   --expertise-block-gap: 40px;
   --expertise-paragraph-gap: 22px;
   --expertise-duration: 1s;
-  --expertise-exit-ease: cubic-bezier(0.64, 0, 0.78, 0);
 
   /* Слои */
   --z-scene: 0;
