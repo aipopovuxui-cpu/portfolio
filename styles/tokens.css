@@ -26,6 +26,7 @@
   --page-dot-grid: radial-gradient(circle, var(--page-dot-ink) var(--page-dot-radius), transparent var(--page-dot-radius)) 0 0 / var(--page-dot-step) var(--page-dot-step) repeat;
   --color-bg-sheet: #f4f4f2;
   --color-bg-dark: #0a0b0f;
+  --color-bg-deep: #0c0c0c;
   --hero-underlay: var(--color-bg-page);
   --color-bg-elevated: #1a1a1a;
   --color-fg: #111111;
@@ -291,7 +292,7 @@
   --ease-sharp: cubic-bezier(0.9, 0, 0.1, 1);
   --ease-overshoot: cubic-bezier(0.16, 0.03, 0.08, 1.55);
   --dur-150: 150ms;
-  --loader-background: #000000;
+  --loader-background: var(--color-bg-deep);
   --loader-mark-size: 54px;
   --loader-brand-gap: 18px;
   --loader-name-type: 600 34px/30px "Onest", Arial, sans-serif;
@@ -599,7 +600,7 @@
   --menu-live-period: 3.6s;
   --menu-live-ring: 6px;
   --menu-live-ring-ink: rgb(74 222 128 / 55%);
-  --menu-panel-surface: #36343B;
+  --menu-panel-surface: var(--color-bg-deep);
   --menu-slide-duration: 350ms;
   --menu-backdrop-blur: 6px;
   --menu-backdrop-color: rgba(0, 0, 0, .6);
