@@ -89,7 +89,8 @@
   --experience-note-leading: 20px;
   --skills-story-runway: calc(300dvh * 10.45 / 8.45);
   --skills-story-line-color: #d3d3d3;
-  --skills-portrait-shadow: 0 24px 80px 8px;
+  --skills-portrait-shadow: 0 28px 72px 12px;
+  --skills-story-title-offset: 10px;
   --skills-portrait-radius: 8px;
   --skills-story-description: 400 clamp(13px, 1.8dvh, 16px)/1.2 var(--font-hero-side);
   --skills-story-heading: 400 clamp(36px, 3.65vw, 72px)/1 var(--font-hero-side);

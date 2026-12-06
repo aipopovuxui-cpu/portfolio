@@ -712,6 +712,8 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   .has-skills-story :is(.skills-section__title, .skills-section__lead) {
     inset-block-start: 16%;
     opacity: var(--skills-story-intro, 0);
+    filter: blur(calc((1 - var(--skills-story-intro, 0)) * var(--space-16)));
+    translate: 0 calc((1 - var(--skills-story-intro, 0)) * var(--space-16));
     z-index: 1;
   }
   .has-skills-story .skills-section__title { inset-inline-start: 41.5%; font: var(--skills-story-heading); }
@@ -736,7 +738,15 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   .has-skills-story .skills-card:nth-child(3) { --skills-story-card-top: 49%; }
   .has-skills-story .skills-card:nth-child(4) { --skills-story-card-top: 65.5%; }
   .has-skills-story .skills-card--ai { --skills-story-card-top: 42.5%; inset-inline-start: 70%; }
-  .has-skills-story .skills-card h3 { white-space: normal; line-height: 1.15; }
+  .has-skills-story .skills-card h3 {
+    white-space: normal;
+    line-height: 1.15;
+    translate: 0 calc(var(--skills-story-title-offset) + (1 - var(--skills-story-text, 0)) * var(--space-8));
+  }
+  .has-skills-story .skills-card :is(h3, p) {
+    opacity: var(--skills-story-text, 0);
+    filter: blur(calc((1 - var(--skills-story-text, 0)) * var(--space-16)));
+  }
   .has-skills-story .skills-card p { font: var(--skills-story-description); text-wrap: pretty; }
   .has-skills-story :is(.skills-card__marks, .skills-card__ai-mark) { display: none; }
   .has-skills-story .skills-story__portrait {
@@ -748,12 +758,12 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     translate: calc(var(--skills-story-x, 0px) - 50%) -50%;
     overflow: clip;
     border-radius: var(--skills-portrait-radius);
-    box-shadow: var(--skills-portrait-shadow) color-mix(in srgb, black var(--skills-shadow-opacity, 10%), transparent);
+    box-shadow: var(--skills-portrait-shadow) color-mix(in srgb, black var(--skills-shadow-opacity, 19%), transparent);
     z-index: 1;
   }
   .skills-story__portrait img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
   .skills-story__portrait img + img {
-    clip-path: inset(0 var(--skills-story-portrait-inset, 100%) 0 0);
+    opacity: var(--skills-story-portrait-mix, 0);
   }
   .has-skills-story .skills-story__cue {
     display: block;
@@ -764,6 +774,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     translate: -50% 0;
     filter: brightness(0);
     opacity: var(--skills-story-cue, 0);
+    transition: none;
   }
   .has-skills-story .skills-story__lines { display: block; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .has-skills-story .skills-card::after {
@@ -776,6 +787,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
     translate: -50% -50%;
     background: var(--hero-pink);
     mask: url("../assets/img/loader/brand-mark.svg") center / contain no-repeat;
+    animation: loader-mark-turn var(--hero-stat-mark-period) linear infinite;
   }
   .has-skills-story .skills-card--ai::after { inset-inline-start: -8.3%; }
   .skills-story__lines path {

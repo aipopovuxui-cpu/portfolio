@@ -323,7 +323,7 @@ const expertiseStory = stage => {
     if (!motion.matches) return;
     if (passing) {
       const progress = ease(1 - top / height);
-      transfer.style.setProperty('--skills-shadow-opacity', `${10 * progress}%`);
+      transfer.style.setProperty('--skills-shadow-opacity', `${19 * progress}%`);
       transfer.style.setProperty('--skills-transfer-y', `${startY + (height / 2 - startY) * progress}px`);
     }
 
@@ -333,21 +333,23 @@ const expertiseStory = stage => {
     lastStep = step;
 
     const center = ease(origin ? step / 3 : (step - 1) / 2);
-    stage.style.setProperty('--skills-story-portrait-inset', `${100 * (1 - ease((step - 3) / .75))}%`);
+    stage.style.setProperty('--skills-story-portrait-mix', ease((step - 3) / .85));
     stage.style.setProperty('--skills-story-cue', .45 * ease((step - 8.35) / .25));
     const zoomProgress = clamp(step - 3);
     const zoom = zoomProgress ** 3 * (10 + zoomProgress * (-15 + 6 * zoomProgress));
     const startX = left + avatarWidth / 2;
     stage.style.setProperty('--skills-story-y', `${origin ? 50 : -12 + 62 * ease(step)}%`);
     stage.style.setProperty('--skills-story-x', `${startX + (width / 2 - startX) * center}px`);
-    stage.style.setProperty('--skills-story-width', `${avatarWidth + (width * .17 - avatarWidth) * zoom}px`);
-    stage.style.setProperty('--skills-story-height', `${avatarHeight + (height * .38 - avatarHeight) * zoom}px`);
+    stage.style.setProperty('--skills-story-width', `${avatarWidth + (width * .204 - avatarWidth) * zoom}px`);
+    stage.style.setProperty('--skills-story-height', `${avatarHeight + (height * .456 - avatarHeight) * zoom}px`);
     cards.forEach((card, index) => {
       const progress = step - 3.5 - index;
       const reveal = ease((progress - .55) / .4);
       lines[index]?.style.setProperty('--skills-story-line', clamp(progress / .55));
       card.style.setProperty('--skills-story-card', reveal);
-      if (!index) stage.style.setProperty('--skills-story-intro', reveal);
+      const textReveal = ease((progress - .63) / .32);
+      card.style.setProperty('--skills-story-text', textReveal);
+      if (!index) stage.style.setProperty('--skills-story-intro', textReveal);
     });
   };
   const schedule = () => {
