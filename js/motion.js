@@ -527,10 +527,12 @@ const frameSequence = screen => {
   const image = screen.querySelector('.hero__frame');
   const total = Number(screen.dataset.frameCount);
   const expertiseFrame = Number(screen.dataset.expertiseFrame);
+  const specializationExitFrame = Number(screen.dataset.specializationExitFrame) || expertiseFrame;
   const distance = parseFloat(css('--hero-scroll-distance'));
   const holdDistance = parseFloat(css('--hero-specialization-hold-distance'));
   const exitStart = distance + holdDistance;
   const arrivalOffset = distance * (expertiseFrame - 1) / (total - 1);
+  const fadeEndOffset = distance * (specializationExitFrame - 1) / (total - 1);
   const specialization = screen.querySelector('.hero__expertise');
   const portrait = specializationPortrait(screen, specialization);
   const fadeDistance = parseFloat(css('--hero-fade-distance'));
@@ -622,7 +624,12 @@ const frameSequence = screen => {
     const usesPortrait = portrait?.desktop.matches;
     const wasActive = screen.classList.contains('has-expertise');
     const returning = direction < 0 && offset < exitStart;
-    const returnFog = returning ? Math.min(1, Math.max(0, (travelStart.offset - offset) / holdDistance)) : 0;
+    const fadeEnd = Math.min(fadeEndOffset, Math.max(0, travelStart.offset - holdDistance));
+    const fadeDistanceOnReturn = travelStart.offset - fadeEnd;
+    const returnProgress = returning && fadeDistanceOnReturn > 0
+      ? Math.min(1, Math.max(0, (travelStart.offset - offset) / fadeDistanceOnReturn))
+      : 0;
+    const returnFog = returnProgress ** 2;
     screen.style.setProperty('--hero-specialization-return', returnFog);
     screen.classList.toggle('is-specialization-returning', returning);
     const hasArrived = target >= expertiseFrame + (usesPortrait ? 3 : 0)

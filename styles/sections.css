@@ -188,9 +188,11 @@ body:has(> main > .hero)::before {
 .hero__intro .hero-bio { grid-column: 2; grid-row: 2; align-self: end; }
 .hero__intro .hero__projects-button {
   --showcase-button: var(--color-bg-deep);
+  box-sizing: border-box;
   grid-column: 2;
   grid-row: 3;
   inline-size: min(100%, var(--hero-projects-button-width));
+  min-block-size: var(--hero-projects-button-height);
 }
 .hero__availability { display: none; }
 @media (min-width: 769px) {
@@ -198,13 +200,11 @@ body:has(> main > .hero)::before {
 }
 @media (min-width: 1101px) {
   .hero__intro .hero__projects-button {
-    box-sizing: border-box;
     display: inline-flex;
     justify-content: center;
     inline-size: max-content;
     max-inline-size: 100%;
     padding: calc((var(--hero-projects-button-height) - var(--showcase-button-arrow-size)) / 2);
-    min-block-size: var(--hero-projects-button-height);
     font: var(--hero-card-label);
   }
 }
@@ -426,7 +426,7 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
 .has-motion .hero.is-sequenced .hero__expertise .expertise-chip.is-visible {
   visibility: visible;
   opacity: calc(1 - var(--hero-specialization-return, 0));
-  translate: 0 calc(var(--hero-specialization-return, 0) * var(--space-16));
+  translate: 0 calc(var(--hero-specialization-return, 0) * var(--space-32));
   filter: blur(calc(var(--hero-specialization-return, 0) * var(--space-16)));
   transition-timing-function: var(--ease-out);
 }

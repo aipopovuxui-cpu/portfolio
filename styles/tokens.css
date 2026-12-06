@@ -561,7 +561,7 @@
   --hero-stat-mark-period: 12s;
   --hero-intro-gap: var(--space-24);
   --hero-projects-button-width: 200px;
-  --hero-projects-button-height: 46px;
+  --hero-projects-button-height: 50px;
   --hero-card-gap: 24px;
   --hero-stats-columns: 3;
   --hero-card-pad: 20px;
@@ -658,7 +658,7 @@
   --expertise-copy-tracking: var(--hero-bio-tracking);
   --expertise-title-gap: 40px;
   --expertise-chip-gap: 20px;
-  --expertise-chip-height: 60px;
+  --expertise-chip-height: 50px;
   --expertise-chip-radius: 16px;
   --expertise-chip-type: 300 20px/36px "Onest", Arial, sans-serif;
   --expertise-chip-surface: rgba(41, 38, 46, .5);
@@ -762,7 +762,6 @@
     --expertise-lead-type: 300 26px/32px "Onest", Arial, sans-serif;
     --expertise-title-gap: var(--space-24);
     --expertise-chip-gap: var(--space-8);
-    --expertise-chip-height: 44px;
     --expertise-chip-type: 300 15px/20px "Onest", Arial, sans-serif;
     --expertise-block-gap: var(--space-24);
     --expertise-paragraph-gap: var(--space-16);
