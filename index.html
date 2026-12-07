@@ -36,10 +36,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
-  <link rel="stylesheet" href="styles/tokens.css?v=expertise-caption-1">
+  <link rel="stylesheet" href="styles/tokens.css?v=expertise-classic-grid-1">
   <link rel="stylesheet" href="styles/base.css?v=buttons-radius-8">
   <link rel="stylesheet" href="styles/components.css?v=patent-card-number">
-  <link rel="stylesheet" href="styles/sections.css?v=expertise-exit-gestures-1">
+  <link rel="stylesheet" href="styles/sections.css?v=expertise-classic-grid-1">
   <link rel="stylesheet" href="styles/portfolio-content.css?v=14">
 
   <!-- 3D: Three.js через importmap, грузится лениво из js/scene.js только если на странице есть [data-scene] -->
@@ -227,7 +227,7 @@
         <img class="hero__scroll-cue hero__scroll-cue--specialization" src="assets/img/hero/Scroll_Down.gif" width="20" height="32" alt="">
       </div>
     </section>
-    <section id="expertise" aria-labelledby="skills-title">
+    <section id="expertise" data-expertise-layout="grid" aria-labelledby="skills-title">
       <div class="skills-section">
       <h2 id="skills-title" class="skills-section__title" data-reveal="expertise-type">Экспертиза</h2>
       <p class="skills-section__lead" data-reveal="expertise-type">В своей экспертизе я использую AI-инструменты, системный дизайн и продуктовую аналитику для создания масштабируемых решений.</p>
@@ -664,6 +664,6 @@
   <script src="js/portfolio-content.js?v=hero-projects-button" data-apply></script>
   <script src="data/site-en.js?v=hero-availability"></script>
   <script src="js/site-language.js?v=menu-language"></script>
-  <script type="module" src="js/main.js?v=expertise-exit-gestures-1"></script>
+  <script type="module" src="js/main.js?v=expertise-classic-grid-1"></script>
 </body>
 </html>

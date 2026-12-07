@@ -598,6 +598,9 @@ html:not(.is-scroll-hover-locked) .hero__stats div.hero__stat--outlined:is(:hove
   padding-block: var(--skills-padding-top) var(--skills-padding-bottom);
   padding-inline: var(--skills-inset-start) var(--skills-inset-end);
 }
+@media (min-width: 1101px) {
+  [data-expertise-layout="grid"] > .skills-section { padding-block-start: var(--skills-grid-padding-top); }
+}
 .skills-section__title {
   grid-column: 1 / 4;
   font: var(--skills-heading-type);

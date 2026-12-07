@@ -647,8 +647,10 @@
     doc.documentElement.dataset.editorDevice = device;
     if (device === 'desktop') {
       const expertise = doc.querySelector('#expertise');
-      expertise?.classList.add('has-skills-story', 'is-story-preview');
-      expertise?.querySelector('.skills-story__portrait')?.classList.add('is-front-facing');
+      if (expertise && expertise.dataset.expertiseLayout !== 'grid') {
+        expertise.classList.add('has-skills-story', 'is-story-preview');
+        expertise.querySelector('.skills-story__portrait')?.classList.add('is-front-facing');
+      }
     }
     const guide = doc.createElement('style');
     guide.textContent = '[data-editor-selected]{outline:2px solid #ff0051;outline-offset:-2px} ' +
