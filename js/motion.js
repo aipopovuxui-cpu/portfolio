@@ -332,46 +332,6 @@ const holdScrollExit = (lenis, bounds, ready, onExit = () => {}) => {
   }, { capture: true, passive: false });
 };
 
-const expertiseGridTransfer = section => {
-  const desktop = matchMedia('(min-width: 1101px)');
-  const screen = document.querySelector('#hero .hero__screen');
-  if (!screen) return;
-
-  const transfer = new Image();
-  transfer.className = 'skills-story__transfer';
-  transfer.alt = '';
-  document.body.append(transfer);
-
-  let frame = 0;
-  let previousOrigin;
-  const draw = () => {
-    frame = 0;
-    const origin = screen.querySelector('.expertise-portrait');
-    const top = section.getBoundingClientRect().top;
-    const passing = desktop.matches && origin?.offsetWidth > 0 && top > 0 && top < screen.offsetHeight;
-    transfer.classList.toggle('is-visible', passing);
-    previousOrigin?.classList.toggle('is-transferring', passing && previousOrigin === origin);
-    if (!passing) return;
-
-    const photo = origin.getBoundingClientRect();
-    const screenTop = screen.getBoundingClientRect().top;
-    const url = origin.currentSrc || origin.src;
-    if (transfer.src !== url) transfer.src = url;
-    transfer.style.left = `${photo.left}px`;
-    transfer.style.width = `${photo.width}px`;
-    transfer.style.height = `${photo.height}px`;
-    transfer.style.setProperty('--skills-transfer-y', `${photo.top - screenTop + photo.height / 2}px`);
-    transfer.style.objectPosition = origin.style.objectPosition;
-    origin.classList.add('is-transferring');
-    previousOrigin = origin;
-  };
-  const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  desktop.addEventListener('change', schedule);
-  schedule();
-};
-
 const expertiseStory = (stage, lenis) => {
   const section = stage.closest('#expertise');
   const cards = [...stage.querySelectorAll('.skills-card')];
@@ -1584,9 +1544,8 @@ export const initStatCount = ({ animate = true } = {}) => {
 };
 
 export const initMotion = (hasGsap, lenis) => {
-  const expertise = document.querySelector('#expertise > .skills-section');
-  if (expertise?.parentElement.dataset.expertiseLayout === 'grid') expertiseGridTransfer(expertise.parentElement);
-  else if (expertise) expertiseStory(expertise, lenis);
+  const expertise = document.querySelector('#expertise:not([data-expertise-layout="grid"]) > .skills-section');
+  if (expertise) expertiseStory(expertise, lenis);
   if (hasGsap) gsap.config({ nullTargetWarn: false });
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   document.querySelectorAll('[data-reveal]').forEach(el => {
