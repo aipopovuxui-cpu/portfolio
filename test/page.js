@@ -18,3 +18,10 @@ document.addEventListener('click', event => {
   event.preventDefault();
   location.hash = link.hash;
 });
+
+document.addEventListener('keydown', event => {
+  if (event.code !== 'KeyG' || event.defaultPrevented || event.repeat ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+      event.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+  document.documentElement.toggleAttribute('data-test-grid-off');
+});
