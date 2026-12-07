@@ -675,7 +675,7 @@
     const page = pages.includes(name) || Object.hasOwn(content.cases || {}, name) ? name : pages[0];
     apply(document, page, content);
     if (page === 'index.html') {
-      const base = new URL('index.html', location.href);
+      const base = new URL('index.html', document.baseURI);
       for (const card of document.querySelectorAll('#section-4 .showcase__card')) {
         const destination = projectDestination(card, base, content);
         if (destination) card.querySelector('.showcase__button[href]').href = destination.href;
