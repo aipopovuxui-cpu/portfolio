@@ -1,17 +1,27 @@
-.gallery-intro { display: none; }
+.gallery-intro, .gallery-intro__shutters { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  body:has(.gallery-intro) {
+    --intro-open: 2020ms;
+    --intro-spread: 760ms;
+    --intro-interface: 3000ms;
+    --intro-ease: cubic-bezier(.57, .04, .20, 1);
+    --intro-narrow: .17;
+  }
+
+  @supports (scale: calc(87px / 510px) 1) {
+    body:has(.gallery-intro) { --intro-narrow: calc(87px / var(--image-width)); }
+  }
+
   :root:not(.is-static) .gallery-intro {
-    --intro-length: 2500ms;
-    --intro-ease: cubic-bezier(.65, 0, .28, 1);
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
     display: grid;
     place-items: center;
-    overflow: hidden;
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: #000;
     pointer-events: none;
-    animation: gallery-intro-backdrop var(--intro-length) ease both;
+    animation: intro-hide var(--intro-open) step-end both;
   }
 
   .gallery-intro__strips {
@@ -20,14 +30,11 @@
     gap: 6px;
     width: 87px;
     height: 104px;
-    animation: gallery-intro-strips var(--intro-length) var(--intro-ease) both;
+    animation: intro-turn var(--intro-open) ease-in-out both;
   }
 
   .gallery-intro__strips i {
-    background: #d9d9d9;
-    animation:
-      gallery-intro-light 180ms ease-out calc(155ms + var(--step) * 52ms) both,
-      gallery-intro-uncover 390ms var(--intro-ease) calc(1960ms + var(--step) * 13ms) both;
+    animation: intro-light 120ms ease-out calc(350ms + var(--step) * 92ms) both;
   }
 
   .gallery-intro__strips i:nth-child(1) { --step: 9; }
@@ -41,28 +48,121 @@
   .gallery-intro__strips i:nth-child(9) { --step: 1; }
   .gallery-intro__strips i:nth-child(10) { --step: 0; }
 
-  @keyframes gallery-intro-light {
+  :root:not(.is-static) body:has(.gallery-intro) .gallery-window {
+    transform-origin: var(--gallery-center) center;
+    animation: intro-aperture var(--intro-spread) linear var(--intro-open) both;
+  }
+
+  :root:not(.is-static) body:has(.gallery-intro) :is(.gallery-track, .gallery-optics) {
+    animation: intro-viewport 350ms cubic-bezier(.55, 0, .38, 1) var(--intro-open) both;
+  }
+
+  :root:not(.is-static) .gallery-intro__shutters {
+    display: grid;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    align-content: center;
+    grid-auto-rows: 12dvh;
+    clip-path: var(--gallery-aperture);
+    pointer-events: none;
+    animation: intro-shutters 1080ms linear var(--intro-open) both;
+  }
+
+  .gallery-intro__shutters i {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-intro__shutters i::before, .gallery-intro__shutters i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .gallery-intro__shutters i::before {
+    bottom: 6px;
+    z-index: 1;
+    background: #d9d9d9;
+    transform-origin: center bottom;
+    animation: intro-panel 545ms var(--intro-ease) calc(var(--intro-open) + 245ms + var(--lag, 0ms)) both;
+  }
+
+  .gallery-intro__shutters i::after {
+    background: #000;
+    transform-origin: center bottom;
+    animation: intro-gap 560ms ease-in-out calc(var(--intro-open) + 240ms + var(--lag, 0ms)) both;
+  }
+
+  .gallery-intro__shutters i:nth-child(2n) { --lag: 128ms; }
+  .gallery-intro__shutters i:nth-child(3n) { --lag: 88ms; }
+
+  .gallery-intro__shutters::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: repeating-linear-gradient(#42aefe 0 2px, #8b62ea 2px 3px, #f8cc6f 3px 4px, transparent 4px 7px);
+    mask-image: linear-gradient(#000 0, transparent 8%, transparent 92%, #000);
+    mix-blend-mode: screen;
+    animation: intro-fringe 700ms ease-out calc(var(--intro-open) + 180ms) both;
+  }
+
+  :root:not(.is-static) body:has(.gallery-intro) :is(.header, .project-index, .project-current, .footer) {
+    animation: intro-interface 450ms cubic-bezier(.2, .65, .25, 1) var(--intro-interface) both;
+  }
+
+  @keyframes intro-hide { to { visibility: hidden; } }
+
+  @keyframes intro-light {
     from { background: #202020; }
     to { background: #d9d9d9; }
   }
 
-  @keyframes gallery-intro-strips {
+  @keyframes intro-turn {
     0% { opacity: 0; }
-    5%, 26% { opacity: 1; transform: rotate(0deg); }
-    36%, 43% { transform: rotate(90deg); }
-    55%, 58% { transform: rotate(180deg); width: 87px; height: 104px; }
-    71% { transform: rotate(180deg); width: 130px; height: 72dvh; }
-    84%, 100% { transform: rotate(180deg); width: var(--image-width); height: 106dvh; }
+    8%, 59% { opacity: 1; rotate: 0deg; }
+    70%, 75% { rotate: 90deg; }
+    86%, 100% { rotate: 180deg; }
   }
 
-  @keyframes gallery-intro-uncover {
-    from { clip-path: inset(0); }
-    to { clip-path: inset(50% 0); }
+  @keyframes intro-aperture {
+    0% { scale: var(--intro-narrow) 1; animation-timing-function: ease-in; }
+    39% { scale: .35 1; animation-timing-function: cubic-bezier(.33, .65, .35, 1); }
+    100% { scale: 1 1; }
   }
 
-  @keyframes gallery-intro-backdrop {
-    0%, 74% { visibility: visible; background: #000; }
-    92% { background: transparent; }
-    100% { visibility: hidden; background: transparent; }
+  @keyframes intro-viewport {
+    from { clip-path: inset(calc(50% - 52px) 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes intro-shutters {
+    0% { grid-auto-rows: 10.4px; animation-timing-function: cubic-bezier(.55, 0, .38, 1); }
+    32%, 100% { grid-auto-rows: 12dvh; }
+    99% { visibility: visible; }
+    100% { visibility: hidden; }
+  }
+
+  @keyframes intro-panel {
+    0%, 12% { transform: scaleY(1); }
+    100% { transform: scaleY(0); }
+  }
+
+  @keyframes intro-gap {
+    0%, 25% { transform: scaleY(1); }
+    60% { transform: scaleY(.68); }
+    100% { transform: scaleY(0); }
+  }
+
+  @keyframes intro-fringe {
+    0%, 100% { opacity: 0; }
+    30% { opacity: .48; }
+  }
+
+  @keyframes intro-interface {
+    from { opacity: 0; transform: translateY(-7px); visibility: hidden; }
+    1% { visibility: visible; }
+    to { opacity: 1; transform: none; }
   }
 }

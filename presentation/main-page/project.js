@@ -1,9 +1,8 @@
 import { carousel } from './case-carousel.js?v=1';
-import { projects } from './project-data.js?v=33';
+import { projects } from './project-data.js?v=34';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-2';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
-const team = '2 бэкенд-разработчика, DevOps, 2 QA, бизнес-аналитик';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -343,7 +342,7 @@ function overview(project) {
     pair('Период:', project.period),
     ...(project.client ? [pair('Клиент:', project.client)] : []),
     role,
-    pair('Команда:', project.teamDescription ?? team),
+    pair('Команда:', project.teamDescription),
     pair('Проблема:', project.problem),
   );
 

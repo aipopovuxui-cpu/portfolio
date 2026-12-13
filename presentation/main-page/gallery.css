@@ -183,11 +183,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   --gallery-right-control: calc(var(--gallery-outer-right) + (var(--gallery-right) - var(--gallery-outer-right)) * .65);
   --gallery-bend-control: calc(var(--gallery-bend) * .62);
   --gallery-lower-control: calc(100% - var(--gallery-bend-control));
-  display: block;
-  position: fixed;
-  inset: 0;
-  overflow: clip;
-  clip-path: shape(from var(--gallery-outer-left) 0, line to var(--gallery-outer-right) 0,
+  --gallery-aperture: shape(from var(--gallery-outer-left) 0, line to var(--gallery-outer-right) 0,
     curve to var(--gallery-right) var(--gallery-bend) with var(--gallery-right-control) 5% / var(--gallery-right) var(--gallery-bend-control),
     line to var(--gallery-right) var(--gallery-lower-bend),
     curve to var(--gallery-outer-right) 100% with var(--gallery-right) var(--gallery-lower-control) / var(--gallery-right-control) 95%,
@@ -195,6 +191,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     curve to var(--gallery-left) var(--gallery-lower-bend) with var(--gallery-left-control) 95% / var(--gallery-left) var(--gallery-lower-control),
     line to var(--gallery-left) var(--gallery-bend),
     curve to var(--gallery-outer-left) 0 with var(--gallery-left) var(--gallery-bend-control) / var(--gallery-left-control) 5%, close);
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  clip-path: var(--gallery-aperture);
   mask-image: linear-gradient(to bottom,
     transparent,
     rgb(0 0 0 / 45%) calc(var(--gallery-edge-fog) * .38),

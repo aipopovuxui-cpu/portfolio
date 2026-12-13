@@ -219,17 +219,19 @@ export function createGalleryOptics(windowElement, track, images, videos, repain
       ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(windowElement.clientWidth * ratio);
       canvas.height = Math.round(windowElement.clientHeight * ratio);
-      const bounds = track.getBoundingClientRect();
+      const trackStyle = getComputedStyle(track);
+      imageWidth = parseFloat(trackStyle.width);
+      const left = parseFloat(trackStyle.left) - imageWidth / 2;
+      const right = left + imageWidth;
       const style = getComputedStyle(windowElement);
       const edge = name => parseFloat(style.getPropertyValue(name)) * canvas.width / 100;
-      const flare = parseFloat(style.getPropertyValue('--gallery-flare')) * bounds.width;
-      imageWidth = bounds.width;
+      const flare = parseFloat(style.getPropertyValue('--gallery-flare')) * imageWidth;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uniforms.viewport, canvas.width, canvas.height);
-      gl.uniform2f(uniforms.centerEdges, bounds.left * ratio, bounds.right * ratio);
+      gl.uniform2f(uniforms.centerEdges, left * ratio, right * ratio);
       gl.uniform2f(uniforms.outerEdges,
-        flare ? (bounds.left - flare) * ratio : edge('--gallery-outer-left'),
-        flare ? (bounds.right + flare) * ratio : edge('--gallery-outer-right'));
+        flare ? (left - flare) * ratio : edge('--gallery-outer-left'),
+        flare ? (right + flare) * ratio : edge('--gallery-outer-right'));
       gl.uniform1f(uniforms.bend, Math.max(canvas.height * .12, Math.min(canvas.height * .36, (canvas.height - step * ratio) / 2)));
     },
     draw(frames, reducedMotion, shimmerIndex = -1, financePulseIndex = -1, ceilingLightsIndex = -1) {

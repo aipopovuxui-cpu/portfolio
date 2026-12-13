@@ -1,4 +1,4 @@
-import { createGalleryOptics } from './gallery-optics.js?v=7';
+import { createGalleryOptics } from './gallery-optics.js?v=8';
 import { prepareRollingLabel, staticMode } from './chrome.js';
 import { dampedScrollState, paintIndexRow } from './scroll-motion.js';
 
@@ -48,6 +48,7 @@ const slides = projects.map((project, i) => {
 
 let active = -1;
 let projectFlip;
+let projectTransition;
 let target = openingProject;
 let position = target;
 let frame = 0;
@@ -110,7 +111,7 @@ function syncGalleryVideo() {
 
 function measureGallery() {
   viewportHeight = gallery.clientHeight;
-  step = Math.max(gallery.getBoundingClientRect().width * .747, viewportHeight / (count - 1));
+  step = Math.max(parseFloat(getComputedStyle(gallery).width) * .747, viewportHeight / (count - 1));
   galleryWindow.style.setProperty('--frame-size', step + 'px');
   optics?.resize(step);
 }
@@ -134,12 +135,12 @@ function showProject(projectIndex) {
   syncGalleryVideo();
   links[active].setAttribute('aria-current', 'true');
   projectFlip?.cancel();
-  details.getAnimations().forEach(animation => animation.cancel());
+  projectTransition?.cancel();
   details.replaceChildren(...Array.from(projects[active].children, child => child.cloneNode(true)));
   prepareRollingLabel(details.querySelector('h2'));
   if (!staticMode && !reducedMotion.matches) {
     const style = getComputedStyle(details);
-    details.animate([
+    projectTransition = details.animate([
       { opacity: .06, transform: 'translateX(var(--project-arrive-distance))', filter: 'blur(var(--project-arrive-blur))' },
       { opacity: 1, transform: 'translateX(0)', filter: 'blur(0)' },
     ], {
