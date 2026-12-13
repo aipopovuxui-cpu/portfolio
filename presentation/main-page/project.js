@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=1';
-import { projects } from './project-data.js?v=34';
+import { projects } from './project-data.js?v=35';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-2';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
