@@ -1,0 +1,68 @@
+.gallery-intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.is-static) .gallery-intro {
+    --intro-length: 2500ms;
+    --intro-ease: cubic-bezier(.65, 0, .28, 1);
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    animation: gallery-intro-backdrop var(--intro-length) ease both;
+  }
+
+  .gallery-intro__strips {
+    display: grid;
+    grid-template-rows: repeat(10, 1fr);
+    gap: 6px;
+    width: 87px;
+    height: 104px;
+    animation: gallery-intro-strips var(--intro-length) var(--intro-ease) both;
+  }
+
+  .gallery-intro__strips i {
+    background: #d9d9d9;
+    animation:
+      gallery-intro-light 180ms ease-out calc(155ms + var(--step) * 52ms) both,
+      gallery-intro-uncover 390ms var(--intro-ease) calc(1960ms + var(--step) * 13ms) both;
+  }
+
+  .gallery-intro__strips i:nth-child(1) { --step: 9; }
+  .gallery-intro__strips i:nth-child(2) { --step: 8; }
+  .gallery-intro__strips i:nth-child(3) { --step: 7; }
+  .gallery-intro__strips i:nth-child(4) { --step: 6; }
+  .gallery-intro__strips i:nth-child(5) { --step: 5; }
+  .gallery-intro__strips i:nth-child(6) { --step: 4; }
+  .gallery-intro__strips i:nth-child(7) { --step: 3; }
+  .gallery-intro__strips i:nth-child(8) { --step: 2; }
+  .gallery-intro__strips i:nth-child(9) { --step: 1; }
+  .gallery-intro__strips i:nth-child(10) { --step: 0; }
+
+  @keyframes gallery-intro-light {
+    from { background: #202020; }
+    to { background: #d9d9d9; }
+  }
+
+  @keyframes gallery-intro-strips {
+    0% { opacity: 0; }
+    5%, 26% { opacity: 1; transform: rotate(0deg); }
+    36%, 43% { transform: rotate(90deg); }
+    55%, 58% { transform: rotate(180deg); width: 87px; height: 104px; }
+    71% { transform: rotate(180deg); width: 130px; height: 72dvh; }
+    84%, 100% { transform: rotate(180deg); width: var(--image-width); height: 106dvh; }
+  }
+
+  @keyframes gallery-intro-uncover {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(50% 0); }
+  }
+
+  @keyframes gallery-intro-backdrop {
+    0%, 74% { visibility: visible; background: #000; }
+    92% { background: transparent; }
+    100% { visibility: hidden; background: transparent; }
+  }
+}
