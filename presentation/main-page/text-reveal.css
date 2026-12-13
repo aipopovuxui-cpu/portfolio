@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.is-static) .about-type-letter { color: var(--about-type-ghost); }
+
+  :root:not(.is-static) .is-typing .about-type-letter {
+    animation: about-letter-type 1ms forwards;
+    animation-delay: calc(var(--about-type-start) * var(--about-type-duration) + var(--about-type-delay));
+  }
+}
+
+@keyframes about-letter-type {
+  from, to { color: inherit; }
+}
