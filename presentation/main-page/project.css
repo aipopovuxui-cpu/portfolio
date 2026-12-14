@@ -288,7 +288,7 @@
   box-shadow: inset 0 1px #e6e5ff55;
 }
 .case-carousel { aspect-ratio: 2128 / 1500; }
-:is(.case-dotted-background, .case-media-backdrop--technical, .calculation-cover) {
+:is(.case-dotted-background, .case-media-backdrop--technical) {
   background: radial-gradient(circle, #d6dce4 .75px, transparent 1px) #eff1f3 0 0 / 18px 18px;
 }
 .case-dotted-background::before { display: none; }
@@ -604,6 +604,10 @@
   aspect-ratio: 1600 / 1128;
   padding: 7% 6%;
   border: 0;
+  background:
+    linear-gradient(rgb(11 22 36 / 16%), rgb(11 22 36 / 32%)),
+    url("../assets/img/projects/automate/workshop-backdrop.webp") center / cover no-repeat,
+    #26313c;
   overflow: hidden;
   cursor: pointer;
 }
