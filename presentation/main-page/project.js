@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=39';
+import { projects } from './project-data.js?v=40';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -15,6 +15,20 @@ function pair(label, value) {
   const row = document.createElement('div');
   row.append(element('dt', label), element('dd', value));
   return row;
+}
+
+function drawProblemMap({ title, branches, result, impact }) {
+  const diagram = element('figure', '', 'case-dotted-background case-problem-map');
+  const nodes = element('ul', '', 'case-problem-map__branches');
+  for (const [label, detail] of branches) {
+    const node = element('li');
+    node.append(element('strong', label), element('span', detail));
+    nodes.append(node);
+  }
+  const outcome = element('div', '', 'case-problem-map__outcome');
+  outcome.append(element('strong', result), element('span', impact));
+  diagram.append(element('figcaption', title), nodes, outcome);
+  return diagram;
 }
 
 function picture({ src, alt, width, height, portrait }, loading = 'lazy') {
@@ -374,6 +388,7 @@ function story(project) {
     const chapter = element('section', '', 'case-chapter');
     if (title) chapter.append(element('h3', title));
     chapter.append(...items.map(item => {
+      if (item.problemMap) return drawProblemMap(item.problemMap);
       if (item.carousel) return carousel(item.carousel, false, item.theme, item.playbackRate);
       if (item.src?.endsWith('/mobile-mockups.webp')) {
         const link = document.createElement('a');
