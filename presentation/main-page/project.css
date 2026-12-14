@@ -302,10 +302,7 @@
 .case-device-pair__frame {
   box-sizing: border-box;
   width: 58%;
-  padding: .5%;
-  border: 1px solid #52575e;
-  background: #111317;
-  box-shadow: 0 9px 22px #14223c26, inset 0 0 0 1px #ffffff18;
+  padding: calc(.5% + 1px);
 }
 .case-device-pair__screen,
 .case-device-pair__phone {
@@ -317,6 +314,7 @@
   aspect-ratio: 1365 / 920;
   background-size: 155.897% 136.957%;
   background-position: 20.839% 46.176%;
+  box-shadow: 0 9px 22px #14223c26;
 }
 .case-device-pair__phone {
   width: 16%;
