@@ -81,9 +81,7 @@ const calculationLayers = [
       178,
       160
     ],
-    "kind": "initial-card",
-    "dx": -121.34831460674158,
-    "dy": 0
+    "kind": "initial-card"
   },
   {
     "file": "initial-model",
@@ -93,9 +91,7 @@ const calculationLayers = [
       348,
       154
     ],
-    "kind": "initial-card",
-    "dx": -110.91954022988506,
-    "dy": 0
+    "kind": "initial-card"
   },
   {
     "file": "initial-output",
@@ -105,9 +101,7 @@ const calculationLayers = [
       184,
       160
     ],
-    "kind": "initial-card",
-    "dx": 126.08695652173914,
-    "dy": 181.25
+    "kind": "initial-card"
   },
   {
     "file": "input",
@@ -117,7 +111,8 @@ const calculationLayers = [
       172,
       264
     ],
-    "kind": "first"
+    "kind": "model",
+    "revealAt": 29.5
   },
   {
     "file": "preparation",
@@ -127,7 +122,8 @@ const calculationLayers = [
       352,
       154
     ],
-    "kind": "first"
+    "kind": "model",
+    "revealAt": 44
   },
   {
     "file": "base-model",
@@ -137,7 +133,8 @@ const calculationLayers = [
       352,
       152
     ],
-    "kind": "first"
+    "kind": "model",
+    "revealAt": 33.5
   },
   {
     "file": "rolling",
@@ -147,7 +144,8 @@ const calculationLayers = [
       352,
       156
     ],
-    "kind": "second"
+    "kind": "model",
+    "revealAt": 45.5
   },
   {
     "file": "condition",
@@ -157,7 +155,8 @@ const calculationLayers = [
       182,
       356
     ],
-    "kind": "second"
+    "kind": "model",
+    "revealAt": 47
   },
   {
     "file": "thermal",
@@ -167,7 +166,8 @@ const calculationLayers = [
       348,
       156
     ],
-    "kind": "second"
+    "kind": "model",
+    "revealAt": 48.5
   },
   {
     "file": "properties",
@@ -177,7 +177,8 @@ const calculationLayers = [
       352,
       156
     ],
-    "kind": "second"
+    "kind": "model",
+    "revealAt": 50
   },
   {
     "file": "limits",
@@ -187,7 +188,8 @@ const calculationLayers = [
       348,
       156
     ],
-    "kind": "third"
+    "kind": "model",
+    "revealAt": 51.5
   },
   {
     "file": "temperature",
@@ -197,7 +199,8 @@ const calculationLayers = [
       318,
       138
     ],
-    "kind": "third"
+    "kind": "model",
+    "revealAt": 53
   },
   {
     "file": "steel",
@@ -207,7 +210,8 @@ const calculationLayers = [
       318,
       138
     ],
-    "kind": "third"
+    "kind": "model",
+    "revealAt": 54
   },
   {
     "file": "processing",
@@ -217,7 +221,8 @@ const calculationLayers = [
       318,
       136
     ],
-    "kind": "third"
+    "kind": "model",
+    "revealAt": 55
   },
   {
     "file": "output",
@@ -227,7 +232,8 @@ const calculationLayers = [
       182,
       270
     ],
-    "kind": "third"
+    "kind": "model",
+    "revealAt": 56
   },
   {
     "file": "model-links",
@@ -282,25 +288,32 @@ function calculationCover(cover) {
   });
   const canvas = element('span', '', 'calculation-cover__canvas');
   canvas.setAttribute('aria-hidden', 'true');
+  const scene = element('span', '', 'calculation-cover__scene');
+  const initial = element('span', '', 'calculation-cover__initial');
 
   const media = new URL('calculation/', new URL(cover.src, document.baseURI));
-  const layers = calculationLayers.map(({ file, rect: [x,y,width,height], kind, dx, dy }) => {
+  const layers = calculationLayers.map(({ file, rect: [x,y,width,height], kind, revealAt }) => {
     const img = picture({ src: new URL(file + '.webp', media).href, alt: '', width, height }, 'eager');
     img.className = 'calculation-cover__layer calculation-cover__layer--' + kind;
+    if (file === 'base-model') img.classList.add('calculation-cover__layer--focus-model');
     Object.assign(img.style, { left: x / 19.2 + '%', top: y / 10.8 + '%', width: width / 19.2 + '%' });
-    if (kind === 'initial-card') {
-      img.style.setProperty('--shift-x', dx + '%');
-      img.style.setProperty('--shift-y', dy + '%');
-    }
-    return img;
+    if (kind === 'model') img.style.setProperty('--reveal-at', revealAt);
+    return { img, kind };
   });
   const pointer = element('span', '', 'calculation-cover__pointer');
   const play = element('span', '', 'calculation-cover__pulse calculation-cover__pulse--play');
   const pencil = element('span', '', 'calculation-cover__pulse calculation-cover__pulse--pencil');
   const fallback = picture({ src: new URL('03-basic-flow.jpg', new URL(cover.src, document.baseURI)).href, alt: '', width: 1920, height: 1080 }, 'eager');
   fallback.className = 'calculation-cover__fallback';
-  canvas.append(fallback, ...layers, pointer, play, pencil);
-  Promise.all(layers.map(img => img.decode())).then(() => button.classList.add('is-ready')).catch(() => {
+  const workspace = layers.find(layer => layer.kind === 'workspace').img;
+  const links = layers.find(layer => layer.kind === 'model-links').img;
+  const firstLink = links.cloneNode();
+  firstLink.className = 'calculation-cover__layer calculation-cover__layer--first-link';
+  initial.append(...layers.filter(layer => layer.kind.startsWith('initial-')).map(layer => layer.img));
+  const board = layers.filter(layer => ['model', 'running', 'panel'].includes(layer.kind)).map(layer => layer.img);
+  scene.append(workspace, initial, links, firstLink, ...board, pointer, play, pencil);
+  canvas.append(fallback, scene);
+  Promise.all(layers.map(({ img }) => img.decode())).then(() => button.classList.add('is-ready')).catch(() => {
     button.disabled = true;
     button.setAttribute('aria-label', cover.alt);
   });
@@ -457,7 +470,7 @@ function renderProject(project) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && !staticMode) {
-    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img)'), reducedMotion);
+    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img)'), reducedMotion);
   }
   article.querySelectorAll('.case-carousel').forEach(gallery => {
     initCaseCarousel(gallery, { reducedMotion, staticMode });
