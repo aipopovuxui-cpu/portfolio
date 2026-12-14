@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=41';
+import { projects } from './project-data.js?v=42';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -20,11 +20,9 @@ function pair(label, value) {
 function drawProblemMap({ title, branches, result, impact }) {
   const diagram = element('figure', '', 'case-dotted-background case-problem-map');
   const nodes = element('ul', '', 'case-problem-map__branches');
-  for (const [label, detail, sourceName, sourceUrl] of branches) {
+  for (const [label, detail, tool] of branches) {
     const node = element('li');
-    const source = element('a', sourceName);
-    source.href = sourceUrl;
-    node.append(element('strong', label), element('span', detail), source);
+    node.append(element('strong', label), element('span', detail), element('span', tool, 'case-problem-map__tool'));
     nodes.append(node);
   }
   const outcome = element('div', '', 'case-problem-map__outcome');
@@ -417,9 +415,10 @@ function story(project) {
         scene.setAttribute('aria-label', item.alt);
         scene.style.setProperty('--device-source', `url("${item.src}")`);
         const frame = element('div', '', 'case-device-pair__frame');
-        const monitor = element('div', '', 'case-device-pair__monitor');
-        monitor.append(element('div', '', 'case-device-pair__screen'));
-        frame.append(monitor);
+        const imac = picture({ src: '/presentation/assets/img/projects/d-freight/imac-silver.png', alt: '', width: 878, height: 800 });
+        const display = element('div', '', 'case-device-pair__display');
+        display.append(element('div', '', 'case-device-pair__screen'));
+        frame.append(imac, display);
         scene.append(frame, element('div', '', 'case-device-pair__phone'));
         return scene;
       }
@@ -461,7 +460,7 @@ function renderProject(project) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && !staticMode) {
-    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img)'), reducedMotion);
+    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .case-device-pair img)'), reducedMotion);
   }
   article.querySelectorAll('.case-carousel').forEach(gallery => {
     initCaseCarousel(gallery, { reducedMotion, staticMode });

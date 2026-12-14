@@ -370,21 +370,17 @@
   border-left-style: dashed;
 }
 .case-problem-map__branches strong { font-size: clamp(12px, 1.2vw, 16px); }
-.case-problem-map__branches a {
-  width: fit-content;
-  justify-self: center;
-  margin-block-start: 2px;
-  color: #234cc2;
-  font-size: clamp(11px, .95vw, 13px);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .17em;
-}
 .case-problem-map span {
   display: block;
   color: #495c7b;
   font-size: clamp(11px, 1vw, 14px);
   line-height: 1.4;
+}
+.case-problem-map .case-problem-map__tool {
+  margin-block-start: 2px;
+  color: #29457a;
+  font-size: clamp(11px, .95vw, 13px);
+  font-weight: 600;
 }
 .case-problem-map__outcome {
   display: grid;
@@ -413,50 +409,29 @@
 }
 .case-device-pair__frame {
   position: relative;
-  box-sizing: border-box;
-  width: 58%;
-  padding-block-end: 7%;
-}
-.case-device-pair__monitor {
-  position: relative;
-  z-index: 1;
-  padding: 1.75% 1.65% 6.4%;
-  border: 1px solid #aeb5bf;
-  border-radius: 2.2% / 3.2%;
-  background: linear-gradient(160deg, #fcfdff 10%, #eaedf1 70%, #cbd1d9);
-  box-shadow: inset 0 1px #fff, 0 8px 18px #25314829;
-}
-.case-device-pair__monitor::before {
-  content: "";
-  position: absolute;
-  inset: .6% auto auto 50%;
-  width: .55%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  translate: -50% 0;
-  background: #576171;
-}
-.case-device-pair__frame::before,
-.case-device-pair__frame::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
+  width: 59%;
 }
 .case-device-pair__frame::before {
-  bottom: 1.8%;
-  width: 20%;
-  height: 13%;
-  clip-path: polygon(15% 0, 85% 0, 96% 100%, 4% 100%);
-  background: linear-gradient(#767f8d, #c0c6ce 34%, #f0f2f5 100%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: polygon(2.39% 0.38%, 97.61% 0.38%, 98.86% 0.75%, 99.54% 2.13%, 99.54% 73%,
+    98.86% 74.38%, 97.61% 74.88%, 61.73% 74.88%, 61.73% 89.75%, 62.07% 91.38%, 62.07% 92.13%,
+    38.04% 92.13%, 38.04% 91.38%, 38.38% 89.75%, 38.38% 74.88%, 2.28% 74.88%, 0.91% 74.13%,
+    0.34% 72.88%, 0.34% 2.13%, 1.03% 0.88%);
 }
-.case-device-pair__frame::after {
-  bottom: 0;
-  width: 27%;
-  height: 2.3%;
-  border-radius: 36% 36% 14% 14% / 65% 65% 25% 25%;
-  background: linear-gradient(#f9fafb, #b2bac4 74%, #838e9c);
-  box-shadow: 0 5px 10px #25314842;
+.case-device-pair__frame > img {
+  mix-blend-mode: multiply;
+  clip-path: polygon(0 0, 100% 0, 100% 92.15%, 82.5% 92.15%, 82.5% 100%, 0 100%);
+}
+.case-device-pair__display {
+  position: absolute;
+  inset: 2.875% 2.734% auto;
+  height: 58.375%;
+  display: grid;
+  place-items: center;
+  background: #e1e5f0;
 }
 .case-device-pair__screen,
 .case-device-pair__phone {
@@ -466,6 +441,7 @@
 /* Crop the original displays and retain the phone bezel. */
 .case-device-pair__screen {
   aspect-ratio: 1365 / 920;
+  height: 100%;
   background-size: 155.897% 136.957%;
   background-position: 20.839% 46.176%;
 }
@@ -476,7 +452,7 @@
   background-size: 503.073% 143.019%;
   background-position: 95.777% 57.784%;
   box-shadow: 0 8px 18px #14223c24;
-  translate: 0 -7%;
+  translate: 0 -14%;
 }
 .case-research img {
   clip-path: polygon(evenodd, 0 0,
