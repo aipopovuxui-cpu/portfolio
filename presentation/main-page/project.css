@@ -292,6 +292,53 @@
   background: radial-gradient(circle, #d6dce4 .75px, transparent 1px) #eff1f3 0 0 / 18px 18px;
 }
 .case-dotted-background::before { display: none; }
+.case-device-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3%;
+  aspect-ratio: 2128 / 1260;
+}
+.case-device-pair__tablet {
+  position: relative;
+  box-sizing: border-box;
+  width: 58%;
+  padding: 1%;
+  border: 1px solid #52575e;
+  border-radius: 4% / 5.7%;
+  background: #111317;
+  box-shadow: 0 9px 22px #14223c26, inset 0 0 0 1px #ffffff18;
+}
+.case-device-pair__tablet::after {
+  content: "";
+  position: absolute;
+  inset: .6% auto auto 50%;
+  width: 1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 0;
+  background: #262e3b;
+}
+.case-device-pair__screen,
+.case-device-pair__phone {
+  background-image: var(--device-source);
+  background-repeat: no-repeat;
+}
+/* Crop the original displays and retain the phone bezel. */
+.case-device-pair__screen {
+  aspect-ratio: 1365 / 920;
+  border-radius: 2.8% / 4.1%;
+  background-size: 155.897% 136.957%;
+  background-position: 20.839% 46.176%;
+}
+.case-device-pair__phone {
+  width: 16%;
+  aspect-ratio: 423 / 881;
+  border-radius: 17% / 8%;
+  background-size: 503.073% 143.019%;
+  background-position: 95.777% 57.784%;
+  box-shadow: 0 8px 18px #14223c24;
+}
 .case-research img {
   clip-path: polygon(evenodd, 0 0,
     6.485% 8.667%, 55.169% 8.667%, 55.169% 48.267%, 6.485% 48.267%, 6.485% 8.667%, 0 0,
