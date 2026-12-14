@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=40';
+import { projects } from './project-data.js?v=41';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -20,9 +20,11 @@ function pair(label, value) {
 function drawProblemMap({ title, branches, result, impact }) {
   const diagram = element('figure', '', 'case-dotted-background case-problem-map');
   const nodes = element('ul', '', 'case-problem-map__branches');
-  for (const [label, detail] of branches) {
+  for (const [label, detail, sourceName, sourceUrl] of branches) {
     const node = element('li');
-    node.append(element('strong', label), element('span', detail));
+    const source = element('a', sourceName);
+    source.href = sourceUrl;
+    node.append(element('strong', label), element('span', detail), source);
     nodes.append(node);
   }
   const outcome = element('div', '', 'case-problem-map__outcome');
@@ -415,7 +417,9 @@ function story(project) {
         scene.setAttribute('aria-label', item.alt);
         scene.style.setProperty('--device-source', `url("${item.src}")`);
         const frame = element('div', '', 'case-device-pair__frame');
-        frame.append(element('div', '', 'case-device-pair__screen'));
+        const monitor = element('div', '', 'case-device-pair__monitor');
+        monitor.append(element('div', '', 'case-device-pair__screen'));
+        frame.append(monitor);
         scene.append(frame, element('div', '', 'case-device-pair__phone'));
         return scene;
       }
