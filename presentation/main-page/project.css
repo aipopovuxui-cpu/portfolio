@@ -303,7 +303,7 @@
   position: relative;
   box-sizing: border-box;
   width: 58%;
-  padding: 1%;
+  padding: .5%;
   border: 1px solid #52575e;
   border-radius: 4% / 5.7%;
   background: #111317;
@@ -312,8 +312,8 @@
 .case-device-pair__tablet::after {
   content: "";
   position: absolute;
-  inset: .6% auto auto 50%;
-  width: 1%;
+  inset: .4% auto auto 50%;
+  width: .5%;
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% 0;
@@ -327,7 +327,7 @@
 /* Crop the original displays and retain the phone bezel. */
 .case-device-pair__screen {
   aspect-ratio: 1365 / 920;
-  border-radius: 2.8% / 4.1%;
+  border-radius: 3.4% / 4.9%;
   background-size: 155.897% 136.957%;
   background-position: 20.839% 46.176%;
 }
