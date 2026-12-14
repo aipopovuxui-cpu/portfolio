@@ -401,6 +401,7 @@
   .case-problem-map__outcome::before { height: calc(var(--map-connector) / 2); }
 }
 .case-device-pair {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -408,30 +409,12 @@
   aspect-ratio: 2128 / 1260;
 }
 .case-device-pair__frame {
-  position: relative;
-  width: 59%;
-}
-.case-device-pair__frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  clip-path: polygon(2.39% 0.38%, 97.61% 0.38%, 98.86% 0.75%, 99.54% 2.13%, 99.54% 73%,
-    98.86% 74.38%, 97.61% 74.88%, 61.73% 74.88%, 61.73% 89.75%, 62.07% 91.38%, 62.07% 92.13%,
-    38.04% 92.13%, 38.04% 91.38%, 38.38% 89.75%, 38.38% 74.88%, 2.28% 74.88%, 0.91% 74.13%,
-    0.34% 72.88%, 0.34% 2.13%, 1.03% 0.88%);
-}
-.case-device-pair__frame > img {
-  mix-blend-mode: multiply;
-  clip-path: polygon(0 0, 100% 0, 100% 92.15%, 82.5% 92.15%, 82.5% 100%, 0 100%);
-}
-.case-device-pair__display {
-  position: absolute;
-  inset: 2.875% 2.734% auto;
-  height: 58.375%;
-  display: grid;
-  place-items: center;
-  background: #e1e5f0;
+  box-sizing: border-box;
+  width: 58%;
+  overflow: hidden;
+  border: clamp(2px, .56cqw, 6px) solid #111318;
+  border-radius: 8px;
+  box-shadow: 0 9px 22px #14223c26;
 }
 .case-device-pair__screen,
 .case-device-pair__phone {
@@ -441,7 +424,6 @@
 /* Crop the original displays and retain the phone bezel. */
 .case-device-pair__screen {
   aspect-ratio: 1365 / 920;
-  height: 100%;
   background-size: 155.897% 136.957%;
   background-position: 20.839% 46.176%;
 }
@@ -452,7 +434,6 @@
   background-size: 503.073% 143.019%;
   background-position: 95.777% 57.784%;
   box-shadow: 0 8px 18px #14223c24;
-  translate: 0 -14%;
 }
 .case-research img {
   clip-path: polygon(evenodd, 0 0,

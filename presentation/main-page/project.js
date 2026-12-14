@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=43';
+import { projects } from './project-data.js?v=44';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -415,10 +415,7 @@ function story(project) {
         scene.setAttribute('aria-label', item.alt);
         scene.style.setProperty('--device-source', `url("${item.src}")`);
         const frame = element('div', '', 'case-device-pair__frame');
-        const imac = picture({ src: '/presentation/assets/img/projects/d-freight/imac-silver.png', alt: '', width: 878, height: 800 });
-        const display = element('div', '', 'case-device-pair__display');
-        display.append(element('div', '', 'case-device-pair__screen'));
-        frame.append(imac, display);
+        frame.append(element('div', '', 'case-device-pair__screen'));
         scene.append(frame, element('div', '', 'case-device-pair__phone'));
         return scene;
       }
@@ -460,7 +457,7 @@ function renderProject(project) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && !staticMode) {
-    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .case-device-pair img)'), reducedMotion);
+    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img)'), reducedMotion);
   }
   article.querySelectorAll('.case-carousel').forEach(gallery => {
     initCaseCarousel(gallery, { reducedMotion, staticMode });
