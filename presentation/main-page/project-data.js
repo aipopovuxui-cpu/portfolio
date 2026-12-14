@@ -682,8 +682,8 @@ export const projects = {
           },
           {
             "src": "../assets/img/projects/d-freight/driver-devices.webp",
-            "alt": "Карточка водителя с контактом и номером тягача на iPad и iPhone",
-            "tabletMockup": true,
+            "alt": "Карточка водителя с контактом и номером тягача в веб-кабинете и на iPhone",
+            "pairedScreens": true,
             "width": 2128,
             "height": 1260
           },
@@ -692,8 +692,8 @@ export const projects = {
           },
           {
             "src": "../assets/img/projects/d-freight/chat-devices.webp",
-            "alt": "Чат диспетчера с водителем по рейсу № 02485 на iPad и iPhone",
-            "tabletMockup": true,
+            "alt": "Чат диспетчера с водителем по рейсу № 02485 в веб-кабинете и на iPhone",
+            "pairedScreens": true,
             "width": 2128,
             "height": 1260
           },

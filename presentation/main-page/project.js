@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=38';
+import { projects } from './project-data.js?v=39';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -394,14 +394,14 @@ function story(project) {
         figure.append(picture(item), title);
         return figure;
       }
-      if (item.tabletMockup) {
+      if (item.pairedScreens) {
         const scene = element('div', '', 'case-dotted-background case-device-pair');
         scene.setAttribute('role', 'img');
         scene.setAttribute('aria-label', item.alt);
         scene.style.setProperty('--device-source', `url("${item.src}")`);
-        const tablet = element('div', '', 'case-device-pair__tablet');
-        tablet.append(element('div', '', 'case-device-pair__screen'));
-        scene.append(tablet, element('div', '', 'case-device-pair__phone'));
+        const frame = element('div', '', 'case-device-pair__frame');
+        frame.append(element('div', '', 'case-device-pair__screen'));
+        scene.append(frame, element('div', '', 'case-device-pair__phone'));
         return scene;
       }
       if (item.src) {
