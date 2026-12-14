@@ -1,6 +1,6 @@
-import { carousel } from './case-carousel.js?v=1';
-import { projects } from './project-data.js?v=35';
-import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-2';
+import { carousel } from './case-carousel.js?v=2';
+import { projects } from './project-data.js?v=36';
+import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
 
@@ -375,7 +375,7 @@ function story(project) {
     const chapter = element('section', '', 'case-chapter');
     if (title) chapter.append(element('h3', title));
     chapter.append(...items.map(item => {
-      if (item.carousel) return carousel(item.carousel, false, item.theme);
+      if (item.carousel) return carousel(item.carousel, false, item.theme, item.playbackRate);
       if (item.src?.endsWith('/mobile-mockups.webp')) {
         const link = document.createElement('a');
         link.href = item.src;
@@ -397,6 +397,11 @@ function story(project) {
       }
       if (item.src) {
         const image = picture(item);
+        if (item.theme === 'dotted') {
+          const research = element('div', '', 'case-dotted-background case-research');
+          research.append(image);
+          return research;
+        }
         return item.framed ? framedMedia(image, project.mediaTheme) : image;
       }
       return element(item.heading ? 'h4' : 'p', item.text);

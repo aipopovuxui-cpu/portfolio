@@ -5,9 +5,11 @@ function element(tag, text, className) {
   return node;
 }
 
-export function carousel(images, phones = false, theme) {
+export function carousel(images, phones = false, theme, playbackRate = 1) {
   const gallery = element('div', '', 'case-carousel case-media-backdrop');
   if (theme === 'technical') gallery.classList.add('case-media-backdrop--technical');
+  if (theme === 'dotted') gallery.classList.add('case-dotted-background');
+  gallery.dataset.playbackRate = playbackRate;
   gallery.setAttribute('role', 'group');
   gallery.classList.toggle('case-carousel--phones', phones);
   gallery.setAttribute('aria-label', theme === 'technical' ? 'Экраны Автотехнолога' : phones ? 'Мобильные экраны D-Freight' : 'Экраны веб-кабинета D-Freight');

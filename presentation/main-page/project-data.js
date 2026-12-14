@@ -615,6 +615,7 @@ export const projects = {
           },
           {
             "src": "../assets/img/projects/d-freight/research.webp?v=2",
+            "theme": "dotted",
             "alt": "Исследование рынка и пользовательских сценариев D-Freight",
             "width": 2128,
             "height": 1500
@@ -635,6 +636,8 @@ export const projects = {
             "text": "Спроектировал кабинеты оператора и клиента с дашбордами, калькуляторами, картами трекинга и таможенными реестрами. Объединил разрозненные операции и упростил многошаговое оформление заявок, чтобы логисты тратили меньше времени и реже ошибались."
           },
           {
+            "theme": "dotted",
+            "playbackRate": 0.5,
             "carousel": [
               {
                 "src": "../assets/img/projects/d-freight/carrier.webp?v=2",

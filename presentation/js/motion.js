@@ -311,6 +311,7 @@ export function initCaseCarousel(gallery, { reducedMotion, staticMode }) {
     }
     frames.push(frame(duration, count));
     const loop = slide.animate(frames, { duration, iterations: Infinity });
+    loop.playbackRate = Number(gallery.dataset.playbackRate ?? 1);
     loop.pause();
     return loop;
   });
