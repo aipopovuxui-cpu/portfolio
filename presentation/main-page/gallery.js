@@ -277,6 +277,9 @@ addEventListener('hashchange', () => {
   const next = projectIds.get(location.hash.slice(1));
   if (next !== undefined) select(next);
 });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') location.reload();
+});
 document.querySelector('.project-index').addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
