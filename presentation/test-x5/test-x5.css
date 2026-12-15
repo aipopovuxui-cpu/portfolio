@@ -83,7 +83,7 @@
   letter-spacing:-.015em;
 }
 .test-x5 .brief :is(h2,h3) { margin:clamp(14px,2.4dvh,36px) 0 12px; }
-.brief p, .case-analysis > p, .audience dd, .screen-heading p {
+.brief p, .case-analysis > p, .result-description, .audience dd, .screen-heading p {
   font-weight:300;
   line-height:1.42;
   color:var(--text);
@@ -118,7 +118,8 @@
   .case-analysis .audience > div { padding-block:10px; }
   .case-analysis > p { margin-top:12px; }
 }
-.brief p, .case-analysis > p { font-size:var(--caption-size); }
+.brief p, .case-analysis > p, .result-description { font-size:var(--caption-size); }
+.result-description { margin-top:var(--pad); max-width:64ch; }
 .screen-body {
   width:100%;
   max-width:min(100%, max(560px, (var(--about-page-height, 100dvh) - 2 * var(--about-content-top) - clamp(138px,9vw,180px)) * 1.6));
