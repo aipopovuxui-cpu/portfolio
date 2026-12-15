@@ -21,7 +21,7 @@
   .test-x5 .case-screen { --about-content-top:clamp(34px,6dvh,92px); }
   .test-x5 { --about-fade:min(5.5dvh,84px); }
 }
-#result-title { font-size:clamp(28px, 3.2vw, 66px); line-height:1.13; letter-spacing:-.034em; text-wrap:pretty; }
+#result-title { font-size:calc(clamp(28px, 3.2vw, 66px) - 4px); line-height:1.13; letter-spacing:-.034em; text-wrap:pretty; }
 .case-film .case-meta {
   display:block;
   font-weight:400;
@@ -126,7 +126,7 @@
 }
 @media (max-width:600px) {
   #case-title { font-size:clamp(24px,8.2vw,36px); }
-  #result-title { font-size:clamp(18px, calc(3vw + var(--about-page-height, 100dvh) * .03), 28px); }
+  #result-title { font-size:calc(clamp(18px, 3vw + var(--about-page-height, 100dvh) * .03, 28px) - 4px); }
 }
 .summary {
   display:grid;
@@ -156,7 +156,7 @@
   letter-spacing:-.015em;
 }
 .test-x5 .brief :is(h2,h3) { margin:clamp(14px,2.4dvh,36px) 0 12px; }
-.brief p, .case-analysis > p, .result-description, .audience dd, .screen-heading p {
+.brief p, .case-analysis > p, .audience dd, .screen-heading p {
   font-weight:300;
   line-height:1.42;
   color:var(--text);
@@ -191,8 +191,7 @@
   .case-analysis .audience > div { padding-block:10px; }
   .case-analysis > p { margin-top:12px; }
 }
-.brief p, .case-analysis > p, .result-description { font-size:var(--caption-size); }
-.result-description { margin-top:var(--pad); max-width:64ch; }
+.brief p, .case-analysis > p { font-size:var(--caption-size); }
 .screen-body {
   width:100%;
   max-width:min(100%, max(560px, (var(--about-page-height, 100dvh) - 2 * var(--about-content-top) - clamp(138px,9vw,180px)) * 1.6));
