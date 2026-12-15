@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <title>Test X5 | Игорь Попов</title>
+  <meta name="description" content="Тестовое задание X5 Group. Выбор столбцов для сравнения рекламных кампаний, сторис и конверсий.">
+  <link rel="stylesheet" href="../main-page/gallery.css?v=33">
+  <link rel="stylesheet" href="../about-me/about.css?v=218">
+  <link rel="stylesheet" href="./test-x5.css">
+  <script type="module" src="./test-x5.js"></script>
+</head>
+<body class="about-page test-x5">
+  <header class="header">
+    <div class="profile">
+      <img class="profile__portrait" src="../main-page/assets/igor-popov.jpg" alt="Игорь Попов" width="114" height="175">
+      <div class="profile__info">
+        <p class="about-profile-name">Игорь Попов</p>
+        <p>Senior Product Designer</p>
+        <ul class="profile__tags" aria-label="Проект">
+          <li>Тестовое задание X5 Group</li>
+        </ul>
+      </div>
+    </div>
+    <p class="clock"><span class="clock__city">Санкт-Петербург</span> <time>17:00:00</time></p>
+  </header>
+
+  <nav class="about-index" aria-label="Этапы решения">
+    <ul>
+      <li><a href="#step-1" aria-current="location" title="Задача">Этап 1</a></li>
+      <li><a href="#step-2" title="Анализ">Этап 2</a></li>
+      <li><a href="#step-3" title="Обзор">Этап 3</a></li>
+      <li><a href="#step-4" title="Выбор показателей">Этап 4</a></li>
+      <li><a href="#step-5" title="Сторис">Этап 5</a></li>
+      <li><a href="#step-6" title="Конверсии">Этап 6</a></li>
+      <li><a href="#step-7" title="Все столбцы">Этап 7</a></li>
+      <li><a href="#contact" title="Контакты">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <main class="about-viewport" aria-label="Test X5">
+    <div class="about-scroll" tabindex="0" role="region" aria-label="Презентация решения">
+      <div class="about-content">
+        <section class="about-section case-intro" id="step-1" data-step="1" aria-labelledby="case-title">
+          <div class="case-meta"><span>X5 Group</span><span>Продуктовый дизайн</span></div>
+          <h1 id="case-title">Выбор столбцов<br>в рекламном отчёте</h1>
+          <div class="summary" aria-label="Из 42 доступных полей в первом обзоре видны шесть">
+            <div><strong>42</strong><span>поля в отчёте</span></div>
+            <svg viewBox="0 0 320 60" fill="none" stroke="currentColor" aria-hidden="true" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 30H318M290 2L318 30 290 58"/></svg>
+            <div><strong>6</strong><span>на первом экране</span></div>
+          </div>
+          <div class="brief">
+            <div><h2>Проблема</h2><p>Когда в отчёт добавили статистику сторис и конверсий, число полей выросло до 42. Чтобы сравнить два объявления, специалисту приходится искать нужные цифры в широкой таблице.</p></div>
+            <div><h2>Задача</h2><p>Сохранить быстрый обзор кампаний и дать пользователю возможность самому выбрать показатели для анализа. В каждой колонке должно быть понятно, какие данные сравниваются.</p></div>
+          </div>
+        </section>
+        <section class="about-section case-analysis" id="step-2" data-step="2" aria-labelledby="analysis-title">
+          <div class="case-meta"><span>Исследование</span><span>Анализ задания</span></div>
+          <h2 id="analysis-title">Кому и какие данные нужны</h2>
+          <p>Я разобрал исходную таблицу и сопоставил 42 поля с задачами трёх групп пользователей из брифа. Так удалось выделить три набора данных.</p>
+          <dl class="breakdown">
+            <div><dt>Основные поля</dt><dd>9</dd></div>
+            <div><dt>Метрики сторис</dt><dd>3</dd></div>
+            <div><dt>Варианты конверсий</dt><dd>30</dd></div>
+          </dl>
+          <dl class="audience">
+            <div><dt>Клиент</dt><dd>Сколько потратили, сколько заказов получили и во сколько обошёлся каждый? Эти три числа я вынес над таблицей.</dd></div>
+            <div><dt>Специалист по рекламе</dt><dd>Какое объявление лучше удерживает внимание? Для сравнения нужны показы слайдов и клики по кнопке.</dd></div>
+            <div><dt>Аналитик</dt><dd>Как меняется число заказов в зависимости от срока после клика или показа? Источник и срок должны быть видны вместе.</dd></div>
+          </dl>
+          <p class="source-note">Основа решения — бриф и пример отчёта. Данные в макетах учебные.</p>
+        </section>
+        <section id="step-3" data-step="3" class="about-section case-screen" aria-labelledby="frame-1">
+          <div class="screen-body">
+            <div class="case-meta"><span>Обзор</span><span>Экран 01 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-1">Что видно сразу</h2>
+              <p>Показы и клики дают представление о масштабе кампании. CTR и CPM помогают сравнить отклик и цену тысячи показов, а затраты и период задают рамки сравнения. Над таблицей клиент видит расходы, число заказов и стоимость одного заказа.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/overview.webp" aria-label="Увеличить экран «Что видно сразу»" aria-haspopup="dialog">
+                <img src="assets/overview.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Обзор кампаний с шестью столбцами, итогами и двумя раскрытыми объявлениями">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="step-4" data-step="4" class="about-section case-screen" aria-labelledby="frame-2">
+          <div class="screen-body">
+            <div class="case-meta"><span>Выбор показателей</span><span>Экран 02 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-2">Настройка столбцов</h2>
+              <p>В правой панели видны все три группы и число выбранных полей в каждой. Если название уже известно, его можно ввести в поиск. Ниже собраны столбцы в том порядке, в котором они появятся в отчёте.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/settings.webp" aria-label="Увеличить экран «Настройка столбцов»" aria-haspopup="dialog">
+                <img src="assets/settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Панель с поиском, тремя группами и списком из шести выбранных полей">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="basic" data-step="4" class="about-section case-screen" aria-labelledby="frame-3">
+          <div class="screen-body">
+            <div class="case-meta"><span>Выбор показателей</span><span>Экран 03 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-3">Основные показатели</h2>
+              <p>Список открывается рядом с настройкой. Можно добавить клиента или частоту показов и сразу увидеть место нового столбца. Название кампании остаётся слева при любом наборе и в счётчик полей не входит.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/basic.webp" aria-label="Увеличить экран «Основные показатели»" aria-haspopup="dialog">
+                <img src="assets/basic.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Шесть отмеченных полей из девяти основных и их порядок в таблице">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="step-5" data-step="5" class="about-section case-screen" aria-labelledby="frame-4">
+          <div class="screen-body">
+            <div class="case-meta"><span>Сторис</span><span>Экран 04 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-4">Как сравнить сторис</h2>
+              <p>Для оценки сторис я оставил показы и затраты. К ним добавил показы первого и последнего слайдов и клики по кнопке. В таблице будет пять столбцов.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/story-settings.webp" aria-label="Увеличить экран «Как сравнить сторис»" aria-haspopup="dialog">
+                <img src="assets/story-settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="В группе «Сторис» выбраны все три метрики, в группе «Основные» — две">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="step-6" data-step="6" class="about-section case-screen" aria-labelledby="frame-5">
+          <div class="screen-body">
+            <div class="case-meta"><span>Конверсии</span><span>Экран 05 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-5">Один показатель, шесть вариантов</h2>
+              <p>Пять показателей идут по строкам. В столбцах указал источник и срок после события. Чтобы сравнить заказы, аналитик отмечает одну строку сразу для кликов и показов за 1, 3 и 7 дней.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/conversion-settings.webp" aria-label="Увеличить экран «Один показатель, шесть вариантов»" aria-haspopup="dialog">
+                <img src="assets/conversion-settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Матрица из 30 вариантов конверсий с шестью отмеченными ячейками строки «Заказы»">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="conversions" data-step="6" class="about-section case-screen" aria-labelledby="frame-6">
+          <div class="screen-body">
+            <div class="case-meta"><span>Конверсии</span><span>Экран 06 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-6">Как срок влияет на результат</h2>
+              <p>За сутки после клика учтено 983 заказа, за семь дней — 1 660. За семь дней после показа — 702. Источник и срок видны над числами. Окна пересекаются, поэтому складывать значения нельзя.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/conversions.webp" aria-label="Увеличить экран «Как срок влияет на результат»" aria-haspopup="dialog">
+                <img src="assets/conversions.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Группы заказов после кликов и показов, в каждой результаты за один, три и семь дней">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="step-7" data-step="7" class="about-section case-screen" aria-labelledby="frame-7">
+          <div class="screen-body">
+            <div class="case-meta"><span>Все столбцы</span><span>Экран 07 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-7">Когда нужны все 42 поля</h2>
+              <p>Счётчики показывают, что выбраны все 9 основных полей, 3 метрики сторис и 30 вариантов конверсий. Длинный список прокручивается отдельно. Поиск и кнопки внизу остаются на месте.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/all-settings.webp" aria-label="Увеличить экран «Когда нужны все 42 поля»" aria-haspopup="dialog">
+                <img src="assets/all-settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="В настройках выбрано 42 из 42 полей, справа от списка видна полоса прокрутки">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="all" data-step="7" class="about-section case-screen" aria-labelledby="frame-8">
+          <div class="screen-body">
+            <div class="case-meta"><span>Все столбцы</span><span>Экран 08 / 08</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-8">Как не потерять строку</h2>
+              <p>В полном отчёте я закрепил слева кампанию и шесть полей обзора. По горизонтали смещаются только остальные 36 столбцов. Так при сравнении конверсий видно, к какому объявлению относятся цифры и сколько стоило размещение.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/all.webp" aria-label="Увеличить экран «Как не потерять строку»" aria-haspopup="dialog">
+                <img src="assets/all.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Таблица с закреплённой левой частью и полосой прокрутки только под дополнительными столбцами">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section class="about-section about-contact" id="contact" data-step="8" aria-labelledby="about-contact-title">
+          <h2 class="about-kicker" id="about-contact-title">Контакты</h2>
+          <p class="about-contact-invitation">
+            <span class="about-contact-accessible">Давайте обсудим идею, проект, бизнес или продукт.</span>
+            <span class="about-contact-first" aria-hidden="true">Давайте обсудим <span data-contact-possessive>Вашу</span></span>
+            <span class="about-contact-line" aria-hidden="true">
+              <span data-contact-adjective>следующую</span>
+              <img src="../about-me/assets/contact-arrow.svg" alt="" width="90" height="90">
+              <span class="about-contact-word" data-contact-word>идею</span>
+            </span>
+          </p>
+          <div class="about-contact-actions">
+            <a class="flip-button" href="https://t.me/+79533747780">
+              <span class="flip-button__body">
+                <span class="flip-button__face flip-button__face--front">Telegram <img src="../about-me/assets/contact-telegram.svg" alt="" width="20" height="20"></span>
+                <span class="flip-button__face flip-button__face--back" aria-hidden="true">Telegram <img src="../about-me/assets/contact-telegram.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+            <a class="flip-button about-contact-email" href="mailto:aipopovuxui@gmail.com">
+              <span class="flip-button__body">
+                <span class="flip-button__face flip-button__face--front">Email <img src="../about-me/assets/contact-mail.svg" alt="" width="20" height="15"></span>
+                <span class="flip-button__face flip-button__face--back" aria-hidden="true">Email <img src="../about-me/assets/contact-mail.svg" alt="" width="20" height="15"></span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>© Игорь Попов, 2026
+      <span class="about-scroll-cue" aria-hidden="true">
+        <img src="../about-me/assets/contact-arrow.svg" alt="" width="32" height="32">
+      </span>
+    </p>
+    <a class="back-to-top about-back-to-top" href="#step-1" aria-label="К началу презентации" hidden></a>
+    <div class="footer__contacts">
+      <div class="footer__links">
+        <a class="flip-button" href="https://t.me/+79533747780" aria-label="Telegram">
+          <span class="flip-button__body">
+            <span class="flip-button__face flip-button__face--front"><img src="../main-page/assets/telegram.svg" alt="" width="20" height="20"></span>
+            <span class="flip-button__face flip-button__face--back" aria-hidden="true"><img src="../main-page/assets/telegram.svg" alt="" width="20" height="20"></span>
+          </span>
+        </a>
+        <a class="flip-button" href="mailto:aipopovuxui@gmail.com" aria-label="Электронная почта">
+          <span class="flip-button__body">
+            <span class="flip-button__face flip-button__face--front"><img src="../main-page/assets/mail.svg" alt="" width="20" height="15"></span>
+            <span class="flip-button__face flip-button__face--back" aria-hidden="true"><img src="../main-page/assets/mail.svg" alt="" width="20" height="15"></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="detail" aria-label="Увеличенный экран">
+    <div class="detail-bar"><span></span><button type="button" aria-label="Закрыть">Закрыть ×</button></div>
+    <div class="detail-image"><img alt=""></div>
+  </dialog>
+</body>
+</html>
