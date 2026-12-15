@@ -272,7 +272,10 @@ function setupFilm(player) {
     tick();
   }
   function sync() {
-    if ((!onscreen && document.fullscreenElement !== player) || document.hidden || pausedByUser || (noMotion() && !requested)) {
+    const visible = (onscreen || document.fullscreenElement === player) && !document.hidden;
+    const playNow = visible && !pausedByUser && (!noMotion() || requested);
+    if (film.autoplay !== playNow) film.autoplay = playNow;
+    if (!playNow) {
       if (!film.paused) film.pause();
     } else if (film.paused) {
       film.play().catch(reflect);
@@ -307,6 +310,10 @@ function setupFilm(player) {
   if (film.error || film.networkState === 3) { fallback(); return; }
   film.controls = false;
   film.muted = true;
+  film.loop = true;
+  const box = film.getBoundingClientRect();
+  const root = scrollArea.getBoundingClientRect();
+  onscreen = Math.min(box.bottom,root.bottom)-Math.max(box.top,root.top) >= .55*box.height;
   controls.hidden = false;
   metadata();
   toggle.addEventListener('click', switchPlayback);
@@ -314,6 +321,9 @@ function setupFilm(player) {
   film.addEventListener('play', reflect);
   film.addEventListener('pause', reflect);
   film.addEventListener('seeked', paintTime);
+  film.addEventListener('canplay',sync,{once:true});
+  reflect();
+  sync();
   range.addEventListener('input', () => { film.currentTime = Number(range.value); paintTime(); });
   expand.addEventListener('click', async () => {
     if(document.fullscreenElement) await document.exitFullscreen();
