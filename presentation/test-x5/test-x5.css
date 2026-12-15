@@ -22,6 +22,78 @@
   .test-x5 { --about-fade:min(5.5dvh,84px); }
 }
 #result-title { font-size:clamp(28px, 3.2vw, 66px); line-height:1.13; letter-spacing:-.034em; text-wrap:pretty; }
+.case-film .case-meta {
+  display:block;
+  font-weight:400;
+  margin-bottom:clamp(14px,2.4dvh,36px);
+}
+.film-body {
+  width:100%;
+  max-width:min(100%, max(280px,(var(--about-page-height, 100dvh) - 2 * var(--about-content-top) - 104px) * 16 / 9));
+  justify-self:center;
+}
+.film-player { width:100%; background:#000; }
+.film-player video {
+  display:block;
+  height:auto;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  cursor:pointer;
+}
+.film-controls:not([hidden]) {
+  display:flex;
+  align-items:center;
+  gap:clamp(8px,1vw,18px);
+  height:48px;
+  margin-top:4px;
+  font-size:clamp(12px,.85vw,15px);
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+  color:var(--text);
+}
+.film-controls button {
+  display:grid;
+  place-items:center;
+  flex:0 0 40px;
+  height:40px;
+  padding:0;
+  border:none;
+  background:none;
+  color:#fff;
+  cursor:pointer;
+}
+.film-controls :focus-visible { outline:1px solid white; outline-offset:2px; }
+.film-controls input {
+  flex:1;
+  width:100%;
+  min-width:0;
+  height:32px;
+  appearance:none;
+  cursor:pointer;
+  background:linear-gradient(to right,#fff var(--played,0%),#414141 var(--played,0%)) 0 50% / 100% 2px no-repeat;
+}
+.film-controls input::-webkit-slider-thumb {
+  appearance:none;
+  width:10px;
+  height:10px;
+  background:white;
+  border-radius:50%;
+}
+.film-controls input::-moz-range-thumb { width:10px; height:10px; border:none; background:white; border-radius:50%; }
+.film-toggle .pause, .film-toggle.is-playing .play, .film-expand .collapse,
+.film-player:fullscreen .expand { display:none; }
+.film-toggle.is-playing .pause, .film-player:fullscreen .collapse { display:block; }
+.film-player:fullscreen { display:flex; flex-direction:column; justify-content:center; }
+.film-player:fullscreen video { max-height:calc(100dvh - 52px); }
+.film-player:fullscreen .film-controls { padding-inline:12px; }
+@media (hover:hover) and (pointer:fine) {
+  .film-controls button:hover { color:#b8b8b8; }
+}
+@media (max-width:1000px) {
+  .film-body { max-width:min(100%,max(210px,(var(--about-page-height, 100dvh) - 2 * var(--about-content-top) - 84px) * 16 / 9)); }
+  .film-controls:not([hidden]) { margin-top:0; height:40px; }
+}
 .test-x5 .profile__tags { display:block; }
 .test-x5 .profile__tags li {
   height:var(--profile-cell-height);

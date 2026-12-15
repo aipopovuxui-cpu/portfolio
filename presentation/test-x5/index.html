@@ -9,8 +9,8 @@
   <meta name="description" content="Тестовое задание X5 Group. Выбор столбцов для сравнения рекламных кампаний, сторис и конверсий.">
   <link rel="stylesheet" href="../main-page/gallery.css?v=33">
   <link rel="stylesheet" href="../about-me/about.css?v=218">
-  <link rel="stylesheet" href="./test-x5.css?v=7">
-  <script type="module" src="./test-x5.js?v=4"></script>
+  <link rel="stylesheet" href="./test-x5.css?v=8">
+  <script type="module" src="./test-x5.js?v=5"></script>
 </head>
 <body class="about-page test-x5">
   <header class="header">
@@ -29,7 +29,8 @@
 
   <nav class="about-index" aria-label="Этапы решения">
     <ul>
-      <li><a href="#step-1" aria-current="location" title="Задача">Задача</a></li>
+      <li><a href="#presentation" aria-current="location" title="Презентация">Презентация</a></li>
+      <li><a href="#step-1" title="Задача">Задача</a></li>
       <li><a href="#step-2" title="Исследование">Исследование</a></li>
       <li><a href="#analysis" title="Анализ">Анализ</a></li>
       <li><a href="#step-3" title="Обзор">Обзор</a></li>
@@ -45,7 +46,31 @@
   <main class="about-viewport" aria-label="Test X5">
     <div class="about-scroll" tabindex="0" role="region" aria-label="Презентация решения">
       <div class="about-content">
-        <section class="about-section case-intro" id="step-1" data-step="1" aria-labelledby="case-title">
+        <section class="about-section case-film" id="presentation" data-step="1" aria-labelledby="film-title">
+          <div class="film-body">
+            <h2 class="case-meta" id="film-title">Презентация</h2>
+            <div class="film-player">
+              <video controls loop muted playsinline preload="metadata" width="2560" height="1440"
+                poster="assets/presentation.webp" aria-label="Как настроить столбцы в отчёте X5" aria-describedby="film-summary">
+                <source src="assets/presentation.mp4" type="video/mp4">
+                <a href="assets/presentation.mp4">Открыть ролик</a>
+              </video>
+              <p id="film-summary" hidden>В обзоре открывается настройка столбцов. Пользователь выбирает все основные показатели, сторис и конверсии, переносит частоту показа выше частоты клика и применяет изменения. В таблице перемещаются только дополнительные столбцы. Нажатие на логотип X5 возвращает к обзору.</p>
+              <div class="film-controls" hidden>
+                <button type="button" class="film-toggle" aria-label="Воспроизвести">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3.8 20 12 6 20.2Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+                </button>
+                <span class="film-time">0:00</span>
+                <input type="range" min="0" max="29" value="0" step="0.05" aria-label="Позиция в ролике">
+                <span class="film-end">0:29</span>
+                <button type="button" class="film-expand" aria-label="На весь экран">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path class="collapse" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="about-section case-intro" id="step-1" data-step="2" aria-labelledby="case-title">
           <div class="case-meta"><span>X5 Group</span></div>
           <h1 id="case-title">Работа с табличными<br>формами статистики</h1>
           <div class="summary" aria-label="Из 42 доступных полей в первом обзоре видны шесть">
@@ -58,7 +83,7 @@
             <div><h2>Задача</h2><p>Показать основные цифры на одном экране и дать возможность выбрать остальные. При сравнении объявлений должно быть видно, какие события и за какой срок учтены.</p></div>
           </div>
         </section>
-        <section class="about-section case-analysis" id="step-2" data-step="2" aria-labelledby="analysis-title">
+        <section class="about-section case-analysis" id="step-2" data-step="3" aria-labelledby="analysis-title">
           <div class="case-meta"><span>Исследование</span></div>
           <h2 id="analysis-title">Кому и какие данные нужны</h2>
           <p>Я разобрал исходную таблицу и сопоставил 42 поля с задачами трёх групп пользователей. Для каждого сценария определил, что важно увидеть в первую очередь.</p>
@@ -73,7 +98,7 @@
             <div><dt>Аналитик</dt><dd>Как меняется число заказов в зависимости от срока после клика или показа? Источник и срок должны быть видны вместе.</dd></div>
           </dl>
         </section>
-        <section class="about-section case-analysis examples" id="analysis" data-step="3" aria-labelledby="examples-title">
+        <section class="about-section case-analysis examples" id="analysis" data-step="4" aria-labelledby="examples-title">
           <div class="case-meta"><span>Анализ</span></div>
           <h2 id="examples-title">Как устроены отчёты<br>на других площадках</h2>
           <p>Я собрал референсы и изучил лучшие практики работы с таблицами. Сравнил, как в двух рекламных кабинетах находят показатели и меняют порядок столбцов.</p>
@@ -92,7 +117,7 @@
             </div>
           </dl>
         </section>
-        <section id="step-3" data-step="4" class="about-section case-screen" aria-labelledby="frame-1">
+        <section id="step-3" data-step="5" class="about-section case-screen" aria-labelledby="frame-1">
           <div class="screen-body">
             <div class="case-meta"><span>Обзор</span></div>
             <div class="screen-heading">
@@ -106,7 +131,7 @@
             </figure>
           </div>
         </section>
-        <section id="step-4" data-step="5" class="about-section case-screen" aria-labelledby="frame-2">
+        <section id="step-4" data-step="6" class="about-section case-screen" aria-labelledby="frame-2">
           <div class="screen-body">
             <div class="case-meta"><span>Выбор показателей</span></div>
             <div class="screen-heading">
@@ -120,7 +145,7 @@
             </figure>
           </div>
         </section>
-        <section id="basic" data-step="5" class="about-section case-screen" aria-labelledby="frame-3">
+        <section id="basic" data-step="6" class="about-section case-screen" aria-labelledby="frame-3">
           <div class="screen-body">
             <div class="case-meta"><span>Выбор показателей</span></div>
             <div class="screen-heading">
@@ -134,7 +159,7 @@
             </figure>
           </div>
         </section>
-        <section id="step-5" data-step="6" class="about-section case-screen" aria-labelledby="frame-4">
+        <section id="step-5" data-step="7" class="about-section case-screen" aria-labelledby="frame-4">
           <div class="screen-body">
             <div class="case-meta"><span>Сторис</span></div>
             <div class="screen-heading">
@@ -148,7 +173,7 @@
             </figure>
           </div>
         </section>
-        <section id="step-6" data-step="7" class="about-section case-screen" aria-labelledby="frame-5">
+        <section id="step-6" data-step="8" class="about-section case-screen" aria-labelledby="frame-5">
           <div class="screen-body">
             <div class="case-meta"><span>Конверсии</span></div>
             <div class="screen-heading">
@@ -162,7 +187,7 @@
             </figure>
           </div>
         </section>
-        <section id="conversions" data-step="7" class="about-section case-screen" aria-labelledby="frame-6">
+        <section id="conversions" data-step="8" class="about-section case-screen" aria-labelledby="frame-6">
           <div class="screen-body">
             <div class="case-meta"><span>Конверсии</span></div>
             <div class="screen-heading">
@@ -176,7 +201,7 @@
             </figure>
           </div>
         </section>
-        <section id="step-7" data-step="8" class="about-section case-screen" aria-labelledby="frame-7">
+        <section id="step-7" data-step="9" class="about-section case-screen" aria-labelledby="frame-7">
           <div class="screen-body">
             <div class="case-meta"><span>Все столбцы</span></div>
             <div class="screen-heading">
@@ -190,7 +215,7 @@
             </figure>
           </div>
         </section>
-        <section id="all" data-step="8" class="about-section case-screen" aria-labelledby="frame-8">
+        <section id="all" data-step="9" class="about-section case-screen" aria-labelledby="frame-8">
           <div class="screen-body">
             <div class="case-meta"><span>Все столбцы</span></div>
             <div class="screen-heading">
@@ -198,18 +223,18 @@
               <p>В полном отчёте я закрепил слева кампанию и шесть полей обзора. По горизонтали смещаются только остальные 36 столбцов. Так при сравнении конверсий видно, к какому объявлению относятся цифры и сколько стоило размещение.</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/all.webp" aria-label="Увеличить экран «Как не потерять строку»" aria-haspopup="dialog">
-                <img src="assets/all.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Таблица с закреплённой левой частью и полосой прокрутки только под дополнительными столбцами">
+              <a class="enlarge" href="assets/all.webp?v=2" aria-label="Увеличить экран «Как не потерять строку»" aria-haspopup="dialog">
+                <img src="assets/all.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="Таблица с закреплённой левой частью и полосой прокрутки только под дополнительными столбцами">
               </a>
             </figure>
           </div>
         </section>
-        <section class="about-section case-intro" id="result" data-step="9" aria-labelledby="result-title">
+        <section class="about-section case-intro" id="result" data-step="10" aria-labelledby="result-title">
           <div class="case-meta"><span>Результат</span></div>
           <h2 id="result-title">В одной таблице видно, какое объявление принесло больше заказов и где заказ обошёлся дешевле.</h2>
           <p class="result-description">Я спроектировал панель настройки столбцов с поиском и группировкой показателей. В ней можно за несколько кликов выбрать, какие данные показать на странице статистики и в каком порядке.</p>
         </section>
-        <section class="about-section about-contact" id="contact" data-step="10" aria-labelledby="about-contact-title">
+        <section class="about-section about-contact" id="contact" data-step="11" aria-labelledby="about-contact-title">
           <h2 class="about-kicker" id="about-contact-title">Контакты</h2>
           <p class="about-contact-invitation">
             <span class="about-contact-accessible">Давайте обсудим идею, проект, бизнес или продукт.</span>
@@ -245,7 +270,7 @@
         <img src="../about-me/assets/contact-arrow.svg" alt="" width="32" height="32">
       </button>
     </p>
-    <a class="back-to-top about-back-to-top" href="#step-1" aria-label="К началу презентации" hidden></a>
+    <a class="back-to-top about-back-to-top" href="#presentation" aria-label="К началу презентации" hidden></a>
     <div class="footer__contacts">
       <div class="footer__links">
         <a class="flip-button" href="https://t.me/+79533747780" aria-label="Telegram">

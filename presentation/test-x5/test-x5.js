@@ -107,7 +107,7 @@ function advance(direction) {
 cue.addEventListener('click', () => advance(1));
 let lastTime = -Infinity, lastDirection = 0;
 addEventListener('wheel', event => {
-  if (detail.open || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  if (detail.open || document.fullscreenElement || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   if (event.cancelable) event.preventDefault();
   const direction = Math.sign(event.deltaY);
   // Treat the momentum events of a trackpad swipe as one gesture.
@@ -118,7 +118,9 @@ addEventListener('wheel', event => {
   if (fresh) advance(direction);
 }, {passive:false});
 addEventListener('keydown',e=>{
-  if (detail.open || e.altKey || e.ctrlKey || e.metaKey || (e.key===' ' && e.target.closest('button'))) return;
+  if (detail.open || document.fullscreenElement || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (currentPage===0 && e.target.matches('.film-controls input')) return;
+  if (e.key===' ' && e.target.closest('button')) return;
   const dir = {ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];
   if (dir) { e.preventDefault(); advance(dir); }
   if (e.key==='Home'||e.key==='End') {e.preventDefault(); go(e.key==='Home'?0:slides.length-1);}
@@ -235,3 +237,99 @@ if (!staticMode) {
   }, { root: scrollArea, threshold: .5 });
   contactObserver.observe(contactInvitation);
 }
+
+// The film is a single continuous shot. Keep playback local to the first slide.
+function setupFilm(player) {
+  const film = player.querySelector('video');
+  const controls = player.querySelector('.film-controls');
+  const toggle = controls.querySelector('.film-toggle');
+  const expand = controls.querySelector('.film-expand');
+  const range = controls.querySelector('input');
+  const elapsed = controls.querySelector('.film-time');
+  const total = controls.querySelector('.film-end');
+  const stamp = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+  let onscreen = false, pausedByUser = false, requested = false, raf = 0;
+  function paintTime() {
+    const length = film.duration || Number(range.max);
+    const current = film.currentTime;
+    range.value = current;
+    range.style.setProperty('--played', (100*current/length)+'%');
+    const label = stamp(current);
+    if(elapsed.textContent !== label) {
+      elapsed.textContent = label;
+      range.setAttribute('aria-valuetext', label + ' из ' + stamp(length));
+    }
+  }
+  function tick() {
+    paintTime();
+    if (!film.paused) raf = requestAnimationFrame(tick);
+  }
+  function reflect() {
+    const playing = !film.paused;
+    toggle.classList.toggle('is-playing', playing);
+    toggle.setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
+    cancelAnimationFrame(raf);
+    tick();
+  }
+  function sync() {
+    if ((!onscreen && document.fullscreenElement !== player) || document.hidden || pausedByUser || (noMotion() && !requested)) {
+      if (!film.paused) film.pause();
+    } else if (film.paused) {
+      film.play().catch(reflect);
+    }
+  }
+  function switchPlayback() {
+    requested = true;
+    pausedByUser = !film.paused;
+    sync();
+  }
+  function metadata() {
+    if (!Number.isFinite(film.duration)) return;
+    range.max = film.duration;
+    total.textContent = stamp(film.duration);
+    paintTime();
+  }
+  function fallback() {
+    if (player.querySelector('.film-download')) return;
+    controls.hidden = true;
+    film.controls = true;
+    if(film.error || film.networkState === 3) {
+      const link = document.createElement('a');
+      link.className = 'film-download';
+      link.textContent = 'Открыть ролик в MP4 ↗';
+      link.href = film.querySelector('source').src;
+      player.append(link);
+    }
+  }
+  film.addEventListener('loadedmetadata', metadata);
+  film.addEventListener('error', fallback, {once:true});
+  film.querySelector('source').addEventListener('error', fallback, {once:true});
+  if (film.error || film.networkState === 3) { fallback(); return; }
+  film.controls = false;
+  film.muted = true;
+  controls.hidden = false;
+  metadata();
+  toggle.addEventListener('click', switchPlayback);
+  film.addEventListener('click', switchPlayback);
+  film.addEventListener('play', reflect);
+  film.addEventListener('pause', reflect);
+  film.addEventListener('seeked', paintTime);
+  range.addEventListener('input', () => { film.currentTime = Number(range.value); paintTime(); });
+  expand.addEventListener('click', async () => {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else if(player.requestFullscreen) await player.requestFullscreen();
+    else if(film.webkitEnterFullscreen) film.webkitEnterFullscreen();
+    else window.open(film.currentSrc, '_blank', 'noopener');
+  });
+  document.addEventListener('fullscreenchange', () => {
+    expand.setAttribute('aria-label',document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран');
+    sync();
+  });
+  document.addEventListener('visibilitychange',sync);
+  reducedMotion.addEventListener('change',()=>{ requested=false;sync(); });
+  new IntersectionObserver(([entry])=>{
+    onscreen = entry.intersectionRatio >= .55;
+    sync();
+  },{root:scrollArea,threshold:[0,.55]}).observe(film);
+}
+setupFilm(document.querySelector('.film-player'));
