@@ -14,7 +14,6 @@ const detail = document.querySelector('.detail');
 const detailImage = detail.querySelector('img');
 const picture = detail.querySelector('.detail-image');
 let active = -1;
-let stops = [];
 let positions = [];
 let frame, lastFrame, trajectory;
 let currentPage = 0;
@@ -22,7 +21,6 @@ const clamp = (x, max) => Math.min(max, Math.max(0, x));
 
 chapters.forEach(link => {
   prepareRollingLabel(link);
-  if (link.title !== 'Контакты') link.setAttribute('aria-label', link.getAttribute('aria-label') + '. ' + link.title);
 });
 document.body.classList.add('has-about-index');
 
@@ -30,16 +28,11 @@ function measure() {
   const box = scrollArea.getBoundingClientRect();
   scrollArea.style.setProperty('--about-page-height',box.height+'px');
   const limit = scrollArea.scrollHeight - scrollArea.clientHeight;
-  const span = Math.max(80, box.height - 2 * parseFloat(getComputedStyle(slides[0]).paddingTop));
   const tops = slides.map(s => s.getBoundingClientRect().top + scrollArea.scrollTop - box.top);
   positions = slides.map((slide,i) => {
     const start = clamp(tops[i], limit);
     const end = clamp(start + slide.offsetHeight - box.height, limit);
     return {start, end:Math.max(start,end), chapter:Number(slide.dataset.step)-1};
-  });
-  stops = positions.flatMap(({start,end}) => {
-    const steps = Math.ceil((end-start)/span);
-    return [start, ...Array.from({length:steps}, (_,k) => start + (end-start)*(k+1)/steps)];
   });
   cue.style.setProperty('--about-cue-center', Math.max(box.left - 70, 220)+'px');
   update();
@@ -72,22 +65,23 @@ function update() {
 function stop() { cancelAnimationFrame(frame); frame = 0; }
 function step(t) {
   const {start,from,to} = trajectory;
-  const {offset,velocity} = dampedScrollState(t,start,from,to,0);
+  const {offset,velocity} = dampedScrollState(t,start,from,to,0,.019);
   if (Math.abs(offset)<.15 && Math.abs(velocity)<.002) {
     scrollArea.scrollTop = to; frame=0; return;
   }
   scrollArea.scrollTop = to+offset;
   frame = requestAnimationFrame(step);
 }
-function go(to,smooth=true) {
+function go(page,smooth=true) {
+  const to = positions[page].start;
   stop();
   if (!smooth || noMotion()) { scrollArea.scrollTop=to; update(); return; }
-  trajectory = {start:performance.now(),from:scrollArea.scrollTop,to};
+  trajectory = {start:performance.now(),from:scrollArea.scrollTop,to,page};
   frame=requestAnimationFrame(step);
 }
 function openAt(hash,smooth=false) {
   const i = slides.findIndex(s => '#'+s.id === hash);
-  go(positions[Math.max(0,i)].start,smooth);
+  go(Math.max(0,i),smooth);
 }
 function navigate(event) {
   const link=event.target.closest('a');
@@ -104,33 +98,36 @@ index.addEventListener('focusin',e=>{
 scrollArea.addEventListener('pointerdown',stop);
 scrollArea.addEventListener('scroll',()=>{ if (!lastFrame) lastFrame=requestAnimationFrame(update); },{passive:true});
 addEventListener('hashchange',()=>openAt(location.hash));
+// Each frame has one destination, even when two frames share a menu item.
 function advance(direction) {
-  const from = frame ? trajectory.to : scrollArea.scrollTop;
-  const next = direction>0 ? stops.find(s=>s>from+2) : stops.findLast(s=>s<from-2);
-  if (next!==undefined) go(next);
+  const page = frame ? trajectory.page : currentPage;
+  const next = clamp(page + direction, slides.length - 1);
+  if (next !== page) go(next);
 }
-let lastTime=-Infinity, lastDirection=0, moved=false, delta=0;
-addEventListener('wheel',event=>{
-  if (detail.open || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX)>Math.abs(event.deltaY)) return;
+cue.addEventListener('click', () => advance(1));
+let lastTime = -Infinity, lastDirection = 0;
+addEventListener('wheel', event => {
+  if (detail.open || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   if (event.cancelable) event.preventDefault();
-  const direction=Math.sign(event.deltaY);
-  if (event.timeStamp-lastTime>140 || direction!==lastDirection) { moved=false; delta=0; }
-  lastTime=event.timeStamp; lastDirection=direction;
-  if (moved) return;
-  delta+=Math.abs(event.deltaY)*(event.deltaMode===0?1:16);
-  if(delta>=14){ moved=true; advance(direction); }
-},{passive:false});
+  const direction = Math.sign(event.deltaY);
+  // Treat the momentum events of a trackpad swipe as one gesture.
+  const discrete = event.deltaMode !== 0 || Math.abs(event.deltaY) === 100 || Math.abs(event.deltaY) === 120;
+  const fresh = direction !== lastDirection || event.timeStamp - lastTime > (discrete ? 55 : 145);
+  lastTime = event.timeStamp;
+  lastDirection = direction;
+  if (fresh) advance(direction);
+}, {passive:false});
 addEventListener('keydown',e=>{
-  if (detail.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (detail.open || e.altKey || e.ctrlKey || e.metaKey || (e.key===' ' && e.target.closest('button'))) return;
   const dir = {ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];
   if (dir) { e.preventDefault(); advance(dir); }
-  if (e.key==='Home'||e.key==='End') {e.preventDefault(); go(e.key==='Home'?0:stops.at(-1));}
+  if (e.key==='Home'||e.key==='End') {e.preventDefault(); go(e.key==='Home'?0:slides.length-1);}
 });
 function resize() {
-  const prev=currentPage;
+  const prev = frame ? trajectory.page : currentPage;
   stop();
   measure();
-  if (!mobile.matches) go(positions[prev].start,false);
+  go(prev, false);
 }
 measure();
 openAt(location.hash);
