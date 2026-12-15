@@ -21,7 +21,7 @@
   .test-x5 .case-screen { --about-content-top:clamp(34px,6dvh,92px); }
   .test-x5 { --about-fade:min(5.5dvh,84px); }
 }
-#result-title { font-size:calc(clamp(28px, 3.2vw, 66px) - 4px); line-height:1.13; letter-spacing:-.034em; text-wrap:pretty; }
+#result-title { font-size:calc(clamp(28px, 3.2vw, 66px) - 8px); line-height:1.13; letter-spacing:-.034em; text-wrap:pretty; }
 .case-film .case-meta {
   display:block;
   font-weight:400;
@@ -126,7 +126,7 @@
 }
 @media (max-width:600px) {
   #case-title { font-size:clamp(24px,8.2vw,36px); }
-  #result-title { font-size:calc(clamp(18px, 3vw + var(--about-page-height, 100dvh) * .03, 28px) - 4px); }
+  #result-title { font-size:calc(clamp(18px, 3vw + var(--about-page-height, 100dvh) * .03, 28px) - 8px); }
 }
 .summary {
   display:grid;
@@ -277,6 +277,11 @@
   .screen-heading { margin-bottom:18px; }
   .detail-bar { font-size:12px; padding:8px 12px; }
   .test-x5 .footer__contacts .flip-button { --contact-button-size:34px; }
+}
+@media (max-width:600px) and (max-height:670px) {
+  .test-x5 #stories { --about-content-top:16px; }
+  #stories .case-meta { margin-bottom:8px; }
+  #stories .screen-heading { gap:6px; margin-bottom:10px; }
 }
 @media (max-height:530px) and (max-width:1000px) {
   .test-x5 .header, .test-x5 .footer { display:none; }
