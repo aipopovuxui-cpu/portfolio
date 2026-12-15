@@ -21,7 +21,7 @@
   .test-x5 .case-screen { --about-content-top:clamp(34px,6dvh,92px); }
   .test-x5 { --about-fade:min(5.5dvh,84px); }
 }
-#result .brief h3 { font-family:inherit; text-transform:none; }
+#result-title { font-size:clamp(28px, 3.2vw, 66px); line-height:1.13; letter-spacing:-.034em; text-wrap:pretty; }
 .test-x5 .profile__tags { display:block; }
 .test-x5 .profile__tags li {
   height:var(--profile-cell-height);
@@ -51,6 +51,9 @@
   line-height:1.04;
   letter-spacing:-.043em;
   text-wrap:balance;
+}
+@media (max-width:600px) {
+  #case-title { font-size:clamp(24px,8.2vw,36px); }
 }
 .summary {
   display:grid;
