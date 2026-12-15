@@ -126,6 +126,7 @@
 }
 @media (max-width:600px) {
   #case-title { font-size:clamp(24px,8.2vw,36px); }
+  #result-title { font-size:clamp(18px, calc(3vw + var(--about-page-height, 100dvh) * .03), 28px); }
 }
 .summary {
   display:grid;
