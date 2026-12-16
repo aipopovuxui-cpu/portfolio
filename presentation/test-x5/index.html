@@ -9,7 +9,7 @@
   <meta name="description" content="Тестовое задание X5 Group. Выбор столбцов для сравнения рекламных кампаний, сторис и конверсий.">
   <link rel="stylesheet" href="../main-page/gallery.css?v=33">
   <link rel="stylesheet" href="../about-me/about.css?v=218">
-  <link rel="stylesheet" href="./test-x5.css?v=11">
+  <link rel="stylesheet" href="./test-x5.css?v=12">
   <script type="module" src="./test-x5.js?v=6"></script>
 </head>
 <body class="about-page test-x5">
@@ -31,13 +31,14 @@
     <ul>
       <li><a href="#presentation" aria-current="location" title="Тестовое задание">Тестовое задание</a></li>
       <li><a href="#step-1" title="Задача">Задача</a></li>
-      <li><a href="#step-2" title="Исследование">Исследование</a></li>
+      <li><a href="#step-2" title="Проблема">Проблема</a></li>
       <li><a href="#analysis" title="Анализ">Анализ</a></li>
+      <li><a href="#user-flow" title="User Flow" lang="en">User Flow</a></li>
       <li><a href="#step-3" title="Обзор">Обзор</a></li>
       <li><a href="#step-4" title="Выбор показателей">Выбор показателей</a></li>
       <li><a href="#step-5" title="Сторис">Сторис</a></li>
       <li><a href="#step-6" title="Конверсии">Конверсии</a></li>
-      <li><a href="#step-7" title="Все столбцы">Все столбцы</a></li>
+      <li><a href="#step-7" title="Порядок столбцов">Порядок столбцов</a></li>
       <li><a href="#result" title="Результат">Результат</a></li>
       <li><a href="#contact" title="Контакты">Контакты</a></li>
     </ul>
@@ -52,17 +53,17 @@
             <div class="film-player">
               <video autoplay muted loop playsinline controls preload="auto" width="2560" height="1440"
                 poster="assets/presentation.webp" aria-label="Как настроить столбцы в отчёте X5" aria-describedby="film-summary">
-                <source src="assets/presentation.mp4" type="video/mp4">
-                <a href="assets/presentation.mp4">Открыть ролик</a>
+                <source src="assets/presentation.mp4?v=2" type="video/mp4">
+                <a href="assets/presentation.mp4?v=2">Открыть ролик</a>
               </video>
-              <p id="film-summary" hidden>В обзоре открывается настройка столбцов. Пользователь выбирает все основные показатели, сторис и конверсии, переносит частоту показа выше частоты клика и применяет изменения. В таблице перемещаются только дополнительные столбцы. Нажатие на логотип X5 возвращает к обзору.</p>
+              <p id="film-summary" hidden>В обзоре открывается настройка столбцов. Пользователь выбирает все основные показатели, сторис и конверсии, переносит частоту показа выше частоты клика, удаляет «Период» и применяет изменения. В отчёте остаётся 41 поле. В таблице перемещаются только дополнительные столбцы. Затем пользователь открывает вкладки «Сторис» и «Конверсии» и нажимает логотип X5, чтобы вернуться к обзору.</p>
               <div class="film-controls" hidden>
                 <button type="button" class="film-toggle" aria-label="Воспроизвести">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3.8 20 12 6 20.2Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
                 </button>
                 <span class="film-time">0:00</span>
-                <input type="range" min="0" max="29" value="0" step="0.05" aria-label="Позиция в ролике">
-                <span class="film-end">0:29</span>
+                <input type="range" min="0" max="37" value="0" step="0.05" aria-label="Позиция в ролике">
+                <span class="film-end">0:37</span>
                 <button type="button" class="film-expand" aria-label="На весь экран">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path class="collapse" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
                 </button>
@@ -79,24 +80,27 @@
             <div><strong>6</strong><span>на первом экране</span></div>
           </div>
           <div class="brief">
-            <div><h2>Проблема</h2><p>После добавления сторис и конверсий в отчёте стало 42 поля. У одних только заказов шесть вариантов. Легко перепутать данные за разные сроки после клика или показа.</p></div>
+            <div><h2>Контекст</h2><p>После кампании рекламодатель сравнивает объявления в таблице. Когда в отчёт добавили сторис и конверсии, все столбцы перестали помещаться на одном экране.</p></div>
             <div><h2>Задача</h2><p>Показать основные цифры на одном экране и дать возможность выбрать остальные. При сравнении объявлений должно быть видно, какие события и за какой срок учтены.</p></div>
           </div>
         </section>
-        <section class="about-section case-analysis" id="step-2" data-step="3" aria-labelledby="analysis-title">
-          <div class="case-meta"><span>Исследование</span></div>
-          <h2 id="analysis-title">Кому и какие данные нужны</h2>
-          <p>Я разобрал исходную таблицу и сопоставил 42 поля с задачами трёх групп пользователей. Для каждого сценария определил, что важно увидеть в первую очередь.</p>
-          <dl class="breakdown">
-            <div><dt>Основные поля</dt><dd>9</dd></div>
-            <div><dt>Метрики сторис</dt><dd>3</dd></div>
-            <div><dt>Варианты конверсий</dt><dd>30</dd></div>
-          </dl>
-          <dl class="audience">
-            <div><dt>Клиент</dt><dd>Сколько потратили, сколько заказов получили и во сколько обошёлся каждый? Эти три числа я вынес над таблицей.</dd></div>
-            <div><dt>Специалист по рекламе</dt><dd>Какое объявление лучше удерживает внимание? Для сравнения нужны показы слайдов и клики по кнопке.</dd></div>
-            <div><dt>Аналитик</dt><dd>Как меняется число заказов в зависимости от срока после клика или показа? Источник и срок должны быть видны вместе.</dd></div>
-          </dl>
+        <section class="about-section case-map" id="step-2" data-step="3" aria-labelledby="problem-title">
+          <div class="case-meta"><span>Проблема</span></div>
+          <h2 id="problem-title">Почему легко перепутать показатели</h2>
+          <p>У каждой из пяти метрик конверсии есть два источника и три окна атрибуции. Поэтому только на конверсии приходится 30 столбцов.</p>
+          <figure class="report-map problem-map">
+            <figcaption>42 поля в одном отчёте</figcaption>
+            <ul class="map-branches">
+              <li><strong>Основные</strong><span>Показы, клики, затраты и другие данные</span><b>9 полей</b></li>
+              <li><strong>Сторис</strong><span>Показы слайдов и клики по кнопке</span><b>3 поля</b></li>
+              <li><strong>После клика</strong><span>5 метрик конверсии за 1, 3 и 7 дней</span><b>15 полей</b></li>
+              <li><strong>После показа</strong><span>5 метрик конверсии за 1, 3 и 7 дней</span><b>15 полей</b></li>
+            </ul>
+            <div class="map-end">
+              <strong>Шесть столбцов «Заказы»</strong>
+              <span>Можно случайно сравнить заказы за сутки после клика<br> с заказами за неделю после показа.</span>
+            </div>
+          </figure>
         </section>
         <section class="about-section case-analysis examples" id="analysis" data-step="4" aria-labelledby="examples-title">
           <div class="case-meta"><span>Анализ</span></div>
@@ -117,7 +121,40 @@
             </div>
           </dl>
         </section>
-        <section id="step-3" data-step="5" class="about-section case-screen" aria-labelledby="frame-1">
+        <section class="about-section case-map" id="user-flow" data-step="5" aria-labelledby="flow-title">
+          <div class="case-meta"><span lang="en">User Flow</span></div>
+          <h2 id="flow-title">Три сценария работы с отчётом</h2>
+          <figure class="report-map flow-map">
+            <figcaption>Статистика кампаний</figcaption>
+            <ul class="map-branches">
+              <li>
+                <div class="flow-role"><strong>Клиент</strong><span>Сколько стоит один заказ?</span></div>
+                <ol>
+                  <li>Выбирает период на вкладке «Обзор»</li>
+                  <li>Сверяет затраты и число заказов в сводке</li>
+                </ol>
+                <div class="map-end"><strong>255,90 ₽ за заказ</strong><span>424 800 ₽ за 1 660 заказов</span></div>
+              </li>
+              <li>
+                <div class="flow-role"><strong>Специалист по рекламе</strong><span>У какой сторис больше кликов?</span></div>
+                <ol>
+                  <li>Открывает «Сторис» и раскрывает кампанию</li>
+                  <li>Сравнивает клики по кнопке у двух объявлений</li>
+                </ol>
+                <div class="map-end"><strong>Больше у первой сторис</strong><span>5 140 кликов против 3 480</span></div>
+              </li>
+              <li>
+                <div class="flow-role"><strong>Аналитик</strong><span>Как источник влияет на число заказов?</span></div>
+                <ol>
+                  <li>Открывает «Конверсии» и находит столбцы за 7 дней</li>
+                  <li>Сравнивает заказы после клика и после показа</li>
+                </ol>
+                <div class="map-end"><strong>Заказы за 7 дней</strong><span>После клика — 1 660, после показа — 702</span></div>
+              </li>
+            </ul>
+          </figure>
+        </section>
+        <section id="step-3" data-step="6" class="about-section case-screen" aria-labelledby="frame-1">
           <div class="screen-body">
             <div class="case-meta"><span>Обзор</span></div>
             <div class="screen-heading">
@@ -131,7 +168,35 @@
             </figure>
           </div>
         </section>
-        <section id="step-4" data-step="6" class="about-section case-screen" aria-labelledby="frame-2">
+        <section id="tab-stories" data-step="6" class="about-section case-screen" aria-labelledby="frame-tab-stories">
+          <div class="screen-body">
+            <div class="case-meta"><span>Обзор</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-tab-stories">Сторис</h2>
+              <p>На вкладке «Сторис» сразу видны показы первого и последнего слайдов и клики по кнопке. Раскрыв кампанию, можно сравнить объявления по этим трём показателям.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/tab-stories.webp" aria-label="Увеличить вкладку «Сторис»" aria-haspopup="dialog">
+                <img src="assets/tab-stories.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Активна вкладка «Сторис». В сводке и таблице только показы первого и последнего слайдов и клики по кнопке.">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="tab-conversions" data-step="6" class="about-section case-screen" aria-labelledby="frame-tab-conversions">
+          <div class="screen-body">
+            <div class="case-meta"><span>Обзор</span></div>
+            <div class="screen-heading">
+              <h2 id="frame-tab-conversions">Конверсии</h2>
+              <p>На вкладке «Конверсии» заказы сгруппированы по источнику. Чтобы сравнить результаты после клика и показа, достаточно найти одинаковый срок в обеих группах.</p>
+            </div>
+            <figure>
+              <a class="enlarge" href="assets/tab-conversions.webp" aria-label="Увеличить вкладку «Конверсии»" aria-haspopup="dialog">
+                <img src="assets/tab-conversions.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Активна вкладка «Конверсии». Заказы после кликов и показов за один, три и семь дней, без общих метрик.">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <section id="step-4" data-step="7" class="about-section case-screen" aria-labelledby="frame-2">
           <div class="screen-body">
             <div class="case-meta"><span>Выбор показателей</span></div>
             <div class="screen-heading">
@@ -139,13 +204,13 @@
               <p>В правой панели видны все три группы и число выбранных полей в каждой. Если название уже известно, его можно ввести в поиск. Ниже собраны столбцы в том порядке, в котором они появятся в отчёте.</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/settings.webp" aria-label="Увеличить экран «Настройка столбцов»" aria-haspopup="dialog">
-                <img src="assets/settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Панель с поиском, тремя группами и списком из шести выбранных полей">
+              <a class="enlarge" href="assets/settings.webp?v=2" aria-label="Увеличить экран «Настройка столбцов»" aria-haspopup="dialog">
+                <img src="assets/settings.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="Панель с поиском, тремя группами и списком из шести выбранных полей">
               </a>
             </figure>
           </div>
         </section>
-        <section id="basic" data-step="6" class="about-section case-screen" aria-labelledby="frame-3">
+        <section id="basic" data-step="7" class="about-section case-screen" aria-labelledby="frame-3">
           <div class="screen-body">
             <div class="case-meta"><span>Выбор показателей</span></div>
             <div class="screen-heading">
@@ -153,27 +218,27 @@
               <p>Список открывается рядом с настройкой. Можно добавить клиента или частоту показов и сразу увидеть место нового столбца. Название кампании остаётся слева при любом наборе и в счётчик полей не входит.</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/basic.webp" aria-label="Увеличить экран «Основные показатели»" aria-haspopup="dialog">
-                <img src="assets/basic.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Шесть отмеченных полей из девяти основных и их порядок в таблице">
+              <a class="enlarge" href="assets/basic.webp?v=2" aria-label="Увеличить экран «Основные показатели»" aria-haspopup="dialog">
+                <img src="assets/basic.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="Шесть отмеченных полей из девяти основных и их порядок в таблице">
               </a>
             </figure>
           </div>
         </section>
-        <section id="step-5" data-step="7" class="about-section case-screen" aria-labelledby="frame-4">
+        <section id="step-5" data-step="8" class="about-section case-screen" aria-labelledby="frame-4">
           <div class="screen-body">
             <div class="case-meta"><span>Сторис</span></div>
             <div class="screen-heading">
               <h2 id="frame-4">Как сравнить сторис</h2>
-              <p>Для оценки сторис я оставил показы и затраты. К ним добавил показы первого и последнего слайдов и клики по кнопке. В таблице будет пять столбцов.</p>
+              <p>К трём метрикам вкладки «Сторис» я добавил общие показы и затраты. Теперь в таблице можно сравнить и отклик на каждую сторис, и стоимость размещения.</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/story-settings.webp" aria-label="Увеличить экран «Как сравнить сторис»" aria-haspopup="dialog">
-                <img src="assets/story-settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="В группе «Сторис» выбраны все три метрики, в группе «Основные» — две">
+              <a class="enlarge" href="assets/story-settings.webp?v=2" aria-label="Увеличить экран «Как сравнить сторис»" aria-haspopup="dialog">
+                <img src="assets/story-settings.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="В группе «Сторис» выбраны все три метрики, в группе «Основные» — две">
               </a>
             </figure>
           </div>
         </section>
-        <section id="stories" data-step="7" class="about-section case-screen" aria-labelledby="frame-stories">
+        <section id="stories" data-step="8" class="about-section case-screen" aria-labelledby="frame-stories">
           <div class="screen-body">
             <div class="case-meta"><span>Сторис</span></div>
             <div class="screen-heading">
@@ -187,21 +252,21 @@
             </figure>
           </div>
         </section>
-        <section id="step-6" data-step="8" class="about-section case-screen" aria-labelledby="frame-5">
+        <section id="step-6" data-step="9" class="about-section case-screen" aria-labelledby="frame-5">
           <div class="screen-body">
             <div class="case-meta"><span>Конверсии</span></div>
             <div class="screen-heading">
               <h2 id="frame-5">Один показатель, шесть вариантов</h2>
-              <p>Пять показателей идут по строкам. В столбцах указал источник и срок после события. Чтобы сравнить заказы, аналитик отмечает одну строку сразу для кликов и показов за 1, 3 и 7 дней.</p>
+              <p>В строках матрицы — пять метрик, в столбцах — источник и срок. Здесь я выбрал все шесть вариантов заказов и добавил затраты из группы «Основные».</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/conversion-settings.webp" aria-label="Увеличить экран «Один показатель, шесть вариантов»" aria-haspopup="dialog">
-                <img src="assets/conversion-settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Матрица из 30 вариантов конверсий с шестью отмеченными ячейками строки «Заказы»">
+              <a class="enlarge" href="assets/conversion-settings.webp?v=2" aria-label="Увеличить экран «Один показатель, шесть вариантов»" aria-haspopup="dialog">
+                <img src="assets/conversion-settings.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="Матрица из 30 вариантов конверсий с шестью отмеченными ячейками строки «Заказы»">
               </a>
             </figure>
           </div>
         </section>
-        <section id="conversions" data-step="8" class="about-section case-screen" aria-labelledby="frame-6">
+        <section id="conversions" data-step="9" class="about-section case-screen" aria-labelledby="frame-6">
           <div class="screen-body">
             <div class="case-meta"><span>Конверсии</span></div>
             <div class="screen-heading">
@@ -215,39 +280,57 @@
             </figure>
           </div>
         </section>
-        <section id="step-7" data-step="9" class="about-section case-screen" aria-labelledby="frame-7">
+        <section id="step-7" data-step="10" class="about-section case-screen" aria-labelledby="frame-7">
           <div class="screen-body">
-            <div class="case-meta"><span>Все столбцы</span></div>
+            <div class="case-meta"><span>Порядок столбцов</span></div>
             <div class="screen-heading">
-              <h2 id="frame-7">Когда нужны все 42 поля</h2>
-              <p>Счётчики показывают, что выбраны все 9 основных полей, 3 метрики сторис и 30 вариантов конверсий. Длинный список прокручивается отдельно. Поиск и кнопки внизу остаются на месте.</p>
+              <h2 id="frame-7">Как изменить набор столбцов</h2>
+              <p>В списке «Порядок столбцов» я перетащил частоту показа выше частоты клика и убрал «Период». Даты уже видны над отчётом. Выбрано 41 поле из 42.</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/all-settings.webp" aria-label="Увеличить экран «Когда нужны все 42 поля»" aria-haspopup="dialog">
-                <img src="assets/all-settings.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="В настройках выбрано 42 из 42 полей, справа от списка видна полоса прокрутки">
+              <a class="enlarge" href="assets/all-settings.webp?v=2" aria-label="Увеличить экран «Как изменить набор столбцов»" aria-haspopup="dialog">
+                <img src="assets/all-settings.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="В настройках выбрано 42 из 42 полей, справа от списка видна полоса прокрутки">
               </a>
             </figure>
           </div>
         </section>
-        <section id="all" data-step="9" class="about-section case-screen" aria-labelledby="frame-8">
+        <section id="all" data-step="10" class="about-section case-screen" aria-labelledby="frame-8">
           <div class="screen-body">
-            <div class="case-meta"><span>Все столбцы</span></div>
+            <div class="case-meta"><span>Порядок столбцов</span></div>
             <div class="screen-heading">
               <h2 id="frame-8">Как не потерять строку</h2>
-              <p>В полном отчёте я закрепил слева кампанию и шесть полей обзора. По горизонтали смещаются только остальные 36 столбцов. Так при сравнении конверсий видно, к какому объявлению относятся цифры и сколько стоило размещение.</p>
+              <p>Слева закреплены кампания, показы, клики, CTR, CPM и затраты. Остальные 36 столбцов прокручиваются справа. Без «Периода» в этой части помещается ещё один показатель.</p>
             </div>
             <figure>
-              <a class="enlarge" href="assets/all.webp?v=2" aria-label="Увеличить экран «Как не потерять строку»" aria-haspopup="dialog">
-                <img src="assets/all.webp?v=2" width="2880" height="1800" loading="lazy" decoding="async" alt="Таблица с закреплённой левой частью и полосой прокрутки только под дополнительными столбцами">
+              <a class="enlarge" href="assets/all.webp?v=3" aria-label="Увеличить экран «Как не потерять строку»" aria-haspopup="dialog">
+                <img src="assets/all.webp?v=3" width="2880" height="1800" loading="lazy" decoding="async" alt="Таблица с 41 выбранным полем. Кампания и пять показателей закреплены, полоса прокрутки начинается после затрат">
               </a>
             </figure>
           </div>
         </section>
-        <section class="about-section case-intro" id="result" data-step="10" aria-labelledby="result-title">
+        <section class="about-section case-intro" id="result" data-step="11" aria-labelledby="result-title">
           <div class="case-meta"><span>Результат</span></div>
-          <h2 id="result-title">На основе технического задания и исследования рекламных кабинетов я спроектировал экраны статистики кампаний со сводкой, таблицей для сравнения объявлений и панелью настройки столбцов. В панели можно за несколько кликов выбрать нужные показатели и задать их порядок в отчёте.</h2>
+          <h2 id="result-title">На основе технического задания и исследования рекламных кабинетов я спроектировал экраны статистики кампаний, сводку и панель настройки столбцов.</h2>
+          <div class="brief result-steps">
+            <div>
+              <h3>Выявление проблемы</h3>
+              <p>Разобрал 42 поля отчёта и нашёл шесть вариантов заказов, которые легко перепутать при сравнении.</p>
+            </div>
+            <div>
+              <h3>Анализ конкурентов</h3>
+              <p>Сравнил, как в Яндекс Директе и Google Ads устроены поиск, группировка и изменение порядка столбцов.</p>
+            </div>
+            <div>
+              <h3 lang="en">User Flow</h3>
+              <p>Описал, как клиент проверяет стоимость заказа, специалист по рекламе сравнивает сторис, а аналитик — конверсии.</p>
+            </div>
+            <div>
+              <h3>Проектирование отчёта</h3>
+              <p>Собрал три готовых набора показателей. В боковой панели можно выбрать столбцы и задать их порядок.</p>
+            </div>
+          </div>
         </section>
-        <section class="about-section about-contact" id="contact" data-step="11" aria-labelledby="about-contact-title">
+        <section class="about-section about-contact" id="contact" data-step="12" aria-labelledby="about-contact-title">
           <h2 class="about-kicker" id="about-contact-title">Контакты</h2>
           <p class="about-contact-invitation">
             <span class="about-contact-accessible">Давайте обсудим идею, проект, бизнес или продукт.</span>
