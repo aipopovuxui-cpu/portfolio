@@ -9,7 +9,7 @@
   <meta name="description" content="Тестовое задание X5 Group. Выбор столбцов для сравнения рекламных кампаний, сторис и конверсий.">
   <link rel="stylesheet" href="../main-page/gallery.css?v=33">
   <link rel="stylesheet" href="../about-me/about.css?v=218">
-  <link rel="stylesheet" href="./test-x5.css?v=12">
+  <link rel="stylesheet" href="./test-x5.css?v=13">
   <script type="module" src="./test-x5.js?v=6"></script>
 </head>
 <body class="about-page test-x5">
@@ -89,7 +89,7 @@
           <h2 id="problem-title">Почему легко перепутать показатели</h2>
           <p>У каждой из пяти метрик конверсии есть два источника и три окна атрибуции. Поэтому только на конверсии приходится 30 столбцов.</p>
           <figure class="report-map problem-map">
-            <figcaption>42 поля в одном отчёте</figcaption>
+            <figcaption><svg class="map-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/report-icons.svg#columns-3"/></svg>42 поля в одном отчёте</figcaption>
             <ul class="map-branches">
               <li><strong>Основные</strong><span>Показы, клики, затраты и другие данные</span><b>9 полей</b></li>
               <li><strong>Сторис</strong><span>Показы слайдов и клики по кнопке</span><b>3 поля</b></li>
@@ -97,6 +97,7 @@
               <li><strong>После показа</strong><span>5 метрик конверсии за 1, 3 и 7 дней</span><b>15 полей</b></li>
             </ul>
             <div class="map-end">
+              <span class="map-glow" aria-hidden="true"></span><svg class="map-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/report-icons.svg#shopping-bag"/></svg>
               <strong>Шесть столбцов «Заказы»</strong>
               <span>Можно случайно сравнить заказы за сутки после клика<br> с заказами за неделю после показа.</span>
             </div>
@@ -125,31 +126,34 @@
           <div class="case-meta"><span lang="en">User Flow</span></div>
           <h2 id="flow-title">Три сценария работы с отчётом</h2>
           <figure class="report-map flow-map">
-            <figcaption>Статистика кампаний</figcaption>
+            <figcaption><svg class="map-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/report-icons.svg#chart-no-axes-column"/></svg>Статистика кампаний</figcaption>
             <ul class="map-branches">
               <li>
                 <div class="flow-role"><strong>Клиент</strong><span>Сколько стоит один заказ?</span></div>
                 <ol>
                   <li>Выбирает период на вкладке «Обзор»</li>
+                  <li>Настраивает состав и порядок столбцов под свою задачу</li>
                   <li>Сверяет затраты и число заказов в сводке</li>
                 </ol>
-                <div class="map-end"><strong>255,90 ₽ за заказ</strong><span>424 800 ₽ за 1 660 заказов</span></div>
+                <div class="map-end"><span class="map-glow" aria-hidden="true"></span><svg class="map-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/report-icons.svg#wallet"/></svg><strong>255,90 ₽ за заказ</strong><span>424 800 ₽ за 1 660 заказов</span></div>
               </li>
               <li>
                 <div class="flow-role"><strong>Специалист по рекламе</strong><span>У какой сторис больше кликов?</span></div>
                 <ol>
-                  <li>Открывает «Сторис» и раскрывает кампанию</li>
-                  <li>Сравнивает клики по кнопке у двух объявлений</li>
+                  <li>Раскрывает кампанию на вкладке «Сторис»</li>
+                  <li>Выбирает столбцы с показами слайдов и кликами по кнопке</li>
+                  <li>Сравнивает клики у двух объявлений</li>
                 </ol>
-                <div class="map-end"><strong>Больше у первой сторис</strong><span>5 140 кликов против 3 480</span></div>
+                <div class="map-end"><span class="map-glow" aria-hidden="true"></span><svg class="map-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/report-icons.svg#mouse-pointer-click"/></svg><strong>У первой сторис</strong><span>5 140 кликов против 3 480</span></div>
               </li>
               <li>
                 <div class="flow-role"><strong>Аналитик</strong><span>Как источник влияет на число заказов?</span></div>
                 <ol>
-                  <li>Открывает «Конверсии» и находит столбцы за 7 дней</li>
+                  <li>Открывает вкладку «Конверсии»</li>
+                  <li>Выбирает оба столбца «Заказы» за 7 дней и ставит их рядом</li>
                   <li>Сравнивает заказы после клика и после показа</li>
                 </ol>
-                <div class="map-end"><strong>Заказы за 7 дней</strong><span>После клика — 1 660, после показа — 702</span></div>
+                <div class="map-end"><span class="map-glow" aria-hidden="true"></span><svg class="map-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/report-icons.svg#shopping-bag"/></svg><strong>Заказы за 7 дней</strong><span>После клика — 1 660, после показа — 702</span></div>
               </li>
             </ul>
           </figure>
