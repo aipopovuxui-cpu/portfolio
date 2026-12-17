@@ -185,7 +185,7 @@ export const projects = {
     },
     "introDemo": {
       "src": "../assets/img/projects/automate/calculation-s3-poster.webp",
-      "videoSrc": "../assets/img/projects/automate/calculation-s3.mp4",
+      "videoSrc": "../assets/img/projects/automate/calculation-fixed-v2.mp4",
       "animateCalculation": true,
       "alt": "Сборка схемы, настройка атрибутов и запуск технологического расчёта",
       "width": 1920,
@@ -424,16 +424,6 @@ export const projects = {
           },
           {
             "text": "По данным проекта среднее время расчёта сократилось на 40%, а доля успешно обработанных моделей за месяц достигла 98,5%. В октябре 2026 года в системе зафиксировали 1 543 запуска."
-          }
-        ]
-      },
-      {
-        "items": [
-          {
-            "src": "../assets/img/projects/automate/showcase-laptop-workflow-s3.webp",
-            "alt": "Полная схема расчёта «Автотехнолога» на ноутбуке",
-            "width": 1480,
-            "height": 1110
           }
         ]
       }
