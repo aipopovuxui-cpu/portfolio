@@ -176,6 +176,14 @@ export const projects = {
       "В течение года развивал «Автотехнолог». Чтобы уменьшить число ручных операций при расчётах, спроектировал жизненный цикл моделей, ролевой доступ и интеграции со справочниками и внешними системами. Интерфейсы собрал на общей дизайн-системе, чтобы проще добавлять новые сценарии."
     ],
     "cover": {
+      "src": "../assets/img/projects/automate/conveyor-poster.webp",
+      "videoSrc": "../assets/img/projects/automate/conveyor.mp4",
+      "beforeOverviewOnMobile": true,
+      "alt": "iPad со схемой технологического расчёта движется по конвейеру",
+      "width": 1280,
+      "height": 960
+    },
+    "introDemo": {
       "src": "../assets/img/projects/automate/showcase.webp",
       "animateCalculation": true,
       "alt": "Схема технологического расчёта на технической подложке",

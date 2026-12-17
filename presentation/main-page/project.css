@@ -560,6 +560,12 @@
     max-inline-size: 600px;
     margin: 0 var(--gutter);
   }
+  .case-layout > video {
+    display: block;
+    inline-size: calc(100% - var(--gutter) * 2);
+    block-size: auto;
+    margin: 0 var(--gutter) 24px;
+  }
   .case-reading { margin-block-start: 24px; }
   .case-article { padding-block-end: 40px; }
   .case-metrics { padding-inline: var(--case-article-inset); }

@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=45';
+import { projects } from './project-data.js?v=46';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -446,7 +446,9 @@ function story(project) {
     return chapter;
   });
 
-  return [intro, ...chapters];
+  const storyBlocks = [intro];
+  if (project.introDemo) storyBlocks.push(coverMedia(project.introDemo));
+  return [...storyBlocks, ...chapters];
 }
 
 function renderProject(project) {
@@ -460,6 +462,23 @@ function renderProject(project) {
   back.href = `/#${projectId}`;
   rail.append(...overview(project));
   article.append(...story(project));
+  if (project.cover.beforeOverviewOnMobile) {
+    const intro = article.querySelector('.case-intro');
+    const cover = intro.firstElementChild;
+    const compact = matchMedia('(max-width: 1000px), (max-height: 680px), (max-width: 1150px) and (max-height: 760px)');
+    function placeCover() {
+      const parent = compact.matches ? sidebar.parentElement : intro;
+      if (cover.parentElement === parent) return;
+      if (parent.moveBefore) parent.moveBefore(cover, parent.firstElementChild);
+      else {
+        const playing = !cover.paused;
+        parent.prepend(cover);
+        if (playing) cover.play().catch(() => {});
+      }
+    }
+    placeCover();
+    compact.addEventListener('change', placeCover);
+  }
   const metrics = launchMetrics(project);
   const backToTop = element('button', '', 'back-to-top case-back-to-top');
   backToTop.type = 'button';
