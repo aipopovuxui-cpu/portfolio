@@ -11,7 +11,9 @@
   <title>Проекты | Игорь Попов</title>
   <link rel="stylesheet" href="/presentation/main-page/gallery.css?v=38">
   <link rel="stylesheet" href="/presentation/main-page/gallery-intro.css?v=2">
-  <script type="module" src="/presentation/main-page/gallery.js?v=17"></script>
+  <link rel="stylesheet" href="/presentation/main-page/profile-menu.css?v=1">
+  <script type="module" src="/presentation/main-page/gallery.js?v=18"></script>
+  <script type="module" src="/presentation/main-page/profile-menu.js?v=1"></script>
 </head>
 <body>
   <div class="gallery-intro" aria-hidden="true">
@@ -43,11 +45,23 @@
         </ul>
       </div>
     </div>
-    <nav class="sections" aria-label="Разделы">
-      <a href="#projects" aria-current="page">Проекты</a>
-      <a href="/presentation/about-me/">О себе</a>
-      <a href="/presentation/about-me/?view=contact#contact">Контакты</a>
-    </nav>
+    <div class="profile-menu">
+      <button class="profile-menu__toggle" type="button" aria-controls="profile-sections" aria-expanded="false">
+        Меню <span aria-hidden="true"></span>
+      </button>
+      <div class="profile-menu__panel" id="profile-sections" inert>
+        <nav class="sections" aria-label="Разделы">
+          <a href="#projects" aria-current="page">Проекты</a>
+          <a href="/presentation/about-me/">Обо мне</a>
+          <a href="/presentation/about-me/?view=contact#contact">Контакты</a>
+          <span class="profile-menu__disabled" aria-disabled="true">AI <small>В разработке</small></span>
+        </nav>
+        <div class="profile-menu__status">
+          <span>Открыт для новых проектов</span>
+        </div>
+      </div>
+      <span class="profile-menu__current" aria-hidden="true"></span>
+    </div>
     <p class="clock"><span class="clock__city">Санкт-Петербург</span> <time>17:00:00</time></p>
   </header>
   <main id="projects" aria-label="Галерея проектов">
@@ -74,7 +88,7 @@
           </span>
         </a>
       </article>
-      <article id="automate" data-photo="/presentation/assets/img/projects/automate/showcase-laptop-workflow.webp" data-photo-background="#c4c1bd">
+      <article id="automate" data-photo="/presentation/assets/img/projects/automate/conveyor-poster.webp" data-motion="/presentation/assets/img/projects/automate/conveyor.mp4" data-photo-background="#111214">
         <ul class="project-tags" lang="en" aria-label="Категории проекта"><li>Internal Enterprise System</li><li>BPM</li></ul>
         <h2>АВТОТЕХНОЛОГ</h2>
         <p class="project-description">Платформа для управления технологическими моделями</p>

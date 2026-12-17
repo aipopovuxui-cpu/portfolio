@@ -1,4 +1,4 @@
-import { createGalleryOptics } from './gallery-optics.js?v=8';
+import { createGalleryOptics } from './gallery-optics.js?v=9';
 import { prepareRollingLabel, staticMode } from './chrome.js';
 import { dampedScrollState, paintIndexRow } from './scroll-motion.js';
 
@@ -180,12 +180,11 @@ function paint() {
     return { index: i, top, bottom };
   });
 
-  const shimmer = !staticMode && !document.hidden && Math.abs(distanceTo(projectIds.get('automate'), position)) < .2 ? projectIds.get('automate') : -1;
   const financeIndex = projectIds.get('finance');
   const financePulse = !staticMode && !document.hidden && Math.abs(distanceTo(financeIndex, position)) < .2 ? financeIndex : -1;
   const vtbIndex = projectIds.get('vtb');
   const ceilingLights = !staticMode && !document.hidden && Math.abs(distanceTo(vtbIndex, position)) < .2 ? vtbIndex : -1;
-  optics?.draw(frames, reducedMotion.matches, shimmer, financePulse, ceilingLights);
+  optics?.draw(frames, reducedMotion.matches, financePulse, ceilingLights);
   showProject(wrap(Math.round(position)));
 }
 

@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="../main-page/gallery.css?v=33">
   <link rel="stylesheet" href="../main-page/text-reveal.css?v=5">
   <link rel="stylesheet" href="about.css?v=218">
+  <link rel="stylesheet" href="../main-page/profile-menu.css?v=1">
   <script type="module" src="about.js?v=65"></script>
+  <script type="module" src="../main-page/profile-menu.js?v=1"></script>
 </head>
 <body class="about-page">
   <header class="header">
@@ -35,11 +37,23 @@
         </ul>
       </div>
     </div>
-    <nav class="sections" aria-label="Разделы">
-      <a href="/">Проекты</a>
-      <a href="./" aria-current="page">О себе</a>
-      <a href="?view=contact#contact">Контакты</a>
-    </nav>
+    <div class="profile-menu">
+      <button class="profile-menu__toggle" type="button" aria-controls="profile-sections" aria-expanded="false">
+        Меню <span aria-hidden="true"></span>
+      </button>
+      <div class="profile-menu__panel" id="profile-sections" inert>
+        <nav class="sections" aria-label="Разделы">
+          <a href="/">Проекты</a>
+          <a href="./" aria-current="page">Обо мне</a>
+          <a href="?view=contact#contact">Контакты</a>
+          <span class="profile-menu__disabled" aria-disabled="true">AI <small>В разработке</small></span>
+        </nav>
+        <div class="profile-menu__status">
+          <span>Открыт для новых проектов</span>
+        </div>
+      </div>
+      <span class="profile-menu__current" aria-hidden="true"></span>
+    </div>
     <p class="clock"><span class="clock__city">Санкт-Петербург</span> <time>17:00:00</time></p>
   </header>
 

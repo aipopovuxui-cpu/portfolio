@@ -14,26 +14,9 @@ const fragmentSource = `
   uniform vec2 outerEdges;
   uniform vec2 crop;
   uniform float bend;
-  uniform float shimmerPhase;
   uniform float financePhase;
   uniform float ceilingPhase;
   uniform vec3 photoBackground;
-
-  vec3 moltenDrop(vec2 uv, float phase, vec2 origin, float travel, float size, float drift) {
-    float life = fract(phase);
-    vec2 center = origin + vec2(drift * life + sin(6.2831853 * life) * 0.012, -travel * life);
-    float envelope = smoothstep(0.02, 0.22, life) * (1.0 - smoothstep(0.70, 1.0, life));
-    vec2 p = (uv - center) / (size * (1.0 - 0.35 * life));
-    p.x *= 1.17;
-    p.y *= 0.86;
-    float dist = length(p);
-    float body = 1.0 - smoothstep(0.58, 1.05, dist);
-    float core = 1.0 - smoothstep(0.17, 0.74, length(p + vec2(0.20, 0.16)));
-    float halo = exp(-dist * dist * 0.22);
-    return envelope * (vec3(0.97, 0.20, 0.025) * body
-      + vec3(0.61, 0.49, 0.16) * core
-      + vec3(0.32, 0.047, 0.005) * halo);
-  }
 
   float ceilingPanel(vec2 uv, vec2 vertical, vec2 topEdges, vec2 bottomEdges) {
     vec2 edges = mix(topEdges, bottomEdges, clamp((uv.y - vertical.x) / (vertical.y - vertical.x), 0.0, 1.0));
@@ -82,34 +65,6 @@ const fragmentSource = `
       vec2 shift = fringe * vec2(horizontal, vertical * 0.55) * crop;
       color.r = mix(color.r, samplePhoto(uv + shift).r, lens * 0.8);
       color.b = mix(color.b, samplePhoto(uv - shift).b, lens * 0.8);
-    }
-
-    if (shimmerPhase >= 0.0) {
-      // These contours isolate the ring in the source photograph.
-      float xRing = abs(uv.x - 0.5);
-      float a = xRing / 0.51;
-      float b = xRing / 0.50;
-      float outer = 0.627 + 0.53 * (1.0 - sqrt(max(0.0, 1.0 - a*a)));
-      float inner = 0.780 + 0.87 * (1.0 - sqrt(max(0.0, 1.0 - b*b)));
-      float ring = smoothstep(outer + 0.012, outer + 0.041, uv.y)
-        * (1.0 - smoothstep(inner - 0.012, inner + 0.012, uv.y));
-      float phase = shimmerPhase * 6.2831853;
-      float band = ((uv.x - mix(0.06, 0.92, shimmerPhase)) + (uv.y - 0.79) * 0.58) / 0.063;
-      float light = dot(color, vec3(0.2126, 0.7152, 0.0722));
-      float envelope = sin(phase * 0.5);
-      float strength = ring * exp(-band * band) * envelope * envelope;
-      vec3 shifted = samplePhoto(uv + vec2(0.0, 0.005 * sin(phase) * strength));
-      color = mix(color, shifted, strength * 0.44) + vec3(0.20, 0.20, 0.21) * strength * smoothstep(0.17, 0.58, light);
-      float warmth = ring * (exp(-abs(uv.y - 0.94) / 0.16))
-        * (0.50 + 0.22 * sin(phase + uv.x * 8.0));
-      color += vec3(0.24, 0.047, 0.008) * warmth;
-      color += moltenDrop(uv, shimmerPhase + 0.02, vec2(0.10, 1.02), 0.27, 0.017, 0.006);
-      color += moltenDrop(uv, shimmerPhase + 0.37, vec2(0.24, 1.01), 0.23, 0.011, -0.035);
-      color += moltenDrop(uv, shimmerPhase + 0.67, vec2(0.34, 1.05), 0.23, 0.010, -0.045);
-      color += moltenDrop(uv, shimmerPhase + 0.79, vec2(0.57, 1.04), 0.18, 0.012, 0.040);
-      color += moltenDrop(uv, shimmerPhase + 0.49, vec2(0.73, 1.01), 0.23, 0.016, 0.029);
-      color += moltenDrop(uv, shimmerPhase + 0.21, vec2(0.88, 1.03), 0.37, 0.021, 0.020);
-      color += moltenDrop(uv, shimmerPhase + 0.60, vec2(0.93, 1.02), 0.26, 0.010, 0.013);
     }
 
     if (financePhase >= 0.0) {
@@ -164,7 +119,7 @@ export function createGalleryOptics(windowElement, track, images, videos, repain
   gl.useProgram(program);
 
   const uniforms = Object.fromEntries(
-    ['viewport', 'frame', 'centerEdges', 'outerEdges', 'crop', 'bend', 'photoBackground', 'shimmerPhase', 'financePhase', 'ceilingPhase']
+    ['viewport', 'frame', 'centerEdges', 'outerEdges', 'crop', 'bend', 'photoBackground', 'financePhase', 'ceilingPhase']
       .map(name => [name, gl.getUniformLocation(program, name)]),
   );
   const point = gl.getAttribLocation(program, 'point');
@@ -234,7 +189,7 @@ export function createGalleryOptics(windowElement, track, images, videos, repain
         flare ? (right + flare) * ratio : edge('--gallery-outer-right'));
       gl.uniform1f(uniforms.bend, Math.max(canvas.height * .12, Math.min(canvas.height * .36, (canvas.height - step * ratio) / 2)));
     },
-    draw(frames, reducedMotion, shimmerIndex = -1, financePulseIndex = -1, ceilingLightsIndex = -1) {
+    draw(frames, reducedMotion, financePulseIndex = -1, ceilingLightsIndex = -1) {
       if (lost) return;
       const visible = frames.filter(({ top, bottom }) => bottom > 0 && top * ratio < canvas.height);
       const nextEnabled = !reducedMotion && visible.every(({ index }) => ready.has(index));
@@ -242,14 +197,13 @@ export function createGalleryOptics(windowElement, track, images, videos, repain
         enabled = nextEnabled;
         windowElement.classList.toggle('has-gallery-optics', enabled);
       }
-      const animating = enabled && (shimmerIndex >= 0 || financePulseIndex >= 0 || ceilingLightsIndex >= 0);
+      const animating = enabled && (financePulseIndex >= 0 || ceilingLightsIndex >= 0);
       if (!animating && shimmerFrame) {
         cancelAnimationFrame(shimmerFrame);
         shimmerFrame = 0;
       }
       if (!enabled) return;
       const now = performance.now();
-      const shimmerPhase = now % 6500 / 6500;
       const financePhase = now % 3100 / 3100;
       const ceilingPhase = now % 5800 / 5800;
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -273,7 +227,6 @@ export function createGalleryOptics(windowElement, track, images, videos, repain
         gl.uniform3fv(uniforms.photoBackground, backgrounds[index]);
         gl.uniform2f(uniforms.frame, from, to - from);
         gl.uniform2f(uniforms.crop, Math.min(1, 1 / aspect), Math.min(1, aspect));
-        gl.uniform1f(uniforms.shimmerPhase, index === shimmerIndex ? shimmerPhase : -1);
         gl.uniform1f(uniforms.financePhase, index === financePulseIndex ? financePhase : -1);
         gl.uniform1f(uniforms.ceilingPhase, index === ceilingLightsIndex ? ceilingPhase : -1);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
