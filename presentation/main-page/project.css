@@ -560,7 +560,7 @@
     max-inline-size: 600px;
     margin: 0 var(--gutter);
   }
-  .case-layout > video {
+  .case-layout > :is(video, img) {
     display: block;
     inline-size: calc(100% - var(--gutter) * 2);
     block-size: auto;
@@ -627,3 +627,15 @@
 .case-article .case-media-backdrop--heroes img { box-shadow: 0 10px 24px #100a1480; }
 
 .case-article .case-media-backdrop--heroes img { border: 0; }
+
+@media (max-width:1000px),(max-height:680px),(max-width:1150px) and (max-height:760px){.case-detail[data-project="eis-sob"] .footer{position:static;margin:24px var(--gutter);justify-content:flex-end}.case-detail[data-project="eis-sob"] .case-layout{padding-block-end:0}}
+
+.eis-scheme{display:block;width:100%;margin:0;padding:0;border:none;cursor:zoom-in;background:#eff1f3}
+.eis-scheme:focus-visible{outline:2px solid #0040a1;outline-offset:3px}
+.eis-detail{inset:0;margin:auto;padding:0;max-inline-size:none;max-block-size:none;inline-size:100vw;block-size:100dvh;background:#0c0c0c;border:0;color:white;overflow:hidden}
+.eis-detail[open]{display:flex;flex-direction:column}
+.eis-detail-close{align-self:flex-end;margin:12px 20px;min-height:44px;background:white;color:black;padding:0 24px;font:500 15px Onest,sans-serif;cursor:pointer;border:none}
+.eis-detail-stage{flex:auto;overflow:auto;overscroll-behavior:contain}
+.eis-detail-stage img{width:max(1040px,min(100%,1600px));height:auto;max-width:none;display:block;margin:0 auto}
+.case-detail[data-project="eis-sob"]:has(.eis-detail[open]){overflow:hidden}
+@media(max-width:1000px){body.case-detail[data-project="eis-sob"] .back-to-top{display:none}}

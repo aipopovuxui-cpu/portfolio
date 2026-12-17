@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=48';
+import { projects } from './project-data.js?v=49-eis-sob';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -187,6 +187,27 @@ function story(project) {
     const chapter = element('section', '', 'case-chapter');
     if (title) chapter.append(element('h3', title));
     chapter.append(...items.map(item => {
+      if (item.scheme) {
+        const inline = element('button', '', 'eis-scheme');
+        inline.type = 'button';
+        inline.setAttribute('aria-label', 'Увеличить схему. ' + item.alt);
+        inline.append(picture(item));
+        inline.addEventListener('click', () => {
+          const modal = element('dialog', '', 'eis-detail');
+          modal.setAttribute('aria-label', item.alt);
+          const close = element('button', 'Закрыть', 'eis-detail-close');
+          close.type = 'button';
+          const stage = element('div', '', 'eis-detail-stage');
+          stage.append(picture(item,'eager'));
+          modal.append(close, stage);
+          document.body.append(modal);
+          modal.addEventListener('close', () => {modal.remove(); inline.focus({preventScroll:true});}, {once:true});
+          close.addEventListener('click', () => modal.close());
+          modal.addEventListener('click', e => {if (e.target===modal) modal.close();});
+          modal.showModal();
+        });
+        return inline;
+      }
       if (item.problemMap) return drawProblemMap(item.problemMap);
       if (item.carousel) return carousel(item.carousel, false, item.theme, item.playbackRate);
       if (item.src?.endsWith('/mobile-mockups.webp')) {
@@ -257,7 +278,7 @@ function renderProject(project) {
       if (cover.parentElement === parent) return;
       if (parent.moveBefore) parent.moveBefore(cover, parent.firstElementChild);
       else {
-        const playing = !cover.paused;
+        const playing = cover instanceof HTMLVideoElement && !cover.paused;
         parent.prepend(cover);
         if (playing) cover.play().catch(() => {});
       }
@@ -304,7 +325,7 @@ function renderProject(project) {
 }
 
 const projectParam = document.body.dataset.project;
-const projectId = projectParam === 'eis' ? 'heroes' : projectParam;
+const projectId = ['eis', 'heroes'].includes(projectParam) ? 'eis-sob' : projectParam;
 if (Object.hasOwn(projects, projectId)) {
   renderProject(projects[projectId]);
 } else {

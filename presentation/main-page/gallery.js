@@ -10,7 +10,7 @@ const projects = [...document.querySelectorAll('.project-steps article')];
 const links = [...document.querySelectorAll('.project-index a')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const projectIds = new Map(projects.map((project, i) => [project.id, i]));
-projectIds.set('eis', projectIds.get('heroes'));
+for (const alias of ['eis', 'heroes']) projectIds.set(alias, projectIds.get('eis-sob'));
 const count = projects.length;
 const wrap = index => ((index % count) + count) % count;
 const distanceTo = (index, position) => wrap(index - position + count / 2) - count / 2;
