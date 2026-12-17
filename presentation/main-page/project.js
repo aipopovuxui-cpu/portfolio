@@ -457,7 +457,7 @@ function renderProject(project) {
   const back = document.querySelector('.case-return');
   prepareRollingLabel(back.querySelector('span'));
   document.title = `${project.title} | Игорь Попов`;
-  back.href = `/presentation/#${projectId}`;
+  back.href = `/#${projectId}`;
   rail.append(...overview(project));
   article.append(...story(project));
   const metrics = launchMetrics(project);
@@ -503,5 +503,5 @@ const projectId = projectParam === 'eis' ? 'heroes' : projectParam;
 if (Object.hasOwn(projects, projectId)) {
   renderProject(projects[projectId]);
 } else {
-  location.replace('/presentation/');
+  location.replace('/');
 }

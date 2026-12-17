@@ -37,7 +37,7 @@ export function renderCase(shell, project, sourceShell) {
   <main class="case-layout">
     <div class="case-columns">
       <div class="case-sidebar" id="case-sidebar" tabindex="0">
-        ${back || '<a class="case-back" href="index.html#projects-intro">Вернуться</a>'}
+        ${back || '<a class="case-back" href="/presentation/#projects-intro">Вернуться</a>'}
         <aside class="case-facts" aria-labelledby="case-title">
           <h1 id="case-title" class="case-title case-title--picker">${escape(title)}</h1>
           ${subtitle ? `<p class="case-subtitle" id="case-subtitle">${escape(subtitle)}</p>` : ''}

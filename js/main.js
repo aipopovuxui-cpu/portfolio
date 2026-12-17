@@ -178,11 +178,12 @@ document.querySelector('.hero__projects-button')?.addEventListener('click', even
   event.preventDefault();
   scrollToSection(projectsIntro);
 });
+const sectionLinks = 'a[href^="#"], a[href^="/presentation/#"]';
+const sectionTarget = link => document.getElementById(link.hash.slice(1));
 document.querySelectorAll('.site-menu a, .contacts__navigation a').forEach(link => link.addEventListener('click', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const insideMenu = menu.contains(link);
-  const internal = link.getAttribute('href').startsWith('#');
-  const target = internal && document.getElementById(link.hash.slice(1));
+  const target = link.matches(sectionLinks) && sectionTarget(link);
   if (target) {
     event.preventDefault();
     if (!insideMenu) {
@@ -256,9 +257,9 @@ const smoothScroll = () => {
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  document.querySelectorAll(sectionLinks).forEach(a => a.addEventListener('click', e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    const target = document.querySelector(a.getAttribute('href'));
+    const target = sectionTarget(a);
     if (!target) return;
     e.preventDefault();
     lenis.scrollTo(target, { duration: 1.2 });
@@ -298,7 +299,7 @@ const landOnProjectsIntro = async lenis => {
   position();
   await new Promise(resolve => requestAnimationFrame(resolve));
   position();
-  history.replaceState(history.state, '', '#projects-intro');
+  history.replaceState(history.state, '', location.pathname + location.search + '#projects-intro');
 };
 
 const landOnContacts = lenis => {
@@ -307,7 +308,7 @@ const landOnContacts = lenis => {
     placePage(contactsBottom(), lenis);
   };
   const finish = () => {
-    history.replaceState(history.state, '', '#section-5');
+    history.replaceState(history.state, '', location.pathname + location.search + '#section-5');
     requestAnimationFrame(position);
   };
   position();

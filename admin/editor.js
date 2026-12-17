@@ -24,7 +24,7 @@
   };
   const sectionsFor = name => sectionLists[name] || sectionLists['eis-sob.html'];
   const siteRoot = new URL('../', location.href);
-  const caseTemplate = () => import(new URL('js/case-template.mjs?v=case-copies', siteRoot));
+  const caseTemplate = () => import(new URL('js/case-template.mjs?v=presentation-home', siteRoot));
   const groups = [
     ['Типографика', [['font-family', 'Шрифт'], ['font-size', 'Кегль'], ['font-weight', 'Насыщенность'],
       ['line-height', 'Межстрочный интервал'], ['letter-spacing', 'Межбуквенный интервал'], ['text-align', 'Выравнивание']]],
@@ -608,8 +608,10 @@
     saved = JSON.stringify(snapshot);
   }
 
+  const sourcePath = name => name === 'index.html' ? 'presentation/' : name;
+
   function downloadSource(name) {
-    return fetch(new URL(name, siteRoot)).then(response => {
+    return fetch(new URL(sourcePath(name), siteRoot)).then(response => {
       if (!response.ok) throw new Error('Не удалось открыть ' + name);
       return response.text();
     });
@@ -640,7 +642,7 @@
     doc.querySelectorAll('video[data-src], video source[data-src]').forEach(node => {
       if (!node.hasAttribute('src')) node.setAttribute('src', node.getAttribute('data-src'));
     });
-    const base = doc.createElement('base');
+    const base = doc.querySelector('base') || doc.createElement('base');
     base.href = siteRoot.href;
     doc.head.prepend(base);
     doc.documentElement.dataset.editorPage = page;
@@ -2140,7 +2142,7 @@
     refreshPages();
     sessionStorage.setItem('portfolio.editor.page', page);
     section = page === 'index.html' ? '#hero' : '.case-sidebar';
-    element('open-site').href = new URL(page, siteRoot).href;
+    element('open-site').href = new URL(sourcePath(page), siteRoot).href;
     element('search').value = '';
     rebuildTree();
     choose(address(baseTree.querySelector(section)), false);

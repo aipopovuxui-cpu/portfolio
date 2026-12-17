@@ -16,7 +16,8 @@ playPortfolioLottie(document, { autoplay: motionOn });
 const caseTitle = document.getElementById('case-title');
 const shortProjectTitle = title => title?.split(/\s*[—–]\s*|\s+-\s+/u, 1)[0].trim();
 async function loadProjectOptions(content) {
-  const homepage = new URL('index.html', location.href);
+  const siteRoot = new URL('/', location.href);
+  const homepage = new URL('presentation/', siteRoot);
   const response = await fetch(homepage, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Не удалось загрузить список проектов.');
   const parser = new DOMParser();
@@ -35,7 +36,7 @@ async function loadProjectOptions(content) {
   apply(doc, 'index.html', content);
   for (const id of copies.keys()) {
     const card = doc.getElementById(id);
-    const href = card?.matches(selector) && projectDestination(card, homepage, content);
+    const href = card?.matches(selector) && projectDestination(card, siteRoot, content);
     if (!href) continue;
     const file = href.pathname.split('/').pop();
     const number = (copyCounts.get(file) || 0) + 1;
@@ -43,7 +44,7 @@ async function loadProjectOptions(content) {
     copyNumbers.set(id, number);
   }
   return [...doc.querySelectorAll(selector)].flatMap(card => {
-    const href = projectDestination(card, homepage, content);
+    const href = projectDestination(card, siteRoot, content);
     if (!href) return [];
     const file = href.pathname.split('/').pop();
     const title = heading(card);
