@@ -7,14 +7,14 @@ import { prepareToolsGame, showResultSparks } from './tools-game.js?v=14';
 const scrollArea = document.querySelector('.about-scroll');
 const index = document.querySelector('.about-index');
 const profile = document.querySelector('.about-page .profile');
-const menu = document.querySelector('.about-page .sections');
-const contactView = document.documentElement.classList.contains('is-contact-view');
+const view = scrollArea.closest('[data-portfolio-view]');
+let contactView;
 const scrollCue = document.querySelector('.about-scroll-cue');
 const cueSize = Number(scrollCue.firstElementChild.getAttribute('width'));
-const copyright = document.querySelector('.about-page .footer > p');
+const copyright = scrollCue.parentElement;
 const backToTop = document.querySelector('.about-back-to-top');
 const studioFrame = scrollArea.querySelector('.about-studio-frame');
-const entries = [...index.querySelectorAll(contactView ? 'a[href="#contact"]' : 'a')].map(link => ({
+const allEntries = [...index.querySelectorAll('a')].map(link => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
 }));
@@ -28,21 +28,22 @@ let scrollFrame = 0;
 let trajectory;
 let touchScrolling = false;
 
-if (contactView) {
-  document.title = 'Контакты | Игорь Попов';
-  document.querySelector('.about-viewport').setAttribute('aria-label', 'Контакты');
-  scrollArea.setAttribute('aria-label', 'Содержание страницы «Контакты»');
-  const aboutLink = menu.querySelector('[aria-current]');
-  aboutLink.removeAttribute('aria-current');
-  prepareRollingLabel(aboutLink);
-  const contactLink = menu.querySelector('a[href="?view=contact#contact"]');
-  contactLink.textContent = contactLink.textContent.trim();
-  contactLink.setAttribute('aria-current', 'page');
-  index.querySelector('[aria-current]').removeAttribute('aria-current');
+let entries;
+function configureAbout() {
+  contactView = document.documentElement.classList.contains('is-contact-view');
+  entries = contactView ? allEntries.filter(({ link }) => link.hash === '#contact') : allEntries;
+  current = 0;
+  const title = contactView ? 'Контакты' : 'Обо мне';
+  document.title = title + ' | Игорь Попов';
+  scrollArea.parentElement.setAttribute('aria-label', title);
+  scrollArea.setAttribute('aria-label', 'Содержание страницы «' + title + '»');
+  index.querySelector('[aria-current]')?.removeAttribute('aria-current');
   entries[0].link.setAttribute('aria-current', 'location');
+  backToTop.hidden = true;
 }
 
-entries.forEach(({ link }) => prepareRollingLabel(link));
+configureAbout();
+allEntries.forEach(({ link }) => prepareRollingLabel(link));
 document.body.classList.add('has-about-index');
 
 const patentButton = document.querySelector('.about-patent');
@@ -252,6 +253,7 @@ const textBlocks = !staticMode
   : [];
 
 function measureStops() {
+  if (view.hidden) return;
   const viewport = scrollArea.getBoundingClientRect();
   scrollArea.style.setProperty('--about-profile-height', profile.getBoundingClientRect().height + 'px');
   scrollArea.style.setProperty('--about-page-height', viewport.height + 'px');
@@ -261,8 +263,8 @@ function measureStops() {
   const limit = scrollArea.scrollHeight - scrollArea.clientHeight;
   if (!contactView) {
     const footerText = copyright.getBoundingClientRect();
-    const cueCenter = Math.max(studioFrame.getBoundingClientRect().left - 72, footerText.right + 12 + cueSize / 2);
-    scrollCue.style.setProperty('--about-cue-center', `${cueCenter}px`);
+    const cueCenter = Math.max(cueSize / 2, Math.min(studioFrame.getBoundingClientRect().left - 72, footerText.left - 12 - cueSize / 2));
+    scrollCue.style.setProperty('--about-cue-center', `${cueCenter - footerText.left}px`);
   }
 
   stops = entries.flatMap((entry, i) => {
@@ -338,6 +340,7 @@ function goTo(target, smooth = true) {
 }
 
 function restoreSection() {
+  if (view.hidden) return;
   const destination = entries.find(({ link }) => link.hash === location.hash);
   goTo(destination?.start ?? 0, false);
 }
@@ -393,14 +396,30 @@ const resizeObserver = new ResizeObserver(measureStops);
 resizeObserver.observe(scrollArea);
 resizeObserver.observe(profile);
 resizeObserver.observe(copyright);
-entries.forEach(({ section }) => resizeObserver.observe(section));
+allEntries.forEach(({ section }) => resizeObserver.observe(section));
+
+document.addEventListener('portfoliochange', () => {
+  cancelScroll();
+  touchScrolling = false;
+  hideExperiencePreview();
+  if (view.hidden) {
+    if (toolsResult.open) toolsResult.close();
+    if (patentPopup.open) patentPopup.close();
+    return;
+  }
+  configureAbout();
+  measureStops();
+  restoreSection();
+  cancelAnimationFrame(indexFrame);
+  updateIndex();
+});
 
 let lastWheelTime = -Infinity;
 let wheelDirection = 0;
 let accumulated = 0;
 let wheelHandled = false;
 addEventListener('wheel', event => {
-  if (toolsResult.open || patentPopup.open) return;
+  if (view.hidden || toolsResult.open || patentPopup.open) return;
   if (contactView || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   if (event.cancelable) event.preventDefault();
   touchScrolling = false;
@@ -438,7 +457,7 @@ function revealOnceOnEntry(elements, { enter, ...options }) {
 }
 
 const signature = studioFrame.querySelector('.about-studio-signature:not([hidden])');
-if (!contactView && !noMotion()) {
+if (!noMotion()) {
   const photo = studioFrame.querySelector('img');
   photo.classList.add('is-curtain-pending');
   signature?.classList.add('is-signature-pending');

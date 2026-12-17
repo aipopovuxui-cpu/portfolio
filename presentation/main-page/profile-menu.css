@@ -40,21 +40,21 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.profile-menu__toggle span {
+.profile-menu__toggle .profile-menu__icon {
   display: grid;
   place-items: center;
   width: 13px;
   height: 13px;
 }
-.profile-menu__toggle span::before, .profile-menu__toggle span::after {
+.profile-menu__toggle .profile-menu__icon::before, .profile-menu__toggle .profile-menu__icon::after {
   content: "";
   grid-area: 1 / 1;
   width: 100%;
   height: 1.5px;
   background: currentColor;
 }
-.profile-menu__toggle span::after { rotate: 90deg; }
-.profile-menu__toggle[aria-expanded="true"] span::after { rotate: 0deg; }
+.profile-menu__toggle .profile-menu__icon::after { rotate: 90deg; }
+.profile-menu__toggle[aria-expanded="true"] .profile-menu__icon::after { rotate: 0deg; }
 .profile-menu :focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 
 .profile-menu__current {
@@ -65,10 +65,7 @@
   color: var(--white);
   text-shadow: 0 1px 5px #0006;
   pointer-events: none;
-  opacity: 0;
-  translate: -6px 0;
 }
-.profile-menu__toggle[aria-expanded="true"] ~ .profile-menu__current { opacity: 1; translate: 0; }
 .profile-menu__panel {
   position: absolute;
   inset: 100% 0 auto;
@@ -164,9 +161,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not(.is-static) .profile-menu__toggle span::after,
-  :root:not(.is-static) .profile-menu__current {
-    transition: rotate 320ms var(--interaction-ease), opacity 200ms, translate 320ms var(--interaction-ease);
+  :root:not(.is-static) .profile-menu__toggle .profile-menu__icon::after {
+    transition: rotate 320ms var(--interaction-ease);
+  }
+  :root:not(.is-static) .profile-menu__toggle:is(:hover, :focus-visible) .section-label__glyph {
+    animation: section-letter-roll var(--menu-roll-duration) var(--interaction-ease) both;
+    animation-delay: calc(var(--letter-index) * var(--menu-roll-stagger));
   }
   :root:not(.is-static) .profile-menu__panel {
     transition: clip-path 360ms var(--interaction-ease), visibility 0s;
@@ -205,8 +205,29 @@
   .profile-menu__current { font-size: 11px; }
 }
 @media (max-width: 360px) {
-  .profile-menu__current { display: none; }
+  .profile-menu__current {
+    inset: 50% var(--menu-inset) auto auto;
+    translate: 0 -50%;
+    color: var(--menu-text);
+    text-shadow: none;
+  }
 }
 @media (max-height: 500px) {
   :root { --header-menu-height: 42px; --menu-row-height: 34px; --menu-inset: 10px; }
+}
+
+[data-portfolio-view]:not([hidden]) { display: contents; }
+.footer { justify-content: flex-end; }
+.about-page .footer .about-back-to-top { left: 0; right: auto; }
+.about-page .about-scroll-cue { left: var(--about-cue-center); }
+@media (max-width: 1000px) {
+  .about-page .footer > p { position: static; }
+  .about-page .about-scroll-cue { left: 45%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: 240ms; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-timing-function: ease-in-out;
+  }
 }

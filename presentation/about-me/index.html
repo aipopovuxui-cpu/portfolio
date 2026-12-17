@@ -12,11 +12,11 @@
     }
   </script>
   <link rel="stylesheet" href="../main-page/gallery.css?v=33">
-  <link rel="stylesheet" href="../main-page/text-reveal.css?v=5">
-  <link rel="stylesheet" href="about.css?v=218">
-  <link rel="stylesheet" href="../main-page/profile-menu.css?v=1">
-  <script type="module" src="about.js?v=65"></script>
-  <script type="module" src="../main-page/profile-menu.js?v=1"></script>
+  <link rel="stylesheet" data-view-style href="../main-page/text-reveal.css?v=5">
+  <link rel="stylesheet" data-view-style href="about.css?v=218">
+  <link rel="stylesheet" href="../main-page/profile-menu.css?v=2">
+  <script type="module" data-view-module src="about.js?v=66"></script>
+  <script type="module" src="../main-page/profile-menu.js?v=2"></script>
 </head>
 <body class="about-page">
   <header class="header">
@@ -38,24 +38,40 @@
       </div>
     </div>
     <div class="profile-menu">
-      <button class="profile-menu__toggle" type="button" aria-controls="profile-sections" aria-expanded="false">
-        Меню <span aria-hidden="true"></span>
+      <button class="profile-menu__toggle" type="button" aria-label="Меню" aria-controls="profile-sections" aria-expanded="false">
+        <span class="profile-menu__label">Меню</span>
+        <span class="profile-menu__icon" aria-hidden="true"></span>
       </button>
       <div class="profile-menu__panel" id="profile-sections" inert>
         <nav class="sections" aria-label="Разделы">
-          <a href="/">Проекты</a>
-          <a href="./" aria-current="page">Обо мне</a>
-          <a href="?view=contact#contact">Контакты</a>
+          <a data-section="projects" href="/">Проекты</a>
+          <a data-section="about" href="./" aria-current="page">Обо мне</a>
+          <a data-section="contact" href="?view=contact#contact">Контакты</a>
           <span class="profile-menu__disabled" aria-disabled="true">AI <small>В разработке</small></span>
         </nav>
         <div class="profile-menu__status">
           <span>Открыт для новых проектов</span>
+          <div class="footer__links">
+            <a class="flip-button" href="https://t.me/+79533747780" aria-label="Telegram">
+              <span class="flip-button__body">
+                <span class="flip-button__face flip-button__face--front"><img src="../main-page/assets/telegram.svg" alt="" width="20" height="20"></span>
+                <span class="flip-button__face flip-button__face--back" aria-hidden="true"><img src="../main-page/assets/telegram.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+            <a class="flip-button" href="mailto:aipopovuxui@gmail.com" aria-label="Электронная почта">
+              <span class="flip-button__body">
+                <span class="flip-button__face flip-button__face--front"><img src="../main-page/assets/mail.svg" alt="" width="20" height="15"></span>
+                <span class="flip-button__face flip-button__face--back" aria-hidden="true"><img src="../main-page/assets/mail.svg" alt="" width="20" height="15"></span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
       <span class="profile-menu__current" aria-hidden="true"></span>
     </div>
     <p class="clock"><span class="clock__city">Санкт-Петербург</span> <time>17:00:00</time></p>
   </header>
+  <div data-portfolio-view="about">
 
   <nav class="about-index" aria-label="Содержание страницы">
     <ul>
@@ -379,22 +395,7 @@
       </span>
     </p>
     <a class="back-to-top about-back-to-top" href="#who" aria-label="Вернуться к разделу «Кто я»" hidden></a>
-    <div class="footer__contacts">
-      <div class="footer__links">
-        <a class="flip-button" href="https://t.me/+79533747780" aria-label="Telegram">
-          <span class="flip-button__body">
-            <span class="flip-button__face flip-button__face--front"><img src="../main-page/assets/telegram.svg" alt="" width="20" height="20"></span>
-            <span class="flip-button__face flip-button__face--back" aria-hidden="true"><img src="../main-page/assets/telegram.svg" alt="" width="20" height="20"></span>
-          </span>
-        </a>
-        <a class="flip-button" href="mailto:aipopovuxui@gmail.com" aria-label="Электронная почта">
-          <span class="flip-button__body">
-            <span class="flip-button__face flip-button__face--front"><img src="../main-page/assets/mail.svg" alt="" width="20" height="15"></span>
-            <span class="flip-button__face flip-button__face--back" aria-hidden="true"><img src="../main-page/assets/mail.svg" alt="" width="20" height="15"></span>
-          </span>
-        </a>
-      </div>
-    </div>
   </footer>
+  </div>
 </body>
 </html>

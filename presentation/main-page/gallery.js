@@ -3,6 +3,7 @@ import { prepareRollingLabel, staticMode } from './chrome.js';
 import { dampedScrollState, paintIndexRow } from './scroll-motion.js';
 
 const gallery = document.querySelector('.gallery-track');
+const view = gallery.closest('[data-portfolio-view]');
 const galleryWindow = gallery.parentElement;
 const details = document.querySelector('.project-current');
 const projects = [...document.querySelectorAll('.project-steps article')];
@@ -100,7 +101,7 @@ function syncGalleryVideo() {
   videos.forEach((video, index) => {
     if (!video) return;
     if (reducedMotion.matches || staticMode) video.hidden = true;
-    if (index !== active || reducedMotion.matches || staticMode) {
+    if (view.hidden || document.hidden || index !== active || reducedMotion.matches || staticMode) {
       video.pause();
       return;
     }
@@ -161,6 +162,7 @@ function showProject(projectIndex) {
 }
 
 function paint() {
+  if (view.hidden) return;
   const frames = slides.map((slide, i) => {
     const offset = distanceTo(i, position);
     const slot = Math.round(position + offset);
@@ -225,6 +227,7 @@ document.documentElement.classList.add('is-interactive');
 measureGallery();
 paint();
 addEventListener('resize', () => {
+  if (view.hidden) return;
   measureGallery();
   paint();
 }, { passive: true });
@@ -242,6 +245,7 @@ let wheelDirection = 0;
 let wheelDistance = 0;
 let wheelHandled = false;
 addEventListener('wheel', event => {
+  if (view.hidden) return;
   if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   if (event.cancelable) event.preventDefault();
   const direction = Math.sign(event.deltaY);
@@ -262,10 +266,12 @@ addEventListener('wheel', event => {
 
 let touchStart;
 addEventListener('pointerdown', event => {
+  if (view.hidden) return;
   if (event.isPrimary && event.pointerType === 'touch') touchStart = event.clientY;
 }, { passive: true });
 addEventListener('pointercancel', () => { touchStart = undefined; }, { passive: true });
 addEventListener('pointerup', event => {
+  if (view.hidden) return;
   if (!event.isPrimary || event.pointerType !== 'touch' || touchStart === undefined) return;
   const delta = touchStart - event.clientY;
   touchStart = undefined;
@@ -273,11 +279,9 @@ addEventListener('pointerup', event => {
 }, { passive: true });
 
 addEventListener('hashchange', () => {
+  if (view.hidden) return;
   const next = projectIds.get(location.hash.slice(1));
   if (next !== undefined) select(next);
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') location.reload();
 });
 document.querySelector('.project-index').addEventListener('click', event => {
   const link = event.target.closest('a');
@@ -286,13 +290,21 @@ document.querySelector('.project-index').addEventListener('click', event => {
   history.replaceState(null, '', link.hash);
   select(projectIds.get(link.hash.slice(1)));
 });
-document.querySelector('.sections a[href="#projects"]').addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-  event.preventDefault();
-  history.replaceState(null, '', '#projects');
-  select(initialProject);
+document.addEventListener('visibilitychange', syncGalleryVideo);
+document.addEventListener('portfoliochange', () => {
+  touchStart = undefined;
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (!view.hidden) {
+    position = target = projectIds.get(location.hash.slice(1)) ?? wrap(target);
+    measureGallery();
+    paint();
+  }
+  syncGalleryVideo();
 });
+
 addEventListener('keydown', event => {
+  if (view.hidden) return;
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   const direction = { ArrowDown: 1, ArrowUp: -1, PageDown: 1, PageUp: -1 }[event.key];
   if (!direction) return;
