@@ -176,19 +176,20 @@ export const projects = {
       "В течение года развивал «Автотехнолог». Чтобы уменьшить число ручных операций при расчётах, спроектировал жизненный цикл моделей, ролевой доступ и интеграции со справочниками и внешними системами. Интерфейсы собрал на общей дизайн-системе, чтобы проще добавлять новые сценарии."
     ],
     "cover": {
-      "src": "../assets/img/projects/automate/conveyor-poster.webp",
-      "videoSrc": "../assets/img/projects/automate/conveyor.mp4",
+      "src": "../assets/img/projects/automate/conveyor-s3-poster.webp",
+      "videoSrc": "../assets/img/projects/automate/conveyor-s3.mp4",
       "beforeOverviewOnMobile": true,
       "alt": "iPad со схемой технологического расчёта движется по конвейеру",
       "width": 1280,
       "height": 960
     },
     "introDemo": {
-      "src": "../assets/img/projects/automate/showcase.webp",
+      "src": "../assets/img/projects/automate/calculation-s3-poster.webp",
+      "videoSrc": "../assets/img/projects/automate/calculation-s3.mp4",
       "animateCalculation": true,
-      "alt": "Схема технологического расчёта на технической подложке",
-      "width": 1600,
-      "height": 1128
+      "alt": "Сборка схемы, настройка атрибутов и запуск технологического расчёта",
+      "width": 1920,
+      "height": 1080
     },
     "sections": [
       {
@@ -230,31 +231,31 @@ export const projects = {
                 "height": 1080
               },
               {
-                "src": "../assets/img/projects/automate/03-basic-flow.jpg",
+                "src": "../assets/img/projects/automate/03-basic-flow-s3.webp",
                 "alt": "Базовая схема с одной моделью",
                 "width": 1920,
                 "height": 1080
               },
               {
-                "src": "../assets/img/projects/automate/04-workflow.jpg",
+                "src": "../assets/img/projects/automate/04-workflow-s3.webp",
                 "alt": "Связи моделей и условный шлюз",
                 "width": 1920,
                 "height": 1080
               },
               {
-                "src": "../assets/img/projects/automate/05-inputs.jpg",
+                "src": "../assets/img/projects/automate/05-inputs-s3.webp",
                 "alt": "Редактирование входных данных",
                 "width": 1920,
                 "height": 1080
               },
               {
-                "src": "../assets/img/projects/automate/06-attributes.jpg",
+                "src": "../assets/img/projects/automate/06-attributes-s3.webp",
                 "alt": "Настройка связей атрибутов модели",
                 "width": 1920,
                 "height": 1080
               },
               {
-                "src": "../assets/img/projects/automate/07-launch.jpg",
+                "src": "../assets/img/projects/automate/07-launch-s3.webp",
                 "alt": "Панель запуска и статусы моделей",
                 "width": 1920,
                 "height": 1080
@@ -311,14 +312,14 @@ export const projects = {
             "text": "Базовая схема состоит из входных данных, одной модели и результата. Если расчёт сложнее, инженер добавляет другие модели и связывает выход одного узла со входом следующего. Для разных условий предусмотрен шлюз. По линиям на схеме видно, куда уйдут данные и от каких шагов зависит результат."
           },
           {
-            "src": "../assets/img/projects/automate/03-basic-flow.jpg",
+            "src": "../assets/img/projects/automate/03-basic-flow-s3.webp",
             "alt": "Базовая схема с одной моделью",
             "width": 1920,
             "height": 1080,
             "framed": true
           },
           {
-            "src": "../assets/img/projects/automate/04-workflow.jpg",
+            "src": "../assets/img/projects/automate/04-workflow-s3.webp",
             "alt": "Связи моделей и условный шлюз",
             "width": 1920,
             "height": 1080,
@@ -333,14 +334,14 @@ export const projects = {
             "text": "В панели входных данных инженер задаёт название, код и тип каждого атрибута, добавляет значение по умолчанию и отмечает обязательные поля. В панели модели он выбирает источник для каждого входа и задаёт выходной атрибут. После сохранения этот выход можно использовать в следующем узле. Например, марку и толщину стали можно взять из входных данных, а рассчитанный код марки передать дальше по схеме."
           },
           {
-            "src": "../assets/img/projects/automate/05-inputs.jpg",
+            "src": "../assets/img/projects/automate/05-inputs-s3.webp",
             "alt": "Редактирование входных данных",
             "width": 1920,
             "height": 1080,
             "framed": true
           },
           {
-            "src": "../assets/img/projects/automate/06-attributes.jpg",
+            "src": "../assets/img/projects/automate/06-attributes-s3.webp",
             "alt": "Настройка связей атрибутов модели",
             "width": 1920,
             "height": 1080,
@@ -355,7 +356,7 @@ export const projects = {
             "text": "Перед запуском инженер проверяет значения входных портов и видит, какие из них активны. После запуска схема показывает состояние отдельных моделей. Справа собраны параметры запуска, время выполнения и экземпляры моделей. Если один из шагов остановился, можно определить, на каком узле это случилось, и сверить его параметры."
           },
           {
-            "src": "../assets/img/projects/automate/07-launch.jpg",
+            "src": "../assets/img/projects/automate/07-launch-s3.webp",
             "alt": "Панель запуска и статусы моделей",
             "width": 1920,
             "height": 1080,
@@ -429,7 +430,7 @@ export const projects = {
       {
         "items": [
           {
-            "src": "../assets/img/projects/automate/showcase-laptop-workflow.webp",
+            "src": "../assets/img/projects/automate/showcase-laptop-workflow-s3.webp",
             "alt": "Полная схема расчёта «Автотехнолога» на ноутбуке",
             "width": 1480,
             "height": 1110

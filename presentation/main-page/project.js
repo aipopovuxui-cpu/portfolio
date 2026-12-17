@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=46';
+import { projects } from './project-data.js?v=47';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -52,272 +52,58 @@ function framedMedia(media, theme) {
 }
 
 
-const calculationLayers = [
-  {
-    "file": "workspace",
-    "rect": [
-      0,
-      0,
-      1920,
-      1080
-    ],
-    "kind": "workspace"
-  },
-  {
-    "file": "initial-links",
-    "rect": [
-      358,
-      370,
-      1202,
-      264
-    ],
-    "kind": "initial-links"
-  },
-  {
-    "file": "initial-input",
-    "rect": [
-      372,
-      394,
-      178,
-      160
-    ],
-    "kind": "initial-card"
-  },
-  {
-    "file": "initial-model",
-    "rect": [
-      780,
-      458,
-      348,
-      154
-    ],
-    "kind": "initial-card"
-  },
-  {
-    "file": "initial-output",
-    "rect": [
-      1362,
-      394,
-      184,
-      160
-    ],
-    "kind": "initial-card"
-  },
-  {
-    "file": "input",
-    "rect": [
-      158,
-      394,
-      172,
-      264
-    ],
-    "kind": "model",
-    "revealAt": 29.5
-  },
-  {
-    "file": "preparation",
-    "rect": [
-      392,
-      274,
-      352,
-      154
-    ],
-    "kind": "model",
-    "revealAt": 44
-  },
-  {
-    "file": "base-model",
-    "rect": [
-      392,
-      458,
-      352,
-      152
-    ],
-    "kind": "model",
-    "revealAt": 33.5
-  },
-  {
-    "file": "rolling",
-    "rect": [
-      392,
-      640,
-      352,
-      156
-    ],
-    "kind": "model",
-    "revealAt": 45.5
-  },
-  {
-    "file": "condition",
-    "rect": [
-      702,
-      640,
-      182,
-      356
-    ],
-    "kind": "model",
-    "revealAt": 47
-  },
-  {
-    "file": "thermal",
-    "rect": [
-      964,
-      282,
-      348,
-      156
-    ],
-    "kind": "model",
-    "revealAt": 48.5
-  },
-  {
-    "file": "properties",
-    "rect": [
-      962,
-      468,
-      352,
-      156
-    ],
-    "kind": "model",
-    "revealAt": 50
-  },
-  {
-    "file": "limits",
-    "rect": [
-      958,
-      680,
-      348,
-      156
-    ],
-    "kind": "model",
-    "revealAt": 51.5
-  },
-  {
-    "file": "temperature",
-    "rect": [
-      1450,
-      210,
-      318,
-      138
-    ],
-    "kind": "model",
-    "revealAt": 53
-  },
-  {
-    "file": "steel",
-    "rect": [
-      1450,
-      360,
-      318,
-      138
-    ],
-    "kind": "model",
-    "revealAt": 54
-  },
-  {
-    "file": "processing",
-    "rect": [
-      1450,
-      512,
-      318,
-      136
-    ],
-    "kind": "model",
-    "revealAt": 55
-  },
-  {
-    "file": "output",
-    "rect": [
-      1594,
-      682,
-      182,
-      270
-    ],
-    "kind": "model",
-    "revealAt": 56
-  },
-  {
-    "file": "model-links",
-    "rect": [
-      146,
-      192,
-      1680,
-      824
-    ],
-    "kind": "model-links"
-  },
-  {
-    "file": "running-board",
-    "rect": [
-      8,
-      160,
-      1120,
-      852
-    ],
-    "kind": "running"
-  },
-  {
-    "file": "launch-panel",
-    "rect": [
-      1136,
-      176,
-      760,
-      882
-    ],
-    "kind": "panel"
-  }
-];
-
 function calculationCover(cover) {
   const button = element('button', '', 'calculation-cover');
   button.type = 'button';
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduceMotion.matches;
+  const video = element('video', '', 'calculation-cover__canvas');
+  video.width = cover.width;
+  video.height = cover.height;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'none';
+  video.poster = cover.src;
+  video.setAttribute('aria-hidden', 'true');
+  button.append(video);
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = staticMode || motion.matches;
+  let visible = false;
   function sync() {
     button.classList.toggle('is-paused', paused);
     button.setAttribute('aria-label', paused ? 'Воспроизвести анимацию расчёта' : 'Приостановить анимацию расчёта');
+    if (paused || !visible || document.hidden) {
+      video.pause();
+      return;
+    }
+    video.play().catch(error => {
+      if (error.name !== 'AbortError' && !video.error) {
+        paused = true;
+        sync();
+      }
+    });
   }
   button.addEventListener('click', () => {
-    if (reduceMotion.matches) button.classList.add('is-enabled');
+    visible = true;
     paused = !paused;
     sync();
   });
-  reduceMotion.addEventListener('change', () => {
-    button.classList.remove('is-enabled');
-    paused = reduceMotion.matches;
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', () => {
+    paused = staticMode || motion.matches;
     sync();
   });
-  const canvas = element('span', '', 'calculation-cover__canvas');
-  canvas.setAttribute('aria-hidden', 'true');
-  const scene = element('span', '', 'calculation-cover__scene');
-  const initial = element('span', '', 'calculation-cover__initial');
-
-  const media = new URL('calculation/', new URL(cover.src, document.baseURI));
-  const layers = calculationLayers.map(({ file, rect: [x,y,width,height], kind, revealAt }) => {
-    const img = picture({ src: new URL(file + '.webp', media).href, alt: '', width, height }, 'eager');
-    img.className = 'calculation-cover__layer calculation-cover__layer--' + kind;
-    if (file === 'base-model') img.classList.add('calculation-cover__layer--focus-model');
-    Object.assign(img.style, { left: x / 19.2 + '%', top: y / 10.8 + '%', width: width / 19.2 + '%' });
-    if (kind === 'model') img.style.setProperty('--reveal-at', revealAt);
-    return { img, kind };
-  });
-  const pointer = element('span', '', 'calculation-cover__pointer');
-  const play = element('span', '', 'calculation-cover__pulse calculation-cover__pulse--play');
-  const pencil = element('span', '', 'calculation-cover__pulse calculation-cover__pulse--pencil');
-  const fallback = picture({ src: new URL('03-basic-flow.jpg', new URL(cover.src, document.baseURI)).href, alt: '', width: 1920, height: 1080 }, 'eager');
-  fallback.className = 'calculation-cover__fallback';
-  const workspace = layers.find(layer => layer.kind === 'workspace').img;
-  const links = layers.find(layer => layer.kind === 'model-links').img;
-  const firstLink = links.cloneNode();
-  firstLink.className = 'calculation-cover__layer calculation-cover__layer--first-link';
-  initial.append(...layers.filter(layer => layer.kind.startsWith('initial-')).map(layer => layer.img));
-  const board = layers.filter(layer => ['model', 'running', 'panel'].includes(layer.kind)).map(layer => layer.img);
-  scene.append(workspace, initial, links, firstLink, ...board, pointer, play, pencil);
-  canvas.append(fallback, scene);
-  Promise.all(layers.map(({ img }) => img.decode())).then(() => button.classList.add('is-ready')).catch(() => {
+  video.addEventListener('error', () => {
     button.disabled = true;
     button.setAttribute('aria-label', cover.alt);
-  });
-  button.append(canvas);
+    video.replaceWith(picture(cover, 'eager'));
+  }, { once: true });
+  video.src = cover.videoSrc;
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25;
+    sync();
+  }, { threshold: .25 });
+  observer.observe(video);
   sync();
   return button;
 }
