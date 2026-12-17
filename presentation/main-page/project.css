@@ -400,6 +400,122 @@
   .case-problem-map figcaption::after,
   .case-problem-map__outcome::before { height: calc(var(--map-connector) / 2); }
 }
+/* One calculation, four points where the engineer had to check data. */
+.calculation-map {
+  --trace: #96aaca;
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: clamp(24px, 2.5vw, 44px) clamp(14px, 2.2vw, 40px);
+  text-align: center;
+  color: #172a4e;
+}
+.calculation-map figcaption,
+.calculation-map__outcome {
+  padding: clamp(16px, 2.2cqi, 24px) clamp(18px, 4cqi, 44px);
+  font-size: clamp(20px, 3cqi, 30px);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.calculation-map figcaption {
+  background: #192d53;
+  color: #fff;
+  font-weight: 650;
+}
+.calculation-map__branches {
+  --link-width: clamp(18px, 3.2cqi, 34px);
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  inline-size: 100%;
+  margin: 0;
+  padding: clamp(30px, 4.5cqi, 48px) 0;
+  list-style: none;
+  gap: clamp(22px, 3cqi, 32px) calc(2 * var(--link-width));
+  background: linear-gradient(var(--trace), var(--trace)) center / 2px 100% no-repeat;
+  counter-reset: stage;
+}
+.calculation-map__branches li {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: clamp(12px, 1.5cqi, 16px);
+  padding: clamp(18px, 2.9cqi, 30px);
+  background: white;
+  text-align: left;
+  box-shadow: 0 3px 12px #1930500d;
+  counter-increment: stage;
+}
+.calculation-map__branches li::before {
+  content: "";
+  position: absolute;
+  display: block;
+  inset: calc(50% - 1px) auto auto 100%;
+  width: calc(2 * var(--link-width));
+  height: 2px;
+  border: none;
+  background: var(--trace);
+}
+.calculation-map__branches li::after {
+  content: "";
+  position: absolute;
+  display: block;
+  inset: calc(50% - 5px) auto auto calc(100% + var(--link-width) - 5px);
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: #456398;
+}
+.calculation-map__branches li:nth-child(even)::before,
+.calculation-map__branches li:nth-child(even)::after { display: none; }
+.calculation-map__branches strong {
+  display: flex;
+  gap: .55em;
+  font-size: clamp(19px, 2.75cqi, 27px);
+  line-height: 1.22;
+  font-weight: 650;
+}
+.calculation-map__branches strong::before {
+  content: counter(stage, decimal-leading-zero);
+  color: #5875a6;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.calculation-map span {
+  display: block;
+  line-height: 1.45;
+  color: #374e72;
+  font-size: clamp(16px, 2.08cqi, 20px);
+  text-wrap: pretty;
+}
+.calculation-map .calculation-map__tool {
+  padding-block-start: clamp(12px, 1.5cqi, 16px);
+  border-top: 1px solid #d5deed;
+  color: #213e71;
+  font-weight: 600;
+}
+.calculation-map__outcome {
+  display: grid;
+  gap: 8px;
+  max-width: 35em;
+  background: #e9effc;
+  border: 1px solid #aebfe4;
+}
+.calculation-map__outcome span { max-width: 53ch; text-wrap: balance; }
+@supports (grid-template-rows: subgrid) {
+  @container (min-width: 611px) {
+    .calculation-map__branches li { grid-row: span 3; grid-template-rows: subgrid; }
+  }
+}
+@container (max-width: 610px) {
+  .calculation-map__branches { grid-template-columns: 1fr; gap: 24px; padding-block: 24px; }
+  .calculation-map__branches li::before,
+  .calculation-map__branches li::after { display: none; }
+}
+
 .case-device-pair {
   container-type: inline-size;
   display: flex;
@@ -571,6 +687,17 @@
   .case-metrics { padding-inline: var(--case-article-inset); }
   .back-to-top.case-back-to-top { inset-inline-start: var(--case-hand-clearance); }
   .case-metrics dl { max-inline-size: 172px; }
+  .case-detail[data-project="automate"] .footer {
+    position: static;
+    margin: 24px var(--gutter);
+    justify-content: flex-end;
+  }
+  .case-detail[data-project="automate"] .case-layout { padding-block-end: 0; }
+  .case-detail[data-project="automate"] .case-back-to-top {
+    position: static;
+    display: block;
+    margin: 16px 0 0 auto;
+  }
   .case-summary-card { min-block-size: 0; }
 }
 

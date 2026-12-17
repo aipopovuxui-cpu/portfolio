@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=49-eis-sob';
+import { projects } from './project-data.js?v=50-calculation';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -17,15 +17,16 @@ function pair(label, value) {
   return row;
 }
 
-function drawProblemMap({ title, branches, result, impact }) {
-  const diagram = element('figure', '', 'case-dotted-background case-problem-map');
-  const nodes = element('ul', '', 'case-problem-map__branches');
+function drawProblemMap({ title, branches, result, impact, detailed }) {
+  const base = detailed ? 'calculation-map' : 'case-problem-map';
+  const diagram = element('figure', '', 'case-dotted-background ' + base);
+  const nodes = element(detailed ? 'ol' : 'ul', '', base + '__branches');
   for (const [label, detail, tool] of branches) {
     const node = element('li');
-    node.append(element('strong', label), element('span', detail), element('span', tool, 'case-problem-map__tool'));
+    node.append(element('strong', label), element('span', detail), element('span', tool, base + '__tool'));
     nodes.append(node);
   }
-  const outcome = element('div', '', 'case-problem-map__outcome');
+  const outcome = element('div', '', base + '__outcome');
   outcome.append(element('strong', result), element('span', impact));
   diagram.append(element('figcaption', title), nodes, outcome);
   return diagram;
