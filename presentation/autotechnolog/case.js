@@ -126,9 +126,10 @@ const handoff = stage(6,full(9),'dark')
 const outcome = `<section class="chapter wrap" id="outcome">
   <div class="section-copy"><h2>${results.title}</h2>
   <div><p>${results.items[0].text}</p><p>${results.items[1].text}</p></div></div>
-  <div class="summary blue"><h3>${p.metricsTitle}</h3>
+  <div class="summary blue">
+    <img class="outcome-photo" src="/presentation/assets/img/projects/automate/severstal-production-result.png" width="1600" height="973" alt="Инженер Северстали с ноутбуком в производственном цехе" loading="lazy" decoding="async">
+  <h3>${p.metricsTitle}</h3>
   <dl>${p.metrics.map(([label,value])=>meta(label,value)).join('')}</dl></div>
-  <img class="outcome-photo" src="/presentation/assets/img/projects/automate/severstal-production-result.png" width="1600" height="973" alt="Инженер Северстали с ноутбуком в производственном цехе" loading="lazy" decoding="async">
 </section>`
 
 $('.case-article').innerHTML = [about,problemSection,taskSection,solution,catalog,workflow,inputs,launch,charts,handoff,outcome].join('')
