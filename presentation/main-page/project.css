@@ -631,6 +631,7 @@
   font: 400 calc((clamp(20px, 1.45vw, 28px) - var(--case-text-reduction)) / 2 + 2px)/1.2 Onest, sans-serif;
   text-wrap: pretty;
 }
+.case-detail .footer { justify-content: flex-end; }
 .case-fallback { padding: var(--gutter); }
 .case-fallback a { text-decoration: underline; }
 
