@@ -21,8 +21,9 @@ const crop = (idx,box) => {
   const [x,y,w,h]=box
   return `<div class="shot crop blue"><span class="cut" style="aspect-ratio:${w}/${h};--w:${192000/w}%;--x:${-100*x/w}%;--y:${-100*y/h}%">${img(idx)}</span></div>`
 }
+const visibleSteps = [0, 1, 2, 3, 4, 6]
 const header = i => `<div class="section-copy">
-  <h2>${stages[i].name}</h2><p>${stages[i].text}</p></div>`
+  <h2>Этап ${visibleSteps.indexOf(i) + 1}: ${stages[i].name}</h2><p>${stages[i].text}</p></div>`
 const stage = (i,body,theme='') => `<section class="chapter ${theme}" id="${stages[i].id}">
   ${header(i)}${body}
 </section>`
