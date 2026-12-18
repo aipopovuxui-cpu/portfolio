@@ -854,7 +854,7 @@ figcaption{margin-top:22px}
   justify-content:flex-end;
   min-block-size:60.8125cqw;
   padding:clamp(16px,4cqw,42px);
-  background:#092448;
+  background:#101721;
 }
 #outcome .outcome-photo,
 #outcome .summary::before{
@@ -868,13 +868,14 @@ figcaption{margin-top:22px}
 #outcome .outcome-photo{object-fit:cover;object-position:58% 25%;z-index:-2}
 #outcome .summary::before{
   content:"";
-  background:linear-gradient(to bottom,transparent 32%,rgba(4,22,44,.12) 41%,rgba(4,23,48,.84) 66%,#051936 100%);
+  background:linear-gradient(to bottom,transparent 32%,rgba(4,22,44,.12) 41%,rgba(7,15,26,.84) 66%,#080e16 100%);
 }
 #outcome .summary h3{margin:0 0 clamp(16px,2.4cqw,28px);font:500 clamp(23px,3.15cqw,36px)/1.12 Onest,sans-serif;letter-spacing:-.02em}
 #outcome .summary dl{
   --summary-rule:1px solid #ffffff69;
-  background:rgba(9,53,105,.57);
+  background:transparent;
 }
+#outcome .summary dd{font-weight:500;font-size:calc(6.25cqw - 14px)}
 #outcome .summary dt{font-size:clamp(13px,1.35cqw,18px);color:white}
 @container(max-width:840px){
   #outcome .summary{min-block-size:max(65cqw,440px)}
@@ -882,11 +883,11 @@ figcaption{margin-top:22px}
 @container(max-width:600px){
   #outcome .summary{min-block-size:0;padding:72cqw 20px 24px}
   #outcome .outcome-photo{height:94cqw;object-position:60% 0}
-  #outcome .summary::before{background:linear-gradient(to bottom,transparent 36cqw,rgba(9,36,72,.25) 53cqw,#092448 93cqw)}
+  #outcome .summary::before{background:linear-gradient(to bottom,transparent 36cqw,rgba(16,23,33,.25) 53cqw,#101721 93cqw)}
   #outcome .summary h3{max-width:18em;font-size:clamp(22px,6cqw,28px)}
   #outcome .summary dl{grid-template-columns:1fr;grid-auto-rows:1fr}
   #outcome .summary dl>div{grid-template: auto / 40% 1fr;gap:8px;align-items:center;padding:clamp(10px,3.5cqw,17px)}
   #outcome .summary dl>div+div{border-inline-start:0;border-block-start:var(--summary-rule)}
-  #outcome .summary dd{grid-row:1;grid-column:1;font-size:clamp(21px,6.6cqw,32px);letter-spacing:-.04em}
+  #outcome .summary dd{grid-row:1;grid-column:1;font-size:calc(clamp(21px,6.6cqw,32px) - 4px);letter-spacing:-.04em}
   #outcome .summary dt{grid-row:1;grid-column:2;align-self:center}
 }
