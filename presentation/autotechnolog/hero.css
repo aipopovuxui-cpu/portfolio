@@ -47,3 +47,13 @@
   .case-layout .belt video { display: none; }
   .case-layout .belt img.belt-poster { display: block; }
 }
+
+.case-facts {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 20px;
+}
+.case-facts > div {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.case-facts dd { overflow-wrap: anywhere; }

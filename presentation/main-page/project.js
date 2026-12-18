@@ -1,5 +1,5 @@
 import { carousel } from './case-carousel.js?v=2';
-import { projects } from './project-data.js?v=50-calculation';
+import { projects } from './project-data.js?v=51-autotechnolog-skills';
 import { initCaseCarousel, initCasePhotoFog } from '../js/motion.js?v=case-wave-3';
 import { prepareRollingLabel, staticMode } from './chrome.js?v=3';
 
@@ -152,10 +152,13 @@ function overview(project) {
   const facts = element('dl', '', 'case-facts');
   const role = pair('Роль:', project.role);
   role.lastElementChild.lang = 'en';
+  const skills = project.skills?.length && pair('Компетенции:', project.skills.join(' / '));
+  if (skills) skills.lastElementChild.lang = 'en';
   facts.append(
     pair('Период:', project.period),
     ...(project.client ? [pair('Клиент:', project.client)] : []),
     role,
+    ...(skills ? [skills] : []),
     pair('Проблема:', project.problem),
   );
 
