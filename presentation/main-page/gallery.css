@@ -222,6 +222,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .gallery-window.has-gallery-optics { clip-path: none; }
 .has-gallery-optics .gallery-optics { display: block; }
 .has-gallery-optics .gallery-track { visibility: hidden; }
+.gallery-project-logo {
+  /* Scale the 220px logo and 40px inset from the 1098px case cover. */
+  --logo-inset: calc(var(--image-width) * 40 / 1098);
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--frame-top, 0px) + var(--logo-inset));
+  left: calc(var(--gallery-left) + var(--logo-inset));
+  width: calc(var(--image-width) * 220 / 1098);
+  height: auto;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 60%))
+    drop-shadow(0 6px 16px rgb(0 0 0 / 80%));
+  pointer-events: none;
+}
 .gallery-slide {
   position: absolute;
   top: var(--frame-top, 0px);

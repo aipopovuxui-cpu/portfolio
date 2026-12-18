@@ -19,6 +19,15 @@ links.forEach(prepareRollingLabel);
 
 const initialProject = projectIds.get('radar') ?? 0;
 const openingProject = projectIds.get(location.hash.slice(1)) ?? initialProject;
+const slideLogos = projects.map(project => {
+  if (!project.dataset.logo) return null;
+  const logo = new Image();
+  logo.className = 'gallery-project-logo';
+  logo.alt = '';
+  logo.src = project.dataset.logo;
+  galleryWindow.append(logo);
+  return logo;
+});
 const slides = projects.map((project, i) => {
   const slide = document.createElement('div');
   slide.className = 'gallery-slide';
@@ -171,6 +180,7 @@ function paint() {
     const center = (top + bottom) / 2;
     const tilt = Math.max(-1, Math.min(1, (center - viewportHeight / 2) / (viewportHeight * .42)));
     slide.style.setProperty('--frame-top', top + 'px');
+    slideLogos[i]?.style.setProperty('--frame-top', top + 'px');
     slide.style.setProperty('--frame-height', (bottom - top) + 'px');
     slide.style.setProperty('--edge-tilt', tilt * 22 + 'deg');
     slide.style.setProperty('--fog-top-start', -top + 'px');
