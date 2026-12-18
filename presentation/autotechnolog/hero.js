@@ -1,4 +1,6 @@
 import { staticMode } from '../main-page/chrome.js?v=3';
+import { projects } from '../main-page/project-data.js?v=51-autotechnolog-skills';
+import { createProblemFlow } from './problem-flow.js?v=1';
 
 const dialTicks = Array.from({length: 25}, (_, index) => {
   const angle = 145 + index * 250 / 24
@@ -26,6 +28,10 @@ const telemetry = `<svg class="belt-telemetry" viewBox="0 0 232 108" role="img"
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, root = document) => root.querySelector(selector);
+  const problem = document.querySelector('#problem');
+  const problemMap = projects.automate.sections.flatMap(section => section.items).find(item => item.problemMap)?.problemMap;
+  if (problem && problemMap) problem.append(createProblemFlow(problemMap));
+
   const cover = $('.belt');
   if (!cover) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
