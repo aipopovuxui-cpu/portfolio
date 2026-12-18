@@ -41,6 +41,8 @@
 .case-return img { rotate: 180deg; filter: brightness(0) invert(1); }
 
 .case-layout {
+  --case-text-reduction: 2px;
+  --case-copy-size: calc(clamp(16px, 1.04vw, 20px) - var(--case-text-reduction));
   --muted: #9a9a9a;
   --case-article-inset: var(--gutter);
   display: grid;
@@ -184,7 +186,6 @@
 .case-reading:focus-visible { outline-offset: -2px; }
 .case-article {
   display: grid;
-  --case-text-reduction: 2px;
   --case-article-gap: clamp(34px, 3.125vw, 60px);
   --case-media-gap: 60px;
   gap: var(--case-article-gap);
@@ -198,13 +199,13 @@
 }
 ::highlight(expertise-untyped) { color: transparent; }
 
-.case-article h2, :is(.case-article, .case-cover-lead) p { color: #24292f; }
+.case-article :is(h2, p) { color: #24292f; }
 .case-article h2 {
   font: 500 calc(clamp(23px, 1.67vw, 32px) - var(--case-text-reduction) - 4px)/1.1 Onest, sans-serif;
   text-wrap: pretty;
 }
-:is(.case-article, .case-cover-lead) p {
-  font: 400 calc(clamp(16px, 1.04vw, 20px) - var(--case-text-reduction, 2px))/1.25 Onest, sans-serif;
+.case-article p {
+  font: 400 var(--case-copy-size)/1.25 Onest, sans-serif;
   text-wrap: pretty;
 }
 .case-intro {

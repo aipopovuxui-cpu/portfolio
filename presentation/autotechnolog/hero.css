@@ -32,7 +32,13 @@
   block-size: auto;
   aspect-ratio: 1;
 }
-.case-cover-lead__content p { margin: 0; }
+.case-detail .case-cover-lead__content p {
+  margin: 0;
+  font: 400 var(--case-copy-size)/24px Onest, Arial, sans-serif;
+  letter-spacing: 0;
+  color: #64697b;
+  text-wrap: wrap;
+}
 @container (max-width: 720px) {
   .case-cover-lead { padding-inline: var(--case-article-inset); }
   .case-cover-lead__content { grid-template: auto auto / minmax(0, 1fr); }
