@@ -17,7 +17,7 @@ const distanceTo = (index, position) => wrap(index - position + count / 2) - cou
 
 links.forEach(prepareRollingLabel);
 
-const initialProject = projectIds.get('radar') ?? 0;
+const initialProject = projectIds.get('eis-sob') ?? 0;
 const openingProject = projectIds.get(location.hash.slice(1)) ?? initialProject;
 const slideLogos = projects.map(project => {
   if (!project.dataset.logo) return null;
@@ -48,7 +48,9 @@ const slides = projects.map((project, i) => {
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = 'none';
+    const prime = project.hasAttribute('data-restart') && !reducedMotion.matches && !staticMode;
+    video.preload = prime ? 'auto' : 'none';
+    if (prime) video.src = project.dataset.motion;
     video.hidden = true;
     slide.append(video);
   }
@@ -112,6 +114,10 @@ function syncGalleryVideo() {
     if (reducedMotion.matches || staticMode) video.hidden = true;
     if (view.hidden || document.hidden || index !== active || reducedMotion.matches || staticMode) {
       video.pause();
+      if (projects[index].hasAttribute('data-restart') && (view.hidden || index !== active)) {
+        video.hidden = true;
+        if (video.currentTime > 0) video.currentTime = 0;
+      }
       return;
     }
     if (!video.hasAttribute('src')) video.src = projects[index].dataset.motion;
