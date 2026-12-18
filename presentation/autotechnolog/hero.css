@@ -8,7 +8,7 @@
   background: var(--case-surface);
 }
 .case-intro:empty { display: none; }
-.case-cover-lead { padding: 40px 60px 0 40px; }
+.case-cover-lead { padding: 40px 60px 0 var(--case-article-inset); }
 .case-detail .case-cover-lead h2 {
   max-inline-size: 740px;
   margin: 0 0 40px;
