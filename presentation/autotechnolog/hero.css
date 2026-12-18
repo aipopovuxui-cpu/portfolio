@@ -1,0 +1,49 @@
+.case-intro > .belt {
+  margin: calc(-1 * var(--case-article-inset)) calc(-1 * var(--case-article-inset)) 0;
+}
+.case-intro > .belt + h2 {
+  margin-block-start: calc(var(--case-media-gap) - var(--case-section-gap) - 20px);
+}
+.case-layout > .belt { margin: 0 0 24px; }
+
+.belt { position: relative; --belt-inset: clamp(16px, 4vw, 40px); aspect-ratio: 4 / 3; background: #151619; }
+.case-layout .belt video, .case-layout .belt img.belt-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-layout .belt video { pointer-events: none; }
+.case-layout .belt img.belt-poster { display: none; }
+.case-layout .belt img.belt-logo {
+  position: absolute;
+  inset: var(--belt-inset) auto auto var(--belt-inset);
+  width: min(220px, 42%);
+  height: auto;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 60%))
+    drop-shadow(0 6px 16px rgb(0 0 0 / 80%));
+  pointer-events: none;
+}
+.belt svg.belt-telemetry {
+  position: absolute;
+  inset: auto var(--belt-inset) var(--belt-inset) auto;
+  width: min(232px, calc(100% - 80px));
+  height: auto;
+  pointer-events: none;
+  color: #e6edf4;
+  stroke: none;
+  fill: currentColor;
+  --telemetry-blue: #9cc5eb;
+}
+.telemetry-frame { fill: none; stroke: rgb(255 255 255 / 54%); stroke-width: 1; }
+.telemetry-rule, .telemetry-ticks { fill: none; stroke: rgb(255 255 255 / 38%); stroke-width: 1; }
+.telemetry-ticks line:nth-child(4n + 1) { stroke: rgb(255 255 255 / 60%); }
+.telemetry-needle { stroke: var(--telemetry-blue); stroke-width: 1.35; transform-origin: 54px 58px; transform: rotate(145deg); }
+.telemetry-hub { fill: #253747; stroke: rgb(255 255 255 / 65%); stroke-width: 1; }
+.telemetry-pin { fill: var(--telemetry-blue); }
+.telemetry-scale { font-size: 9px; fill: #a0aebb; }
+.telemetry-title, .telemetry-status { font-size: 10px; }
+.telemetry-value { font-size: 28px; font-variant-numeric: tabular-nums; }
+.telemetry-unit { font-size: 12px; fill: #a0aebb; }
+.telemetry-status circle { fill: none; stroke: rgb(255 255 255 / 65%); stroke-width: 1; }
+.belt-telemetry[data-finished] .telemetry-status { fill: var(--telemetry-blue); }
+.belt-telemetry[data-finished] .telemetry-status circle { fill: var(--telemetry-blue); stroke: none; }
+@media (prefers-reduced-motion: reduce) {
+  .case-layout .belt video { display: none; }
+  .case-layout .belt img.belt-poster { display: block; }
+}

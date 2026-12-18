@@ -177,7 +177,11 @@ function story(project) {
   const heading = element('h2', project.heading);
   heading.id = 'case-intro-title';
   const [lead, ...rest] = project.intro;
-  intro.append(coverMedia(project.cover), heading, element('p', lead));
+  const hero = document.querySelector('#autotechnolog-hero');
+  const cover = hero instanceof HTMLTemplateElement
+    ? hero.content.firstElementChild.cloneNode(true)
+    : coverMedia(project.cover);
+  intro.append(cover, heading, element('p', lead));
   if (rest.length) {
     const copy = element('div', '', 'case-intro-copy');
     copy.append(...rest.map(text => element('p', text)));
@@ -279,9 +283,10 @@ function renderProject(project) {
       if (cover.parentElement === parent) return;
       if (parent.moveBefore) parent.moveBefore(cover, parent.firstElementChild);
       else {
-        const playing = cover instanceof HTMLVideoElement && !cover.paused;
+        const video = cover instanceof HTMLVideoElement ? cover : cover.querySelector('video');
+        const playing = video && !video.paused;
         parent.prepend(cover);
-        if (playing) cover.play().catch(() => {});
+        if (playing) video.play().catch(() => {});
       }
     }
     placeCover();
@@ -297,7 +302,7 @@ function renderProject(project) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && !staticMode) {
-    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img)'), reducedMotion);
+    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img, .belt img)'), reducedMotion);
   }
   article.querySelectorAll('.case-carousel').forEach(gallery => {
     initCaseCarousel(gallery, { reducedMotion, staticMode });
