@@ -205,7 +205,7 @@ function story(project) {
     stack.append(cover, leadBlock);
     if (featuredProblem) {
       const feature = problemTemplate.content.firstElementChild.cloneNode(true);
-      feature.querySelector('h2 span').textContent = featuredProblem.title;
+      feature.querySelector('h2').textContent = featuredProblem.title;
       feature.querySelector('p').textContent = featuredProblem.items[0].text;
       stack.append(feature);
     }
