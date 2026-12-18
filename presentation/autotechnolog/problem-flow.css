@@ -8,7 +8,7 @@
   --flow-in-arrow: #596e9a;
   --flow-out-line: #e58b93;
   --flow-out-arrow: #bf4a53;
-  --flow-rose: #ffe5e5;
+  --flow-rose: #fff0f0;
   --flow-gap: 40px;
   container: problem-flow / inline-size;
   position: relative;
@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  inline-size: 41%;
+  inline-size: min(100%, var(--case-intro-image-size));
   color: white;
   background: var(--flow-blue);
   font-size: 24px;
@@ -104,7 +104,7 @@
 }
 
 @container problem-flow (max-width: 560px) {
-  .problem-flow__start, .problem-flow__outcome { inline-size: 100%; min-block-size: 0; }
+  .problem-flow__start, .problem-flow__outcome { min-block-size: 0; }
   .problem-flow__steps { display: grid; gap: 24px; margin: 24px 0; border: 0; }
   .problem-flow__step { min-block-size: 0; border: 1px solid var(--flow-rule); }
   .problem-flow__copy, .problem-flow__outcome { grid-template-columns: minmax(0, 1fr); gap: 8px; }

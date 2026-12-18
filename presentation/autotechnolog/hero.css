@@ -1,3 +1,4 @@
+.case-layout { --case-intro-image-size: 332px; }
 .case-hero-stack { container-type: inline-size; }
 .case-intro > .case-hero-stack {
   margin: calc(-1 * var(--case-article-inset)) calc(-1 * var(--case-article-inset)) 0;
@@ -18,13 +19,13 @@
 }
 .case-cover-lead__content {
   display: grid;
-  grid-template: 332px / 332px minmax(0, 1fr);
+  grid-template: var(--case-intro-image-size) / var(--case-intro-image-size) minmax(0, 1fr);
   gap: 40px;
   align-items: end;
 }
 .case-detail .case-cover-lead__content img {
   display: block;
-  inline-size: min(100%, 332px);
+  inline-size: min(100%, var(--case-intro-image-size));
   block-size: auto;
   aspect-ratio: 1;
 }

@@ -1,6 +1,6 @@
 import { staticMode } from '../main-page/chrome.js?v=3';
 import { projects } from '../main-page/project-data.js?v=51-autotechnolog-skills';
-import { createProblemFlow } from './problem-flow.js?v=4';
+import { createProblemFlow } from './problem-flow.js?v=5';
 
 const dialTicks = Array.from({length: 25}, (_, index) => {
   const angle = 145 + index * 250 / 24

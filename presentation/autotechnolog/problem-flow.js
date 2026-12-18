@@ -98,7 +98,9 @@ function connectProblemFlow(figure, start, steps, result) {
       targets.forEach((target, index) => {
         const input = index ? targets[index - 1] : start;
         const to = coordinate(target, .5, 0);
-        const route = [coordinate(input, .5, 1), to];
+        const from = coordinate(input, .5, 1);
+        const middle = (from[1] + to[1]) / 2;
+        const route = [from, [from[0], middle], [to[0], middle], to];
         const color = target === result ? 'return' : 'input';
         wire(route, color);
         arrow(to, 0, 1, color);
