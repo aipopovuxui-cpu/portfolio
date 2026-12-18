@@ -877,7 +877,7 @@ figcaption{margin-top:22px}
   content:"";
   background:linear-gradient(to bottom,rgba(6,14,24,.78),transparent 30%,rgba(4,22,44,.12) 41%,rgba(7,15,26,.84) 66%,#080e16 100%);
 }
-#outcome .summary h3{margin:0 0 auto;max-width:14em;text-wrap:balance;font:500 clamp(23px,3.15cqw,36px)/1.12 Onest,sans-serif;letter-spacing:-.02em}
+#outcome .summary h3{margin:0 0 auto;white-space:nowrap;font:500 clamp(23px,3.15cqw,36px)/1.12 Onest,sans-serif;letter-spacing:-.02em}
 #outcome .summary dl{
   --summary-rule:1px solid #ffffff69;
   background:transparent;
@@ -891,7 +891,7 @@ figcaption{margin-top:22px}
   #outcome .summary{min-block-size:0;padding:20px 20px 24px}
   #outcome .outcome-photo{height:94cqw;object-position:60% 0}
   #outcome .summary::before{background:linear-gradient(to bottom,rgba(6,14,24,.87),rgba(6,14,24,.52) 20cqw,transparent 38cqw,rgba(16,23,33,.25) 53cqw,#101721 93cqw)}
-  #outcome .summary h3{min-height:calc(72cqw - 20px);max-width:13em;font-size:clamp(18px,5.3cqw,28px)}
+  #outcome .summary h3{min-height:calc(72cqw - 20px);font-size:min(5.1cqw,28px)}
   #outcome .summary dl{grid-template-columns:1fr;grid-auto-rows:1fr}
   #outcome .summary dl>div{grid-template: auto / 40% 1fr;gap:8px;align-items:center;padding:clamp(10px,3.5cqw,17px)}
   #outcome .summary dl>div+div{border-inline-start:0;border-block-start:var(--summary-rule)}
