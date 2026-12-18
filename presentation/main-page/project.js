@@ -209,6 +209,8 @@ function story(project) {
       feature.querySelector('p').textContent = featuredProblem.items[0].text;
       stack.append(feature);
     }
+    const task = document.querySelector('#autotechnolog-task');
+    if (task instanceof HTMLTemplateElement) stack.append(task.content.firstElementChild.cloneNode(true));
     intro.append(stack);
   } else {
     intro.append(cover, heading, paragraph);
@@ -290,7 +292,11 @@ function story(project) {
   });
 
   const storyBlocks = [intro];
-  if (project.introDemo) storyBlocks.push(coverMedia(project.introDemo));
+  if (project.introDemo) {
+    const demo = coverMedia(project.introDemo);
+    if (intro.querySelector('.case-task-feature')) demo.id = 'calculation-demo';
+    storyBlocks.push(demo);
+  }
   return [...storyBlocks, ...chapters];
 }
 

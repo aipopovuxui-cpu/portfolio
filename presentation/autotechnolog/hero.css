@@ -42,10 +42,9 @@
   margin-block-start: 160px;
   padding-inline: var(--case-article-inset);
 }
-.case-intro .case-problem-feature { padding-block-end: calc(160px - var(--case-article-gap)); }
-.case-layout > .case-hero-stack:has(.case-problem-feature) { margin-block-end: 0; }
-.case-layout > .case-hero-stack .case-problem-feature { padding-block-end: 160px; }
-.case-detail .case-problem-feature h2 {
+.case-problem-feature { padding-block-end: 160px; }
+.case-detail .case-problem-feature h2,
+.case-detail .case-task-feature h2 {
   margin: 0;
   font: 500 32px/36px Onest, Arial, sans-serif;
   letter-spacing: 0;
@@ -108,3 +107,70 @@
   grid-template-columns: subgrid;
 }
 .case-facts dd { overflow-wrap: anywhere; }
+
+.case-task-feature { container-type: inline-size; padding-inline: var(--case-article-inset); }
+.case-detail .case-task-feature h2 { margin-block-end: 40px; }
+.case-task-poster {
+  position: relative;
+  min-block-size: 53cqw;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(ellipse 66% 110% at 75% 88%, #dce2e9, #9ba6b7 36%, #404b5a 65%, #161e2a);
+}
+.case-task-art {
+  position: absolute;
+  inset: auto -2% -1px auto;
+  width: 102%;
+  aspect-ratio: 3840 / 1826;
+  mask-image: linear-gradient(to right, #0000 5%, #0001 21%, #0005 32%, #000 46%);
+  background: url("/presentation/assets/img/projects/automate/task-panorama.webp") center / 100% auto no-repeat;
+  z-index: -1;
+}
+.case-task-copy { width: 46%; padding: 7cqw 0 0 4cqw; }
+.case-task-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block-end: 1.24em;
+  color: #d7deec;
+  font: 400 clamp(14px, 1.5cqw, 17px)/1.2 Onest, Arial, sans-serif;
+}
+.case-task-label::before { content: ''; width: .53em; height: .53em; background: currentColor; }
+.case-task-copy h3 { margin: 0; color: #fff; font: 530 3.55cqw/1.08 Onest, Arial, sans-serif; letter-spacing: -.048em; }
+.case-task-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 3.4cqw;
+  padding: .9em 1.28em;
+  color: #101927;
+  background: #fff;
+  text-decoration: none;
+  font: 550 clamp(14px, 1.55cqw, 18px)/1.2 Onest, Arial, sans-serif;
+}
+.case-task-demo:hover { background: #dbe8ff; }
+.case-layout > .case-hero-stack .case-task-feature { padding-block-end: 24px; }
+@container (max-width: 850px) {
+  .case-task-copy { padding-block-start: 5cqw; }
+  .case-task-copy h3 { font-size: 3.7cqw; }
+}
+@container (max-width: 525px) {
+  .case-task-poster {
+    display: flex;
+    flex-direction: column-reverse;
+    background: radial-gradient(ellipse 100% 60% at 54% 92%, #e0e5ed, #8491a4 55%, #161d29);
+  }
+  .case-task-art {
+    position: relative;
+    inset: auto;
+    margin: 10px -3% 0;
+    width: 106%;
+    aspect-ratio: 2280 / 1938;
+    mask-image: none;
+    background-image: url("/presentation/assets/img/projects/automate/task-axis.webp");
+  }
+  .case-task-copy { width: 94%; padding: 26px 0 0 6%; }
+  .case-task-copy h3 { font-size: clamp(21px, 5.8cqw, 27px); }
+  .case-task-demo { margin-block-start: 20px; }
+}
