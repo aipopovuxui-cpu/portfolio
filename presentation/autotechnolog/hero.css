@@ -30,7 +30,8 @@
   aspect-ratio: 1;
 }
 .case-detail .case-cover-lead__content p,
-.case-detail .case-problem-feature p {
+.case-detail .case-problem-feature p,
+.case-detail .task-introduction {
   margin: 0;
   font: 400 18px/24px Onest, Arial, sans-serif;
   letter-spacing: 0;
@@ -111,6 +112,10 @@
 
 .case-task-feature { container-type: inline-size; padding-inline: var(--case-article-inset); }
 .case-detail .case-task-feature h2 { margin-block-end: 40px; }
+.case-detail .task-introduction { margin: 0 0 40px; }
+@media (min-width: 1200px) {
+  .task-introduction span { display: block; }
+}
 .case-task-poster {
   position: relative;
   min-block-size: 53cqw;
