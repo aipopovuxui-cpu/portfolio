@@ -42,7 +42,9 @@
   margin-block-start: 160px;
   padding-inline: var(--case-article-inset);
 }
-.case-layout > .case-hero-stack .case-problem-feature { padding-block-end: 56px; }
+.case-intro .case-problem-feature { padding-block-end: calc(160px - var(--case-article-gap)); }
+.case-layout > .case-hero-stack:has(.case-problem-feature) { margin-block-end: 0; }
+.case-layout > .case-hero-stack .case-problem-feature { padding-block-end: 160px; }
 .case-detail .case-problem-feature h2 {
   margin: 0;
   font: 500 32px/36px Onest, Arial, sans-serif;
