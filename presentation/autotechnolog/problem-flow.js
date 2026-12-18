@@ -40,30 +40,16 @@ function connectProblemFlow(figure, start, steps, result) {
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   figure.append(svg);
-  const control = document.createElement('button');
-  control.type = 'button';
-  control.className = 'problem-flow__toggle';
-  control.textContent = 'Пауза';
-  control.setAttribute('aria-label', 'Приостановить анимацию схемы');
-  figure.append(control);
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
-  let paused = false;
   let animations = [];
   const syncMotion = () => {
-    control.hidden = reducedMotion.matches || animations.length === 0;
     for (const animation of animations) {
-      if (visible && !paused && !reducedMotion.matches) animation.play();
+      if (visible && !reducedMotion.matches) animation.play();
       else animation.pause();
     }
   };
-  control.addEventListener('click', () => {
-    paused = !paused;
-    control.textContent = paused ? 'Продолжить' : 'Пауза';
-    control.setAttribute('aria-label', paused ? 'Продолжить анимацию схемы' : 'Приостановить анимацию схемы');
-    syncMotion();
-  });
   reducedMotion.addEventListener('change', syncMotion);
 
   const nodes = [...steps.children];

@@ -99,21 +99,8 @@
 }
 .problem-flow__pulse--input { stroke: var(--flow-blue); }
 .problem-flow__pulse--return { stroke: var(--flow-out-arrow); }
-.problem-flow__toggle {
-  position: absolute;
-  z-index: 1;
-  inset: 14px 12px auto auto;
-  padding: 6px 10px;
-  min-block-size: 32px;
-  color: var(--flow-question);
-  background: white;
-  border: 1px solid var(--flow-rule);
-  font: 400 14px/18px Onest, Arial, sans-serif;
-  cursor: pointer;
-}
-.problem-flow__toggle[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .problem-flow__pulse, .problem-flow__toggle { display: none; }
+  .problem-flow__pulse { display: none; }
 }
 
 @container problem-flow (max-width: 560px) {
