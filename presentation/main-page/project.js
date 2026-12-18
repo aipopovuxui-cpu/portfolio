@@ -185,6 +185,11 @@ function story(project) {
     ? hero.content.firstElementChild.cloneNode(true)
     : coverMedia(project.cover);
   const paragraph = element('p', lead);
+  const sections = project.sections ?? [];
+  const problemTemplate = document.querySelector('#autotechnolog-problem');
+  const featuredProblem = hero?.dataset.leadImage && problemTemplate instanceof HTMLTemplateElement
+    ? sections.find(section => section.title === 'Проблема')
+    : undefined;
   if (hero?.dataset.leadImage) {
     const stack = element('div', '', 'case-hero-stack');
     const leadBlock = element('div', '', 'case-cover-lead');
@@ -198,6 +203,12 @@ function story(project) {
     content.append(image, paragraph);
     leadBlock.append(heading, content);
     stack.append(cover, leadBlock);
+    if (featuredProblem) {
+      const feature = problemTemplate.content.firstElementChild.cloneNode(true);
+      feature.querySelector('h2 span').textContent = featuredProblem.title;
+      feature.querySelector('p').textContent = featuredProblem.items[0].text;
+      stack.append(feature);
+    }
     intro.append(stack);
   } else {
     intro.append(cover, heading, paragraph);
@@ -208,7 +219,7 @@ function story(project) {
     intro.append(copy);
   }
 
-  const chapters = (project.sections || []).map(({ title, items }) => {
+  const chapters = sections.filter(section => section !== featuredProblem).map(({ title, items }) => {
     const chapter = element('section', '', 'case-chapter');
     if (title) chapter.append(element('h3', title));
     chapter.append(...items.map(item => {
@@ -322,7 +333,7 @@ function renderProject(project) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && !staticMode) {
-    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img, .belt img, .case-cover-lead img)'), reducedMotion);
+    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img, .case-hero-stack img)'), reducedMotion);
   }
   article.querySelectorAll('.case-carousel').forEach(gallery => {
     initCaseCarousel(gallery, { reducedMotion, staticMode });
