@@ -72,12 +72,12 @@ function connectProblemFlow(figure, start, steps, result) {
       return line;
     };
     const wire = (points, color) => connectors.append(path(points, 'line', color));
-    const port = ([x, y], color, radius = 3.5) => {
+    const port = ([x, y], color) => {
       const dot = document.createElementNS(namespace, 'circle');
       dot.setAttribute('class', 'problem-flow__port problem-flow__port--' + color);
       dot.setAttribute('cx', x);
       dot.setAttribute('cy', y);
-      dot.setAttribute('r', radius);
+      dot.setAttribute('r', '4');
       ports.append(dot);
     };
     const arrow = ([targetX, targetY], dx, dy, color) => {
@@ -134,7 +134,6 @@ function connectProblemFlow(figure, start, steps, result) {
       const blueFinish = Math.max(...inputPins.map((input, index) => {
         const joint = [sourceRail, input[1]];
         wire([joint, input], 'input');
-        port(joint, 'input', 2.5);
         port(input, 'input');
         arrow(input, 1, 0, 'input');
         const delay = index * 75;
@@ -144,7 +143,6 @@ function connectProblemFlow(figure, start, steps, result) {
         const joint = [returnRail, output[1]];
         wire([output, joint], 'return');
         port(output, 'return');
-        port(joint, 'return', 2.5);
         return [output, joint, destination];
       });
       const redFinish = blueFinish + 160 + Math.max(...returnRoutes.map(travelTime));
