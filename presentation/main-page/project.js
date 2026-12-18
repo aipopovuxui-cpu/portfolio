@@ -184,7 +184,24 @@ function story(project) {
   const cover = hero instanceof HTMLTemplateElement
     ? hero.content.firstElementChild.cloneNode(true)
     : coverMedia(project.cover);
-  intro.append(cover, heading, element('p', lead));
+  const paragraph = element('p', lead);
+  if (hero?.dataset.leadImage) {
+    const stack = element('div', '', 'case-hero-stack');
+    const leadBlock = element('div', '', 'case-cover-lead');
+    const content = element('div', '', 'case-cover-lead__content');
+    const image = element('img');
+    image.src = hero.dataset.leadImage;
+    image.alt = 'Роботизированный захват держит карточку модели MI STanMI 200';
+    image.width = 332;
+    image.height = 332;
+    image.decoding = 'async';
+    content.append(image, paragraph);
+    leadBlock.append(heading, content);
+    stack.append(cover, leadBlock);
+    intro.append(stack);
+  } else {
+    intro.append(cover, heading, paragraph);
+  }
   if (rest.length) {
     const copy = element('div', '', 'case-intro-copy');
     copy.append(...rest.map(text => element('p', text)));
@@ -305,7 +322,7 @@ function renderProject(project) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches && !staticMode) {
-    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img, .belt img)'), reducedMotion);
+    initCasePhotoFog(article.querySelectorAll('img:not(.case-carousel img, .calculation-cover img, .belt img, .case-cover-lead img)'), reducedMotion);
   }
   article.querySelectorAll('.case-carousel').forEach(gallery => {
     initCaseCarousel(gallery, { reducedMotion, staticMode });
