@@ -198,13 +198,13 @@
 }
 ::highlight(expertise-untyped) { color: transparent; }
 
-.case-article :is(h2, p) { color: #24292f; }
+.case-article h2, :is(.case-article, .case-cover-lead) p { color: #24292f; }
 .case-article h2 {
   font: 500 calc(clamp(23px, 1.67vw, 32px) - var(--case-text-reduction) - 4px)/1.1 Onest, sans-serif;
   text-wrap: pretty;
 }
-.case-article p {
-  font: 400 calc(clamp(16px, 1.04vw, 20px) - var(--case-text-reduction))/1.25 Onest, sans-serif;
+:is(.case-article, .case-cover-lead) p {
+  font: 400 calc(clamp(16px, 1.04vw, 20px) - var(--case-text-reduction, 2px))/1.25 Onest, sans-serif;
   text-wrap: pretty;
 }
 .case-intro {
