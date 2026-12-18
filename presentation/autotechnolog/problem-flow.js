@@ -63,6 +63,7 @@ function connectProblemFlow(figure, start, steps, result) {
       return [box.left - frame.left + box.width * x, box.top - frame.top + box.height * y];
     };
     const connectors = document.createDocumentFragment();
+    const ports = document.createDocumentFragment();
     const pulses = [];
     const path = (points, kind, color) => {
       const line = document.createElementNS(namespace, 'path');
@@ -71,8 +72,18 @@ function connectProblemFlow(figure, start, steps, result) {
       return line;
     };
     const wire = (points, color) => connectors.append(path(points, 'line', color));
-    const arrow = ([x, y], dx, dy, color) => {
-      const base = 6;
+    const port = ([x, y], color, radius = 3.5) => {
+      const dot = document.createElementNS(namespace, 'circle');
+      dot.setAttribute('class', 'problem-flow__port problem-flow__port--' + color);
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', radius);
+      ports.append(dot);
+    };
+    const arrow = ([targetX, targetY], dx, dy, color) => {
+      const x = targetX - dx * 8;
+      const y = targetY - dy * 8;
+      const base = 5;
       connectors.append(path([
         [x - dx * base - dy * base, y - dy * base + dx * base],
         [x, y],
@@ -103,6 +114,8 @@ function connectProblemFlow(figure, start, steps, result) {
         const route = [from, [from[0], middle], [to[0], middle], to];
         const color = target === result ? 'return' : 'input';
         wire(route, color);
+        port(from, color);
+        port(to, color);
         arrow(to, 0, 1, color);
         delay += pulse(route, color, delay) + 115;
       });
@@ -115,10 +128,14 @@ function connectProblemFlow(figure, start, steps, result) {
       const destination = [returnRail, coordinate(result, 0, 0)[1]];
       wire([origin, [sourceRail, inputPins.at(-1)[1]]], 'input');
       wire([[returnRail, outputPins[0][1]], destination], 'return');
+      port(origin, 'input');
+      port(destination, 'return');
       arrow(destination, 0, 1, 'return');
       const blueFinish = Math.max(...inputPins.map((input, index) => {
         const joint = [sourceRail, input[1]];
         wire([joint, input], 'input');
+        port(joint, 'input', 2.5);
+        port(input, 'input');
         arrow(input, 1, 0, 'input');
         const delay = index * 75;
         return delay + pulse([origin, joint, input], 'input', delay);
@@ -126,6 +143,8 @@ function connectProblemFlow(figure, start, steps, result) {
       const returnRoutes = outputPins.map(output => {
         const joint = [returnRail, output[1]];
         wire([output, joint], 'return');
+        port(output, 'return');
+        port(joint, 'return', 2.5);
         return [output, joint, destination];
       });
       const redFinish = blueFinish + 160 + Math.max(...returnRoutes.map(travelTime));
@@ -133,7 +152,7 @@ function connectProblemFlow(figure, start, steps, result) {
     }
     const previousTime = animations[0]?.currentTime ?? 0;
     for (const animation of animations) animation.cancel();
-    svg.replaceChildren(connectors, ...pulses.map(({ line }) => line));
+    svg.replaceChildren(connectors, ...pulses.map(({ line }) => line), ports);
     const cycle = Math.max(...pulses.map(({ delay, duration }) => delay + duration)) + 950;
     animations = pulses.map(({ line, delay, duration }) => {
       const first = delay / cycle;

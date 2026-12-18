@@ -93,6 +93,8 @@
 .problem-flow__arrow--input { stroke: var(--flow-in-arrow); }
 .problem-flow__line--return { stroke: var(--flow-out-line); }
 .problem-flow__arrow--return { stroke: var(--flow-out-arrow); }
+.problem-flow__port--input { fill: var(--flow-blue); }
+.problem-flow__port--return { fill: var(--flow-out-arrow); }
 .problem-flow__pulse {
   opacity: 0;
   stroke-dasharray: 9 100;
