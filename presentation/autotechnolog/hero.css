@@ -46,7 +46,8 @@
 }
 .case-problem-feature { padding-block-end: 160px; }
 .case-detail .case-problem-feature h2,
-.case-detail .case-task-feature h2 {
+.case-detail .case-task-feature h2,
+.case-detail .case-solutions h2 {
   margin: 0;
   font: 500 32px/36px Onest, Arial, sans-serif;
   letter-spacing: 0;
@@ -110,7 +111,7 @@
 }
 .case-facts dd { overflow-wrap: anywhere; }
 
-.case-task-feature { container-type: inline-size; padding-inline: var(--case-article-inset); }
-.case-detail .case-task-feature h2 { margin-block-end: 40px; }
-.case-detail .task-introduction { margin: 0 0 40px; }
-.case-layout > .case-hero-stack .case-task-feature { padding-block-end: 24px; }
+:is(.case-task-feature, .case-solutions) { padding-inline: var(--case-article-inset); }
+.case-detail .case-task-feature h2, .case-detail .case-solutions h2 { margin-block-end: 40px; }
+.case-task-feature { padding-block-end: 160px; }
+.case-layout > .case-hero-stack .case-solutions { padding-block-end: 24px; }

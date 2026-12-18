@@ -185,6 +185,7 @@ function story(project) {
     ? hero.content.firstElementChild.cloneNode(true)
     : coverMedia(project.cover);
   const paragraph = element('p', lead);
+  const demo = project.introDemo ? coverMedia(project.introDemo) : null;
   const sections = project.sections ?? [];
   const problemTemplate = document.querySelector('#autotechnolog-problem');
   const featuredProblem = hero?.dataset.leadImage && problemTemplate instanceof HTMLTemplateElement
@@ -211,6 +212,13 @@ function story(project) {
     }
     const task = document.querySelector('#autotechnolog-task');
     if (task instanceof HTMLTemplateElement) stack.append(task.content.firstElementChild.cloneNode(true));
+    const solutions = document.querySelector('#autotechnolog-solutions');
+    if (demo && solutions instanceof HTMLTemplateElement) {
+      const block = solutions.content.firstElementChild.cloneNode(true);
+      demo.id = 'calculation-demo';
+      block.append(demo);
+      stack.append(block);
+    }
     intro.append(stack);
   } else {
     intro.append(cover, heading, paragraph);
@@ -292,11 +300,7 @@ function story(project) {
   });
 
   const storyBlocks = [intro];
-  if (project.introDemo) {
-    const demo = coverMedia(project.introDemo);
-    if (intro.querySelector('.case-task-feature')) demo.id = 'calculation-demo';
-    storyBlocks.push(demo);
-  }
+  if (demo && !demo.parentElement) storyBlocks.push(demo);
   return [...storyBlocks, ...chapters];
 }
 
