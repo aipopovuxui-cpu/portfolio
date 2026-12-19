@@ -514,13 +514,7 @@ svg.play,svg.pause{fill:currentColor;stroke:none}
 }
 .section-copy{display:grid;grid-template-columns:var(--stage-heading-width) minmax(0,1fr);gap:var(--stage-column-gap);margin-bottom:4cqw}
 [data-project] .chapter > .section-copy { margin-block-end:var(--copy-space,var(--case-section-gap)); }
-.problem-feature {
-  container: research / inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  padding-block-end: var(--case-section-gap);
-}
+
 .case-detail .problem-feature h2,
 .case-detail .research h2,
 .case-detail .task-feature h2,
@@ -533,12 +527,18 @@ svg.play,svg.pause{fill:currentColor;stroke:none}
 .case-detail .chapter.dark .section-copy :is(h2,p){color:inherit}
 .case-detail .problem-intro h2, .case-detail .task-feature h2, .case-detail .solution-feature h2 { margin-block-end: 40px; }
 .case-detail .task-introduction { margin: 0; }
-.problem-intro, .task-feature {
+.problem-feature {
+  container: research / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--case-panel-space);
+  margin-block-end: var(--case-section-gap);
   margin-inline: calc(-1 * var(--case-article-inset));
   background: var(--steel);
   padding: var(--case-panel-space) var(--case-article-inset);
 }
 .task-feature {
+  background: #fff;
   margin-block-end: var(--case-section-gap);
 }
 .solution-feature { padding-block-end: var(--case-section-gap); }
@@ -663,7 +663,6 @@ figcaption{margin-top:22px}
 .summary dd{font-size:calc(6.25cqw - 10px);font-weight:500;letter-spacing:-.065em;line-height:1;white-space:nowrap}
 @media (hover:hover) and (pointer:fine){
  footer a:hover{opacity:.72}
- .scene:hover .angled img{transform:scale(1.035)}
 }
 @media(prefers-reduced-motion:no-preference){
  .intro,.art{animation:appear .5s var(--ease) both}
@@ -957,7 +956,18 @@ figcaption{margin-top:22px}
 .grid-shots .entire img {object-fit:contain}
 [data-project="heroes"] .case-article .summary dd {font-size:clamp(20px,4.35cqw,65px)}
 [data-project="vtb"] .problem-photo,[data-project="prism"] .problem-photo,[data-project="finance"] .problem-photo {aspect-ratio:auto}
-.interview-photo {display:block;width:100%;height:auto;aspect-ratio:1023 / 347;object-fit:cover;object-position:center 31%;border-radius:0}
+#research-1 .interview-body{
+  display:grid;
+  grid-template-columns:43% minmax(0,1fr);
+  column-gap:6%;
+  align-items:stretch;
+}
+.interview-body figure{position:relative;min-width:0}
+.interview-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 45%;border-radius:0}
+@container research (max-width:650px){
+  #research-1 .interview-body{grid-template-columns:1fr;row-gap:32px}
+  .interview-body figure{aspect-ratio:1.8}
+}
 @container(max-width:600px){
   [data-project="heroes"] .case-article .summary dd {font-size:clamp(13px,4.6cqw,22px)}
 }
@@ -990,7 +1000,7 @@ figcaption{margin-top:22px}
 .problem-flow[data-arrangement] .problem-flow__copy {display:flex;flex-direction:column;flex:1}
 .problem-flow[data-arrangement] .problem-flow__question {margin-top:auto}
 .problem-flow[data-arrangement] .problem-flow__number {color:#924833}
-.problem-flow[data-arrangement="analysis"] .problem-flow__outcome {background:var(--steel)}
+.problem-flow[data-arrangement="analysis"] .problem-flow__outcome {background:#dfe3e9}
 .problem-flow[data-arrangement="journey"] {display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding-right:26px}
 .problem-flow[data-arrangement="journey"] .problem-flow__steps {display:contents}
 .problem-flow[data-arrangement="journey"] :is(.problem-flow__start,.problem-flow__outcome) {width:100%;grid-template-columns:1fr}
@@ -1014,38 +1024,83 @@ figcaption{margin-top:22px}
   .problem-flow[data-arrangement] .problem-flow__start{inline-size:100%}
 }
 
-@container (max-width:600px){.interview-photo {aspect-ratio:1.75}}
+
 
 /* Explicit desktop tracks also keep their order after leaving the stacked layout. */
 .case-layout > .case-sidebar{grid-area:1/1}
 .case-layout > .case-reading{grid-area:1/2}
 .case-layout > .case-metrics{grid-area:1/3}
 
-/* Display assembly. The image aperture is 1920 × 960 at native CSS size. */
-.case-detail[data-project="eis-sob"] :is(#step-5,.chapter) .scene.computer{
-  background:
-    radial-gradient(ellipse 32% 3.2% at 50% 85%,#15191fc9,transparent),
-    linear-gradient(to bottom,transparent 74%,#79808a 74.4%,#b4bac2 100%),
-    radial-gradient(ellipse at 42% 77%,#edf0f3,#aeb5bd 56%,#555e6a);
-  pointer-events:none
+/* Static, perspective views of the original interface screenshots. */
+.scene.computer {
+  container-type:inline-size;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 68% 75%,#d1d6dc,#87909c 62%,#414955);
 }
-.camera,.swivel,.support,.foot,.edge,.lip,.monitor-face{position:absolute;transform-style:preserve-3d}
-.camera{inset:50% auto auto 50%;width:0;height:0}
-.swivel{width:0;height:0}
-.support{width:378px;height:370px;left:-189px;top:414px;transform:translateZ(-128px);background:linear-gradient(180deg,#131313 7%,#474747 40%,#808081 91%,#afafaf);border-inline:4px solid #969696}
-.foot{width:526px;height:405px;left:-263px;top:570px;transform:translateZ(-106px) rotateX(90deg);background:linear-gradient(#939393,#525252 38%,#929294 80%,#c3c3c3);border:4px solid #bcbcbc;border-radius:20px;box-shadow:0 12px 0 #343435,0 30px 35px #18181a80,0 15px 70px #17171742}
-.edge{width:62px;height:1000px;top:-500px;left:-31px;background:linear-gradient(#989898,#393939 90%,#161616);border:2px solid #868686}
-.left-edge{transform:translate3d(-981px,0,-31px) rotateY(-90deg)}
-.right-edge{transform:translate3d(981px,0,-31px) rotateY(90deg)}
-.lip{width:1962px;height:62px;left:-981px;top:-31px;background:#363636}
-.top-lip{transform:translate3d(0,-500px,-31px) rotateX(90deg);background:#8c8c8c}
-.bottom-lip{transform:translate3d(0,500px,-31px) rotateX(-90deg)}
-.monitor-face{top:-501px;left:-982px;width:1964px;height:1002px;border-radius:7px;
- background:#111 url('/presentation/assets/img/projects/eis-sob/desktop.png') 50% 20.5%/116.5% auto no-repeat;box-shadow:0 0 0 1px #555}
-.monitor-face .screen-content{position:absolute;top:21px;left:22px;width:1920px;max-width:none;height:960px;object-fit:cover;object-position:top left;background:#fff}
-@container(max-width:695px){.shot.scene.computer{aspect-ratio:1.28}}
-
-.computer[data-pose="4"] .screen-content{object-position:center 70%}
+.computer.wide {aspect-ratio:1.91}
+.screen-shell{
+  position:absolute;
+  font-size:var(--unit);
+  width:100em;
+  box-sizing:content-box;
+  padding:1.1em;
+  color:#141619;
+  background:linear-gradient(133deg,#13161b,#080909 30%,#22252b 72%,#0a0a0a);
+  border-radius:.72em;
+  box-shadow:inset 0 0 0 .11em #ffffff45,0 .05em .07em #16181a6e;
+  transform-origin:var(--hinge,top left);
+  transform:perspective(178em) rotateZ(var(--roll)) rotateY(var(--yaw)) rotateX(var(--tilt));
+  transform-style:preserve-3d;
+}
+.screen-shell img {display:block;width:100%;height:auto;background:white}
+.screen-shell::before,.screen-shell::after,.screen-side,.screen-stand{content:"";position:absolute}
+.screen-shell::before {
+  top:.33em;left:50%;width:.41em;height:.41em;border-radius:50%;
+  background:radial-gradient(circle at 34% 34%,#516279,#1d293b 35%,#080909 70%);
+}
+.screen-shell::after {
+  inset:.04em;
+  background:#4d535b;border-radius:.72em;
+  transform:translateZ(-2.95em);
+  box-shadow:.3em .8em 2.5em #0d14202b;
+}
+.screen-side {
+  width:3em;top:.4em;bottom:.4em;
+  background:linear-gradient(180deg,#9aa3ae,#484f5e 45%,#353b42);
+  transform-origin:0 50%;left:.02em;
+  transform:rotateY(90deg);
+}
+.screen-side.right {left:auto;right:.02em;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.screen-side::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#ffffff33,transparent 11%,transparent 94%,#10131755)
+}
+.screen-stand {
+  left:40%;top:91%;width:20%;height:44%;
+  background:linear-gradient(165deg,#262a30 18%,#797f88 66%,#b5bbc2);
+  box-shadow:inset .32em 0 #848992,inset -.22em 0 #3f434b;
+  transform:translateZ(-4em) skewX(-3deg);
+}
+.screen-stand::before{
+  content:"";position:absolute;inset:auto -17% -1% -17%;height:4%;
+  background:linear-gradient(#c0c2c6,#646771);
+  box-shadow:0 .25em .6em #14181f69;
+}
+#step-1 .screen-shell{--unit:1.89cqw;top:10%;left:13%;--roll:8deg;--yaw:25deg;--tilt:-8deg}
+#step-2 .computer{background:radial-gradient(ellipse at 70% 65%,#f0f1f3,#aeb3be 71%,#81868e)}
+#step-2 .screen-shell{--unit:1.08cqw;top:19%;left:5%;--roll:-5deg;--yaw:15deg;--tilt:-8deg}
+#step-3 .computer{background:radial-gradient(ellipse at 64% 60%,#aeb5bf,#4c5361 66%,#191d23)}
+#step-3 .screen-shell{--unit:1.74cqw;top:5%;right:9%;--hinge:top right;--roll:-13deg;--yaw:-18deg;--tilt:-6deg}
+#step-4 .computer{background:radial-gradient(ellipse at 39% 67%,#c6cbd3,#4e5662 78%,#323842)}
+#step-4 .screen-shell{--unit:1.32cqw;top:3%;left:7%;--roll:6deg;--yaw:24deg;--tilt:9deg}
+#step-5 .computer{background:radial-gradient(ellipse at 68% 60%,#bdc4cd,#5b6371 60%,#232832)}
+#step-5 .screen-shell{--unit:1.87cqw;top:10%;right:15%;--hinge:top right;--roll:-23deg;--yaw:-24deg;--tilt:-10deg}
+#step-6 .computer{background:radial-gradient(ellipse at 51% 85%,#dce0e5,#a1aab5 65%,#626d7a)}
+#step-6 .screen-shell{--unit:.92cqw;top:12%;left:4%;--hinge:50% 50%;--roll:-4deg;--yaw:-17deg;--tilt:5deg}
+@container(max-width:695px) {
+  .mosaic .shot.scene.computer{aspect-ratio:1.28}
+  .computer.wide{aspect-ratio:1.55}
+}
 
 .emphasis svg.case-glyph{display:block;stroke:#f9eee9;color:#ec9778;flex:none;width:clamp(34px,4.35cqw,52px);height:auto}
 .shot.detail-card{container-type:size}

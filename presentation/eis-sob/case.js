@@ -1,7 +1,6 @@
 import {createProblemFlow} from './problem-flow.js'
-import {project} from './project.js'
+import {project} from './project.js?v=eis-3'
 import {eis} from './story.js'
-import {desktop,moveDesktops} from './desktop.js'
 import {component,questionIcon} from './components.js'
 
 const $ = q=>document.querySelector(q)
@@ -48,8 +47,10 @@ function research(p,story){
     const section=p.sections[sourceIndex]
     return `<section class="research" id="research-${sourceIndex}">
       <h2>Этап ${index+1}: ${escapeText(section.title)}</h2>
-      <div>${text(copy(section))}</div>
-      ${sourceIndex===1?image(story.interviewPhoto,'interview-photo'):''}
+      ${sourceIndex===1
+        ?`<div class="interview-body"><figure>${image(story.interviewPhoto,'interview-photo')}</figure>
+          <div>${text(copy(section))}</div></div>`
+        :`<div>${text(copy(section))}</div>`}
       ${sourceIndex===4?'<div data-flow="journey"></div>':''}
     </section>`
   }).join('')
@@ -66,10 +67,23 @@ function research(p,story){
     ${p.summary?text([p.summary]):''}${operator(p.introDemo)}
   </section>`
 }
+function desktop(item,index){
+  const wide=index%2===1
+  return `<figure class="shot scene computer${wide?' wide':''}">
+    <div class="screen-shell">
+      <span class="screen-stand" aria-hidden="true"></span>
+      <span class="screen-side" aria-hidden="true"></span>
+      <span class="screen-side right" aria-hidden="true"></span>
+      ${image(item)}
+    </div>
+  </figure>`
+}
 function securityArt(story,index,images){
   const [main,question]=story.shots[index]
   const screen=images.find(i=>i.src.endsWith('/'+String(main).padStart(2,'0')+'.webp'))
-  return mosaic(desktop(screen,index),component(index),question,index%2,questionIcon(index))
+  const frame=desktop(screen,index)
+  if(index%2===1)return frame
+  return mosaic(frame,component(index),question,index===2,questionIcon(index))
 }
 function stage(p,story,s,index){
   const kind=['light','','light','dark','','dark'][index]
@@ -107,7 +121,6 @@ function displayCase(p,story){
     $('[data-flow="'+diagram.arrangement+'"]').replaceWith(createProblemFlow(diagram))
   }
   placeSections()
-  moveDesktops()
 }
 function placeSections(){
   const compact=matchMedia('(max-width:1000px), (max-height:680px), (max-width:1150px) and (max-height:760px)')
