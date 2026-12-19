@@ -9,17 +9,17 @@
   text-align:left;
 }
 .mosaic .emphasis p {
-  font-size:clamp(23px,calc(1.9cqw + 4px),40px);
-  font-weight:100;
+  font-size:clamp(21px,calc(1.9cqw + 2px),38px);
+  font-weight:400;
   line-height:1.15;
   letter-spacing:-.045em;
   white-space:pre-line;
 }
 @container(max-width:850px) {
-  .mosaic .emphasis p {font-size:clamp(21px,calc(2.75cqw + 4px),26px)}
+  .mosaic .emphasis p {font-size:clamp(19px,calc(2.75cqw + 2px),24px)}
 }
 @container(max-width:695px) {
-  .mosaic .emphasis p {font-size:21px}
+  .mosaic .emphasis p {font-size:19px}
 }
 @container(min-width:650.01px) and (max-width:850px) {
   .mosaic .emphasis {padding:clamp(10px,calc(7.5cqw - 43px),20px)}
@@ -30,7 +30,7 @@
   .mosaic:has(> .emphasis) > :not(.scene) {grid-column:1/-1;aspect-ratio:1.9;width:100%}
 }
 @container(max-width:525px) {
-  .mosaic .emphasis p {font-size:clamp(19px,calc(4.3cqw + 4px),23px)}
+  .mosaic .emphasis p {font-size:clamp(17px,calc(4.3cqw + 2px),21px)}
 }
 @container(max-width:306px) {
   .mosaic .emphasis {padding:10px}
