@@ -485,6 +485,7 @@ svg.play,svg.pause{fill:currentColor;stroke:none}
 }
 .case-detail .lead-content p,
 .case-detail .problem-feature p,
+.case-detail .research p,
 .case-detail .chapter .section-copy p,
 .case-detail .task-introduction {
   font: 400 18px/24px Onest, Arial, sans-serif;
@@ -514,11 +515,14 @@ svg.play,svg.pause{fill:currentColor;stroke:none}
 .section-copy{display:grid;grid-template-columns:var(--stage-heading-width) minmax(0,1fr);gap:var(--stage-column-gap);margin-bottom:4cqw}
 [data-project] .chapter > .section-copy { margin-block-end:var(--copy-space,var(--case-section-gap)); }
 .problem-feature {
+  container: research / inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px;
   padding-block-end: var(--case-section-gap);
 }
 .case-detail .problem-feature h2,
+.case-detail .research h2,
 .case-detail .task-feature h2,
 .case-detail .chapter .section-copy h2,
 .case-detail .solution-feature h2 {
@@ -527,24 +531,21 @@ svg.play,svg.pause{fill:currentColor;stroke:none}
   color: #18202a;
 }
 .case-detail .chapter.dark .section-copy :is(h2,p){color:inherit}
-.case-detail .task-feature h2, .case-detail .solution-feature h2 { margin-block-end: 40px; }
+.case-detail .problem-intro h2, .case-detail .task-feature h2, .case-detail .solution-feature h2 { margin-block-end: 40px; }
 .case-detail .task-introduction { margin: 0; }
-.case-article > .task-feature { margin-inline: calc(-1 * var(--case-article-inset)); }
-.task-feature {
+.problem-intro, .task-feature {
+  margin-inline: calc(-1 * var(--case-article-inset));
   background: var(--steel);
   padding: var(--case-panel-space) var(--case-article-inset);
+}
+.task-feature {
   margin-block-end: var(--case-section-gap);
 }
 .solution-feature { padding-block-end: var(--case-section-gap); }
 .imac-demo { width: 100%; aspect-ratio: 1600 / 1128; pointer-events: none; background: #d3d4d7; }
-.case-layout > .solution-feature { padding-inline: var(--case-article-inset); background: #fff; }
-.case-layout:has(> .solution-feature) .case-reading { margin-block-start: 0; }
-.case-layout:has(> .solution-feature) .case-article { padding-block-start: 0; }
+.case-layout:has(> .lead) .case-reading { margin-block-start: 0; }
+.case-layout:has(> .lead) .case-article { padding-block-start: 0; }
 .problem-photo { display: block; width: 100%; height: auto; }
-.case-layout > .problem-feature {
-  padding-inline: var(--case-article-inset);
-  background: #fff;
-}
 .belt { position: relative; aspect-ratio: 4 / 3; background: #151619; }
 .belt video, .belt .belt-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
 .belt video { pointer-events: none; }
@@ -905,7 +906,13 @@ figcaption{margin-top:22px}
 .case-detail .case-facts dd,.case-detail .case-overview h1 {overflow-wrap:anywhere}
 .case-detail .project-tags {flex-wrap:wrap}
 .problem-feature > .problem-photo {aspect-ratio:1023 / 347;object-fit:cover}
-.research {container:research / inline-size;display:grid;gap:40px;padding-top:calc(var(--case-section-gap) - 40px)}
+.research {
+  container: research / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  margin-block-end: var(--case-section-gap);
+}
 .research > div > p + p {margin-top:16px}
 .problem-feature .problem-flow {min-width:0}
 .desk .display {inset:8.88% auto auto 4.35%;width:62.4%;height:57.25%;background:white;clip-path:none;transform:none}
@@ -969,7 +976,6 @@ figcaption{margin-top:22px}
 
 #research-1 {
   background:var(--steel);
-  margin-top:calc(var(--case-section-gap) - 40px);
   padding-block:var(--case-panel-space);
   box-shadow:var(--case-article-inset) 0 var(--steel),calc(-1 * var(--case-article-inset)) 0 var(--steel);
 }
@@ -984,7 +990,7 @@ figcaption{margin-top:22px}
 .problem-flow[data-arrangement] .problem-flow__copy {display:flex;flex-direction:column;flex:1}
 .problem-flow[data-arrangement] .problem-flow__question {margin-top:auto}
 .problem-flow[data-arrangement] .problem-flow__number {color:#924833}
-.problem-flow[data-arrangement] .problem-flow__outcome {background:#f9eae5}
+.problem-flow[data-arrangement="analysis"] .problem-flow__outcome {background:var(--steel)}
 .problem-flow[data-arrangement="journey"] {display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding-right:26px}
 .problem-flow[data-arrangement="journey"] .problem-flow__steps {display:contents}
 .problem-flow[data-arrangement="journey"] :is(.problem-flow__start,.problem-flow__outcome) {width:100%;grid-template-columns:1fr}

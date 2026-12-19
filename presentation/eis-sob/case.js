@@ -41,18 +41,27 @@ function intro(p,story){
     </div>
   </section>`
 }
+// Keep existing hash links while presenting process analysis before the interviews.
+const researchOrder=[2,1,3,4]
 function research(p,story){
-  const body=copy(p.sections[0])
-  const sections=p.sections.slice(1,5).map((s,i)=>`<section class="research" id="research-${i+1}">
-    <h2>${s.title}</h2><div>${text(copy(s))}</div>
-    ${i===0?image(story.interviewPhoto,'interview-photo'):''}
-    ${s.items.some(i=>i.scheme)?'<div data-flow></div>':''}
-  </section>`).join('')
+  const sections=researchOrder.map((sourceIndex,index)=>{
+    const section=p.sections[sourceIndex]
+    return `<section class="research" id="research-${sourceIndex}">
+      <h2>Этап ${index+1}: ${escapeText(section.title)}</h2>
+      <div>${text(copy(section))}</div>
+      ${sourceIndex===1?image(story.interviewPhoto,'interview-photo'):''}
+      ${sourceIndex===4?'<div data-flow="journey"></div>':''}
+    </section>`
+  }).join('')
   return `<section class="problem-feature" id="problem" aria-labelledby="problem-title">
-    <h2 id="problem-title">Проблема</h2>${text(body)}
-    ${sections}
+    <div class="problem-intro">
+      <h2 id="problem-title">Проблема</h2>
+      ${text(copy(p.sections[0]))}
+    </div>
+    <div data-flow="analysis"></div>
   </section>
   <section class="task-feature" id="task"><h2>Задача</h2><p class="task-introduction">${escapeText(story.task||p.task)}</p></section>
+  ${sections}
   <section class="solution-feature" id="solution"><h2>Решение: ${story.solution}</h2>
     ${p.summary?text([p.summary]):''}${operator(p.introDemo)}
   </section>`
@@ -64,7 +73,7 @@ function securityArt(story,index,images){
 }
 function stage(p,story,s,index){
   const kind=['light','','light','dark','','dark'][index]
-  const title='Этап '+(index+1)+': '+s.title.replace(/^Этап \d+[.:]\s*/,'')
+  const title='Этап '+(researchOrder.length+index+1)+': '+s.title.replace(/^Этап \d+[.:]\s*/,'')
   const images=media(s)
   const lines=copy(s)
   const art=securityArt(story,index,images)
@@ -94,7 +103,9 @@ function displayCase(p,story){
     <button class="back-to-top case-back-to-top" type="button" aria-label="Вернуться к началу проекта" hidden></button></section>`)
   const stages=p.sections.filter(s=>/^Этап \d+/.test(s.title)||s.title==='Личные кабинеты')
   $('.case-article').innerHTML=intro(p,story)+research(p,story)+stages.map((s,i)=>stage(p,story,s,i)).join('')+outcome(p,story,metrics)
-  document.querySelectorAll('[data-flow]').forEach((el,i)=>el.replaceWith(createProblemFlow(story.diagrams[i])))
+  for(const diagram of story.diagrams){
+    $('[data-flow="'+diagram.arrangement+'"]').replaceWith(createProblemFlow(diagram))
+  }
   placeSections()
   moveDesktops()
 }
@@ -103,7 +114,6 @@ function placeSections(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const layout=$('.case-layout'),sidebar=$('.case-sidebar'),reading=$('.case-reading'),jump=$('.case-back-to-top')
   const cover=$('.belt'),lead=$('.lead'),article=$('#about')
-  const sections=[$('#problem'),$('#task'),$('#solution')]
   const video=$('.belt video')
   function play(){
     if(!video)return
@@ -116,8 +126,8 @@ function placeSections(){
       if(target.moveBefore)target.moveBefore(cover,target.firstElementChild)
       else target.prepend(cover)
       cover.after(lead)
-      if(compact.matches){lead.after(...sections);layout.append(sidebar)}
-      else {article.after(...sections);reading.before(sidebar)}
+      if(compact.matches)layout.append(sidebar)
+      else reading.before(sidebar)
     }
     play()
   }
