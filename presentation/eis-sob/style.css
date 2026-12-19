@@ -984,10 +984,9 @@ figcaption{margin-top:22px}
   --flow-question:#934129;
 }
 
-#research-1 {
-  background:var(--steel);
-  padding-block:var(--case-panel-space);
-  box-shadow:var(--case-article-inset) 0 var(--steel),calc(-1 * var(--case-article-inset)) 0 var(--steel);
+.research.light {
+  margin-inline:calc(-1 * var(--case-article-inset));
+  padding:var(--case-panel-space) var(--case-article-inset);
 }
 .case-detail .research p+p {margin-top:16px}
 

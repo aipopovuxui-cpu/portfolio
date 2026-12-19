@@ -45,7 +45,7 @@ const researchOrder=[2,1,3,4]
 function research(p,story){
   const sections=researchOrder.map((sourceIndex,index)=>{
     const section=p.sections[sourceIndex]
-    return `<section class="research" id="research-${sourceIndex}">
+    return `<section class="research${index===0||index===2?' light':''}" id="research-${sourceIndex}">
       <h2>Этап ${index+1}: ${escapeText(section.title)}</h2>
       ${sourceIndex===1
         ?`<div class="interview-body"><figure>${image(story.interviewPhoto,'interview-photo')}</figure>
@@ -86,7 +86,7 @@ function securityArt(story,index,images){
   return mosaic(frame,component(index),question,index===2,questionIcon(index))
 }
 function stage(p,story,s,index){
-  const kind=['light','','light','dark','','dark'][index]
+  const kind=index===3||index===5?'dark':''
   const title='Этап '+(researchOrder.length+index+1)+': '+s.title.replace(/^Этап \d+[.:]\s*/,'')
   const images=media(s)
   const lines=copy(s)
