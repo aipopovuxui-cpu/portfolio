@@ -980,11 +980,11 @@ figcaption{margin-top:22px}
 .problem-flow[data-arrangement] .problem-flow__copy {display:flex;flex-direction:column;flex:1}
 .problem-flow[data-arrangement] .problem-flow__question {margin-top:auto}
 .problem-flow[data-arrangement] .problem-flow__number {color:#924833}
+.problem-flow[data-arrangement] .problem-flow__outcome {background:var(--flow-ink)}
 .problem-flow[data-arrangement="analysis"] .problem-flow__outcome {
-  background:var(--flow-blue);
   align-items:center;
 }
-.case-detail .problem-flow[data-arrangement="analysis"] .problem-flow__outcome :is(h3,p) {color:white}
+.case-detail .problem-flow[data-arrangement] .problem-flow__outcome :is(h3,p) {color:white}
 .case-detail .problem-flow[data-arrangement="analysis"] .problem-flow__outcome p {
   max-inline-size:21.75em;
 }
@@ -997,8 +997,7 @@ figcaption{margin-top:22px}
 .problem-flow[data-arrangement="journey"] {display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding-right:26px}
 .problem-flow[data-arrangement="journey"] .problem-flow__steps {display:contents}
 .problem-flow[data-arrangement="journey"] :is(.problem-flow__start,.problem-flow__outcome) {width:100%;grid-template-columns:1fr}
-.problem-flow[data-arrangement="journey"] .problem-flow__outcome {background:#18202a;align-content:end}
-.case-detail .problem-flow[data-arrangement="journey"] .problem-flow__outcome :is(h3,p){color:white}
+.problem-flow[data-arrangement="journey"] .problem-flow__outcome {align-content:end}
 @container research (min-width:720px){
   .problem-flow[data-arrangement="analysis"] .problem-flow__steps {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:48px 0}
   .problem-flow[data-arrangement="journey"] {padding-right:32px;gap:36px;grid-template-columns:repeat(3,minmax(0,1fr))}
