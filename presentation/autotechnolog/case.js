@@ -102,7 +102,8 @@ const person = i=>`<div class="shot portrait"><img loading="lazy" class="photo" 
 const catalog = stage(0,`<div class="mosaic">
   ${scene(0,'models')}
   ${crop(1,[1015,302,860,281])}
-  <div class="emphasis"><span class="rings" aria-hidden="true"></span><p>Какие данные принимает модель и что возвращает?</p></div>
+  <div class="emphasis"><p>Какие данные принимает
+модель и что возвращает?</p></div>
   </div>`,'light')
 const workflow = stage(1,`<div class="workbench">
   <div class="options"><button data-mode="2" aria-pressed="false">Базовая схема</button><button data-mode="3" aria-pressed="true">Сложная схема</button></div>
@@ -115,7 +116,8 @@ const inputs = stage(2,`<div class="config blue">
 const launch = stage(3,`<div class="mosaic flip">
   ${scene(6,'start')}
   ${crop(6,[1140,183,747,242])}
-  <div class="emphasis"><div class="statusline" aria-hidden="true"><i></i><i></i><i></i></div><p>На каком узле остановился расчёт?</p></div>
+  <div class="emphasis"><p>На каком узле
+остановился расчёт?</p></div>
 </div>`,'dark')
 const charts = stage(4,`<div class="mosaic">
   ${scene(7,'graphs')}

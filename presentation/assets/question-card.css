@@ -1,0 +1,38 @@
+/* The two case studies use the same inset and type scale for questions. */
+.mosaic .emphasis {
+  display:flex;
+  align-items:flex-end;
+  padding:clamp(16px,2.4cqw,40px);
+  background:#0e1014;
+  border:1px solid #ffffff30;
+  color:#fff;
+  text-align:left;
+}
+.mosaic .emphasis p {
+  font-size:clamp(23px,calc(1.9cqw + 4px),40px);
+  font-weight:100;
+  line-height:1.15;
+  letter-spacing:-.045em;
+  white-space:pre-line;
+}
+@container(max-width:850px) {
+  .mosaic .emphasis p {font-size:clamp(21px,calc(2.75cqw + 4px),26px)}
+}
+@container(max-width:695px) {
+  .mosaic .emphasis p {font-size:21px}
+}
+@container(min-width:650.01px) and (max-width:850px) {
+  .mosaic .emphasis {padding:clamp(10px,calc(7.5cqw - 43px),20px)}
+  [data-project="eis-sob"] .flip .emphasis p {letter-spacing:-.064em}
+}
+@container(max-width:650px) {
+  .mosaic:has(> .emphasis) {grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .mosaic:has(> .emphasis) > :not(.scene) {grid-column:1/-1;aspect-ratio:1.9;width:100%}
+}
+@container(max-width:525px) {
+  .mosaic .emphasis p {font-size:clamp(19px,calc(4.3cqw + 4px),23px)}
+}
+@container(max-width:306px) {
+  .mosaic .emphasis {padding:10px}
+  [data-project="eis-sob"] .flip .emphasis p {letter-spacing:-.068em}
+}

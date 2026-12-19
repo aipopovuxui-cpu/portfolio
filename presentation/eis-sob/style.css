@@ -499,7 +499,7 @@ svg.play,svg.pause{fill:currentColor;stroke:none}
 }
 .chapter:not(.light,.dark):not(:last-child){padding-block-end:var(--case-section-gap)}
 .light{background:var(--steel)}
-.dark,.emphasis{background:#101216;color:white;--muted:#adb3be;--stroke:#44484f}
+.dark{background:#101216;color:white;--muted:#adb3be;--stroke:#44484f}
 .chapter:is(.light,.dark){
   margin-inline:calc(-1 * var(--case-article-inset));
   --copy-space:var(--case-panel-space);
@@ -599,13 +599,9 @@ figcaption{margin-top:22px}
 .scene{grid-row:1/3;position:relative;isolation:isolate;background:radial-gradient(ellipse at 68% 68%,#d1d6dc,#87909c 62%,#414955)}
 .angled{position:absolute;inset:12% 0 0 1%;z-index:-1}
 .angled img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .65s var(--ease)}
-.crop,.emphasis,.outline{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.3em;position:relative;overflow:hidden}
+.crop,.outline{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.3em;position:relative;overflow:hidden}
 .cut{display:block;width:78%;overflow:hidden;position:relative;background:white;box-shadow:0 15px 25px #0002}
 .cut img,.panel span img{position:absolute;max-width:none;width:var(--w);height:auto;top:var(--y);left:var(--x)}
-.emphasis{background:#0e1014;border:1px solid #ffffff30;padding:clamp(16px,2.4cqw,40px);justify-content:flex-end;align-items:flex-start;text-align:left}
-.emphasis p{font-size:calc(clamp(19px,1.9cqw,36px) + 4px);font-weight:400;line-height:1.15;letter-spacing:-.045em;white-space:pre-line}
-.rings{width:34px;height:34px;position:relative;display:block;border:1px solid #8795ae;border-radius:50%}
-.rings::after{position:absolute;content:'';inset:7px;border:1px solid #fff;border-radius:50%}
 .options{gap:0;justify-content:flex-start;margin:0 0 2em var(--stage-description-start)}
 .options button{border:1px solid #bcc3ce;padding:1em 1.65em;font-size:clamp(15px,1.16cqw,22px);letter-spacing:-.021em}
 .options [aria-pressed=true]{background:#121923;border-color:#121923;color:white}
@@ -625,9 +621,6 @@ figcaption{margin-top:22px}
 .wire:before{left:-6px}.wire:after{right:-6px}
 .flip .scene{grid-column:2;background:radial-gradient(ellipse at 70% 56%,#9ea4b0,#242932)}
 .flip .angled{inset:12% -12% 0 0}
-.statusline{display:flex;gap:25px;height:2px;background:#818d9f;align-items:center;margin-bottom:12px}
-.statusline i{width:15px;height:15px;border-radius:50%;outline:1px solid #aebfe0;background:#11151d;box-shadow:0 0 0 3px #11151d}
-.statusline i:first-child{background:#aebfe0}
 #step-5 .scene{background:radial-gradient(ellipse at 60% 48%,#bcc5d4,#4d5665 64%,#1a1d24)}
 #step-5 .angled{inset:0 -4% -4% 2%}
 #step-5 .cut{width:52%}
@@ -678,7 +671,6 @@ figcaption{margin-top:22px}
 .summary h3{font-size:clamp(23px,3.1cqw,40px)}
 @container(max-width:850px){
  .mosaic{aspect-ratio:1.62}
- .emphasis p{font-size:calc(clamp(17px,2.75cqw,22px) + 4px)}
  .options{margin-bottom:18px}
  .case-article .summary h3{margin-bottom:1.2em}
 }
@@ -689,7 +681,6 @@ figcaption{margin-top:22px}
  .scene,.flip .scene{grid-row:1;grid-column:1/-1;aspect-ratio:1.65}
  .mosaic>:not(.scene){aspect-ratio:1.18}
  .angled{inset:15% 0 -12%}
- .emphasis p{font-size:21px}
  .config{padding:5%;grid-template-columns:46% 8% 46%}
  .config > .port:first-child{grid-column:auto}
  .summary{padding:4cqw}
@@ -702,10 +693,6 @@ figcaption{margin-top:22px}
  figcaption{margin-top:12px}
  .mosaic{gap:8px}
  .scene,.flip .scene{aspect-ratio:1.28}
- .rings{width:23px;height:23px}
- .rings::after{inset:4px}
- .statusline{gap:15px}
- .statusline i{width:10px;height:10px}
  .angled{inset:16% 0 0}
  .flip .angled{inset:15% -10% 0 0}
  .mosaic .cut{width:88%}
@@ -993,7 +980,20 @@ figcaption{margin-top:22px}
 .problem-flow[data-arrangement] .problem-flow__copy {display:flex;flex-direction:column;flex:1}
 .problem-flow[data-arrangement] .problem-flow__question {margin-top:auto}
 .problem-flow[data-arrangement] .problem-flow__number {color:#924833}
-.problem-flow[data-arrangement="analysis"] .problem-flow__outcome {background:#dfe3e9}
+.problem-flow[data-arrangement="analysis"] .problem-flow__outcome {
+  background:var(--flow-blue);
+  align-items:center;
+}
+.case-detail .problem-flow[data-arrangement="analysis"] .problem-flow__outcome :is(h3,p) {color:white}
+.case-detail .problem-flow[data-arrangement="analysis"] .problem-flow__outcome p {
+  max-inline-size:21.75em;
+}
+@container problem-flow (max-width:340px) {
+  .case-detail .problem-flow[data-arrangement="analysis"] .problem-flow__outcome p {
+    font-size:clamp(13px,calc((100cqw - 40px) / 18.5),16px);
+    letter-spacing:-.015em;
+  }
+}
 .problem-flow[data-arrangement="journey"] {display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding-right:26px}
 .problem-flow[data-arrangement="journey"] .problem-flow__steps {display:contents}
 .problem-flow[data-arrangement="journey"] :is(.problem-flow__start,.problem-flow__outcome) {width:100%;grid-template-columns:1fr}
@@ -1011,7 +1011,7 @@ figcaption{margin-top:22px}
 }
 @container research (min-width:720px) and (max-width:920px) {
   .problem-flow[data-arrangement] .problem-flow__step{font:400 14px/19px Onest,sans-serif}
-  .problem-flow[data-arrangement="analysis"] .problem-flow__title{min-height:2.32em}
+  .problem-flow[data-arrangement="analysis"] .problem-flow__step .problem-flow__title{min-height:2.32em}
 }
 @container research (max-width:719.99px) {
   .problem-flow[data-arrangement] .problem-flow__start{inline-size:100%}
@@ -1145,19 +1145,5 @@ figcaption{margin-top:22px}
  .mosaic .widget{width:90%;font-size:3cqw}
 }
 @container(max-width:650px){
- .mosaic{grid-template-columns:1fr;grid-template-rows:auto auto auto}
- .mosaic>:not(.scene){grid-column:1/-1;aspect-ratio:1.9;width:100%}
  .mosaic .widget{width:86%;font-size:2.9cqw}
-}
-@container(max-width:525px){
- .mosaic .emphasis p{font-size:calc(clamp(15px,4.3cqw,19px) + 4px)}
-}
-/* Leave room for both lines in the narrower two-column layouts. */
-@container (min-width:650.01px) and (max-width:850px) {
-  .mosaic .emphasis {padding:clamp(10px,calc(7.5cqw - 43px),20px)}
-  .flip .emphasis p {letter-spacing:-.064em}
-}
-@container(max-width:306px) {
-  .mosaic .emphasis {padding:10px}
-  .flip .emphasis p {letter-spacing:-.068em}
 }
