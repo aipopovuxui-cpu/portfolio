@@ -954,7 +954,14 @@ figcaption{margin-top:22px}
 .grid-shots .entire img {object-fit:contain}
 [data-project="heroes"] .case-article .summary dd {font-size:clamp(20px,4.35cqw,65px)}
 [data-project="vtb"] .problem-photo,[data-project="prism"] .problem-photo,[data-project="finance"] .problem-photo {aspect-ratio:auto}
-.interview-photo{width:100%;height:auto;border-radius:0}
+.interview-photo {
+  width:100%;
+  /* Trim the 2070 × 1222 source by 40px above and 20px below. Scale both cuts down on phones. */
+  height:calc(100cqw * 1222 / 2070 - min(60px, 12cqw));
+  object-fit:cover;
+  object-position:50% 66.6667%;
+  border-radius:0;
+}
 @container(max-width:600px){
   [data-project="heroes"] .case-article .summary dd {font-size:clamp(13px,4.6cqw,22px)}
 }
