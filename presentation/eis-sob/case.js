@@ -1,7 +1,7 @@
 import {createProblemFlow} from './problem-flow.js'
 import {project} from './project.js?v=eis-3'
-import {eis} from './story.js'
-import {component,questionIcon} from './components.js'
+import {eis} from './story.js?v=eis-5'
+import {component} from './components.js?v=eis-5'
 
 const $ = q=>document.querySelector(q)
 const id='eis-sob'
@@ -15,10 +15,9 @@ const header=(title,lines)=>`<div class="section-copy"><h2>${escapeText(title)}<
 const shot=(src,alt='')=>({src,alt})
 const media=section=>section.items.flatMap(i=>i.carousel||[i]).filter(i=>i.src&&!i.scheme)
 const copy=section=>section.items.filter(i=>i.text).map(i=>i.text)
-function mosaic(scene,insert,question,flip,icon){
+function mosaic(scene,insert,question,flip){
   return `<div class="mosaic${flip?' flip':''}">${scene}${insert}
-    <div class="emphasis">${icon || (flip?'<div class="statusline" aria-hidden="true"><i></i><i></i><i></i></div>':'<span class="rings" aria-hidden="true"></span>')}
-    <p>${escapeText(question)}</p></div></div>`
+    <div class="emphasis"><p>${escapeText(question)}</p></div></div>`
 }
 function operator(board){
   return `<figure class="shot portrait desk">
@@ -47,10 +46,8 @@ function research(p,story){
     const section=p.sections[sourceIndex]
     return `<section class="research${index===0||index===2?' light':''}" id="research-${sourceIndex}">
       <h2>Этап ${index+1}: ${escapeText(section.title)}</h2>
-      ${sourceIndex===1
-        ?`<div class="interview-body"><figure>${image(story.interviewPhoto,'interview-photo')}</figure>
-          <div>${text(copy(section))}</div></div>`
-        :`<div>${text(copy(section))}</div>`}
+      ${sourceIndex===1?image(story.interviewPhoto,'interview-photo'):''}
+      <div>${text(copy(section))}</div>
       ${sourceIndex===4?'<div data-flow="journey"></div>':''}
     </section>`
   }).join('')
@@ -83,7 +80,7 @@ function securityArt(story,index,images){
   const screen=images.find(i=>i.src.endsWith('/'+String(main).padStart(2,'0')+'.webp'))
   const frame=desktop(screen,index)
   if(index%2===1)return frame
-  return mosaic(frame,component(index),question,index===2,questionIcon(index))
+  return mosaic(frame,component(index),question,index===2)
 }
 function stage(p,story,s,index){
   const kind=index===3||index===5?'dark':''

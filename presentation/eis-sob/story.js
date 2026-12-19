@@ -1,7 +1,7 @@
 // The text and screen details are specific to ЕИС СОБ. The case shell and wires are shared.
 export const eis = {
   lead: '/presentation/assets/img/projects/eis-sob/cover.webp',
-  interviewPhoto: {src:'/presentation/assets/img/projects/eis-sob/cherepovets.png',width:1919,height:1278,alt:'Череповецкий металлургический комбинат «Северстали» на закате'},
+  interviewPhoto: {src:'/presentation/assets/img/projects/eis-sob/interview-severstal.jpg',width:2070,height:1222,alt:'Мужчина в белой каске с планшетом в производственном цехе'},
   result: '/presentation/assets/img/projects/eis-sob/cover.webp',
   task: 'Объединить данные об инциденте, документы и решения в одной карточке. Оператору нужно назначать задачи и следить за сроками, руководителю — видеть загрузку команды и согласовывать результат, аудитору — проверять историю решений.',
   solution: 'от регистрации инцидента до закрытия',
@@ -35,11 +35,11 @@ export const eis = {
   ],
   // One full-resolution interface and a question per chapter.
   shots: [
-    [1, 'Как найти свой портфель и перейти к проверкам?'],
+    [1, 'Как найти свой портфель\nи перейти к проверкам?'],
     [4, 'Кому поручить проверку и какие задачи с ней связаны?'],
-    [7, 'Какие задачи идут параллельно и где возникла задержка?'],
+    [7, 'Какие задачи идут параллельно\nи где возникла задержка?'],
     [9, 'Чьего решения ещё не хватает?'],
-    [13, 'Кто согласует результат проверки?'],
+    [13, 'Кто согласует\nрезультат проверки?'],
     [14, 'Что руководителю и исполнителю нужно увидеть в начале смены?']
   ]
 }
