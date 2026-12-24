@@ -1,0 +1,143 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Folda · Сайт · Демо</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="web.css"><style id="fold-desktop">@media(min-width:981px){@font-face{font-family:Desk;src:url(onest.ttf);font-weight:100 900}
+body.fold-site{background:#101116;color:#efeff5}body.fold-site main>:not(#services){display:none!important}
+#desk{display:grid;grid-template-columns:clamp(207px,17vw,282px) minmax(0,1fr);background:#101116;color:#f5f5fc;font:460 14px/1.35 Desk,Arial,sans-serif;letter-spacing:-.02em;min-height:100vh;--edge:#2b2c34;--muted:#a3a5b3}
+#desk *{min-width:0}#desk button,#desk input,#desk select{display:inline-flex;font:inherit;align-items:center;color:inherit;gap:8px;letter-spacing:inherit;background:transparent;cursor:pointer;line-height:1.28;text-align:left;border:0;padding:0;min-height:34px;border-radius:8px}
+#desk img,#desk svg{flex-shrink:0}#desk button:hover,#desk a:hover{background:#ffffff0b}
+#desk small{display:block;color:var(--muted);font:440 12px/1.4 Desk;letter-spacing:0}
+#desk .logo{display:flex;align-items:center;gap:10px;font:730 26px/1 Desk;letter-spacing:-.06em;height:72px;margin:0 10px 24px}#desk .logo img{width:26px;height:26px;filter:invert(1)}
+#desk aside{background:#18191f;border-right:1px solid var(--edge);display:flex;flex-direction:column;padding:0 clamp(10px,1.3vw,26px) 25px}
+#desk .org,#desk .side,#desk a{display:flex;gap:10px;justify-content:start;padding:9px 10px;min-height:43px;align-items:center;color:#c5c6cf;width:100%;font-size:13px;border-radius:10px}
+#desk .org{border:1px solid #34353d;padding:11px 8px;color:white;margin-bottom:25px}#desk .org i{font:700 19px Desk;width:30px;height:30px;display:grid;place-items:center;background:linear-gradient(130deg,#a488ff,#503cb0);border-radius:8px}
+#desk .side>span:last-child{margin-left:auto;color:var(--muted);font-size:12px}#desk button[aria-pressed=true]{color:#eeeaff;background:#302d40}
+#desk aside h3{margin:31px 10px 10px;padding-top:20px;border-top:1px solid var(--edge);font:550 12px Desk;color:var(--muted);letter-spacing:0}
+#desk .side i,#desk .laneTitle i{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+#desk .avatar{background:var(--t);color:#161420;width:26px;height:26px;font:650 10px Desk;display:inline-grid;place-items:center;border-radius:50%;flex:none}
+#desk .lower{margin-top:auto;padding-top:45px}
+#desk .work{padding:0 clamp(16px,2.4vw,50px) 40px}
+#desk .crumb,#desk .find,#desk .bar,#desk .bar>div,#desk .bottom,#desk .laneTitle,#desk .top{display:flex;align-items:center;gap:10px}
+#desk .crumb{height:72px;border-bottom:1px solid var(--edge);font-size:13px}#desk .crumb>span,#desk .crumb>svg{color:var(--muted)}
+#desk .find{margin:0 16px 0 auto;background:#1e1f26;padding:2px 12px;border-radius:11px;width:clamp(160px,17vw,310px);color:var(--muted)}#desk .find input{width:100%;cursor:text;color:#fff;outline-offset:0}#desk .faces{gap:0}#desk .faces span{margin-left:-6px;border:2px solid #101116;width:32px;height:32px}
+#desk .bar{margin:34px 0 23px;justify-content:space-between}#desk h1{font:580 clamp(30px,2.55vw,52px)/1.13 Desk;margin:0;letter-spacing:-.05em}
+#desk .create{background:#baa5ff;color:#1b1229;padding:12px 17px;font-weight:650;font-size:14px;border-radius:11px}
+#desk .line{margin:0 0 19px;gap:6px;flex-wrap:wrap}#desk .line button,#desk select{padding:9px 12px;font-size:13px;color:#babac7}
+#desk .line>div:first-child{padding:4px;background:#1b1c22;gap:3px;border-radius:11px}
+#desk .line button[aria-pressed=true]{background:#35353f;color:white}#desk select{background:#1c1d23;border:1px solid #31333b}#desk select{width:auto}#desk .reset{flex:none;white-space:nowrap}#desk .line>div{flex-wrap:wrap}#desk .reset:disabled{opacity:.55;cursor:default}
+#lane.columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.1vw,22px)}
+#lane section{background:#191a20;min-height:180px;padding:10px;border:1px solid #24252e;border-radius:16px;margin:0 0 13px;width:auto}
+#desk .laneTitle{height:42px;padding:0 4px 8px;font-size:14px;font-weight:600;gap:8px}
+#desk .laneTitle i{border-radius:50%}#desk .laneTitle span{color:#c1c2ce;background:#303138;padding:2px 7px;font-size:12px;border-radius:9px}
+#desk .solo{justify-content:center;width:30px;margin-left:auto;color:#a6a7b3;flex:none}#desk .solo svg{width:16px}
+#desk article{background:#23242d;border:1px solid #32333d;margin:0 0 11px;padding:11px 14px 9px;border-radius:13px;box-shadow:0 3px 4px #0001}
+#desk article:last-child{margin:0}#desk article:hover{border-color:#686973}
+#desk .top button:first-child{flex:1;justify-content:start}#desk .top i{border-radius:7px;font:520 11px/1.25 Desk;color:var(--t);background:color-mix(in srgb,var(--t) 14%,transparent);padding:5px 8px}#desk .top small{font-size:11px}
+#desk .task{display:block;width:100%;margin:7px 0 13px;white-space:normal;overflow-wrap:anywhere}
+#desk .task img{width:100%;aspect-ratio:2.05;object-fit:cover;border-radius:9px;margin:0 0 14px}
+#desk .task b{font-size:clamp(15px,1.13vw,20px);font-weight:560;letter-spacing:-.025em}
+#desk .task small{margin-top:5px}#desk .bottom{border-top:1px solid #35353f;padding:9px 0 0;color:#b8bac5;font-size:12px;gap:7px}
+#desk .bottom .avatar{margin-right:6px}#desk .bottom .solo{border-radius:50%;background:#34353f;min-height:29px;width:29px;color:white}
+#desk .list section{min-height:0}#desk .list article{display:grid;grid-template-columns:20% 1fr 23%;gap:20px;align-items:center}
+#desk .list .bottom{border:none;padding:0}#desk .list .task{margin:0}#desk .list .task img{display:none}#desk .list img{display:none}#desk .emptytask{width:100%;padding:20px 10px;border:1px dashed #3c3e48;justify-content:center;color:#bbb}
+body.fold-site #services{--ink:white;background:#18191e;color:#efeff5;margin-top:0;border-radius:20px;padding:4vw}body.fold-site #services .sub,body.fold-site #services small,body.fold-site #services .provenance{color:#c5c5ce}
+body.fold-site dialog{color:#23242d;background:#fafafa;max-height:92dvh;overflow:auto}dialog .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}dialog .cols *{min-width:0}dialog input,dialog textarea,dialog select{color:#171717}
+@media(max-width:1210px){#desk .work{padding-inline:13px}#desk aside{padding-inline:9px}#desk .side,#desk .org{font-size:12px;gap:7px}#desk .laneTitle{font-size:12px;gap:5px}#desk .laneTitle .solo{width:20px}#desk .top small{display:none}#desk article{padding:8px}#lane section{padding:7px}#desk .bottom{font-size:11px;gap:4px}}
+}</style></head><body data-key="fold-site" class="web fold-site"><main></main><dialog aria-label="Подробности"></dialog><script src="common.js"></script><script src="web.js"></script><script id="fold-desktop-js">;(()=>{
+Object.assign(iconPaths,{home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',search:'M20 20L16 16M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 0 1 18 10.5',info:'M12 17v-6m0-4v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',chart:'M5 19V11M12 19V4M19 19V8',dots:'M4 12h1m6.5 0h1m6.5 0h1',trophy:'M6 4h12v5a6 6 0 0 1-12 0ZM6 6H2q0 6 5 6m11-6h4q0 6-5 6m-5 3v5m-4 0h8',list:'M8 5h13M3 5h.2M8 12h13M3 12h.2M8 19h13M3 19h.2',play:'M6 4l13 8L6 20z',spark:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 3ZM19 2v6m-3-3h6',eye:'M2 12Q12 -3 22 12Q12 27 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',bin:'M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17',user:'M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0'})
+const desktop=window.matchMedia('(min-width:981px)')
+const boardRoot=document.createElement('div')
+boardRoot.id='desk'
+const names=['Юля М.','Макс К.','Илья С.','Аня Р.'],projects=['Сайт студии','Мобильное приложение','Айдентика']
+const stages=['Запланировано','В работе','На проверке','Готово'],tags=['Дизайн','Аналитика','Текст','Разработка']
+const tones=['#b1a3ff','#81d4f5','#ffbd98','#8ed8ac']
+const stateKey='folda.desk.1'
+let data=[
+ ['Согласовать структуру портфолио',1,0,0,1,25,'','Собрать список кейсов и определить порядок показа на главной.'],
+ ['Подготовить анимацию логотипа',0,0,2,0,26,'chrome','Проверить знак на светлом и тёмном фоне.'],
+ ['Тексты для карточек услуг',3,0,0,2,27],
+ ['Оформить главную страницу',0,1,0,0,22,'svod','Первый экран, галерея проектов и короткая форма заявки.'],
+ ['Собрать прототип оплаты',2,1,1,3,23,'','Сценарии для новой и сохранённой карты.'],
+ ['Проверить отступы в каталоге',3,1,1,0,24],
+ ['Проверить навигацию в приложении',1,2,1,1,21,'','Пять коротких интервью с новыми пользователями.'],
+ ['Обложки для коллекции',3,2,2,0,23,'silk','Собрать серию из трёх обложек.'],
+ ['Согласовать типографику',0,3,2,0,19],
+ ['Сверстать меню',2,3,0,3,20,'','Проверить переходы между страницами.'],
+ ['Фотосъёмка команды',1,3,0,0,21,'work']
+].map(([t,u,s,p,k,d,photo='',note=''],id)=>({num:id+1,t,u,s,p,k,d:new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+d,photo,note}))
+try{data=JSON.parse(localStorage.getItem(stateKey))||data}catch{}
+let person=-1,proj=-1,mode=0,term='',status=-1,drag=-1
+const F=(t,a,cl='',active)=>btn(t,a,cl,active===undefined?'':'aria-pressed="'+active+'"')
+const avatar=i=>'<span class="avatar" style="--t:'+tones[i]+'">'+names[i].split(' ').map(n=>n[0]).join('')+'</span>'
+const date=d=>d?new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Без срока'
+const ico=(name,t,a)=>ib(name,t,a,'solo')
+const count=i=>data.filter(x=>i<0||x.p===i).length
+const select=(arr,v)=>arr.map((t,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+t+'</option>').join('')
+function persist(){try{localStorage.setItem(stateKey,JSON.stringify(data))}catch{}}
+function draw(){
+ const controls=F(I('book',17)+'Доска','view:0','',!mode)+F(I('menu',17)+'Список','view:1','',!!mode)
+ const title=proj<0?'Все проекты':projects[proj]
+ boardRoot.innerHTML=`<aside><div class="logo"><img src="fold.svg" alt="">Folda</div>
+ <div class="org"><i>F</i><div>Forma Studio<small>Рабочее пространство</small></div></div>
+ ${F(I('home',18)+'Все проекты <span>'+data.length+'</span>','project:-1','side',proj<0)}
+ ${F(I('user',18)+'Команда','team','side')}
+ <h3>Проекты</h3>${projects.map((t,i)=>F('<i style="background:'+tones[i]+'"></i>'+t+'<span>'+count(i)+'</span>','project:'+i,'side',i===proj)).join('')}
+ <h3>Участники</h3>${names.map((n,i)=>F(avatar(i)+n+'<span>'+data.filter(x=>x.u===i&&x.s!==3&&(proj<0||x.p===proj)).length+'</span>','member:'+i,'side',i===person)).join('')}
+ <div class="lower"><a href="#services">Внедрение Folda ${I('go',16)}</a>${F(I('tune',17)+'О демоверсии','about','side')}</div></aside>
+ <div class="work"><div class="crumb"><span>Forma Studio</span>${I('chev',16)}${title}<label class="find">${I('search',18)}<input type="search" aria-label="Поиск задач" placeholder="Поиск задач" value="${escapeTxt(term)}"></label>${F(names.map((_,i)=>avatar(i)).join(''),'team','faces')}</div>
+ <div class="bar"><h1>${proj<0?'Доска студии':title}</h1>${F(I('plus',18)+'Новая задача','new','create')}</div>
+ <div class="bar line"><div>${controls}</div><div><select aria-label="Исполнитель" id="member"><option value="-1">Все участники</option>${select(names,person)}</select>
+ <select aria-label="Этап" id="stage"><option value="-1">Все этапы</option>${select(stages,status)}</select>${F('Сбросить','clear','reset')}</div></div>
+ <div id="lane"></div></div>`
+ $('#desk input').oninput=e=>{term=e.target.value;cards()}
+ $('#member').onchange=e=>{person=+e.target.value;draw()}
+ $('#stage').onchange=e=>{status=+e.target.value;draw()}
+ cards()
+}
+function cards(){
+ let match=data.filter(x=>(person<0||person===x.u)&&(proj<0||proj===x.p)&&(status<0||status===x.s)&&[x.t,x.note,names[x.u],projects[x.p],tags[x.k]].join(' ').toLowerCase().includes(term.trim().toLowerCase()))
+ $('#lane').className=mode||status>=0?'list':'columns'
+ $('#lane').innerHTML=stages.map((s,j)=>{
+ if(status!==-1&&status!==j)return ''
+ let arr=match.filter(x=>x.s===j)
+ return `<section data-drop="${j}"><div class="laneTitle"><i style="background:${tones[j]}"></i>${s}<span>${arr.length}</span>${ico('plus','Добавить в «'+s+'»','new:'+j)}</div>`+(arr.map(x=>{
+ const i=data.indexOf(x)
+ return `<article draggable="true" data-index="${i}"><div class="top">${F('<i style="--t:'+tones[x.k]+'">'+tags[x.k]+'</i><small>FS–'+String(x.num||i+1).padStart(2,'0')+'</small>','edit:'+i)}${ico('edit','Изменить задачу','edit:'+i)}</div>
+ ${F((x.photo?img(x.photo):'')+'<b>'+escapeTxt(x.t)+'</b><small>'+projects[x.p]+'</small>','edit:'+i,'task')}
+ <div class="bottom">${avatar(x.u)}${I('cal',15)}${date(x.d)}${ico(x.s===3?'left':'right',x.s===3?'Вернуть в работу':'Переместить в «'+stages[x.s+1]+'»','advance:'+i)}</div></article>`
+ }).join('')||F('Нет задач · Добавить','new:'+j,'emptytask'))+'</section>'
+ }).join('')
+ $('#desk .reset').disabled=!(term||person>=0||status>=0||proj>=0)
+}
+function change(i,s){
+ let task=data[i]||{t:'',u:Math.max(person,0),p:Math.max(proj,0),k:0,s:s??Math.max(status,0),d:'',photo:'',note:''}
+ modal(`<h2>${i===-1?'Новая задача':'Изменить задачу'}</h2><form>
+ <label>Название<input name="t" value="${escapeTxt(task.t)}" required pattern=".*\\S.*" maxlength="70" placeholder="Например, собрать прототип"></label>
+ <div class="cols">${[['Проект','p',projects],['Этап','s',stages],['Исполнитель','u',names],['Направление','k',tags]].map(([label,n,opts])=>'<label>'+label+'<select name="'+n+'">'+select(opts,task[n])+'</select></label>').join('')}</div>
+ <label>Срок<input type="date" name="d" value="${task.d}"></label>
+ <label>Детали<textarea rows="2" name="note" maxlength="700">${escapeTxt(task.note)}</textarea></label>
+ <button class="action">Сохранить</button></form>`)
+ $('dialog form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);for(let n of ['p','s','u','k'])task[n]=+f.get(n);for(let n of ['t','d','note'])task[n]=f.get(n).trim()
+ if(i===-1){task.num=data.length+1;data.unshift(task)}
+ if(proj!==task.p)proj=-1
+ person=status=-1;term='';persist();dlg.close();draw()}
+ $('dialog form input').focus()
+}
+function shift(i,j){data[i].s=j;persist();cards()}
+boardRoot.addEventListener('dragstart',e=>{drag=+e.target.closest('article').dataset.index;e.dataTransfer.setData('text/plain',String(drag))})
+boardRoot.addEventListener('dragover',e=>{if(drag>=0&&e.target.closest('[data-drop]'))e.preventDefault()})
+boardRoot.addEventListener('drop',e=>{let col=e.target.closest('[data-drop]');if(drag>=0&&col){e.preventDefault();shift(drag,+col.dataset.drop)}drag=-1})
+boardRoot.addEventListener('dragend',()=>drag=-1)
+boardRoot.onclick=e=>{
+ let el=e.target.closest('[data-do]');if(!el)return;e.stopPropagation()
+ let [key,v]=el.dataset.do.split(':'),i=+v
+ if(key==='new'||key==='edit')return change(key==='new'?-1:i,v===undefined?undefined:i)
+ if(key==='advance')return shift(i,data[i].s===3?1:data[i].s+1)
+ if(key==='view')mode=i
+ if(key==='clear'||key==='project'){proj=key==='clear'?-1:i;term='';person=status=-1}
+ if(key==='member')person=person===i?-1:i
+ if(key==='team')return modal('<h2>Команда</h2>'+rows(names.map((n,i)=>[n,'В работе и на проверке · '+data.filter(x=>x.u===i&&[1,2].includes(x.s)).length])))
+ if(key==='about')return modal('<h2>Folda</h2><p>Перетаскивайте карточки между колонками или используйте стрелки. Откройте задачу, чтобы изменить срок, описание или исполнителя.</p><p>Изменения хранятся в этом браузере. Команда и проекты вымышлены.</p>')
+ draw()
+}
+function mount(){if(dlg.open)dlg.close();if(desktop.matches){document.body.prepend(boardRoot);draw()}else boardRoot.remove()}
+desktop.addEventListener('change',mount);mount()
+})()
+</script></body></html>
