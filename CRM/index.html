@@ -1,30 +1,16 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src http://127.0.0.1:4321; connect-src http://127.0.0.1:4321; base-uri 'none'; form-action 'none'">
-  <title>Мой офис · Popov CRM</title>
-  <link rel="icon" href="ip-holo.svg">
-  <link rel="stylesheet" href="portal.css?v=2">
-  <script defer src="portal.js?v=2"></script>
-</head>
-<body>
-  <main>
-    <section>
-      <a class="brand" href="/" aria-label="На сайт Игоря Попова"><img src="ip-holo.svg" width="38" height="38" alt="IP">Popov <span>CRM</span></a>
-      <div>
-        <h1>Мой офис</h1>
-        <p id="message" role="status" aria-live="polite">Подключаемся к офису…</p>
-        <button id="submit" type="button" hidden>Повторить подключение</button>
-        <a id="direct" href="http://127.0.0.1:4321/#office">Открыть на этом компьютере ↗</a>
-      </div>
-      <div class="note">Рабочие данные хранятся на компьютере, где запущен Popov Office.</div>
-    </section>
-    <img class="scene" src="suite.png" alt="">
-  </main>
-  <iframe hidden title="Мой офис" allow="microphone http://127.0.0.1:4321; clipboard-write http://127.0.0.1:4321; fullscreen http://127.0.0.1:4321; local-network-access http://127.0.0.1:4321; loopback-network http://127.0.0.1:4321"></iframe>
-</body>
-</html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Мой офис · Popov CRM</title>
+<link rel="icon" href="./ip-holo.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./xui.css">
+<script type="module" src="./portal.js?v=3"></script>
+</head><body>
+<div id="app"><p role="status">Открываем офис…</p><noscript>Для просмотра включите JavaScript.</noscript></div>
+<dialog></dialog><div role="status" id="toast" hidden></div>
+</body></html>
