@@ -28,7 +28,6 @@
   --about-content-gap: 60px;
   --about-kicker-gap: clamp(24px, 2.9vw, 56px);
   --about-ink-ease: cubic-bezier(.36, .12, .48, .96);
-  --about-studio-bottom-crop: 60px;
   --about-contact-hover: color-mix(in srgb, var(--white) 93%, var(--ink));
   --about-patent-width: 1034px;
   --about-patent-inset: clamp(20px, 3.125vw, 60px);
@@ -242,9 +241,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3664 / 2074;
-  object-fit: contain;
-  margin-block-end: calc(-1 * var(--about-studio-bottom-crop));
 }
 
 .about-metrics {
