@@ -1,8 +1,8 @@
-import {team,today,shift,labels,stages,phases,paid,balance,caseURL} from './team.js'
+import {team,today,shift,labels,stages,phases,paid,balance,caseURL} from './team.js?v=4'
 
 import {icons} from './icons.js'
 const $=q=>document.querySelector(q),app=$('#app'),modal=$('dialog')
-import {byId,departments,sections,day,descriptions,logFor,stats,recommend} from './insights.js'
+import {byId,departments,sections,day,descriptions,logFor,stats,recommend} from './insights.js?v=4'
 
 let floor=sections[0],unit='',compact=false,chosen=today(),month=chosen.slice(0,7),dep='',q='',group='',mode='recent',sceneList=false,reportFilter=''
 const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
@@ -548,6 +548,7 @@ async function click(cmd){
   floor=team.find(m=>m.dept===unit).section
   return click('officeHome')
  }
+ if(a==='signout')return signOut()
  if(a==='access')return access()
  if(a==='aboutSnapshot')return info()
  if(a==='account')return setAccountOpen($('#account-panel').hidden)
@@ -617,7 +618,9 @@ document.addEventListener('keydown',e=>{
 })
 
 modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()})
+
 // Shared presentation components are included by tools/office-view.mjs.
+import {snapshot,signOut} from './gate.js'
 const nav={cabinet:['Мой кабинет','Armchair'],office:['Мой офис','LayoutGrid'],dashboard:['Статистика','ChartNoAxesCombined'],tasks:['Все задачи','CircleCheckBig'],calendar:['Календарь','CalendarDays'],agents:['Команда','UsersRound'],designers:['Дизайнеры','Palette']}
 const privateNav={projects:['Проекты','FolderKanban'],clients:['Клиенты','ContactRound'],payments:['Финансы','Wallet']}
 let db,summary,ownerView=false,menuItems=[],local=false,slim=false,connected=true,context=null,timer,editRev,tab='office',filter=''
@@ -626,7 +629,7 @@ const stamp=()=>new Date(db.timestamp).toLocaleString('ru-RU',{day:'numeric',mon
 const connectionText=()=>'Просмотр · данные на '+stamp()
 const accessLabel=()=>ownerView?'Закрыть личные данные':'Личный доступ'
 function logoutControl(){
- return btn('access',I('UsersRound',17)+accessLabel())+btn('aboutSnapshot',I('CalendarDays',17)+'Обновлено '+h(stamp()))
+ return btn('access',I('UsersRound',17)+accessLabel())+btn('aboutSnapshot',I('CalendarDays',17)+'Обновлено '+h(stamp()))+btn('signout','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Выйти')
 }
 function memberInfo(m){
  const head=byId(m.manager),qa=byId(m.tester)
@@ -675,9 +678,7 @@ async function openKey(value){
  if(!/^[a-zA-Z0-9_-]{43}$/.test(token))throw Error('key')
  const raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
- const response=await fetch('./records.bin',{cache:'no-store',credentials:'omit',redirect:'error'})
- if(!response.ok)throw Error('data')
- const encrypted=new Uint8Array(await response.arrayBuffer())
+ const encrypted=Uint8Array.from(atob(snapshot.records),c=>c.charCodeAt(0))
  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.slice(0,12)},key,encrypted.slice(12))
  switchView(JSON.parse(new TextDecoder().decode(data)),true)
 }
@@ -698,11 +699,9 @@ window.addEventListener('hashchange',()=>{if(db){modal.close();click('go:'+start
 window.addEventListener('pagehide',()=>{if(ownerView)switchView(summary,false)})
 async function init(){
  if(window.top!==window)return
- let token=location.hash.match(/^#open=([a-zA-Z0-9_-]{43})$/)?.[1]
- if(location.hash.startsWith('#open='))history.replaceState(null,'','#office')
- const r=await fetch('./summary.json',{cache:'no-store',credentials:'omit',redirect:'error'})
- if(!r.ok)throw Error('summary')
- summary=await r.json()
+ let token=snapshot.token
+ snapshot.token=null
+ summary=snapshot.summary
  switchView(summary,false)
  if(token){
    try{await openKey(token)}catch{toast('Личные данные недоступны. Откройте ключ через меню профиля.')}

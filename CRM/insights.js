@@ -1,4 +1,4 @@
-import {team,today,shift} from './team.js'
+import {team,today,shift} from './team.js?v=4'
 export const byId=id=>team.find(x=>x.id===id)
 export const departments=[...new Set(team.map(x=>x.dept))]
 export const sections=[...new Set(team.map(x=>x.section))]

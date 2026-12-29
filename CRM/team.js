@@ -1,5 +1,5 @@
-import {staff as team} from './staff.js'
-export {team}
+import {snapshot} from './gate.js'
+export const team=snapshot.staff
 export const stages=['Потенциальный','Написал','Переговоры','Клиент','Архив']
 export const phases=['Идея','Предложение','В работе','Сдан','Архив']
 export const labels={draft:'Запланировано',running:'В работе',review:'На проверке',done:'Принято',error:'Нужен повтор',cancel:'Отменено'}
