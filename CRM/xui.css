@@ -624,3 +624,39 @@ dialog.talk[open]>h2{position:static;margin:0;padding:0 0 14px;font-size:23px}
 .answer code{font-size:.92em;white-space:pre-wrap}
 @media(max-width:600px){.report-scroll td,.report-scroll th{padding:7px 8px}.report-scroll table{font-size:12px}}
 
+dialog .chat-owner{display:flex;align-items:center;gap:12px;margin:0;color:var(--muted)}
+.chat-owner select{min-width:0;flex:1;margin:0}
+@media(min-width:601px){.topbar .office-talk{width:auto;padding-inline:12px}.topbar .office-talk span{display:inline}}
+@media(max-width:600px){.topbar .office-talk{width:auto;padding-inline:8px}.topbar .office-talk span{display:inline}.topbar .office-talk svg{display:none}}
+
+/* Real sound levels and elapsed time, without a decorative animation. */
+.speech[data-capture]{gap:8px}
+.speech[data-capture] .filelink{display:none}
+.speech .capture{flex:1 0 100%;min-width:0}
+.record-bar{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.record-bar b{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--busy)}
+[data-capture=listening] .record-bar b{color:var(--critical)}
+[data-capture=listening] .record-bar b::before,.speech .listening i{content:'';width:8px;height:8px;background:currentColor;border-radius:50%}
+.speech .listening i{border-radius:2px;width:10px;height:10px}
+.speech .listening{color:var(--critical);border-color:var(--critical)}
+.levels{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;height:28px;gap:2px;overflow:hidden}
+.levels i{width:4px;flex-shrink:1;height:3px;background:var(--focus);border-radius:4px}
+.speech:not([data-capture=listening]) .levels{opacity:.45}
+.speech:has(.capture) small{color:var(--busy);line-height:1.45}
+dialog .spoken-text,#say textarea{min-height:84px;max-height:180px;margin:0;width:100%;resize:vertical;line-height:1.45}
+#officeChat:has([data-capture]) textarea{border-color:var(--focus);background:var(--surface);box-shadow:0 0 0 3px var(--tint)}
+#officeChat .speech[data-capture] button{min-height:40px}
+@media(max-width:480px){#officeChat .speech[data-capture]{gap:6px}#officeChat .speech[data-capture] button{gap:5px;font-size:12px;padding:8px}#officeChat .speech[data-capture] button.primary svg{display:none}.record-bar{gap:8px;padding:7px 9px}}
+@media(max-height:600px){dialog.drawer.talk[open]{gap:6px;padding-block:8px}dialog.talk[open]>h2{font-size:17px;padding-bottom:4px}#officeChat{padding-top:6px}#officeChat textarea{min-height:52px}dialog.talk:has([data-capture]) :is(.chat-switch,.chat-owner){display:none}}
+
+@media(max-width:480px){
+ .page-office .topbar .today,.page-cabinet .topbar .today{display:none}
+ .page-office .topbar .page-heading h1{font-size:clamp(14px,4.4vw,18px)}
+ .topbar .actions .office-talk{padding-inline:7px;min-height:34px}
+ .answer .report-wide,.report-wide tbody,.report-wide tbody tr{display:block;width:100%}
+ .report-wide thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .report-wide tbody tr{padding:6px 10px;border-bottom:1px solid var(--line)}
+ .report-wide tbody tr> :is(th,td){display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;border:0;padding:4px 0;width:100%;text-align:right;white-space:normal;overflow-wrap:anywhere}
+ .report-wide tbody tr> :is(th,td)::before{content:attr(data-column);max-width:53%;color:var(--busy);font-weight:500;flex-shrink:0;text-align:left}
+}
+

@@ -48,3 +48,12 @@ input::placeholder{color:#777781;font-size:14px}
 @media(max-height:660px){section{min-height:0;gap:20px;padding-block:16px}body{padding:8px}.scene{display:none}main{display:block;max-width:460px}h1{font-size:26px;margin-bottom:20px}}
 
 main,section,form{min-width:0}.save input{flex-shrink:0}body:has(#app[hidden]) dialog{display:none}
+
+#live-office{position:fixed;inset:0;width:100vw;height:100dvh;border:0;background:var(--bg)}
+body:has(#live-office:not([hidden])){padding:0;overflow:hidden}
+#workspace-state{color:var(--muted);max-width:42ch;line-height:1.55}
+#options,#workspace-connect{display:grid;gap:12px}
+#workspace-connect button,#workspace-connect a{width:100%;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 14px;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+#workspace-connect #retry{background:var(--solid);color:white}
+#workspace-connect #leave{border:none;background:none;color:var(--muted)}
+

@@ -49,6 +49,65 @@ async function unlock(bytes,user,pass){
  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(16,28)},key,bytes.subarray(28))
  return JSON.parse(new TextDecoder().decode(clear))
 }
+const main=form.closest('main'),link=byId('workspace-connect'),note=byId('workspace-state')
+const host='http://127.0.0.1:4321'
+let frame,attempt=0,limit
+function offline(){
+ attempt++;clearTimeout(limit)
+ frame?.remove();frame=null
+ main.hidden=false
+ link.hidden=false
+ byId('options').hidden=false
+ note.textContent='Не удалось подключиться к рабочему компьютеру. Если браузер запросит доступ к локальной сети, разрешите его для этого сайта. На другом компьютере доступен просмотр сохранённой версии.'
+ byId('retry').focus()
+}
+async function connect(){
+ const seq=++attempt
+ form.hidden=true;link.hidden=false;byId('options').hidden=true
+ note.textContent='Подключаю рабочий офис. Если браузер спросит, разрешите доступ к локальной сети.'
+ try{
+  const r=await fetch(host+'/api/portal',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'open'}),signal:AbortSignal.timeout(22000)})
+  if(seq!==attempt)return
+  if(!r.ok)throw Error('offline')
+  const {ticket}=await r.json()
+  if(!/^[a-f0-9]{64}$/.test(ticket)||seq!==attempt)throw Error('ticket')
+  frame=document.createElement('iframe')
+  frame.hidden=true;frame.title='Рабочая CRM';frame.id='live-office'
+  frame.referrerPolicy='no-referrer'
+  frame.allow='microphone '+host+'; clipboard-write '+host+'; fullscreen '+host+'; local-network-access '+host+'; loopback-network '+host
+  const route=/^#(?:chat(?:\/[a-z0-9_-]+)?|office|tasks|projects|cabinet|agents|dashboard|tower|calendar|leads|payments|knowledge|orders|clients|designers|ideas|art)$/i.test(location.hash)?location.hash:'#office'
+  frame.src=host+'/portal/'+ticket+route
+  document.body.append(frame)
+  limit=setTimeout(offline,14000)
+ }catch{if(seq===attempt)offline()}
+}
+window.addEventListener('message',e=>{
+ if(!frame||e.origin!==host||e.source!==frame.contentWindow)return
+ if(e.data==='popov:logout'){signOut();return}
+ if(e.data!=='popov:ready'||!frame.hidden)return
+ clearTimeout(limit)
+ main.hidden=true
+ document.title='Мой офис · Popov CRM'
+ frame.hidden=false
+ frame.focus()
+ snapshot=undefined
+})
+if(link){
+ byId('retry').onclick=connect
+ byId('leave').onclick=signOut
+ byId('preview').onclick=async()=>{
+  if(!snapshot)return
+  byId('options').hidden=true
+  try{
+   const sheets=await Promise.all(['style.css','xui.css'].map(style))
+   link.hidden=true;main.remove();byId('welcome').remove()
+   for(const sheet of sheets)sheet.media='all'
+   byId('app').hidden=false
+   document.title='Просмотр · Popov CRM'
+   await import('./portal.js?v=6')
+  }catch{signOut()}
+ }
+}
 form.onsubmit=async event=>{
  event.preventDefault()
  if(submit.disabled||window.top!==window)return
@@ -63,7 +122,6 @@ form.onsubmit=async event=>{
   if(!response.ok)throw Error('load')
   const data=await unlock(new Uint8Array(await response.arrayBuffer()),user,pass)
   if(!data.summary||!Array.isArray(data.staff)||!data.records)throw Error('snapshot')
-  const sheets=await Promise.all(['style.css','xui.css'].map(style))
   try{
    if(remember.checked)localStorage.setItem(loginKey,user.trim())
    else localStorage.removeItem(loginKey)
@@ -71,12 +129,8 @@ form.onsubmit=async event=>{
   snapshot={...data,token}
   token=null
   password.value=''
-  form.closest('main').remove()
-  byId('welcome').remove()
-  for(const sheet of sheets)sheet.media='all'
-  byId('app').hidden=false
-  document.title='Мой офис · Popov CRM'
-  await import('./portal.js?v=4')
+  if(!link){location.reload();return}
+  await connect()
  }catch(error){
   if(snapshot){signOut();return}
   password.value=''

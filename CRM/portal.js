@@ -1,8 +1,8 @@
-import {team,today,shift,labels,stages,phases,paid,balance,caseURL} from './team.js?v=4'
+import {team,today,shift,labels,stages,phases,paid,balance,caseURL} from './team.js?v=6'
 
 import {icons} from './icons.js'
 const $=q=>document.querySelector(q),app=$('#app'),modal=$('dialog')
-import {byId,departments,sections,day,descriptions,logFor,stats,recommend} from './insights.js?v=4'
+import {byId,departments,sections,day,descriptions,logFor,stats,recommend} from './insights.js?v=6'
 
 let floor=sections[0],unit='',compact=false,chosen=today(),month=chosen.slice(0,7),dep='',q='',group='',mode='recent',sceneList=false,reportFilter=''
 const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
@@ -190,9 +190,9 @@ function rich(text,compact=true){
      const num=align.map((a,n)=>a.endsWith(':')||rows.length>0&&rows.every(r=>/^[+\d−~≈–—-][\d\s,.:₽%€$–—−\-+]*$/.test(r[n])))
      const row=(values,head=false)=>'<tr>'+values.map((v,n)=>{
       const tag=head?'th scope="col"':n===0?'th scope="row"':'td'
-      return '<'+tag+' class="'+(num[n]?'num ':'')+(head?'':shade(v))+'">'+inline(v)+'</'+tag.split(' ')[0]+'>'
+      return '<'+tag+(head?'':' data-column="'+h(names[n].replaceAll('**',''))+'"')+' class="'+(num[n]?'num ':'')+(head?'':shade(v))+'">'+inline(v)+'</'+tag.split(' ')[0]+'>'
      }).join('')+'</tr>'
-     out+='<div class="report-scroll" tabindex="0" role="region" aria-label="'+h(caption)+'"><table><thead>'+row(names,true)+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody></table></div>'
+     out+='<div class="report-scroll" tabindex="0" role="region" aria-label="'+h(caption)+'"><table class="'+(names.length>=5?'report-wide':'')+'"><thead>'+row(names,true)+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody></table></div>'
      continue
     }
    }
@@ -693,7 +693,7 @@ document.addEventListener('keydown',e=>{
 
 modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()})
 // Shared presentation components are included by tools/office-view.mjs.
-import {snapshot,signOut} from './gate.js'
+import {snapshot,signOut} from './gate.js?v=6'
 const nav={cabinet:['Мой кабинет','Armchair'],office:['Мой офис','LayoutGrid'],dashboard:['Статистика','ChartNoAxesCombined'],tasks:['Все задачи','CircleCheckBig'],calendar:['Календарь','CalendarDays'],agents:['Команда','UsersRound'],designers:['Дизайнеры','Palette']}
 const privateNav={projects:['Проекты','FolderKanban'],clients:['Клиенты','ContactRound'],payments:['Финансы','Wallet']}
 let db,summary,ownerView=false,menuItems=[],local=false,slim=false,connected=true,context=null,timer,editRev,tab='office',filter=''

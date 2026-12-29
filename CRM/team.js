@@ -1,4 +1,4 @@
-import {snapshot} from './gate.js'
+import {snapshot} from './gate.js?v=6'
 export const team=snapshot.staff
 export const stages=['Потенциальный','Написал','Переговоры','Клиент','Архив']
 export const phases=['Идея','Предложение','В работе','Сдан','Архив']
