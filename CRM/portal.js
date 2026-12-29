@@ -15,7 +15,7 @@ const badge=(m)=>'<span class="avatar av'+(team.indexOf(m)%6)+'">'+h(m?.name.sli
 const memberLine=m=>btn('member:'+m.id,badge(m)+'<span><b>'+h(m.name)+' · '+h(m.role)+'</b><small>'+h(m.dept)+(m.id===m.manager?' · руководитель':'')+'</small></span>'+status(m)+I('ChevronRight',15),'row')
 function memberState(m){
  const tasks=working(),items=tasks.filter(t=>t.owner===m.id)
- if(tasks.some(t=>t.status==='running'&&(t.gate?t.gate.reviewers[t.gate.steps.length]:t.owner)===m.id))return 'running'
+ if(tasks.some(t=>t.status==='running'&&(t.flow?.stage==='research'?t.flow.parts.some(p=>p.active&&p.id===m.id):(t.gate?t.gate.reviewers[t.gate.steps.length]:t.owner)===m.id)))return 'running'
  if(items.some(t=>t.status==='review'||(t.status==='running'&&t.gate)))return 'review'
  if(items.some(t=>t.status==='error'))return 'error'
  if(items.some(t=>t.status==='done'&&day(t.completed)===today()))return 'delivered'
@@ -103,7 +103,7 @@ function office(){
  const bar='<div class="floorbar">'+controls+'<div class="actions">'+deptSelect+smallIcon('view',sceneList?'LayoutGrid':'List',sceneList?'Показать офис':'Список сотрудников')+smallIcon('wide',compact?'Minimize2':'Maximize2',compact?'Вернуть меню':'Развернуть офис')+'</div></div>'
  return '<div class="roomWrap '+(sceneList?'list':'')+'">'+bar+
  (sceneList?'<article class="directory">'+deputyRow()+people.map(memberLine).join('')+'</article>':'<div class="scene '+(single?'suite':'')+'"><span class="office-aquarium" role="img" aria-label="Аквариум с золотой рыбкой"></span><span class="sill-cat" role="img" aria-label="Кеша · Талисман"></span><span class="cat-caption" aria-hidden="true"><b>Кеша</b></span>'+deputySeat+bench+'</div><div class="smallRoster">'+deputyRow()+people.map(memberLine).join('')+'</div>')+'</div>'+
- '<div class="offNote"><span>'+I('UsersRound',15)+people.length+' из '+team.length+' сотрудников</span><span>'+I('Activity',15)+'Работают '+people.filter(m=>current.some(t=>t.owner===m.id&&t.status==='running')).length+'</span>'+btn('go:agents','Вся команда '+I('ArrowUpRight',14))+'</div>'+
+ '<div class="offNote"><span>'+I('UsersRound',15)+people.length+' из '+team.length+' сотрудников</span><span>'+I('Activity',15)+'Работают '+people.filter(m=>memberState(m)==='running').length+'</span>'+btn('go:agents','Вся команда '+I('ArrowUpRight',14))+'</div>'+
  '<div class="two"><article><h2>Задачи отдела'+btn('go:tasks','Все задачи '+I('ArrowUpRight',15))+'</h2>'+(current.slice(0,6).map(taskRow).join('')||empty('Нет активных поручений.'))+'</article><article><h2>План на сегодня'+btn('go:calendar','Календарь '+I('CalendarDays',16))+'</h2>'+planRows(due.slice(0,4))+(due.length>4?btn('plan','Ещё '+(due.length-4),'more'):'')+'</article></div>'
 }
 function directory(){
@@ -149,6 +149,80 @@ function reports(){
  '<div class="reportMid"><article><h2>Выполнено по дням'+count(view.accepted.length)+'</h2><small>Дата последней приёмки · '+monthName(month)+'</small><div class="histogram">'+chart+'</div></article><article><h2>Итоги месяца</h2>'+distribution.map(([k,n],i)=>'<div class="bar"><span>'+k+'<b>'+n+'</b></span><div><div style="width:'+100*n/(view.accepted.length||1)+'%"></div></div></div>').join('')+'<small>Для оценки сроков учитываются задачи с датой.</small></article></div>'+
  '<article class="load"><h2>Загрузка отделов</h2><div class="deptrow"><span>Отдел и руководитель</span><span>Открыто</span><span>В работе</span><span>Проверка</span><span>За месяц</span></div>'+
  groups.map(g=>btn('dep:'+g.name,'<span>'+g.name+'<small>'+(team.find(x=>x.dept===g.name&&x.manager===x.id)?.name||'Я')+'</small></span>'+[g.open,g.active,g.review,g.done].map(a=>'<span>'+a.length+'</span>').join(''),'deptrow')).join('')+'<small>Открытые, активные и ожидающие проверки задачи показаны на текущий момент. Последняя колонка — принято за выбранный месяц. Демо исключены.</small></article>'
+}
+
+function rich(text,compact=true){
+ const pics={kurli:'/work/kurli/jump.jpg',box:'/work/kurli/tray.jpg',race:'/work/kurli/race.jpg',yellow:'/work/art/Yellow.png',freight:'/work/freight/Cover-1.jpg'}
+ function inline(s){
+  const basic=x=>h(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')
+  const tokens=/\[\[image:(kurli|box|race|yellow|freight)\]\]|\[([^\]\n]+)\]\((https?:\/\/[^\s)<>"]+)\)/g
+  let out='',from=0
+  for(const a of s.matchAll(tokens)){
+   out+=basic(s.slice(from,a.index))
+   out+=a[1]?aLink(pics[a[1]],'<img class="illustration" src="'+pics[a[1]]+'" alt="Иллюстрация к ответу">'):aLink(a[3],basic(a[2]))
+   from=a.index+a[0].length
+  }
+  return out+basic(s.slice(from))
+ }
+ const cells=s=>s.trim().replace(/^\||(?<!\\)\|$/g,'').split(/(?<!\\)\|/).map(x=>x.trim().replaceAll('\\|','|'))
+ const shade=s=>/отказ|блокир|отмен|ошиб|не подтверж|убыток|не провер|риск|^минус|^[−-]\d/i.test(s)?'risk':/гипотез|предвар|оценк|проверить|требует|огранич|ожидан/i.test(s)?'estimate':/^(готов[оы]?|выполнен[оы]?|проверено|подтверждено|принято|итого|получено|да)(?:[.\s]|$)/i.test(s)?'positive':''
+ const heading=s=>s.replace(/^#{1,6}\s+/,'').replace(/^\d+[.)]\s*/,'').replaceAll('**','')
+ function block(lines){
+  let out='',caption='Данные отчёта'
+  for(let i=0;i<lines.length;i++){
+   const line=lines[i].trim()
+   if(!line)continue
+   if(line.startsWith('```')){
+    const code=[]
+    while(++i<lines.length&&!lines[i].trim().startsWith('```'))code.push(lines[i])
+    out+='<pre>'+h(code.join('\n'))+'</pre>';continue
+   }
+   if(/^#{1,6} /.test(line)){
+    caption=heading(line)
+    out+='<h3>'+inline(line.replace(/^#+\s+/,''))+'</h3>';continue
+   }
+   if(line.includes('|')&&lines[i+1]?.includes('|')){
+    const names=cells(line),align=cells(lines[i+1])
+    if(names.length>1&&names.length===align.length&&align.every(x=>/^:?-{2,}:?$/.test(x))){
+     const rows=[]
+     i++
+     while(lines[i+1]?.includes('|')&&cells(lines[i+1]).length===names.length)rows.push(cells(lines[++i]))
+     const num=align.map((a,n)=>a.endsWith(':')||rows.length>0&&rows.every(r=>/^[+\d−~≈–—-][\d\s,.:₽%€$–—−\-+]*$/.test(r[n])))
+     const row=(values,head=false)=>'<tr>'+values.map((v,n)=>{
+      const tag=head?'th scope="col"':n===0?'th scope="row"':'td'
+      return '<'+tag+' class="'+(num[n]?'num ':'')+(head?'':shade(v))+'">'+inline(v)+'</'+tag.split(' ')[0]+'>'
+     }).join('')+'</tr>'
+     out+='<div class="report-scroll" tabindex="0" role="region" aria-label="'+h(caption)+'"><table><thead>'+row(names,true)+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody></table></div>'
+     continue
+    }
+   }
+   if(/^[-*•] /.test(line)){
+    const list=[line]
+    while(/^\s*[-*•] /.test(lines[i+1]))list.push(lines[++i].trim())
+    out+='<ul>'+list.map(x=>'<li>'+inline(x.slice(2))+'</li>').join('')+'</ul>';continue
+   }
+   const tone=/^\**(?:Статус|Важно|Риск|Ограничени|Итог|Вывод|Рекоменд|Следующий шаг)/i.test(line)?shade(line)||'key':''
+   out+='<p class="'+tone+'">'+inline(line)+'</p>'
+  }
+  return out
+ }
+ const lines=String(text||'').replaceAll('\r','').split('\n')
+ let groups=[[]],fenced=false
+ for(const s of lines){
+  if(s.trim().startsWith('```'))fenced=!fenced
+  if(!fenced&&/^## /.test(s))groups.push([])
+  groups.at(-1).push(s)
+ }
+ if(!compact||text.length<2600||groups.length<3)return block(lines)
+ const intro=groups.shift()
+ const primary=groups.filter(g=>/^(приоритет|вывод|итог|кратко|рекомендац|резюме|следующий шаг)/i.test(heading(g[0])))
+ const sections=groups.filter(g=>!primary.includes(g))
+ const firstTable=sections.find(g=>g.some(x=>/^\s*\|?[-: ]+\|[-: |]+$/.test(x)))
+ const lead=intro.filter(x=>x.trim()).slice(0,2)
+ const rest=intro.slice(intro.indexOf(lead.at(-1))+1)
+ return block(lead)+primary.map(g=>'<div class="report-lead">'+block(g)+'</div>').join('')+
+ (rest.some(x=>x.trim())?'<details><summary>Условия и допущения</summary>'+block(rest)+'</details>':'')+
+ sections.map(g=>'<details class="report-part"'+(g===firstTable?' open':'')+'><summary>'+inline(g[0].slice(3))+'</summary>'+block(g.slice(1))+'</details>').join('')
 }
 
 function lookup(s){
@@ -492,7 +566,7 @@ const names=menuItems.map(([k,[t,ic]])=>(sectionsNav[k]?'<small class="cap">'+se
  const heading='<div class="page-heading">'+(inCabinet?smallIcon('officeHome','ArrowLeft','К сотрудникам офиса','back-tower'):inOffice?smallIcon('go:tower','ArrowLeft','Вернуться к Popov Tower','back-tower'):'')+'<h1 tabindex="-1">'+nav[tab][0]+'</h1></div>'
  const quick='<div class="office-search" role="search"><button type="button" class="square" aria-label="Поиск в офисе" aria-expanded="false" aria-controls="found" aria-keyshortcuts="Control+k Meta+k" data-do="lookup">'+I('Search',17)+'</button><input id="query" type="search" autocomplete="off" disabled enterkeyhint="search" aria-label="Поиск" aria-controls="found" placeholder="Поиск в офисе">'+lookup('')+'</div>'
  const dateButton=btn('go:calendar',I('CalendarDays',16)+'<span>'+h(d)+'</span>','light today')
- const bar='<div class="topbar">'+(inOffice||inCabinet?heading:'')+'<div class="actions">'+(inOffice||inCabinet?dateButton:'')+quick+smallIcon('plan','Bell','План на сегодня')+accountMenu()+'</div></div>'
+ const bar='<div class="topbar">'+(inOffice||inCabinet?heading:'')+'<div class="actions">'+(inOffice||inCabinet?dateButton:'')+viewerChat()+quick+smallIcon('plan','Bell','План на сегодня')+accountMenu()+'</div></div>'
  const create=''
  const title=isWide||inCabinet?'':'<header>'+(inOffice?floorTabs():heading)+'<div class="actions">'+(inOffice?floorStats():dateButton)+create+'</div></header>'
  app.className=(isWide?'wide ':'')+(slim?'slim ':'')+'page-'+tab
@@ -524,7 +598,7 @@ let finger
 document.addEventListener('touchstart',e=>{finger=e.target.closest('.scene')?e.touches[0]:null},{passive:true})
 document.addEventListener('touchend',e=>{if(!finger||tab!=='office')return;let p=e.changedTouches[0],x=finger.clientX-p.clientX,y=finger.clientY-p.clientY;finger=null;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)click('floor:'+sections[(sections.indexOf(floor)+(x>0?1:-1)+sections.length)%sections.length])},{passive:true})
 function dialog(title,html,ctx={}){
- modal.classList.toggle('drawer',['tasks','projects'].includes(ctx.kind));document.body.append($('#toast'))
+ modal.classList.toggle('talk',!!ctx.chat);modal.classList.toggle('drawer',['tasks','projects'].includes(ctx.kind));document.body.append($('#toast'))
  editRev=db.rev;context=ctx;modal.innerHTML='<h2>'+h(title)+btn('close',I('X'))+'</h2>'+html
  modal.querySelector("h2 button").setAttribute("aria-label","Закрыть");if(!modal.open)modal.showModal()
  modal.scrollTop=0
@@ -618,7 +692,6 @@ document.addEventListener('keydown',e=>{
 })
 
 modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()})
-
 // Shared presentation components are included by tools/office-view.mjs.
 import {snapshot,signOut} from './gate.js'
 const nav={cabinet:['Мой кабинет','Armchair'],office:['Мой офис','LayoutGrid'],dashboard:['Статистика','ChartNoAxesCombined'],tasks:['Все задачи','CircleCheckBig'],calendar:['Календарь','CalendarDays'],agents:['Команда','UsersRound'],designers:['Дизайнеры','Palette']}
@@ -631,9 +704,13 @@ const accessLabel=()=>ownerView?'Закрыть личные данные':'Ли
 function logoutControl(){
  return btn('access',I('UsersRound',17)+accessLabel())+btn('aboutSnapshot',I('CalendarDays',17)+'Обновлено '+h(stamp()))+btn('signout','<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>Выйти')
 }
+function viewerChat(id=''){
+ const label=id?'Поручить':'Чат'
+ return '<a class="light office-talk viewer-chat" target="_blank" rel="noopener noreferrer" href="http://127.0.0.1:4321/#chat'+(id?'/'+encodeURIComponent(id):'')+'" aria-label="'+label+' на рабочем компьютере" title="Открыть на рабочем компьютере">'+I('Bot',17)+'<span>'+label+'</span></a>'
+}
 function memberInfo(m){
  const head=byId(m.manager),qa=byId(m.tester)
- return dialog(m.name+' · '+m.role,'<div class="personline">'+status(m)+'<span>'+h(m.dept)+'</span></div><p>'+h(m.method)+'</p><div class="focusbox"><b>Проверка результата</b><p>'+h(m.check)+'</p><small>'+h(head?.id===m.id?'Руководитель отдела':'Руководитель · '+head?.name)+' · QA · '+h(qa?.name)+'</small></div>'+working().filter(t=>t.owner===m.id).map(taskRow).join(''))
+ return dialog(m.name+' · '+m.role,'<div class="personline">'+status(m)+'<span>'+h(m.dept)+'</span></div><p>'+h(m.method)+'</p><div class="focusbox"><b>Проверка результата</b><p>'+h(m.check)+'</p><small>'+h(head?.id===m.id?'Руководитель отдела':'Руководитель · '+head?.name)+' · QA · '+h(qa?.name)+'</small></div><div class="actions">'+viewerChat(m.id)+'</div>'+working().filter(t=>t.owner===m.id).map(taskRow).join(''))
 }
 function content(){
  if(tab==='cabinet')return cabinet()
@@ -653,7 +730,7 @@ function details(kind,id){
  const line=(k,v)=>v===undefined||v===null||v===''?'':'<p><b>'+h(k)+'</b><br>'+h(v).replaceAll('\n','<br>')+'</p>'
  const common=chip(o.status||o.stage||(o.void?'Отменён':'Получен'))+line('Дата',o.date)
  let info=''
- if(kind==='tasks')info=line('Ответственный',nameOf(o.owner))+line('Замечания',o.feedback)+o.history.map((v,i)=>line('Результат · '+(i+1),v.result)).join('')
+ if(kind==='tasks')info=line('Ответственный',nameOf(o.owner))+line('Замечания',o.feedback)+o.history.map((v,i)=>v.result?'<h3>Результат · '+(i+1)+'</h3><div class="answer">'+rich(v.result)+'</div>':'').join('')
  if(kind==='projects')info=line('Направление',o.category)+line('Стоимость',o.price?cash(o.price):'')+line('Клиент',client(o.client)?.name)
  if(kind==='clients')info=line('Контакт',o.contact)+line('Сайт',o.url)+line('Следующий шаг',o.next)
  if(kind==='payments')info=line('Сумма',cash(o.amount))
@@ -693,7 +770,7 @@ function access(){
  }
 }
 function info(){
- dialog('Просмотр офиса','<p>Состояние на '+h(new Date(db.timestamp).toLocaleString('ru-RU'))+'. Изменения появятся после следующей публикации.</p><p>Чтобы редактировать данные или дать поручение, откройте рабочий офис на основном компьютере.</p>')
+ dialog('Просмотр офиса','<p>Состояние на '+h(new Date(db.timestamp).toLocaleString('ru-RU'))+'. Изменения появятся после следующей публикации.</p><p>Кнопка «Чат» открывает поручения на рабочем компьютере. На других устройствах доступен просмотр.</p>')
 }
 window.addEventListener('hashchange',()=>{if(db){modal.close();click('go:'+startPage())}})
 window.addEventListener('pagehide',()=>{if(ownerView)switchView(summary,false)})

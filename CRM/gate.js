@@ -57,7 +57,7 @@ form.onsubmit=async event=>{
  reveal(false)
  message.dataset.ok='true'
  message.textContent='Проверяем данные…'
- const user=login.value,pass=password.value
+ const user=login.value,pass=password.value.trim()
  try{
   const response=await fetch('./office.bin',{credentials:'omit',cache:'no-store',redirect:'error'})
   if(!response.ok)throw Error('load')
@@ -81,7 +81,7 @@ form.onsubmit=async event=>{
   if(snapshot){signOut();return}
   password.value=''
   delete message.dataset.ok
-  message.textContent=error.name==='OperationError'?'Неверный логин или пароль. Попробуйте ещё раз.':'Не удалось открыть офис. Проверьте подключение и повторите вход.'
+  message.textContent=error.name==='OperationError'?'Неверный логин или пароль. Проверьте раскладку и сохранённый пароль в браузере.':'Не удалось открыть офис. Проверьте подключение и повторите вход.'
   password.focus()
  }finally{submit.disabled=false}
 }

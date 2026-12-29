@@ -559,3 +559,68 @@ article{padding:15px}.directory{display:block}.directory article{margin-bottom:8
  .page-cabinet .topbar .userpic,.page-cabinet .topbar .userpic img{width:28px;height:28px}
  .cab-panel{padding:10px}
 }
+
+/* Internal team conversation */
+button[value=crew][hidden]{display:none!important}
+.topbar:has(.office-search.open) .office-talk{display:none}
+.office-talk {display:flex;align-items:center;gap:7px;white-space:nowrap}
+dialog.drawer.talk[open]{display:flex;flex-direction:column;gap:12px;padding:20px 24px;width:min(528px,100vw);height:100dvh;max-height:100dvh;overflow:hidden}
+dialog.talk[open]>h2{position:static;margin:0;padding:0 0 14px;font-size:23px}
+.chat-switch,.team-state>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-switch select{flex:1;min-width:0;text-overflow:ellipsis}
+.chat-switch button,.team-state small{flex:none}
+#chatStream{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;padding-right:4px;overflow-wrap:anywhere}
+#chatStream .answer{font-size:14px;line-height:1.55;background:none;margin:0;padding:0}
+#chatStream .answer p{margin:5px 0}
+#chatStream .actions{position:static;padding:0}
+#chatStream section{margin:14px 0}
+#chatStream .question{background:var(--tint);padding:11px 15px;border-radius:14px 14px 2px 14px;margin-left:12%}
+.talk-start{padding:18px 0}
+.talk-start h3{font-size:22px;margin:12px 0 4px}
+.talk-start p{color:var(--muted);margin-bottom:20px}
+.talk-example{background:var(--panel);border:1px solid var(--line);width:100%;margin-bottom:8px;text-align:left;justify-content:flex-start;padding:12px 14px;white-space:normal;line-height:1.45}
+.team-state>div{margin-top:7px;font-size:13px}
+#officeChat{display:block;flex-shrink:0;margin:0;border-top:1px solid var(--line);padding-top:12px}
+#officeChat textarea{min-height:70px;max-height:23dvh;resize:vertical;display:block;width:100%;margin:0}
+#officeChat .speech{background:none;margin:10px 0 0;padding:0;gap:8px}
+#officeChat .speech small{font-size:12px;color:var(--muted);line-height:1.45}
+#officeChat .primary{margin-left:auto}
+#officeChat .filelink{margin:0;font-size:12px}
+#officeChat button:disabled{opacity:.5;cursor:default}
+@media(max-width:1100px){.office-talk span{display:none}.office-talk{width:37px;padding:0;justify-content:center}}
+@media(max-width:600px){dialog.drawer.talk[open]{padding:14px;gap:9px}#officeChat .filelink{font-size:0}#officeChat .filelink::after{content:'Файл';font-size:13px}#officeChat button{padding-inline:10px}.talk-start{padding-top:8px}}
+
+/* Reports use the same semantics in the drawer, chat and protected viewer. */
+.viewer-chat{padding:9px 13px;text-decoration:none;min-height:38px;justify-content:center}
+.viewer-chat:hover{background:var(--panel)}
+.actions .viewer-chat{width:auto}
+.actions .viewer-chat span{display:inline}
+.answer,.answer details,.answer .report-part{min-width:0;max-width:100%;white-space:normal}
+.answer .report-part{border-top:1px solid var(--line);margin:8px 0;padding:0}
+.answer summary{color:var(--ink);font-weight:550;padding:10px 0;cursor:pointer}
+.answer summary::marker{color:var(--focus)}
+.answer .report-lead,.answer p.key,.answer p.estimate,.answer p.risk,.answer p.positive{padding:10px 14px;border-radius:8px;border-left:3px solid var(--focus);background:var(--tint);margin:12px 0}
+.answer .report-lead h3{margin:0 0 6px;font-size:15px;color:var(--busy)}
+.answer .report-lead p{margin:5px 0}
+.answer .report-lead p:last-child{margin-bottom:0}
+.answer .report-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0 16px;overscroll-behavior-x:contain}
+.report-scroll table{border-collapse:separate;border-spacing:0;font:inherit;font-size:13px;width:100%;line-height:1.45;text-align:left;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.report-scroll th,.report-scroll td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;min-width:104px;overflow-wrap:break-word}
+.report-scroll thead th{background:var(--tint);color:var(--busy);font-weight:600;min-width:68px}
+.report-scroll th[scope=row]{font-weight:520}
+.report-scroll tbody tr:last-child>*{border-bottom:0}
+.report-scroll tbody tr:nth-child(even){background:var(--panel)}
+.report-scroll tbody tr:hover{background:var(--bg)}
+.report-scroll .num{min-width:0;text-align:right}
+.report-scroll tbody .num{white-space:nowrap;font-weight:550}
+.report-scroll thead th.num:first-child{min-width:0}
+.answer :is(td,th,p).positive{color:var(--ready);background:#e8f6f0;border-left-color:var(--ready)}
+.answer :is(td,th,p).estimate{color:var(--review);background:#fff4df;border-left-color:var(--review)}
+.answer :is(td,th,p).risk{color:var(--critical);background:#fff0f2;border-left-color:var(--critical)}
+.answer ul{margin:6px 0 14px;padding-left:19px}
+.answer li{margin:5px 0}
+.answer li::marker{color:var(--focus)}
+.answer a{color:var(--busy);text-underline-offset:2px}
+.answer code{font-size:.92em;white-space:pre-wrap}
+@media(max-width:600px){.report-scroll td,.report-scroll th{padding:7px 8px}.report-scroll table{font-size:12px}}
+
